@@ -1,25 +1,14 @@
 package fr.summumnetwork.skyblockmod;
 
-import fr.summumnetwork.skyblockmod.client.util.ClientUtils;
-import fr.summumnetwork.summumperms.SummumPermissionManager;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.IngameGui;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.world.ClientWorld;
-import net.minecraftforge.client.event.RenderGameOverlayEvent;
-import net.minecraftforge.client.gui.ForgeIngameGui;
+import fr.summumnetwork.skyblockmod.core.init.ClientSetup;
+import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.lwjgl.opengl.GL;
-import org.lwjgl.opengl.GL11;
-import org.lwjgl.opengl.GLCapabilities;
 
 import java.util.Iterator;
 
@@ -42,11 +31,12 @@ import static com.ibm.icu.impl.number.AffixPatternProvider.Flags.PREFIX;
 public class SkyblockMod {
 
     private static SkyblockMod instance;
+    public static final String MOD_ID = "summumskyblockmod";
     public static final Logger LOGGER = LogManager.getLogger();
-    public SummumPermissionManager permissionManager = new SummumPermissionManager();
 
     public SkyblockMod() {
         this.instance = this;
+
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::clientSetup);
 
@@ -54,12 +44,11 @@ public class SkyblockMod {
     }
 
     private void setup(final FMLCommonSetupEvent event) {
+        ModNetwork.init();
     }
 
     private void clientSetup(final FMLClientSetupEvent event) {
-        ClientUtils clientUtils = new ClientUtils();
-
-        clientUtils.initClientSide();
+        ClientSetup.init();
     }
 
     public static SkyblockMod getInstance() {

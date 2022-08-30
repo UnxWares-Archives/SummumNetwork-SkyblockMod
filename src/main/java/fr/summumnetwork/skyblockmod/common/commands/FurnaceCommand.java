@@ -31,11 +31,6 @@ public class FurnaceCommand {
         ItemStack it = null;
         ItemStack baseItem = player.getMainHandItem();
 
-        if (!SkyblockMod.getInstance().permissionManager.asPlayerPermission(player.getStringUUID(), "summum.skyblockmod.furnace.use")) {
-            MessageUtil.send(player, MessageText.HAVE_NOT_PERM);
-            return 1;
-        }
-
         for (FurnaceRecipe r : player.level.getRecipeManager().getAllRecipesFor(IRecipeType.SMELTING)) {
             ItemStack[] items = r.getIngredients().get(0).getItems();
             for (ItemStack i : items) {

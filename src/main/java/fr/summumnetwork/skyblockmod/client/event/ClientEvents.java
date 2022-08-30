@@ -1,12 +1,7 @@
 package fr.summumnetwork.skyblockmod.client.event;
 
-import com.mojang.blaze3d.matrix.MatrixStack;
-import fr.summumnetwork.skyblockmod.core.utils.Constants;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.FontRenderer;
+import fr.summumnetwork.skyblockmod.SkyblockMod;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderGameOverlayEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
@@ -22,7 +17,7 @@ import net.minecraftforge.fml.common.Mod;
  *
  **/
 
-@Mod.EventBusSubscriber(modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = SkyblockMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class ClientEvents {
 
 }
