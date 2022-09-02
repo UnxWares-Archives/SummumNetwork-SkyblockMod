@@ -1,7 +1,8 @@
 package fr.summumnetwork.skyblockmod.core.event;
 
+import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.commands.FurnaceCommand;
-import fr.summumnetwork.skyblockmod.core.utils.Constants;
+import fr.summumnetwork.skyblockmod.common.commands.TestCommand;
 import fr.summumnetwork.skyblockmod.core.utils.MessageText;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtil;
 import net.minecraft.entity.player.PlayerEntity;
@@ -31,7 +32,7 @@ import net.minecraftforge.server.command.ConfigCommand;
  *
  **/
 
-@Mod.EventBusSubscriber(modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@Mod.EventBusSubscriber(modid = SkyblockMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class EventHandler {
 
     @SubscribeEvent
@@ -115,6 +116,7 @@ public class EventHandler {
     @SubscribeEvent
     public static void onCommandRegister(RegisterCommandsEvent e) {
         new FurnaceCommand(e.getDispatcher());
+        new TestCommand(e.getDispatcher());
 
         ConfigCommand.register(e.getDispatcher());
     }
