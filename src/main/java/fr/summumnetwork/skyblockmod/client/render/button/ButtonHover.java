@@ -12,6 +12,19 @@ import net.minecraft.util.text.StringTextComponent;
 import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.fml.LogicalSidedProvider;
 
+/**
+ *
+ * SummumSkyblock Mod
+ *
+ * @author SummumNetwork Team
+ * @version 1.0
+ * @since 02-03-2022
+ * @link https://www.summum-network.net
+ *
+ * SummumNetwork© All right Reserved
+ *
+ **/
+
 public class ButtonHover extends ModButton {
     static ResourceLocation buttonTexture = new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/button/hover.png");
     static ITextComponent textComponent = new StringTextComponent("");

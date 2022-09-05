@@ -3,6 +3,19 @@ package fr.summumnetwork.skyblockmod.client.util;
 import net.minecraft.client.MainWindow;
 import net.minecraft.client.Minecraft;
 
+/**
+ *
+ * SummumSkyblock Mod
+ *
+ * @author SummumNetwork Team
+ * @version 1.0
+ * @since 02-03-2022
+ * @link https://www.summum-network.net
+ *
+ * SummumNetwork© All right Reserved
+ *
+ **/
+
 public class WindowUtils {
 
     private MainWindow window = Minecraft.getInstance().getWindow();

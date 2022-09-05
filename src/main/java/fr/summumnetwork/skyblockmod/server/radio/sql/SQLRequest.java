@@ -8,6 +8,19 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 
+/**
+ *
+ * SummumSkyblock Mod
+ *
+ * @author SummumNetwork Team
+ * @version 1.0
+ * @since 02-03-2022
+ * @link https://www.summum-network.net
+ *
+ * SummumNetwork© All right Reserved
+ *
+ **/
+
 public class SQLRequest {
     public static Connection databaseConnect = ServerSetup.sqlConnect.getDatabaseConnect();
 

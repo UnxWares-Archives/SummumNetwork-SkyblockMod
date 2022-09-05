@@ -1,7 +1,10 @@
 package fr.summumnetwork.skyblockmod.common.commands;
 
+import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.tree.LiteralCommandNode;
 import fr.summumnetwork.skyblockmod.core.utils.MessageText;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtil;
 import net.minecraft.command.CommandSource;
@@ -12,15 +15,31 @@ import net.minecraft.item.crafting.FurnaceRecipe;
 import net.minecraft.item.crafting.IRecipeType;
 import net.minecraft.util.Hand;
 
-public class FurnaceCommand {
+/**
+ *
+ * SummumSkyblock Mod
+ *
+ * @author SummumNetwork Team
+ * @version 1.0
+ * @since 02-03-2022
+ * @link https://www.summum-network.net
+ *
+ * SummumNetwork© All right Reserved
+ *
+ **/
 
-    public FurnaceCommand(CommandDispatcher<CommandSource> dispatcher) {
-        dispatcher.register(Commands.literal("furnace").executes((command) -> {
-            return furnace(command.getSource());
-        }));
+public class FurnaceCommand implements Command<CommandSource> {
+
+    private static final FurnaceCommand CMD = new FurnaceCommand();
+
+    public static LiteralCommandNode<CommandSource> register(CommandDispatcher<CommandSource> dispatcher) {
+        return dispatcher.register(Commands.literal("furnace")
+                .executes(CMD));
     }
 
-    private int furnace(CommandSource source) throws CommandSyntaxException {
+    @Override
+    public int run(CommandContext<CommandSource> context) throws CommandSyntaxException {
+        CommandSource source = (CommandSource) context.getSource();
         PlayerEntity player = (PlayerEntity) source.getEntity();
         ItemStack it = null;
         ItemStack baseItem = player.getMainHandItem();
@@ -38,7 +57,7 @@ public class FurnaceCommand {
         MessageUtil.send(player, MessageText.ITEM_SMELT);
 
 
-        return 1;
+        return 0;
     }
 }
 

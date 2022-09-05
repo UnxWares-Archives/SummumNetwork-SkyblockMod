@@ -1,6 +1,5 @@
 package fr.summumnetwork.skyblockmod;
 
-
 import fr.summumnetwork.skyblockmod.client.setup.ClientSetup;
 import fr.summumnetwork.skyblockmod.client.util.WindowUtils;
 import fr.summumnetwork.skyblockmod.core.init.ModItems;

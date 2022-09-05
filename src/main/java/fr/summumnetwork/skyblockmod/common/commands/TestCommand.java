@@ -14,9 +14,24 @@ import fr.summumnetwork.skyblockmod.core.network.client.CTestPacket;
 import fr.summumnetwork.skyblockmod.core.network.server.STestPacket;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.world.World;
 import net.minecraftforge.fml.network.PacketDistributor;
 
 import java.util.ArrayList;
+
+/**
+ *
+ * SummumSkyblock Mod
+ *
+ * @author SummumNetwork Team
+ * @version 1.0
+ * @since 02-03-2022
+ * @link https://www.summum-network.net
+ *
+ * SummumNetwork© All right Reserved
+ *
+ **/
 
 public class TestCommand implements Command<CommandSource> {
 
@@ -44,12 +59,20 @@ public class TestCommand implements Command<CommandSource> {
 
     @Override
     public int run(CommandContext context) throws CommandSyntaxException {
+        CommandSource source = (CommandSource) context.getSource();
+        PlayerEntity player = (PlayerEntity) source.getEntity();
+        World world = player.level;
 
-        if (args.equals("net")) {
-            ModNetwork.CHANNEL.sendToServer(new CTestPacket("Hello, client -> server"));
-            ModNetwork.CHANNEL.send(PacketDistributor.ALL.noArg(), new STestPacket("Hello server -> client"));
+        if (!world.isClientSide) {
+            switch (args.get(0)) {
+                case "net":
+                    ModNetwork.CHANNEL.sendToServer(new CTestPacket("Hello, client -> server"));
+                    ModNetwork.CHANNEL.send(PacketDistributor.ALL.noArg(), new STestPacket("Hello server -> client"));
+                    break;
+                default:
+                    break;
+            }
         }
-
         args.clear();
         return 0;
     }
