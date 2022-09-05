@@ -1,6 +1,7 @@
 package fr.summumnetwork.skyblockmod;
 
 import fr.summumnetwork.skyblockmod.client.setup.ClientSetup;
+import fr.summumnetwork.skyblockmod.client.util.WindowUtils;
 import fr.summumnetwork.skyblockmod.core.init.ModItems;
 import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
 import net.minecraftforge.common.MinecraftForge;
@@ -46,6 +47,7 @@ public class SkyblockMod {
     }
 
     private void clientSetup(final FMLClientSetupEvent event) {
-        ClientSetup.init();
+        ClientSetup.init(event);
+        WindowUtils.t.start();
     }
 }

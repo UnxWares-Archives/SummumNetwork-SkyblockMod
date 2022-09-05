@@ -1,15 +1,19 @@
 package fr.summumnetwork.skyblockmod.client.render.button;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.common.items.SummumCoinItem;
+import fr.summumnetwork.skyblockmod.client.render.gui.island.GuiChooseIsland;
 import net.minecraft.client.Minecraft;
-import net.minecraft.item.Item;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.StringTextComponent;
+import net.minecraftforge.fml.LogicalSide;
+import net.minecraftforge.fml.LogicalSidedProvider;
 
-public class ButtonTest extends ModButton {
-    static ResourceLocation buttonTexture = new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/test_btn.png");
+public class ButtonHover extends ModButton {
+    static ResourceLocation buttonTexture = new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/button/hover.png");
     static ITextComponent textComponent = new StringTextComponent("");
     static int buttonXSize = 50;
     static int buttonYSize = 50;
@@ -18,15 +22,9 @@ public class ButtonTest extends ModButton {
     static int textureXDrawPointOnHover;
     static int textureYDrawPointOnHover = textureYDrawPoint;
 
-    public ButtonTest(int XDrawPoint, int YDrawPoint) {
+    public ButtonHover(int XDrawPoint, int YDrawPoint, ModButton.IPressable callback) {
         super(XDrawPoint, YDrawPoint, buttonXSize, buttonYSize, textureXDrawPoint, textureYDrawPoint,
-                textureXDrawPointOnHover, textureYDrawPointOnHover, buttonTexture, textComponent, (modButton) -> {
-                    onClick();
-        });
-    }
-
-    private static void onClick() {
+                textureXDrawPointOnHover, textureYDrawPointOnHover, buttonTexture, textComponent, callback);
 
     }
-
 }
