@@ -3,9 +3,6 @@ package fr.summumnetwork.skyblockmod.client.util;
 import club.minnced.discord.rpc.DiscordEventHandlers;
 import club.minnced.discord.rpc.DiscordRPC;
 import club.minnced.discord.rpc.DiscordRichPresence;
-import fr.summumnetwork.skyblockmod.core.utils.Constants;
-import net.minecraft.client.Minecraft;
-import net.minecraft.entity.player.PlayerEntity;
 
 /**
  *
@@ -21,8 +18,6 @@ import net.minecraft.entity.player.PlayerEntity;
  **/
 
 public class DiscordUtils {
-
-    private PlayerEntity player = Minecraft.getInstance().player;
 
     public void init() {
 
@@ -43,14 +38,8 @@ public class DiscordUtils {
 
         new Thread( () -> {
             try {
-
-                if (Constants.IN_DEV) {
-                    presence.state = "En dev";
-                    discord.Discord_UpdatePresence(presence);
-                } else {
-                    presence.state = "En jeu";
-                    discord.Discord_UpdatePresence(presence);
-                }
+                presence.state = "En jeu";
+                discord.Discord_UpdatePresence(presence);
 
                 Thread.sleep(5000L);
             } catch (InterruptedException ignored) {}

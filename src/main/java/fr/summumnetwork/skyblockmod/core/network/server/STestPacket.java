@@ -39,8 +39,9 @@ public class STestPacket {
     @OnlyIn(Dist.CLIENT)
     public static void handlePacket(STestPacket packet, Supplier<NetworkEvent.Context> context) {
         Minecraft.getInstance().player.addItem(new ItemStack(Items.DIAMOND));
+
         Minecraft.getInstance().setScreen(new GuiChooseIsland());
-        System.out.println(packet.message);
+
     }
 
 }
