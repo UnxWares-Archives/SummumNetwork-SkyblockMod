@@ -1,7 +1,11 @@
 package fr.summumnetwork.skyblockmod.client.event;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.render.gui.island.GuiChooseIsland;
+import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.GuiOpenEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
@@ -20,6 +24,14 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = SkyblockMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class ClientEvents {
 
+    @SubscribeEvent
+    public static void onGuiOpen(final GuiOpenEvent e) {
+        if (e.getGui() != null && e.getGui().getNarrationMessage().contains("{SummumSkyblockMod}->GuiChooseIsland|^vyR3LvFyW@3uozM")) {
+            SkyblockMod.LOGGER.info("Gui bentobox open");
+            e.setCanceled(true);
+            Minecraft.getInstance().setScreen(new GuiChooseIsland());
+        }
+    }
 }
 
 
