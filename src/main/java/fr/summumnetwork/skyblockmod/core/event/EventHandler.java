@@ -113,8 +113,7 @@ public class EventHandler {
 
     @SubscribeEvent
     public static void onCommandRegister(RegisterCommandsEvent e) {
-
         ModCommands.register(e.getDispatcher());
-
+        ModCommands.register(e.getDispatcher());
     }
 }
