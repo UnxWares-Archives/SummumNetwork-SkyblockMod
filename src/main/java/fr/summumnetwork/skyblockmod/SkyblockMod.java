@@ -1,5 +1,12 @@
 package fr.summumnetwork.skyblockmod;
 
+
+import fr.summumnetwork.skyblockmod.client.setup.ClientSetup;
+import fr.summumnetwork.skyblockmod.client.util.WindowUtils;
+import fr.summumnetwork.skyblockmod.core.init.ModItems;
+import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
 import fr.summumnetwork.skyblockmod.core.init.ClientSetup;
 import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
 import net.minecraftforge.common.MinecraftForge;
@@ -27,18 +34,19 @@ import static com.ibm.icu.impl.number.AffixPatternProvider.Flags.PREFIX;
  *
  **/
 
-@Mod("summumskyblockmod")
+@Mod(SkyblockMod.MOD_ID)
 public class SkyblockMod {
 
-    private static SkyblockMod instance;
     public static final String MOD_ID = "summumskyblockmod";
     public static final Logger LOGGER = LogManager.getLogger();
 
     public SkyblockMod() {
-        this.instance = this;
 
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::clientSetup);
+
+        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+        ModItems.ITEMS.register(bus);
 
         MinecraftForge.EVENT_BUS.register(this);
     }
@@ -48,10 +56,7 @@ public class SkyblockMod {
     }
 
     private void clientSetup(final FMLClientSetupEvent event) {
-        ClientSetup.init();
-    }
+        ClientSetup.init(event);
+        WindowUtils.t.start();
 
-    public static SkyblockMod getInstance() {
-        return instance;
-    }
 }

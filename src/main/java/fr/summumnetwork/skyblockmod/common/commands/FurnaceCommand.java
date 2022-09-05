@@ -2,7 +2,6 @@ package fr.summumnetwork.skyblockmod.common.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.core.utils.MessageText;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtil;
 import net.minecraft.command.CommandSource;
@@ -11,12 +10,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.FurnaceRecipe;
 import net.minecraft.item.crafting.IRecipeType;
-import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.util.Hand;
-import net.minecraft.util.datafix.fixes.FurnaceRecipes;
-
-import java.util.Arrays;
-import java.util.function.Predicate;
 
 public class FurnaceCommand {
 
