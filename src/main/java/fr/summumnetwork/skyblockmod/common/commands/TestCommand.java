@@ -52,7 +52,7 @@ public class TestCommand implements Command<CommandSource> {
 
         args.clear();
         return 0;
-
+    }
 }
 
 

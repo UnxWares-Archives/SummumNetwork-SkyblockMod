@@ -1,6 +1,5 @@
 package fr.summumnetwork.skyblockmod.client.util;
 
-import fr.summumnetwork.skyblockmod.SkyblockMod;
 import net.minecraft.client.MainWindow;
 import net.minecraft.client.Minecraft;
 
