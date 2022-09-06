@@ -10,13 +10,19 @@ import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.commands.args.MusicArgs;
 import fr.summumnetwork.skyblockmod.common.commands.args.SetVoteArgs;
 import fr.summumnetwork.skyblockmod.common.commands.args.VoteArgs;
+import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
+import fr.summumnetwork.skyblockmod.core.network.server.STestPacket;
+import fr.summumnetwork.skyblockmod.core.network.server.radio.RadioVotePacket;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtil;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.world.World;
+import net.minecraftforge.fml.network.PacketDistributor;
 
 import java.util.ArrayList;
+import java.util.function.Supplier;
 
 /**
  *
@@ -66,13 +72,7 @@ public class RadioCommand implements Command<CommandSource> {
 
         if (!world.isClientSide) {
             if (args.size() == 0) {
-                MessageUtil.send(player, "§6§lSummum§r§lNetwork §r§7-> §rRadio");
-                MessageUtil.send(player, "§6/radio vote yes §7-> §rPermet d'émettre un vote positif");
-                MessageUtil.send(player, "§6/radio vote no §7-> §rPermet d'émettre un vote négatif");
-                MessageUtil.send(player, "§6/radio music list §7-> §rAffiche la liste des musiques disponibles");
-                MessageUtil.send(player, "§6/radio music on-vote §7-> §rAffiche la musique en cours de vote");
-                MessageUtil.send(player, "§6/radio music request §7-> §rAffiche la liste des musiques votées par les joueurs");
-                MessageUtil.send(player, "§6/radio setvote <id> §7-> §rPermet de lancer un vote");
+                ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> (ServerPlayerEntity) player), new RadioVotePacket("Music"));
                 return 0;
             }
             SkyblockMod.LOGGER.info(args);
