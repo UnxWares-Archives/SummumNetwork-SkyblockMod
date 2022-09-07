@@ -9,6 +9,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
 import fr.summumnetwork.skyblockmod.core.network.client.CTestPacket;
 import fr.summumnetwork.skyblockmod.core.network.server.STestPacket;
@@ -59,11 +60,14 @@ public class TestCommand implements Command<CommandSource> {
 
     @Override
     public int run(CommandContext context) throws CommandSyntaxException {
+        SkyblockMod.LOGGER.info("TEST smeh");
+
         CommandSource source = (CommandSource) context.getSource();
         PlayerEntity player = (PlayerEntity) source.getEntity();
         World world = player.level;
 
         if (!world.isClientSide) {
+
             switch (args.get(0)) {
                 case "net":
                     ModNetwork.CHANNEL.sendToServer(new CTestPacket("Hello, client -> server"));

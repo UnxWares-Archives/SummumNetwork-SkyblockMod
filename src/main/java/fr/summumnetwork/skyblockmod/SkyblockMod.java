@@ -55,5 +55,7 @@ public class SkyblockMod {
         WindowUtils.t.start();
     }
 
-    private void serverSetup(final FMLDedicatedServerSetupEvent event){ServerSetup.init(event);}
+    private void serverSetup(final FMLDedicatedServerSetupEvent event) {
+        ServerSetup.init(event);
+    }
 }
