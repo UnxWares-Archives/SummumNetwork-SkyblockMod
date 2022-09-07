@@ -1,11 +1,9 @@
 package fr.summumnetwork.skyblockmod.core.network.client.radio;
 
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtil;
-import fr.summumnetwork.skyblockmod.server.radio.sql.SQLRequest;
+import fr.summumnetwork.skyblockmod.server.sql.SQLRequest;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.network.PacketBuffer;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.network.NetworkEvent;
 
 import java.util.function.Supplier;

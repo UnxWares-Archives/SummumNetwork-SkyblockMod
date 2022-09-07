@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.server.radio.sql;
+package fr.summumnetwork.skyblockmod.server.sql;
 
 import java.sql.Connection;
 import java.sql.ResultSet;
@@ -19,11 +19,11 @@ import java.util.ArrayList;
  *
  **/
 public class SQLRequest {
-    public static Connection databaseConnect = SQLConnect.connection;
+    public static Connection connection;
 
     public static ArrayList<String> selectFromTable(String objet, String location) throws SQLException {
         ArrayList<String> result = new ArrayList<>();
-        Statement statement = databaseConnect.createStatement();
+        Statement statement = connection.createStatement();
         ResultSet resultSet;
 
         resultSet = statement.executeQuery("SELECT `" + objet + "` FROM `" + location + "`");
@@ -36,7 +36,7 @@ public class SQLRequest {
 
     public static ArrayList<String> selectFromTablePerID(String objet, String location, Integer id) throws SQLException {
         ArrayList<String> result = new ArrayList<>();
-        Statement statement = databaseConnect.createStatement();
+        Statement statement = connection.createStatement();
         ResultSet resultSet;
 
         resultSet = statement.executeQuery("SELECT `" + objet + "` FROM `" + location + "` WHERE `id` = " + id);
@@ -48,26 +48,30 @@ public class SQLRequest {
     }
 
     public static void insert3ObjectInTable(String location, String object1, String object2, String object3, String value1, String value2, String value3) throws SQLException {
-        Statement statement = databaseConnect.createStatement();
+        Statement statement = connection.createStatement();
 
         statement.executeUpdate("INSERT INTO `" + location + "`(`" + object1 + "`, `" + object2 + "`, `" + object3 + "`) VALUES ('" + value1 + "','" + value2 + "','" + value3 + "')");
     }
 
     public static void insert4ObjectInTable(String location, String object1, String object2, String object3, String object4, String value1, String value2, String value3, String value4) throws SQLException {
-        Statement statement = databaseConnect.createStatement();
+        Statement statement = connection.createStatement();
 
         statement.executeUpdate("INSERT INTO `" + location + "`(`" + object1 + "`, `" + object2 + "`, `" + object3 + "`, `" + object4 + "`) VALUES ('" + value1 + "','" + value2 + "','" + value3 + "','" + value4 + "')");
     }
 
     public static void deleteLinesInTable(String location) throws SQLException {
-        Statement statement = databaseConnect.createStatement();
+        Statement statement = connection.createStatement();
 
         statement.executeUpdate("DELETE FROM `" + location + "`");
     }
 
     public static void deleteLineInTablePerId(String location, String object, Integer id) throws SQLException {
-        Statement statement = databaseConnect.createStatement();
+        Statement statement = connection.createStatement();
 
         statement.executeUpdate("DELETE FROM `" + location +"` WHERE `" + object + "` = `" + id + "`");
+    }
+
+    public static void setConnection(Connection connection) {
+        SQLRequest.connection = connection;
     }
 }

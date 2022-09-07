@@ -1,11 +1,8 @@
-package fr.summumnetwork.skyblockmod.server.radio.sql;
+package fr.summumnetwork.skyblockmod.server.sql;
 
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import fr.summumnetwork.skyblockmod.SkyblockMod;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
+import java.sql.*;
 
 /**
  *
@@ -19,14 +16,17 @@ import java.sql.SQLException;
  * SummumNetwork© All right Reserved
  *
  **/
-public class SQLConnect {
+public class ModSQL {
     public static Connection connection = null;
+    public static Boolean isConnected;
 
     public static void init(){
         try {
             Class.forName("com.mysql.cj.jdbc.Driver").newInstance();
 
             connection = DriverManager.getConnection("jdbc:mysql://45.140.165.82/s17479_SummumRadio?user=u17479_xC5aqFpeTR&password=hnJE!8UnDMCnwF!pM!hpFGzc");
+
+            isConnected = true;
         } catch (InstantiationException e) {
             e.printStackTrace();
         } catch (IllegalAccessException e) {
@@ -36,5 +36,14 @@ public class SQLConnect {
         } catch (SQLException throwables) {
             throwables.printStackTrace();
         }
+    }
+
+    public static ResultSet performRequest(String request) {
+        if (!isConnected) return null;
+        try {
+            Statement statement = connection.createStatement();
+            if (statement.execute(request)) return statement.getResultSet();
+        } catch (Exception e) { e.printStackTrace(); }
+        return null;
     }
 }

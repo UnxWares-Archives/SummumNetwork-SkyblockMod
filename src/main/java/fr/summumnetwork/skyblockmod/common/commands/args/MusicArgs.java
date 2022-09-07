@@ -1,15 +1,14 @@
 package fr.summumnetwork.skyblockmod.common.commands.args;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
-import fr.summumnetwork.skyblockmod.core.network.client.radio.RadioListRequestPacket;
+import fr.summumnetwork.skyblockmod.core.utils.MessageText;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtil;
-import fr.summumnetwork.skyblockmod.server.radio.sql.SQLConnect;
-import fr.summumnetwork.skyblockmod.server.radio.sql.SQLRequest;
+import fr.summumnetwork.skyblockmod.server.sql.ModSQL;
+import fr.summumnetwork.skyblockmod.server.sql.SQLRequest;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.world.World;
 
-import java.sql.SQLException;
+import java.sql.ResultSet;
 import java.util.ArrayList;
 
 /**
@@ -40,7 +39,20 @@ public class MusicArgs {
             }
             switch (args.get(1)) {
                 case "list":
-                    SkyblockMod.LOGGER.info(SQLConnect.connection);
+                    try {
+                        ResultSet result = ModSQL.performRequest("SELECT * FROM `list` WHERE id = 1");
+
+                        try {
+                            while (result.next()){
+                                SkyblockMod.LOGGER.info("Title: " + result.getString("title") +
+                                        " Author: " + result.getString("author") + " path " +
+                                        result.getString("path") + " Date " + result.getString("added date"));
+                            }
+                        } catch (Exception e) {}
+
+                    } catch (NullPointerException e) {
+                        MessageUtil.send(player, MessageText.FEATURE_NOT_AVAILABLE);
+                    }
                     break;
                 case "on-vote":
                     try {

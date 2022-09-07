@@ -24,6 +24,7 @@ public class MessageText {
     public static final String DONT_USE_HERE = PREFIX + "Vous ne pouvez pas utiliser ceci dans cette " + TextFormatting.GOLD + "" + TextFormatting.BOLD +  "zone " + TextFormatting.WHITE + "!";
     public static final String DONT_HAVE_ITEM = PREFIX + "Vous ne pouvez pas avoir ceci dans votre " + TextFormatting.GOLD + "" + TextFormatting.BOLD +  "inventaire " + TextFormatting.WHITE + "!";
     public static final String DONT_PVP_HERE = PREFIX + "Vous ne pouvez pas " + TextFormatting.GOLD + "" + TextFormatting.BOLD +  "pvp " + TextFormatting.WHITE + "ici !";
+    public static final String FEATURE_NOT_AVAILABLE = PREFIX + "Cette fonctionnalité n'est pas disponible";
     //FURNACE COMMAND MESSAGES
     public static final String ITEM_SMELT = PREFIX + "L'item a été cuit !";
     public static final String ITEM_CANNOT_BE_SMELT = PREFIX + "L'item ne peut être cuit !";
