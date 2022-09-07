@@ -40,6 +40,12 @@ import java.util.function.Supplier;
 public class RadioCommand implements Command<CommandSource> {
 
     private static final RadioCommand CMD = new RadioCommand();
+    public ArrayList<PlayerEntity> votePerPlayer = new ArrayList<>();
+    public boolean votesAreOpen = false;
+    public String musicTitle = " ";
+    public Integer musicId = 0;
+    public Integer numberOfGoodVotes = 0;
+    public Integer numberOfBadVotes = 0;
 
     private static ArrayList<String> args = new ArrayList<>();
 
@@ -78,10 +84,10 @@ public class RadioCommand implements Command<CommandSource> {
             SkyblockMod.LOGGER.info(args);
             switch (args.get(0)) {
                 case "music":
-                    new MusicArgs(player, args);
+                    new MusicArgs(player, args, world);
                     break;
                 case "vote":
-                    new VoteArgs(player, args);
+                    new VoteArgs(player, args, votePerPlayer, votesAreOpen, numberOfGoodVotes, numberOfBadVotes);
                     break;
                 case "setvote":
                     new SetVoteArgs(player, args);

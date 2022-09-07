@@ -1,5 +1,8 @@
 package fr.summumnetwork.skyblockmod.server.radio.sql;
 
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -16,34 +19,22 @@ import java.sql.SQLException;
  * SummumNetwork© All right Reserved
  *
  **/
-
 public class SQLConnect {
-    public Connection databaseConnect;
-    public String urlBase,host,database,user,password;
+    public static Connection connection = null;
 
-    public SQLConnect(String urlBase, String host, String database, String user, String password) {
-        this.urlBase = urlBase;
-        this.host = host;
-        this.database = database;
-        this.user = user;
-        this.password = password;
-    }
+    public static void init(){
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver").newInstance();
 
-    public void connection(){
-        if (!isConnected()) {
-            try {
-                databaseConnect = DriverManager.getConnection(urlBase + host + "/" + database, user, password);
-                System.out.println("SummumNetwork -> La base de donnée est correctement connectée");
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
+            connection = DriverManager.getConnection("jdbc:mysql://45.140.165.82/s17479_SummumRadio?user=u17479_xC5aqFpeTR&password=hnJE!8UnDMCnwF!pM!hpFGzc");
+        } catch (InstantiationException e) {
+            e.printStackTrace();
+        } catch (IllegalAccessException e) {
+            e.printStackTrace();
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+        } catch (SQLException throwables) {
+            throwables.printStackTrace();
         }
-    }
-    public boolean isConnected() {
-        return databaseConnect != null;
-    }
-
-    public Connection getDatabaseConnect() {
-        return databaseConnect;
     }
 }

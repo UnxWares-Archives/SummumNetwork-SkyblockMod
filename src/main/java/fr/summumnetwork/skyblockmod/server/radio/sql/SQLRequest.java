@@ -1,7 +1,5 @@
 package fr.summumnetwork.skyblockmod.server.radio.sql;
 
-import fr.summumnetwork.skyblockmod.server.setup.ServerSetup;
-
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -20,12 +18,11 @@ import java.util.ArrayList;
  * SummumNetwork© All right Reserved
  *
  **/
-
 public class SQLRequest {
-    public static Connection databaseConnect = ServerSetup.sqlConnect.getDatabaseConnect();
+    public static Connection databaseConnect = SQLConnect.connection;
 
     public static ArrayList<String> selectFromTable(String objet, String location) throws SQLException {
-        ArrayList<String> result = new ArrayList<String>();
+        ArrayList<String> result = new ArrayList<>();
         Statement statement = databaseConnect.createStatement();
         ResultSet resultSet;
 
@@ -38,7 +35,7 @@ public class SQLRequest {
     }
 
     public static ArrayList<String> selectFromTablePerID(String objet, String location, Integer id) throws SQLException {
-        ArrayList<String> result = new ArrayList<String>();
+        ArrayList<String> result = new ArrayList<>();
         Statement statement = databaseConnect.createStatement();
         ResultSet resultSet;
 
