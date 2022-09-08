@@ -1,7 +1,7 @@
 package fr.summumnetwork.skyblockmod.server.setup;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.server.sql.ModSQL;
+import fr.summumnetwork.skyblockmod.server.database.ModDatabase;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.event.lifecycle.FMLDedicatedServerSetupEvent;
@@ -25,6 +25,6 @@ public class ServerSetup {
     public static void init(FMLDedicatedServerSetupEvent e){
         SkyblockMod.LOGGER.info("Server side Initialization");
 
-        ModSQL.init();
+        ModDatabase.init();
     }
 }

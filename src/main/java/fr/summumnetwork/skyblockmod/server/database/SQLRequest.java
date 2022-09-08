@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.server.sql;
+package fr.summumnetwork.skyblockmod.server.database;
 
 import java.sql.Connection;
 import java.sql.ResultSet;
