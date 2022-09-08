@@ -1,14 +1,12 @@
 package fr.summumnetwork.skyblockmod.common.commands.args;
 
-import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.core.utils.MessageText;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtil;
-import fr.summumnetwork.skyblockmod.server.database.ModDatabase;
 import fr.summumnetwork.skyblockmod.server.database.SQLRequest;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.world.World;
 
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 
 /**
@@ -39,20 +37,9 @@ public class MusicArgs {
             }
             switch (args.get(1)) {
                 case "list":
-                    try {
-                        ResultSet result = ModDatabase.performRequest("SELECT * FROM `list` WHERE id = 1");
 
-                        try {
-                            while (result.next()){
-                                SkyblockMod.LOGGER.info("Title: " + result.getString("title") +
-                                        " Author: " + result.getString("author") + " path " +
-                                        result.getString("path") + " Date " + result.getString("added date"));
-                            }
-                        } catch (Exception e) {}
 
-                    } catch (NullPointerException e) {
-                        MessageUtil.send(player, MessageText.FEATURE_NOT_AVAILABLE);
-                    }
+
                     break;
                 case "on-vote":
                     try {

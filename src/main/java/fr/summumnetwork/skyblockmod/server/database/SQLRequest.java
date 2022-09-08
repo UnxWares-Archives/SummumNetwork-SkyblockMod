@@ -1,5 +1,7 @@
 package fr.summumnetwork.skyblockmod.server.database;
 
+import fr.summumnetwork.skyblockmod.server.radio.database.RadioDatabase;
+
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
