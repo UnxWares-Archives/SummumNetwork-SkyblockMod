@@ -1,10 +1,7 @@
 package fr.summumnetwork.skyblockmod.core.network.server.radio;
 
-import fr.summumnetwork.skyblockmod.client.render.gui.island.GuiChooseIsland;
 import fr.summumnetwork.skyblockmod.client.render.gui.radio.GuiRadioVote;
 import net.minecraft.client.Minecraft;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.network.PacketBuffer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;

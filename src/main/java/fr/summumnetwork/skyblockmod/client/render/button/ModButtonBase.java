@@ -1,9 +1,7 @@
 package fr.summumnetwork.skyblockmod.client.render.button;
 
-import fr.summumnetwork.skyblockmod.SkyblockMod;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.ITextComponent;
-import net.minecraft.util.text.StringTextComponent;
 
 /**
  *

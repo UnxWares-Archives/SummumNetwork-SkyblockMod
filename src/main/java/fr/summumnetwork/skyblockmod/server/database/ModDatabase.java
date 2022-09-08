@@ -52,7 +52,7 @@ public class ModDatabase {
         if (!databaseExist(database)) return null;
 
         try {
-            Statement statement = (Statement) databases.get(database);
+            Statement statement = databases.get(database).createStatement();
             if (statement.execute(request)) return statement.getResultSet();
         } catch (SQLException e) { throw new RuntimeException(e); }
         return null;

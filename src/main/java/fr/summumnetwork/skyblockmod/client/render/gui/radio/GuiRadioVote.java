@@ -6,7 +6,6 @@ import fr.summumnetwork.skyblockmod.client.render.button.ButtonHover;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.network.play.client.CChatMessagePacket;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.StringTextComponent;
 

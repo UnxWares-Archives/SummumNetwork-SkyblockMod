@@ -1,6 +1,11 @@
 package fr.summumnetwork.skyblockmod.server.radio.database;
 
 import fr.summumnetwork.skyblockmod.server.database.IModDatabase;
+import fr.summumnetwork.skyblockmod.server.database.ModDatabase;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
 
 /**
  *
@@ -19,5 +24,45 @@ public class RadioDatabase implements IModDatabase {
     @Override
     public String getConnectionUrl() {
         return "jdbc:mysql://45.140.165.82/s17479_SummumRadio?user=u17479_xC5aqFpeTR&password=hnJE!8UnDMCnwF!pM!hpFGzc";
+    }
+
+    public static ArrayList<String> selectFromTable(String objet, String location) throws SQLException {
+        ArrayList<String> result = new ArrayList<>();
+        ResultSet resultSet;
+
+        resultSet = ModDatabase.performRequest(RadioDatabase.class, "SELECT `" + objet + "` FROM `" + location + "`");
+
+        while (resultSet.next()){
+            result.add(resultSet.getString(objet));
+        }
+        return result;
+    }
+
+    public static ArrayList<String> selectFromTablePerID(String objet, String location, Integer id) throws SQLException {
+        ArrayList<String> result = new ArrayList<>();
+        ResultSet resultSet;
+
+        resultSet = ModDatabase.performRequest(RadioDatabase.class,"SELECT `" + objet + "` FROM `" + location + "` WHERE `id` = " + id);
+
+        while (resultSet.next()){
+            result.add(resultSet.getString(objet));
+        }
+        return result;
+    }
+
+    public static void insert3ObjectInTable(String location, String object1, String object2, String object3, String value1, String value2, String value3){
+        ModDatabase.performRequest(RadioDatabase.class,"INSERT INTO `" + location + "`(`" + object1 + "`, `" + object2 + "`, `" + object3 + "`) VALUES ('" + value1 + "','" + value2 + "','" + value3 + "')");
+    }
+
+    public static void insert4ObjectInTable(String location, String object1, String object2, String object3, String object4, String value1, String value2, String value3, String value4){
+        ModDatabase.performRequest(RadioDatabase.class,"INSERT INTO `" + location + "`(`" + object1 + "`, `" + object2 + "`, `" + object3 + "`, `" + object4 + "`) VALUES ('" + value1 + "','" + value2 + "','" + value3 + "','" + value4 + "')");
+    }
+
+    public static void deleteLinesInTable(String location){
+        ModDatabase.performRequest(RadioDatabase.class,"DELETE FROM `" + location + "`");
+    }
+
+    public static void deleteLineInTablePerId(String location, String object, Integer id){
+        ModDatabase.performRequest(RadioDatabase.class,"DELETE FROM `" + location +"` WHERE `" + object + "` = `" + id + "`");
     }
 }

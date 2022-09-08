@@ -1,6 +1,5 @@
 package fr.summumnetwork.skyblockmod.common.commands.args;
 
-import fr.summumnetwork.skyblockmod.common.commands.RadioCommand;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtil;
 import net.minecraft.entity.player.PlayerEntity;
 

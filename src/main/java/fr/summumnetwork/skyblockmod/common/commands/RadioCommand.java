@@ -11,7 +11,6 @@ import fr.summumnetwork.skyblockmod.common.commands.args.MusicArgs;
 import fr.summumnetwork.skyblockmod.common.commands.args.SetVoteArgs;
 import fr.summumnetwork.skyblockmod.common.commands.args.VoteArgs;
 import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
-import fr.summumnetwork.skyblockmod.core.network.server.STestPacket;
 import fr.summumnetwork.skyblockmod.core.network.server.radio.RadioVotePacket;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtil;
 import net.minecraft.command.CommandSource;
@@ -22,7 +21,6 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.network.PacketDistributor;
 
 import java.util.ArrayList;
-import java.util.function.Supplier;
 
 /**
  *
@@ -90,7 +88,7 @@ public class RadioCommand implements Command<CommandSource> {
                     new VoteArgs(player, args, votePerPlayer, votesAreOpen, numberOfGoodVotes, numberOfBadVotes);
                     break;
                 case "setvote":
-                    new SetVoteArgs(player, args);
+                    new SetVoteArgs(player, args, votesAreOpen, musicId, musicTitle);
                     break;
                 default:
                     MessageUtil.send(player, "§6§lSummum§r§lNetwork §r§7-> §rRadio");
