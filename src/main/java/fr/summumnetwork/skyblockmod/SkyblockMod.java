@@ -2,6 +2,7 @@ package fr.summumnetwork.skyblockmod;
 
 import fr.summumnetwork.skyblockmod.client.setup.ClientSetup;
 import fr.summumnetwork.skyblockmod.client.util.WindowUtils;
+import fr.summumnetwork.skyblockmod.core.init.ModContainers;
 import fr.summumnetwork.skyblockmod.core.init.ModItems;
 import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
 import fr.summumnetwork.skyblockmod.core.permissions.ModPermissions;
@@ -43,6 +44,7 @@ public class SkyblockMod {
 
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ModItems.ITEMS.register(bus);
+        ModContainers.CONTAINERS.register(bus);
 
         MinecraftForge.EVENT_BUS.register(this);
     }

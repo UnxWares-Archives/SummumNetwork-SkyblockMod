@@ -1,8 +1,15 @@
 package fr.summumnetwork.skyblockmod.client.setup;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.render.gui.ConvertScreen;
 import fr.summumnetwork.skyblockmod.client.util.DiscordUtils;
 import fr.summumnetwork.skyblockmod.client.util.WindowUtils;
+import fr.summumnetwork.skyblockmod.common.containers.ConvertContainer;
+import fr.summumnetwork.skyblockmod.core.init.ModContainers;
+import net.minecraft.client.gui.ScreenManager;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.util.text.ITextComponent;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
@@ -30,5 +37,7 @@ public class ClientSetup {
 
         discordUtils.init();
         windowUtils.init();
+
+        ScreenManager.register(ModContainers.CONVERT.get(), ConvertScreen::new);
     }
 }

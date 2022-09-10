@@ -1,0 +1,19 @@
+package fr.summumnetwork.skyblockmod.core.init;
+
+import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.common.containers.ConvertContainer;
+import net.minecraft.inventory.container.ContainerType;
+import net.minecraftforge.common.extensions.IForgeContainerType;
+import net.minecraftforge.fml.RegistryObject;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+
+public class ModContainers {
+
+    public static final DeferredRegister<ContainerType<?>> CONTAINERS = DeferredRegister.create(ForgeRegistries.CONTAINERS, SkyblockMod.MOD_ID);
+
+    public static final RegistryObject<ContainerType<ConvertContainer>> CONVERT = CONTAINERS.register("convert", () -> {
+        ContainerType<ConvertContainer> containerType = IForgeContainerType.create((windowId, inv, data) -> new ConvertContainer(windowId, inv));
+        return containerType;
+    });
+}
