@@ -88,7 +88,7 @@ public class RadioCommand implements Command<CommandSource> {
                     new VoteArgs(player, args, votePerPlayer, votesAreOpen, numberOfGoodVotes, numberOfBadVotes);
                     break;
                 case "setvote":
-                    new SetVoteArgs(player, args, votesAreOpen, musicId, musicTitle);
+                    new SetVoteArgs(this, player, args);
                     break;
                 default:
                     MessageUtil.send(player, "§6§lSummum§r§lNetwork §r§7-> §rRadio");
