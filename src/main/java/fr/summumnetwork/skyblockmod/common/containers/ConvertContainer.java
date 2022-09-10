@@ -29,7 +29,7 @@ public class ConvertContainer extends Container {
         PlayerInvWrapper playerForgeInventory = new PlayerInvWrapper(playerInventory);
 
         for (int i = 0; i < 9; i++) {
-            this.addSlot(new SlotItemHandler(playerForgeInventory, i, (int) (49 + (double) i * 18), 186));
+            this.addSlot(new SlotItemHandler(playerForgeInventory, i, (int) (49 + (double) i * 18), 185));
         }
 
         for (int j = 0; j < 3; j++) {
