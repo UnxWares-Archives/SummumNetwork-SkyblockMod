@@ -10,11 +10,15 @@ import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.commands.args.MusicArgs;
 import fr.summumnetwork.skyblockmod.common.commands.args.SetVoteArgs;
 import fr.summumnetwork.skyblockmod.common.commands.args.VoteArgs;
+import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
+import fr.summumnetwork.skyblockmod.core.network.server.radio.RadioVotePacket;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtil;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.world.World;
+import net.minecraftforge.fml.network.PacketDistributor;
 
 import java.util.ArrayList;
 
@@ -34,6 +38,12 @@ import java.util.ArrayList;
 public class RadioCommand implements Command<CommandSource> {
 
     private static final RadioCommand CMD = new RadioCommand();
+    public ArrayList<PlayerEntity> votePerPlayer = new ArrayList<>();
+    public boolean votesAreOpen = false;
+    public String musicTitle = " ";
+    public Integer musicId = 0;
+    public Integer numberOfGoodVotes = 0;
+    public Integer numberOfBadVotes = 0;
 
     private static ArrayList<String> args = new ArrayList<>();
 
@@ -66,25 +76,19 @@ public class RadioCommand implements Command<CommandSource> {
 
         if (!world.isClientSide) {
             if (args.size() == 0) {
-                MessageUtil.send(player, "§6§lSummum§r§lNetwork §r§7-> §rRadio");
-                MessageUtil.send(player, "§6/radio vote yes §7-> §rPermet d'émettre un vote positif");
-                MessageUtil.send(player, "§6/radio vote no §7-> §rPermet d'émettre un vote négatif");
-                MessageUtil.send(player, "§6/radio music list §7-> §rAffiche la liste des musiques disponibles");
-                MessageUtil.send(player, "§6/radio music on-vote §7-> §rAffiche la musique en cours de vote");
-                MessageUtil.send(player, "§6/radio music request §7-> §rAffiche la liste des musiques votées par les joueurs");
-                MessageUtil.send(player, "§6/radio setvote <id> §7-> §rPermet de lancer un vote");
+                ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> (ServerPlayerEntity) player), new RadioVotePacket("Music"));
                 return 0;
             }
             SkyblockMod.LOGGER.info(args);
             switch (args.get(0)) {
                 case "music":
-                    new MusicArgs(player, args);
+                    new MusicArgs(player, args, world);
                     break;
                 case "vote":
-                    new VoteArgs(player, args);
+                    new VoteArgs(player, args, votePerPlayer, votesAreOpen, numberOfGoodVotes, numberOfBadVotes);
                     break;
                 case "setvote":
-                    new SetVoteArgs(player, args);
+                    new SetVoteArgs(this, player, args);
                     break;
                 default:
                     MessageUtil.send(player, "§6§lSummum§r§lNetwork §r§7-> §rRadio");

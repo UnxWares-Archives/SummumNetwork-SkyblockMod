@@ -1,8 +1,6 @@
 package fr.summumnetwork.skyblockmod.mixins;
 
-import net.minecraft.client.MainWindow;
 import net.minecraftforge.fml.client.EarlyLoaderGUI;
-import org.lwjgl.opengl.GL11;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

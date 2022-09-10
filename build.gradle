@@ -94,6 +94,7 @@ dependencies {
 
 
     implementation fileTree(dir: 'libs', include: '*.jar')
+    implementation group: 'mysql', name: 'mysql-connector-java', version: '8.0.30'
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
