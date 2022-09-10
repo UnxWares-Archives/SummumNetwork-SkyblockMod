@@ -23,24 +23,24 @@ import java.util.function.Supplier;
  *
  **/
 
-public class RadioVotePacket {
+public class SRadioVotePacket {
 
     public String musicTitle;
 
-    public RadioVotePacket(String musicTitle) {
+    public SRadioVotePacket(String musicTitle) {
         this.musicTitle = musicTitle;
     }
 
-    public static void encode(RadioVotePacket packet, PacketBuffer packetBuffer) {
+    public static void encode(SRadioVotePacket packet, PacketBuffer packetBuffer) {
         packetBuffer.writeUtf(packet.musicTitle);
     }
 
-    public static RadioVotePacket decode(PacketBuffer packetBuffer) {
+    public static SRadioVotePacket decode(PacketBuffer packetBuffer) {
         String message = packetBuffer.readUtf();
-        return new RadioVotePacket(message);
+        return new SRadioVotePacket(message);
     }
 
-    public static void handle(RadioVotePacket packet, Supplier<NetworkEvent.Context> context) {
+    public static void handle(SRadioVotePacket packet, Supplier<NetworkEvent.Context> context) {
         context.get().enqueueWork(() ->
                 DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> handlePacket(packet, context))
         );
@@ -48,7 +48,7 @@ public class RadioVotePacket {
     }
 
     @OnlyIn(Dist.CLIENT)
-    public static void handlePacket(RadioVotePacket packet, Supplier<NetworkEvent.Context> context) {
+    public static void handlePacket(SRadioVotePacket packet, Supplier<NetworkEvent.Context> context) {
 
         Minecraft.getInstance().setScreen(new GuiRadioVote());
 

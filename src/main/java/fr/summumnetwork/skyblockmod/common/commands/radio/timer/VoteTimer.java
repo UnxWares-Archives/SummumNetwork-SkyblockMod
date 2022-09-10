@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.common.commands.timer;
+package fr.summumnetwork.skyblockmod.common.commands.radio.timer;
 
 import fr.summumnetwork.skyblockmod.common.commands.RadioCommand;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtil;

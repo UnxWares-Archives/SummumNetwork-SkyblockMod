@@ -95,6 +95,7 @@ dependencies {
 
     implementation fileTree(dir: 'libs', include: '*.jar')
     implementation group: 'mysql', name: 'mysql-connector-java', version: '8.0.30'
+    implementation group: 'org.json', name: 'json', version: '20211205'
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
@@ -148,4 +149,8 @@ publishing {
             url "file:///${project.projectDir}/mcmodsrepo"
         }
     }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
 }

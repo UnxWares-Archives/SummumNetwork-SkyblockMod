@@ -7,9 +7,13 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
+import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
 import fr.summumnetwork.skyblockmod.core.network.client.CTestPacket;
 import fr.summumnetwork.skyblockmod.core.network.server.STestPacket;
+import fr.summumnetwork.skyblockmod.core.permissions.ModPermissions;
+import fr.summumnetwork.skyblockmod.core.utils.MessageUtil;
+import fr.summumnetwork.skyblockmod.server.api.ModAPI;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;
@@ -57,19 +61,23 @@ public class TestCommand implements Command<CommandSource> {
 
     @Override
     public int run(CommandContext context) throws CommandSyntaxException {
-        SkyblockMod.LOGGER.info("TEST smeh");
 
         CommandSource source = (CommandSource) context.getSource();
         PlayerEntity player = (PlayerEntity) source.getEntity();
         World world = player.level;
 
         if (!world.isClientSide) {
+            SkyblockMod.LOGGER.info(args);
 
             switch (args.get(0)) {
                 case "net":
                     ModNetwork.CHANNEL.sendToServer(new CTestPacket("Hello, client -> server"));
                     ModNetwork.CHANNEL.send(PacketDistributor.ALL.noArg(), new STestPacket("Hello server -> client"));
                     break;
+                case "perms":
+                    if (ModPermissions.asPlayerPermission("44add3b7-98b2-322c-a56c-abe63471e156s", "summumnetwork.farms.break")) {
+                        SkyblockMod.LOGGER.info("Permission Ok!");
+                    }
                 default:
                     break;
             }

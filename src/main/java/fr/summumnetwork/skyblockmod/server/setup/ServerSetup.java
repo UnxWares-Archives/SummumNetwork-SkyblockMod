@@ -1,6 +1,7 @@
 package fr.summumnetwork.skyblockmod.server.setup;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.server.api.ModAPI;
 import fr.summumnetwork.skyblockmod.server.database.ModDatabase;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -26,5 +27,6 @@ public class ServerSetup {
         SkyblockMod.LOGGER.info("Server side Initialization");
 
         ModDatabase.init();
+        ModAPI.init();
     }
 }

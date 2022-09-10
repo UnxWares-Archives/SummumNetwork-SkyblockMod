@@ -20,23 +20,23 @@ import java.util.function.Supplier;
  * SummumNetwork© All right Reserved
  *
  **/
-public class RadioListRequestPacket {
+public class CRadioListRequestPacket {
 
 
 
-    public RadioListRequestPacket() {
-
-    }
-
-    public static void encode(RadioListRequestPacket packet, PacketBuffer packetBuffer) {
+    public CRadioListRequestPacket() {
 
     }
 
-    public static RadioListRequestPacket decode(PacketBuffer packetBuffer) {
-        return new RadioListRequestPacket();
+    public static void encode(CRadioListRequestPacket packet, PacketBuffer packetBuffer) {
+
     }
 
-    public static void handle(RadioListRequestPacket packet, Supplier<NetworkEvent.Context> context) {
+    public static CRadioListRequestPacket decode(PacketBuffer packetBuffer) {
+        return new CRadioListRequestPacket();
+    }
+
+    public static void handle(CRadioListRequestPacket packet, Supplier<NetworkEvent.Context> context) {
         context.get().enqueueWork(() -> {
             ServerPlayerEntity player = context.get().getSender();
 

@@ -6,12 +6,11 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.common.commands.args.MusicArgs;
-import fr.summumnetwork.skyblockmod.common.commands.args.SetVoteArgs;
-import fr.summumnetwork.skyblockmod.common.commands.args.VoteArgs;
+import fr.summumnetwork.skyblockmod.common.commands.radio.args.MusicArgs;
+import fr.summumnetwork.skyblockmod.common.commands.radio.args.SetVoteArgs;
+import fr.summumnetwork.skyblockmod.common.commands.radio.args.VoteArgs;
 import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
-import fr.summumnetwork.skyblockmod.core.network.server.radio.RadioVotePacket;
+import fr.summumnetwork.skyblockmod.core.network.server.radio.SRadioVotePacket;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtil;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
@@ -76,10 +75,9 @@ public class RadioCommand implements Command<CommandSource> {
 
         if (!world.isClientSide) {
             if (args.size() == 0) {
-                ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> (ServerPlayerEntity) player), new RadioVotePacket("Music"));
+                ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> (ServerPlayerEntity) player), new SRadioVotePacket("Music"));
                 return 0;
             }
-            SkyblockMod.LOGGER.info(args);
             switch (args.get(0)) {
                 case "music":
                     new MusicArgs(player, args, world);

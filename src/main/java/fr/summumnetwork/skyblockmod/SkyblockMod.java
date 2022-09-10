@@ -4,6 +4,7 @@ import fr.summumnetwork.skyblockmod.client.setup.ClientSetup;
 import fr.summumnetwork.skyblockmod.client.util.WindowUtils;
 import fr.summumnetwork.skyblockmod.core.init.ModItems;
 import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
+import fr.summumnetwork.skyblockmod.core.permissions.ModPermissions;
 import fr.summumnetwork.skyblockmod.server.setup.ServerSetup;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -48,6 +49,7 @@ public class SkyblockMod {
 
     private void setup(final FMLCommonSetupEvent event) {
         ModNetwork.init();
+        ModPermissions.init();
     }
 
     private void clientSetup(final FMLClientSetupEvent event) {
