@@ -48,8 +48,6 @@ minecraft {
 
             property 'forge.logging.console.level', 'debug'
 
-            args '--username', 'SummumDev'
-
             mods {
                 summumskyblockmod {
                     source sourceSets.main
