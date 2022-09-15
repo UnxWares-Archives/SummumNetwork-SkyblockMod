@@ -1,7 +1,10 @@
 package fr.summumnetwork.skyblockmod.common.event;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.core.init.ModCommands;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
@@ -17,7 +20,11 @@ import net.minecraftforge.fml.common.Mod;
  *
  **/
 
-@Mod.EventBusSubscriber(modid = SkyblockMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.DEDICATED_SERVER)
+@Mod.EventBusSubscriber(modid = SkyblockMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class CommonEvents {
-
+    @SubscribeEvent
+    public static void onCommandRegister(RegisterCommandsEvent e) {
+        ModCommands.register(e.getDispatcher());
+        ModCommands.register(e.getDispatcher());
+    }
 }

@@ -1,6 +1,6 @@
 package fr.summumnetwork.skyblockmod.core.network.client.radio;
 
-import fr.summumnetwork.skyblockmod.core.utils.MessageUtil;
+import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
 import fr.summumnetwork.skyblockmod.server.radio.database.RadioDatabase;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.network.PacketBuffer;
@@ -46,10 +46,10 @@ public class CRadioListRequestPacket {
                 int count = 0;
                 while (count != tableSize) {
                     count = count + 1;
-                    MessageUtil.send(player, String.valueOf(RadioDatabase.selectFromTablePerID("id", "list", startValue + count - 1).get(0)) + ", " + String.valueOf(RadioDatabase.selectFromTablePerID("title", "list", startValue + count - 1).get(0)) + ", " + String.valueOf(RadioDatabase.selectFromTablePerID("author", "list", startValue + count - 1).get(0)) + ", " + String.valueOf(RadioDatabase.selectFromTablePerID("path", "list", startValue + count - 1).get(0)) + ", " + String.valueOf(RadioDatabase.selectFromTablePerID("added date", "list", startValue + count - 1).get(0)));
+                    MessageUtils.send(player, String.valueOf(RadioDatabase.selectFromTablePerID("id", "list", startValue + count - 1).get(0)) + ", " + String.valueOf(RadioDatabase.selectFromTablePerID("title", "list", startValue + count - 1).get(0)) + ", " + String.valueOf(RadioDatabase.selectFromTablePerID("author", "list", startValue + count - 1).get(0)) + ", " + String.valueOf(RadioDatabase.selectFromTablePerID("path", "list", startValue + count - 1).get(0)) + ", " + String.valueOf(RadioDatabase.selectFromTablePerID("added date", "list", startValue + count - 1).get(0)));
                 }
             } catch (Exception e) {
-                MessageUtil.send(player, "§6§lSummum§r§lNetwork §r§7-> §rIl n'y a aucune musique de disponible !");
+                MessageUtils.send(player, "§6§lSummum§r§lNetwork §r§7-> §rIl n'y a aucune musique de disponible !");
             }
         });
         context.get().setPacketHandled(true);

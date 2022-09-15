@@ -12,8 +12,6 @@ import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
 import fr.summumnetwork.skyblockmod.core.network.client.CTestPacket;
 import fr.summumnetwork.skyblockmod.core.network.server.STestPacket;
 import fr.summumnetwork.skyblockmod.core.permissions.ModPermissions;
-import fr.summumnetwork.skyblockmod.core.utils.MessageUtil;
-import fr.summumnetwork.skyblockmod.server.api.ModAPI;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;

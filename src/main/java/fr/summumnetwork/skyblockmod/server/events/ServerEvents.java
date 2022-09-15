@@ -1,9 +1,22 @@
 package fr.summumnetwork.skyblockmod.server.events;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.core.utils.MessageText;
+import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
+import fr.summumnetwork.skyblockmod.server.enums.BlockedInteractionsItems;
+import fr.summumnetwork.skyblockmod.server.enums.BlockedItems;
 import fr.summumnetwork.skyblockmod.server.farm.FarmManager;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.Hand;
+import net.minecraft.util.NonNullList;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingFallEvent;
+import net.minecraftforge.event.entity.player.AttackEntityEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -20,5 +33,67 @@ public class ServerEvents {
                 FarmManager.blockBreak(e);
                 break;
         }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerInteract(final PlayerInteractEvent e) {
+        PlayerEntity player = e.getPlayer();
+        Item item = player.getItemInHand(Hand.MAIN_HAND).getItem();
+
+        BlockedInteractionsItems.stream()
+                .filter(i -> i.getItem() == item)
+                .forEach(i -> {
+                    switch (i.getRegion()) {
+                        case ALL:
+                            e.setCanceled(true);
+                            break;
+                        case WITHOUT_IS:
+                            if (player.level.toString().equals("ServerLevel[bskyblock_world]")) return;
+                            if (player.level.toString().equals("ServerLevel[bskyblock_world_end]")) return;
+                            if (player.level.toString().equals("ServerLevel[bskyblock_world_nether]")) return;
+                            e.setCanceled(true);
+                            break;
+                        case WITHOUT_IS_ARENA:
+                            if (player.level.toString().equals("ServerLevel[bskyblock_world]")) return;
+                            if (player.level.toString().equals("ServerLevel[bskyblock_world_end]")) return;
+                            if (player.level.toString().equals("ServerLevel[bskyblock_world_nether]")) return;
+                            if (player.level.toString().equals("ServerLevel[arena]")) return;
+                            e.setCanceled(true);
+                            break;
+                    }
+                });
+    }
+
+    @SubscribeEvent
+    public static void onPlayerTick(final TickEvent.PlayerTickEvent e) {
+        PlayerInventory inventory = e.player.inventory;
+        NonNullList<ItemStack> items = inventory.items;
+
+        for (ItemStack stack : items) {
+            Item item = stack.getItem();
+
+            BlockedItems.stream()
+                    .filter(i -> i.getItem() == item)
+                    .forEach(i -> {
+                        SkyblockMod.LOGGER.info("Item found");
+                        inventory.removeItem(stack);
+                    });
+        }
+    }
+
+    @SubscribeEvent
+    public static void onAttackEntity(final AttackEntityEvent e) {
+        if (!(e.getTarget() instanceof PlayerEntity)) return;
+        if (!e.getPlayer().level.toString().equals("ServerLevel[arena]")) return;
+        e.setCanceled(true);
+        MessageUtils.send(e.getPlayer(), MessageText.DONT_PVP_HERE);
+    }
+
+    @SubscribeEvent
+    public static void onLivingFall(final LivingFallEvent e) {
+        if (!(e.getEntity() instanceof PlayerEntity)) return;
+        if (e.getEntity().level.toString().equals("ServerLevel[arena]")) return;
+
+        e.setCanceled(true);
     }
 }

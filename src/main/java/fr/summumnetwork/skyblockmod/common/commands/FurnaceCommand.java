@@ -6,7 +6,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import fr.summumnetwork.skyblockmod.core.utils.MessageText;
-import fr.summumnetwork.skyblockmod.core.utils.MessageUtil;
+import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;
@@ -52,9 +52,9 @@ public class FurnaceCommand implements Command<CommandSource> {
                 }
             }
         }
-        if (it == null) { MessageUtil.send(player, MessageText.ITEM_CANNOT_BE_SMELT); return 1; }
+        if (it == null) { MessageUtils.send(player, MessageText.ITEM_CANNOT_BE_SMELT); return 1; }
         player.setItemInHand(Hand.MAIN_HAND, it);
-        MessageUtil.send(player, MessageText.ITEM_SMELT);
+        MessageUtils.send(player, MessageText.ITEM_SMELT);
 
 
         return 0;

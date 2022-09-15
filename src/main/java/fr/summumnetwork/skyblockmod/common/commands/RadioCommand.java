@@ -11,7 +11,7 @@ import fr.summumnetwork.skyblockmod.common.commands.radio.args.SetVoteArgs;
 import fr.summumnetwork.skyblockmod.common.commands.radio.args.VoteArgs;
 import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
 import fr.summumnetwork.skyblockmod.core.network.server.radio.SRadioVotePacket;
-import fr.summumnetwork.skyblockmod.core.utils.MessageUtil;
+import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;
@@ -89,13 +89,13 @@ public class RadioCommand implements Command<CommandSource> {
                     new SetVoteArgs(this, player, args);
                     break;
                 default:
-                    MessageUtil.send(player, "§6§lSummum§r§lNetwork §r§7-> §rRadio");
-                    MessageUtil.send(player, "§6/radio vote yes §7-> §rPermet d'émettre un vote positif");
-                    MessageUtil.send(player, "§6/radio vote no §7-> §rPermet d'émettre un vote négatif");
-                    MessageUtil.send(player, "§6/radio music list §7-> §rAffiche la liste des musiques disponibles");
-                    MessageUtil.send(player, "§6/radio music on-vote §7-> §rAffiche la musique en cours de vote");
-                    MessageUtil.send(player, "§6/radio music request §7-> §rAffiche la liste des musiques votées par les joueurs");
-                    MessageUtil.send(player, "§6/radio setvote <id> §7-> §rPermet de lancer un vote");
+                    MessageUtils.send(player, "§6§lSummum§r§lNetwork §r§7-> §rRadio");
+                    MessageUtils.send(player, "§6/radio vote yes §7-> §rPermet d'émettre un vote positif");
+                    MessageUtils.send(player, "§6/radio vote no §7-> §rPermet d'émettre un vote négatif");
+                    MessageUtils.send(player, "§6/radio music list §7-> §rAffiche la liste des musiques disponibles");
+                    MessageUtils.send(player, "§6/radio music on-vote §7-> §rAffiche la musique en cours de vote");
+                    MessageUtils.send(player, "§6/radio music request §7-> §rAffiche la liste des musiques votées par les joueurs");
+                    MessageUtils.send(player, "§6/radio setvote <id> §7-> §rPermet de lancer un vote");
                     break;
             }
         }

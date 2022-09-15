@@ -1,7 +1,7 @@
 package fr.summumnetwork.skyblockmod.common.commands.radio.timer;
 
 import fr.summumnetwork.skyblockmod.common.commands.RadioCommand;
-import fr.summumnetwork.skyblockmod.core.utils.MessageUtil;
+import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
 import fr.summumnetwork.skyblockmod.server.radio.database.RadioDatabase;
 import net.minecraft.entity.player.PlayerEntity;
 
@@ -26,7 +26,7 @@ public class VoteTimer {
                 }
                 if(time == 900){
                     for (PlayerEntity players : player.getServer().getPlayerList().getPlayers()){
-                        MessageUtil.send(players,"§6§lSummum§r§lNetwork §r§7-> §rVous pouvez désormais voter pour : " + radioCommand.musicTitle);
+                        MessageUtils.send(players,"§6§lSummum§r§lNetwork §r§7-> §rVous pouvez désormais voter pour : " + radioCommand.musicTitle);
                     }
                     try {
                         String title = String.valueOf(RadioDatabase.selectFromTablePerID("title", "list", radioCommand.musicId).get(0));
@@ -40,7 +40,7 @@ public class VoteTimer {
                 if(time <= 0) {
                     radioCommand.votesAreOpen = false;
                     for (PlayerEntity players : player.getServer().getPlayerList().getPlayers()) {
-                        MessageUtil.send(players, "§6§lSummum§r§lNetwork §r§7-> §rLe vote pour la musique " + radioCommand.musicTitle + " est clos !");
+                        MessageUtils.send(players, "§6§lSummum§r§lNetwork §r§7-> §rLe vote pour la musique " + radioCommand.musicTitle + " est clos !");
                         if (radioCommand.votePerPlayer.contains(players)) {
                             radioCommand.votePerPlayer.remove(players);
                         }
@@ -57,7 +57,7 @@ public class VoteTimer {
                         }
                     } else {
                         for (PlayerEntity players : player.getServer().getPlayerList().getPlayers()){
-                            MessageUtil.send(players, "§6§lSummum§r§lNetwork §r§7-> §rLa musique " + radioCommand.musicTitle + " ne sera pas diffusée sur la radio car trop de joueurs ont voté contre !");
+                            MessageUtils.send(players, "§6§lSummum§r§lNetwork §r§7-> §rLa musique " + radioCommand.musicTitle + " ne sera pas diffusée sur la radio car trop de joueurs ont voté contre !");
                         }
                     }
                     radioCommand.musicTitle = " ";

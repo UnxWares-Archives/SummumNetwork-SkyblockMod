@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.server.farm;
+package fr.summumnetwork.skyblockmod.server.enums;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
