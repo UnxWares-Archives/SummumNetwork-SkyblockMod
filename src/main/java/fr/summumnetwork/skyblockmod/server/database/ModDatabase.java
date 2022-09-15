@@ -1,10 +1,15 @@
 package fr.summumnetwork.skyblockmod.server.database;
 
+import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.server.radio.database.RadioDatabase;
 
 import java.sql.*;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.Stream;
 
 /**
  *
@@ -28,6 +33,7 @@ public class ModDatabase {
             //Register database classes
             register(RadioDatabase.class);
 
+            reloadTimer();
         } catch (InstantiationException | IllegalAccessException | ClassNotFoundException | SQLException e) {
             e.printStackTrace();
         }
@@ -56,5 +62,46 @@ public class ModDatabase {
             if (statement.execute(request)) return statement.getResultSet();
         } catch (SQLException e) { throw new RuntimeException(e); }
         return null;
+    }
+
+    private static void reload() {
+        databases.forEach((database, connection) -> {
+            try {
+                Class.forName("com.mysql.cj.jdbc.Driver").newInstance();
+                connection.close();
+
+                IModDatabase iModDatabase = database.newInstance();
+
+                Connection newConnection = DriverManager.getConnection(iModDatabase.getConnectionUrl());
+
+                if (newConnection == null) return;
+
+                databases.put(database, newConnection);
+            } catch (InstantiationException | SQLException | ClassNotFoundException | IllegalAccessException e) {
+                e.printStackTrace();
+            }
+        });
+
+        reloadTimer();
+    }
+
+    private static void reloadTimer() {
+        final ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
+
+        final Runnable runnable = new Runnable() {
+            int time = 27000;
+
+            @Override
+            public void run() {
+                if (time > 0) {
+                    time--;
+                }
+                if (time <= 0) {
+                    reload();
+                    scheduler.shutdown();
+                }
+            }
+        };
+        scheduler.scheduleAtFixedRate(runnable, 0, 1, TimeUnit.SECONDS);
     }
 }
