@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
  *
  **/
 
-public class ModItemGroup {
+public class ModGroups {
 
     public static final ItemGroup ITEMS_TAB = new ItemGroup("summum_items_tab") {
         @Override
