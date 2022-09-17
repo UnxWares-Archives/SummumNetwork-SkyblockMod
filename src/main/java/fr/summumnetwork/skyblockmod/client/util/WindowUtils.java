@@ -1,5 +1,7 @@
 package fr.summumnetwork.skyblockmod.client.util;
 
+import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.kami.modules.KamiFPSModule;
 import net.minecraft.client.MainWindow;
 import net.minecraft.client.Minecraft;
 

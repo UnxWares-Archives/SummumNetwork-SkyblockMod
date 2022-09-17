@@ -8,6 +8,9 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.kami.KamiManager;
+import fr.summumnetwork.skyblockmod.client.kami.modules.KamiFPSModule;
+import fr.summumnetwork.skyblockmod.core.config.ModConfig;
 import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
 import fr.summumnetwork.skyblockmod.core.network.client.CTestPacket;
 import fr.summumnetwork.skyblockmod.core.network.server.STestPacket;
@@ -75,6 +78,19 @@ public class TestCommand implements Command<CommandSource> {
                 case "perms":
                     if (ModPermissions.asPlayerPermission("44add3b7-98b2-322c-a56c-abe63471e156s", "summumnetwork.farms.break")) {
                         SkyblockMod.LOGGER.info("Permission Ok!");
+                    }
+                    break;
+                case "kami":
+                    if (args.get(1).equals("fps_en")) {
+                        KamiManager.enableModule(KamiFPSModule.class);
+                    } else if (args.get(1).equals("fps_di")) {
+                        KamiManager.disableModule(KamiFPSModule.class);
+                    } else if (args.get(1).equals("set_fps_en")) {
+                        KamiManager.enableSetting(KamiFPSModule.class, KamiFPSModule.Settings.BG_RED);
+                    } else if (args.get(1).equals("set_fps_di")) {
+                        KamiManager.disableSetting(KamiFPSModule.class, KamiFPSModule.Settings.BG_RED);
+                    } else if (args.get(1).equals("save")) {
+                        ModConfig.CLIENT_SPECS.save();
                     }
                 default:
                     break;

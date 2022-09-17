@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "fr.summumnetwork.skyblockmod.mixins",
+  "minVersion": "JAVA_8",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "MixinEarlyLoaderGUI"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "mixins.summumskyblockmod.refmap.json"
+}

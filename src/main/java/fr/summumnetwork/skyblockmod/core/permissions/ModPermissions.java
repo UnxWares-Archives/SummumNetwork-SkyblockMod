@@ -1,6 +1,5 @@
 package fr.summumnetwork.skyblockmod.core.permissions;
 
-import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.server.api.ModAPI;
 import org.json.JSONArray;
 import org.json.JSONException;
