@@ -1,52 +1,57 @@
+import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
+
 buildscript {
     repositories {
         maven { url = 'https://maven.minecraftforge.net' }
-        maven {
-            name = 'sponge'
-            url = 'https://repo.spongepowered.org/maven'
-        }
+        maven { url = 'https://repo.spongepowered.org/maven' }
         mavenCentral()
     }
     dependencies {
         classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
-        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
+        classpath 'org.spongepowered:mixingradle:0.7.+'
     }
 }
+
+plugins {
+    id 'com.github.johnrengelman.shadow' version '7.1.2'
+}
+
 apply plugin: 'net.minecraftforge.gradle'
-apply plugin: 'eclipse'
+apply plugin: 'idea'
 apply plugin: 'maven-publish'
 apply plugin: 'org.spongepowered.mixin'
 
-
 version = '1.0'
-group = 'fr.summumnetwork.skyblockmod' // http://maven.apache.org/guides/mini/guide-naming-conventions.html
+group = 'fr.summumnetwork.skyblockmod'
 archivesBaseName = 'summumskyblockmod'
 
-sourceSets {
-    main {
-        refMap = "summumskyblockmod.mixin-refmap.json"
-    }
-}
-
-mixin {
-    disableTargetExport = true
-    disableTargetValidator = true
-}
-
-java.toolchain.languageVersion = JavaLanguageVersion.of(8) // Mojang ships Java 8 to end users, so your mod should target Java 8.
+java.toolchain.languageVersion = JavaLanguageVersion.of(8)
 
 println('Java: ' + System.getProperty('java.version') + ' JVM: ' + System.getProperty('java.vm.version') + '(' + System.getProperty('java.vendor') + ') Arch: ' + System.getProperty('os.arch'))
-minecraft {
 
+mixin {
+    add sourceSets.main, 'mixins.summumskyblockmod.refmap.json'
+    config 'mixins.summumskyblockmod.json'
+
+    debug.verbose = true
+    debug.export = true
+}
+
+minecraft {
     mappings channel: 'official', version: '1.16.5'
-    // makeObfSourceJar = false // an Srg named sources jar is made by default. uncomment this to disable.
+
+    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
 
     runs {
         client {
-            workingDirectory project.file('run')
+            workingDirectory project.file('run/client')
+
             property 'forge.logging.markers', 'REGISTRIES'
 
             property 'forge.logging.console.level', 'debug'
+
+            arg '-mixin.config=mixins.summumskyblockmod.json'
+            arg '--username=SummumDev' + Random.newInstance().nextInt(999)
 
             mods {
                 summumskyblockmod {
@@ -56,7 +61,7 @@ minecraft {
         }
 
         server {
-            workingDirectory project.file('run')
+            workingDirectory project.file('run/server')
 
             property 'forge.logging.markers', 'REGISTRIES'
 
@@ -87,17 +92,36 @@ minecraft {
     }
 }
 
-sourceSets.main.resources { srcDir 'src/generated/resources' }
+configurations {
+    shade
+    implementation.extendsFrom shade
+    clientShade
+    implementation.extendsFrom clientShade
+    serverShade
+    implementation.extendsFrom serverShade
+}
+
+repositories {
+    mavenCentral()
+    jcenter()
+    maven {
+        url  "https://jitpack.io/"
+    }
+}
 
 dependencies {
     minecraft 'net.minecraftforge:forge:1.16.5-36.2.20'
+    implementation 'org.jetbrains:annotations:23.0.0'
 
-
-    implementation fileTree(dir: 'libs', include: '*.jar')
-    implementation group: 'mysql', name: 'mysql-connector-java', version: '8.0.30'
-    implementation group: 'org.json', name: 'json', version: '20211205'
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+
+    clientShade 'com.github.MinnDevelopment:java-discord-rpc:v2.0.2'
+    serverShade 'mysql:mysql-connector-java:8.0.30'
+    shade 'org.json:json:20220320'
+
 }
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 jar {
     manifest {
@@ -116,20 +140,24 @@ jar {
     }
 }
 
-task clientJar(type: Jar) {
+task clientJar(type: ShadowJar) {
+    configurations = [project.configurations.shade]
+    configurations.add(project.configurations.clientShade)
     from sourceSets.main.output
+    group 'summum runs'
     exclude 'fr/summumnetwork/skyblockmod/server/**'
     classifier 'client'
 }
 
-task serverJar(type: Jar) {
+task serverJar(type: ShadowJar) {
+    configurations = [project.configurations.shade]
+    configurations.add(project.configurations.serverShade)
     from sourceSets.main.output
+    group 'summum runs'
     exclude 'fr/summumnetwork/skyblockmod/client/**'
+    exclude 'club/minnced/discord/**'
     classifier 'server'
 }
-
-assemble.dependsOn clientJar
-assemble.dependsOn serverJar
 
 reobf {
     clientJar {}
@@ -150,7 +178,6 @@ publishing {
         }
     }
 }
-
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }

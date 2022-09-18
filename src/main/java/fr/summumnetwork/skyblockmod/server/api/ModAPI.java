@@ -1,5 +1,6 @@
 package fr.summumnetwork.skyblockmod.server.api;
 
+import com.google.gson.JsonObject;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import org.json.JSONObject;
 

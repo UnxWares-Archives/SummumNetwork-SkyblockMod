@@ -13,6 +13,6 @@ package fr.summumnetwork.skyblockmod.server.database;
  *
  **/
 
-public  interface IModDatabase {
+public interface IModDatabase {
     public abstract String getConnectionUrl();
 }

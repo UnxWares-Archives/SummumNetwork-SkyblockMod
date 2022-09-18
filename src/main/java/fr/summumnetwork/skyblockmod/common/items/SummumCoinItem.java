@@ -1,5 +1,6 @@
 package fr.summumnetwork.skyblockmod.common.items;
 
+import fr.summumnetwork.skyblockmod.client.RPCManager;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
