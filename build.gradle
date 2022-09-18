@@ -50,6 +50,8 @@ minecraft {
 
             property 'forge.logging.console.level', 'debug'
 
+            property 'fml.earlyprogresswindow', 'false'
+
             arg '-mixin.config=mixins.summumskyblockmod.json'
             arg '--username=SummumDev' + Random.newInstance().nextInt(999)
 

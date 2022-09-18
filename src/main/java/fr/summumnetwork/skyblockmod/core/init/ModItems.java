@@ -25,6 +25,6 @@ public class ModItems {
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, SkyblockMod.MOD_ID);
 
-    public static final RegistryObject<Item> COIN = ITEMS.register("summum_coin", () -> new SummumCoinItem(new Item.Properties()));
+    public static final RegistryObject<Item> COIN = ITEMS.register("summum_coin", () -> new SummumCoinItem(new Item.Properties().tab(ModGroups.ITEMS_TAB)));
 
 }
