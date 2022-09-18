@@ -1,8 +1,7 @@
 package fr.summumnetwork.skyblockmod.client;
 
 import fr.summumnetwork.skyblockmod.client.kami.KamiManager;
-import fr.summumnetwork.skyblockmod.client.util.DiscordUtils;
-import fr.summumnetwork.skyblockmod.client.util.WindowUtils;
+import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
@@ -24,16 +23,13 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 @OnlyIn(Dist.CLIENT)
 public class ClientManager {
 
-    public static final DiscordUtils discordUtils = new DiscordUtils();
-    public static final WindowUtils windowUtils = new WindowUtils();
+    private static final RPCManager rpcManager = new RPCManager();
 
     public void init() {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::clientSetup);
 
-        discordUtils.init();
-        windowUtils.init();
+        rpcManager.startRPC(Minecraft.getInstance());
 
-        WindowUtils.t.start();
         KamiManager.loadModules();
     }
 
