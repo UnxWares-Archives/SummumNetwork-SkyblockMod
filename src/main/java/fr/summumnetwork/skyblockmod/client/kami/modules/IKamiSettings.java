@@ -19,7 +19,6 @@ public interface IKamiSettings {
     }
 
     public default void enableSetting(Enum setting) {
-        SkyblockMod.LOGGER.info("Enabling .................");
         if (!settingExist(setting)) return;
         if (getModuleSettings().get(setting)) return;
         getModuleSettings().replace(setting, true);

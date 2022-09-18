@@ -90,7 +90,7 @@ public class TestCommand implements Command<CommandSource> {
                     } else if (args.get(1).equals("set_fps_di")) {
                         KamiManager.disableSetting(KamiFPSModule.class, KamiFPSModule.Settings.BG_RED);
                     } else if (args.get(1).equals("save")) {
-                        ModConfig.CLIENT_SPECS.save();
+                        SkyblockMod.LOGGER.info(ModConfig.CLIENT.getKamiModules().get(KamiFPSModule.class).get());
                     }
                 default:
                     break;

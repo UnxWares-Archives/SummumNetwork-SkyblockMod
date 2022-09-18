@@ -50,7 +50,7 @@ public class SkyblockMod {
     }
 
     private void loadPreFML() {
-        KamiManager.init();
+        KamiManager.register();
     }
 
     private void loadFML() {

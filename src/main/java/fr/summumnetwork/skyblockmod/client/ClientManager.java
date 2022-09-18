@@ -30,10 +30,10 @@ public class ClientManager {
 
         rpcManager.startRPC(Minecraft.getInstance());
 
-        KamiManager.loadModules();
+        //KamiManager.loadModules();
     }
 
     private void clientSetup(FMLClientSetupEvent e) {
-
+        KamiManager.loadModules();
     }
 }
