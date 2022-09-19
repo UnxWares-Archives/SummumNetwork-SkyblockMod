@@ -1,5 +1,7 @@
 package fr.summumnetwork.skyblockmod.mixins;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.ResourceLoadProgressGui;
 import net.minecraftforge.fml.client.EarlyLoaderGUI;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
