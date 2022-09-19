@@ -37,17 +37,7 @@ public class MixinResourceLoadProgressGui extends LoadingGui{
     private long fadeInStart = -1L;
     private boolean isResized;
 
-    /*
-    *
-    * For dev environment use as injection point:
-    *  -> "Lnet/minecraft/client/gui/ResourceLoadProgressGui;render(Lcom/mojang/blaze3d/matrix/MatrixStack;IIF)V"
-    *
-    * And for the production use:
-    *  -> "Lnet/minecraft/client/gui/ResourceLoadProgressGui;func_230430_a_(Lcom/mojang/blaze3d/matrix/MatrixStack;IIF)V"
-    *
-    * */
-
-    @Inject(at = @At(value = "HEAD"), method = "Lnet/minecraft/client/gui/ResourceLoadProgressGui;render(Lcom/mojang/blaze3d/matrix/MatrixStack;IIF)V", cancellable = true, remap = false)
+    @Inject(at = @At(value = "HEAD"), method = "Lnet/minecraft/client/gui/ResourceLoadProgressGui;render(Lcom/mojang/blaze3d/matrix/MatrixStack;IIF)V", cancellable = true)
     public void render(MatrixStack p_230430_1_, int p_230430_2_, int p_230430_3_, float p_230430_4_, CallbackInfo info) {
         info.cancel();
 
