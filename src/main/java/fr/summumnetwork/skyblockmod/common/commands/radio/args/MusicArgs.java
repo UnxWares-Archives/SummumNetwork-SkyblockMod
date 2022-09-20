@@ -57,7 +57,6 @@ public class MusicArgs {
                     }
                     break;
                 case "request":
-                    SkyblockMod.LOGGER.info(ModDatabase.databaseExist(RadioDatabase.class));
                     try {
                         Integer tableSize = RadioDatabase.selectFromTable("id", "request").size();
                         Integer startValue = Integer.parseInt(RadioDatabase.selectFromTable("id", "request").get(0));

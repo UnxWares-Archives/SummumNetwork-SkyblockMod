@@ -1,6 +1,7 @@
 package fr.summumnetwork.skyblockmod.core.init;
 
 import com.mojang.brigadier.CommandDispatcher;
+import fr.summumnetwork.skyblockmod.common.commands.ConvertCommand;
 import fr.summumnetwork.skyblockmod.common.commands.FurnaceCommand;
 import fr.summumnetwork.skyblockmod.common.commands.RadioCommand;
 import fr.summumnetwork.skyblockmod.common.commands.TestCommand;
@@ -25,5 +26,6 @@ public class ModCommands {
         RadioCommand.register(dispatcher);
         FurnaceCommand.register(dispatcher);
         TestCommand.register(dispatcher);
+        ConvertCommand.register(dispatcher);
     }
 }

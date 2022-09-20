@@ -2,6 +2,9 @@ package fr.summumnetwork.skyblockmod;
 
 import fr.summumnetwork.skyblockmod.client.ClientManager;
 import fr.summumnetwork.skyblockmod.client.kami.KamiManager;
+import fr.summumnetwork.skyblockmod.client.setup.ClientSetup;
+import fr.summumnetwork.skyblockmod.client.util.WindowUtils;
+import fr.summumnetwork.skyblockmod.core.init.ModContainers;
 import fr.summumnetwork.skyblockmod.core.init.ModItems;
 import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
 import fr.summumnetwork.skyblockmod.core.permissions.ModPermissions;
@@ -57,6 +60,7 @@ public class SkyblockMod {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
 
         ModItems.ITEMS.register(bus);
+        ModContainers.CONTAINERS.register(bus);
 
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
 
@@ -77,5 +81,14 @@ public class SkyblockMod {
     private void setup(final FMLCommonSetupEvent event) {
         ModNetwork.init();
         ModPermissions.init();
+    }
+
+    private void clientSetup(final FMLClientSetupEvent event) {
+        ClientSetup.init(event);
+        WindowUtils.t.start();
+    }
+
+    private void serverSetup(final FMLDedicatedServerSetupEvent event) {
+        ServerSetup.init(event);
     }
 }
