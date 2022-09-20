@@ -14,8 +14,8 @@ public abstract class MixinMainWindow {
 
     @Shadow public abstract long getWindow();
 
-    @Inject(at = @At(value = "HEAD"), method = "Lnet/minecraft/client/MainWindow;setTitle(Ljava/lang/String;)V", cancellable = true, remap = false)
-    public void setTile(CallbackInfo info) {
+    @Inject(at = @At(value = "HEAD"), method = "Lnet/minecraft/client/MainWindow;setTitle(Ljava/lang/String;)V", cancellable = true)
+    public void setTitle(CallbackInfo info) {
         info.cancel();
         GLFW.glfwSetWindowTitle(getWindow(), "SummumNetwork Skyblock • " + Minecraft.getInstance().getUser().getName() + " (DEV MODE)");
     }

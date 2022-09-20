@@ -4,12 +4,14 @@ import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.kami.KamiManager;
 import fr.summumnetwork.skyblockmod.client.render.gui.island.GuiChooseIsland;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screen.MainMenuScreen;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import org.lwjgl.glfw.GLFW;
 
 /**
  *
@@ -33,6 +35,9 @@ public class ClientEventHandler {
             SkyblockMod.LOGGER.info("Gui bentobox open");
             e.setCanceled(true);
             Minecraft.getInstance().setScreen(new GuiChooseIsland());
+        } else if (e.getGui() != null && e.getGui() instanceof MainMenuScreen) {
+            SkyblockMod.LOGGER.info("PoTATOES");
+            GLFW.glfwSetWindowAttrib(Minecraft.getInstance().getWindow().getWindow(), GLFW.GLFW_RESIZABLE, GLFW.GLFW_TRUE);
         }
     }
 

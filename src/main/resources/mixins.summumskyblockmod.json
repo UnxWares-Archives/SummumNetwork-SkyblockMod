@@ -6,10 +6,12 @@
   "client": [
     "MixinEarlyLoaderGUI",
     "MixinMainWindow",
+    "MixinResourceLoadProgressGui",
     "MixinContainerScreen"
   ],
   "server": [
-    "MixinContainerScreen"
+    "MixinContainerScreen",
+    "MixinMainWindow"
   ],
   "injectors": {
     "defaultRequire": 1
