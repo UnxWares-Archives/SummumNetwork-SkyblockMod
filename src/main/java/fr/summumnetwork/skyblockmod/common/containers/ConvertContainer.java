@@ -38,7 +38,7 @@ public class ConvertContainer extends Container {
             }
         }
 
-        this.addSlot(this.convertSlot = new ConvertSlot());
+        this.addSlot(this.convertSlot = new ConvertSlot(playerInventory.player));
     }
 
     @Override
@@ -83,20 +83,22 @@ public class ConvertContainer extends Container {
 
         private static IInventory emptyInventory = new Inventory(0);
 
+        private final PlayerEntity player;
         private final int width;
         private final int height;
 
-        public ConvertSlot() {
+        public ConvertSlot(PlayerEntity player) {
             super(emptyInventory, 0, 103, 63);
 
+            this.player = player;
             this.width = 51;
             this.height = 51;
         }
 
         @Override
         public void set(ItemStack stack) {
-            if (stack.getItem() == ModItems.COIN.get()) {
-                System.out.println("Coin added: " + stack.getCount());
+            if (stack.getItem() == ModItems.COIN.get() && !this.player.level.isClientSide) {
+                // TODO: CONVERT COINS
             }
         }
 

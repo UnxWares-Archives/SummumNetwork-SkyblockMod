@@ -49,5 +49,4 @@ public class MixinEarlyLoaderGUI {
         info.cancel();
 
     }
-
 }
