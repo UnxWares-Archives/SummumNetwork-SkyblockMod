@@ -2,8 +2,10 @@ package fr.summumnetwork.skyblockmod;
 
 import fr.summumnetwork.skyblockmod.client.ClientManager;
 import fr.summumnetwork.skyblockmod.client.kami.KamiManager;
+import fr.summumnetwork.skyblockmod.core.init.ModBlocks;
 import fr.summumnetwork.skyblockmod.core.init.ModContainers;
 import fr.summumnetwork.skyblockmod.core.init.ModItems;
+import fr.summumnetwork.skyblockmod.core.init.ModTileEntities;
 import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
 import fr.summumnetwork.skyblockmod.core.permissions.ModPermissions;
 import fr.summumnetwork.skyblockmod.server.ServerManager;
@@ -51,18 +53,24 @@ public class SkyblockMod {
     }
 
     private void loadPreFML() {
-        KamiManager.register();
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> KamiManager::register);
+        //KamiManager.register();
     }
 
     private void loadFML() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
-        ModContainers.CONTAINERS.register(bus);
 
         ModItems.ITEMS.register(bus);
+        ModBlocks.BLOCKS.register(bus);
+        ModTileEntities.TILES.register(bus);
+        ModContainers.CONTAINERS.register(bus);
 
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
 
-        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, fr.summumnetwork.skyblockmod.core.config.ModConfig.CLIENT_SPECS);
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, fr.summumnetwork.skyblockmod.core.config.ModConfig.CLIENT_SPECS));
+        DistExecutor.unsafeRunWhenOn(Dist.DEDICATED_SERVER, () -> () -> ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, fr.summumnetwork.skyblockmod.core.config.ModConfig.SERVER_SPECS));
+        
+
     }
 
     private void loadManagers() {

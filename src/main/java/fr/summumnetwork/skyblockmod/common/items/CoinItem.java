@@ -1,6 +1,5 @@
 package fr.summumnetwork.skyblockmod.common.items;
 
-import fr.summumnetwork.skyblockmod.client.RPCManager;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -24,9 +23,9 @@ import net.minecraftforge.fml.LogicalSidedProvider;
  *
  **/
 
-public class SummumCoinItem extends Item {
+public class CoinItem extends Item {
 
-    public SummumCoinItem(Properties p_i48487_1_) {
+    public CoinItem(Properties p_i48487_1_) {
         super(p_i48487_1_);
     }
 

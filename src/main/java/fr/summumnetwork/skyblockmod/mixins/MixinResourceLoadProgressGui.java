@@ -57,7 +57,7 @@ public class MixinResourceLoadProgressGui extends LoadingGui{
         int j = this.minecraft.getWindow().getGuiScaledHeight();
 
         this.minecraft.getTextureManager().bind(BACKGROUND);
-        blit(p_230430_1_, 0, 0, 0, 0, 854, 480, 435, 435);
+        blit(p_230430_1_, 0, 0, 0, 0, 1710 / 2, 960 / 2, 435, 435);
 
         if (f >= 2.0F) {
             this.minecraft.setOverlay((LoadingGui)null);

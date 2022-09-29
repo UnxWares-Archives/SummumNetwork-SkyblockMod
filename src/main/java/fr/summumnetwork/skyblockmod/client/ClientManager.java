@@ -2,6 +2,7 @@ package fr.summumnetwork.skyblockmod.client;
 
 import fr.summumnetwork.skyblockmod.client.kami.KamiManager;
 import fr.summumnetwork.skyblockmod.client.render.gui.ConvertScreen;
+import fr.summumnetwork.skyblockmod.client.render.gui.CrateScreen;
 import fr.summumnetwork.skyblockmod.core.init.ModContainers;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScreenManager;
@@ -38,5 +39,6 @@ public class ClientManager {
     private void clientSetup(FMLClientSetupEvent e) {
         KamiManager.loadModules();
         ScreenManager.register(ModContainers.CONVERT.get(), ConvertScreen::new);
+        ScreenManager.register(ModContainers.CRATE.get(), CrateScreen::new);
     }
 }
