@@ -1,10 +1,11 @@
-package fr.summumnetwork.skyblockmod.server.crates;
+package fr.summumnetwork.skyblockmod.core.enums;
 
 import java.util.stream.Stream;
 
 public enum CrateType {
 
-    DAILY("daily");
+    DAILY("daily"),
+    LEGEND("legend");
 
     String id;
 

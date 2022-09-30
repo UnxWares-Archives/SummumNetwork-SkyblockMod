@@ -1,7 +1,9 @@
 package fr.summumnetwork.skyblockmod.common.items;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.server.crates.CrateType;
+import fr.summumnetwork.skyblockmod.common.blocks.CrateBlock;
+import fr.summumnetwork.skyblockmod.core.enums.CrateType;
+import net.minecraft.block.Block;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
@@ -11,8 +13,11 @@ import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.ActionResultType;
 import net.minecraft.util.Hand;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.RayTraceContext;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.world.IWorldReader;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
@@ -29,6 +34,11 @@ public class CrateKeyItem extends Item {
         ItemStack it = p_77659_2_.getItemInHand(p_77659_3_).getStack();
 
         return super.use(p_77659_1_, p_77659_2_, p_77659_3_);
+    }
+
+    @Override
+    public boolean doesSneakBypassUse(ItemStack stack, IWorldReader world, BlockPos pos, PlayerEntity player) {
+        return true;
     }
 
     @Override

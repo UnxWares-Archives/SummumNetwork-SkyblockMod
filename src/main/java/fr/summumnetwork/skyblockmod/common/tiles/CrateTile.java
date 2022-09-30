@@ -1,16 +1,17 @@
 package fr.summumnetwork.skyblockmod.common.tiles;
 
+import com.google.common.collect.Lists;
+import com.google.common.collect.Maps;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.common.containers.CrateContainer;
 import fr.summumnetwork.skyblockmod.common.items.CrateKeyItem;
 import fr.summumnetwork.skyblockmod.core.init.ModTileEntities;
 import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
 import fr.summumnetwork.skyblockmod.core.network.server.SOpenCratePacket;
 import fr.summumnetwork.skyblockmod.server.crates.CrateManager;
-import fr.summumnetwork.skyblockmod.server.crates.CrateType;
+import fr.summumnetwork.skyblockmod.core.enums.CrateType;
 import net.minecraft.block.BlockState;
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.nbt.ListNBT;
@@ -19,14 +20,13 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.fml.network.NetworkHooks;
 import net.minecraftforge.fml.network.PacketDistributor;
+import net.minecraftforge.fml.server.ServerLifecycleHooks;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.io.ObjectOutputStream;
 import java.util.*;
 
 public class CrateTile extends TileEntity {
@@ -34,7 +34,8 @@ public class CrateTile extends TileEntity {
     private CrateType crateType;
     private String name;
     private String permission;
-    private Map<String, JSONObject> loots = new HashMap<>();
+    private String loots;
+    private static Map<String, ItemStack> rewards = Maps.newHashMap();
 
     private boolean blockDisabled;
 
@@ -44,7 +45,7 @@ public class CrateTile extends TileEntity {
 
         });
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
-            //blockDisabled = true;
+            blockDisabled = true;
         });
 
     }
@@ -71,6 +72,7 @@ public class CrateTile extends TileEntity {
         if (isBlockDisabled()) return nbt;
 
         nbt.putString("crateType", crateType.getId());
+        nbt.putString("crateLoots", loots);
 
         return nbt;
     }
@@ -82,21 +84,51 @@ public class CrateTile extends TileEntity {
         loadFromCfg();
     }
 
-    public void openCrate(CrateTile tile, ItemStack stack, PlayerEntity player) {
+    public void openCrate(CrateTile tile, ItemStack stack, PlayerEntity player, boolean skipAnimation) {
         if (!(stack.getItem() instanceof CrateKeyItem)) return;
 
         CrateKeyItem key = (CrateKeyItem) stack.getItem();
 
         if (key.getType(stack) == null) return;
         if (!key.getType(stack).equals(tile.getCrateType())) return;
+        if (player.inventory.getFreeSlot() == -1) return;
 
-        //stack.setCount(stack.getCount() - 1);
+        stack.setCount(stack.getCount() - 1);
 
-        NetworkHooks.openGui(player.getServer().getPlayerList().getPlayer(player.getUUID()), new CrateContainer.Provider(tile.getBlockPos()), tile.getBlockPos());
-        //ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player.getServer().getPlayerList().getPlayer(player.getUUID())), new SOpenCratePacket());
+        getRewardLoots(player.getGameProfile().getName());
+
+        if (skipAnimation) getRewards(player.getGameProfile().getName());
+        else ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player.getServer().getPlayerList().getPlayer(player.getUUID())), new SOpenCratePacket(this.getLoots(), rewards.get(player.getGameProfile().getName())));
     }
 
-    public ItemStack getItemFromJSON(String id, JSONObject json) {
+    private void getRewardLoots(String username) {
+        ArrayList<ItemStack> items = Lists.newArrayList();
+
+        JSONObject json = new JSONObject(loots);
+        Iterator<String> keys = json.keys();
+
+        while (keys.hasNext()) {
+            String key = keys.next();
+            if (json.get(key) instanceof JSONObject) {
+                JSONObject item = (JSONObject) json.get(key);
+
+                if (!(item.getInt("chance") >= 1)) return;
+
+                SkyblockMod.LOGGER.info("Sa");
+
+                for (int i = 0; i < item.getInt("chance"); i++) {
+                    items.add(getItemFromJSON(key, item));
+                }
+            }
+        }
+        rewards.put(username, items.get(new Random().nextInt(items.size())));
+    }
+
+    public static void getRewards(String username) {
+        ServerLifecycleHooks.getCurrentServer().getPlayerList().getPlayerByName(username).addItem(rewards.get(username));
+    }
+
+    public static ItemStack getItemFromJSON(String id, JSONObject json) {
         ItemStack stack = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(id)), json.getInt("amount"));
         //Name
         stack.setHoverName(new StringTextComponent(json.getString("name")));
@@ -154,12 +186,7 @@ public class CrateTile extends TileEntity {
         this.name = infos.getString("name");
         this.permission = infos.getString("permission");
 
-        Iterator<String> keys = infos.getJSONObject("loot").keys();
-
-        while (keys.hasNext()) {
-            String key = keys.next();
-            if (infos.getJSONObject("loot").get(key) instanceof JSONObject) loots.put(key, (JSONObject) infos.getJSONObject("loot").get(key));
-        }
+        this.loots = infos.getJSONObject("loot").toString();
     }
 
     public CrateType getCrateType() {
@@ -175,7 +202,7 @@ public class CrateTile extends TileEntity {
         return permission;
     }
 
-    public Map<String, JSONObject> getLoots() {
+    public String getLoots() {
         return loots;
     }
 

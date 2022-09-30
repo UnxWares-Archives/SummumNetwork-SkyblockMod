@@ -44,11 +44,13 @@ public class CrateBlock extends Block {
             CrateTile tile = (CrateTile) world.getBlockEntity(pos);
             ItemStack stack = player.getItemInHand(hand);
 
-            Objects.requireNonNull(tile).openCrate(tile, stack, player);
+            Objects.requireNonNull(tile).openCrate(tile, stack, player, player.isShiftKeyDown());
 
             return ActionResultType.SUCCESS;
         }
 
         return ActionResultType.PASS;
     }
+
+
 }

@@ -10,20 +10,26 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.network.NetworkEvent;
 
-import java.util.ArrayList;
 import java.util.function.Supplier;
 
 public class SOpenCratePacket {
 
-    public SOpenCratePacket() {
+    String loots;
+    ItemStack winingItem;
+    public SOpenCratePacket(String loots, ItemStack winingItem) {
+        this.loots = loots;
+        this.winingItem = winingItem;
     }
 
     public static void encode(SOpenCratePacket packet, PacketBuffer packetBuffer) {
-
+        packetBuffer.writeUtf(packet.loots);
+        packetBuffer.writeItem(packet.winingItem);
     }
 
     public static SOpenCratePacket decode(PacketBuffer packetBuffer) {
-        return new SOpenCratePacket();
+        String loots = packetBuffer.readUtf();
+        ItemStack winingItem = packetBuffer.readItem();
+        return new SOpenCratePacket(loots, winingItem);
     }
 
     public static void handle(SOpenCratePacket packet, Supplier<NetworkEvent.Context> context) {
@@ -35,6 +41,6 @@ public class SOpenCratePacket {
 
     @OnlyIn(Dist.CLIENT)
     public static void handlePacket(SOpenCratePacket packet, Supplier<NetworkEvent.Context> context) {
-        //Minecraft.getInstance().setScreen(new CrateScreen());
+        Minecraft.getInstance().setScreen(new CrateScreen(packet.loots, packet.winingItem));
     }
 }

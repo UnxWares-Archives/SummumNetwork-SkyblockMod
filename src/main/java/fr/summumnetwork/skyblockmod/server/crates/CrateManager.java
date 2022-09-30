@@ -1,5 +1,6 @@
 package fr.summumnetwork.skyblockmod.server.crates;
 
+import fr.summumnetwork.skyblockmod.core.enums.CrateType;
 import org.json.JSONObject;
 
 import java.io.IOException;
@@ -16,7 +17,7 @@ public class CrateManager {
 
             for (CrateType type : CrateType.values()) {
                 config.forEach((str, json) -> {
-                    if (str.equals(type.id)) crates.put(type, json);
+                    if (str.equals(type.getId())) crates.put(type, json);
                 });
             }
         } catch (IOException e) {

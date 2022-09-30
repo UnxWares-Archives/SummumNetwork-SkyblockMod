@@ -39,6 +39,5 @@ public class ClientManager {
     private void clientSetup(FMLClientSetupEvent e) {
         KamiManager.loadModules();
         ScreenManager.register(ModContainers.CONVERT.get(), ConvertScreen::new);
-        ScreenManager.register(ModContainers.CRATE.get(), CrateScreen::new);
     }
 }
