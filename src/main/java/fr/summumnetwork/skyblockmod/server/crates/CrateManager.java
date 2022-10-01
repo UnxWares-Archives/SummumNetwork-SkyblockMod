@@ -20,7 +20,7 @@ public class CrateManager {
                     if (str.equals(type.getId())) crates.put(type, json);
                 });
             }
-        } catch (IOException e) {
+        } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }

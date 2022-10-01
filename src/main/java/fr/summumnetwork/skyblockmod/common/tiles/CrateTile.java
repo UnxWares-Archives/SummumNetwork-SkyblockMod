@@ -41,13 +41,12 @@ public class CrateTile extends TileEntity {
 
     public CrateTile() {
         super(ModTileEntities.CRATE_TILE.get());
-        DistExecutor.unsafeRunWhenOn(Dist.DEDICATED_SERVER, () -> () -> {
-
-        });
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
             blockDisabled = true;
         });
+        DistExecutor.unsafeRunWhenOn(Dist.DEDICATED_SERVER, () -> () -> {
 
+        });
     }
 
     @Override
@@ -113,8 +112,6 @@ public class CrateTile extends TileEntity {
                 JSONObject item = (JSONObject) json.get(key);
 
                 if (!(item.getInt("chance") >= 1)) return;
-
-                SkyblockMod.LOGGER.info("Sa");
 
                 for (int i = 0; i < item.getInt("chance"); i++) {
                     items.add(getItemFromJSON(key, item));

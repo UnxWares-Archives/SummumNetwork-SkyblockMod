@@ -16,7 +16,7 @@ public class ModBlocks {
 
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, SkyblockMod.MOD_ID);
 
-    public static final RegistryObject<Block> CRATE_BLOCK = createBlock("summum_crate_block", CrateBlock::new);
+    public static final RegistryObject<Block> CRATE_BLOCK = createBlock("crate_block", CrateBlock::new);
 
     public static RegistryObject<Block> createBlock(String name, Supplier<? extends Block> supplier) {
         RegistryObject<Block> block = BLOCKS.register(name, supplier);

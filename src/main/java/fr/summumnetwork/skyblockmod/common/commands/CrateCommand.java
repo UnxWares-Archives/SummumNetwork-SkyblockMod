@@ -9,11 +9,13 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.items.CrateKeyItem;
 import fr.summumnetwork.skyblockmod.common.tiles.CrateTile;
+import fr.summumnetwork.skyblockmod.core.init.ModItems;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
 import fr.summumnetwork.skyblockmod.core.enums.CrateType;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -134,18 +136,22 @@ public class CrateCommand implements Command<CommandSource> {
                     }
                     break;
                 case "key":
-                    if (args.size() == 2) {
+                    if (args.size() >= 2) {
                         String key = args.get(1);
+                        int amount;
+                        if (args.size() == 3) amount = Integer.parseInt(args.get(2));
+                        else amount = 1;
 
                         for (CrateType type : CrateType.values()) {
 
                             if (type.getId().equals(key)) {
-                                ItemStack stack = player.getMainHandItem();
+                                ItemStack stack = new ItemStack(ModItems.CRATE_KEY.get(), amount);
 
                                 if (stack.getItem() instanceof CrateKeyItem) {
                                     CrateKeyItem item = (CrateKeyItem) stack.getItem();
 
                                     item.setType(type, stack);
+                                    player.addItem(stack);
                                 }
                             }
                         }

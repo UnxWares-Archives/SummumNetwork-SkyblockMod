@@ -6,6 +6,7 @@ import fr.summumnetwork.skyblockmod.common.tiles.CrateTile;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
@@ -24,7 +25,7 @@ import java.util.Objects;
 public class CrateBlock extends Block {
 
     public CrateBlock() {
-        super(AbstractBlock.Properties.of(Material.WOOD).noDrops());
+        super(AbstractBlock.Properties.of(Material.STONE).strength(-1.0F, 3600000.0F).noDrops());
     }
 
     @Override

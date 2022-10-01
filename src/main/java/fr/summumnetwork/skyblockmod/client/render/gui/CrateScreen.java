@@ -46,7 +46,7 @@ public class CrateScreen extends Screen {
     private int guiTop;
 
     public CrateScreen(String lootsJson, ItemStack winingItem) {
-        super(new TranslationTextComponent("screen.crate"));
+        super(new TranslationTextComponent("screen.summumskyblockmod.crate"));
         JSONObject json = new JSONObject(lootsJson);
 
         Iterator<String> keys = json.keys();

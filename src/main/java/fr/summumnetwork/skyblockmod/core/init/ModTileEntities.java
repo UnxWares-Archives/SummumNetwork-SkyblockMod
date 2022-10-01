@@ -11,5 +11,5 @@ public class ModTileEntities {
 
     public static final DeferredRegister<TileEntityType<?>> TILES = DeferredRegister.create(ForgeRegistries.TILE_ENTITIES, SkyblockMod.MOD_ID);
 
-    public static final RegistryObject<TileEntityType<?>> CRATE_TILE = TILES.register("summum_crate_tile", () -> TileEntityType.Builder.of(CrateTile::new, ModBlocks.CRATE_BLOCK.get()).build(null));
+    public static final RegistryObject<TileEntityType<?>> CRATE_TILE = TILES.register("crate_tile", () -> TileEntityType.Builder.of(CrateTile::new, ModBlocks.CRATE_BLOCK.get()).build(null));
 }
