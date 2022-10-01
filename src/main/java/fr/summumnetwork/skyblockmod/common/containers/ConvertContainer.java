@@ -1,7 +1,9 @@
 package fr.summumnetwork.skyblockmod.common.containers;
 
+import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.core.init.ModContainers;
 import fr.summumnetwork.skyblockmod.core.init.ModItems;
+import fr.summumnetwork.skyblockmod.server.api.WebsiteAPI;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.IInventory;
@@ -14,6 +16,7 @@ import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.items.SlotItemHandler;
 import net.minecraftforge.items.wrapper.PlayerInvWrapper;
 
@@ -99,6 +102,9 @@ public class ConvertContainer extends Container {
         public void set(ItemStack stack) {
             if (stack.getItem() == ModItems.COIN.get() && !this.player.level.isClientSide) {
                 // TODO: CONVERT COINS
+                /*DistExecutor.unsafeRunWhenOn(Dist.DEDICATED_SERVER, () -> () -> {
+                    SkyblockMod.LOGGER.info(WebsiteAPI.getUserInfo(player.getStringUUID()));
+                });*/
             }
         }
 

@@ -2,6 +2,7 @@ package fr.summumnetwork.skyblockmod.server;
 
 
 import fr.summumnetwork.skyblockmod.server.api.ModAPI;
+import fr.summumnetwork.skyblockmod.server.crates.CrateManager;
 import fr.summumnetwork.skyblockmod.server.database.ModDatabase;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -16,6 +17,7 @@ public class ServerManager {
 
         ModDatabase.init();
         ModAPI.init();
+        CrateManager.init();
     }
 
     private void serverSetup(FMLDedicatedServerSetupEvent e) {

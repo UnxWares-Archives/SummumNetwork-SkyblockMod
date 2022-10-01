@@ -3,22 +3,45 @@ package fr.summumnetwork.skyblockmod.core.config;
 import fr.summumnetwork.skyblockmod.client.kami.KamiManager;
 import fr.summumnetwork.skyblockmod.client.kami.modules.IKamiModule;
 import fr.summumnetwork.skyblockmod.client.kami.modules.IKamiSettings;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.fml.DistExecutor;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.NotNull;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.attribute.FileAttribute;
 import java.util.HashMap;
 import java.util.Map;
 
 public class ModConfig {
 
-    public static final ForgeConfigSpec CLIENT_SPECS;
-    public static final Client CLIENT;
+    /* Client */
+    public static ForgeConfigSpec CLIENT_SPECS;
+    public static Client CLIENT;
+
+    /* Server */
+    public static ForgeConfigSpec SERVER_SPECS;
+    public static Server SERVER;
 
     static {
-        final Pair<Client, ForgeConfigSpec> clientPair = new ForgeConfigSpec.Builder().configure(Client::new);
-        CLIENT_SPECS = clientPair.getRight();
-        CLIENT = clientPair.getLeft();
+        /* Client */
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
+            final Pair<Client, ForgeConfigSpec> clientPair = new ForgeConfigSpec.Builder().configure(Client::new);
+            CLIENT_SPECS = clientPair.getRight();
+            CLIENT = clientPair.getLeft();
+        });
+
+        /* Server */
+        DistExecutor.unsafeRunWhenOn(Dist.DEDICATED_SERVER, () -> () -> {
+            final Pair<Server, ForgeConfigSpec> serverPair = new ForgeConfigSpec.Builder().configure(Server::new);
+            SERVER_SPECS = serverPair.getRight();
+            SERVER = serverPair.getLeft();
+        });
     }
 
     public static class Client {
@@ -95,6 +118,27 @@ public class ModConfig {
 
         public Map<Enum, ForgeConfigSpec.BooleanValue> getKamiSettings() {
             return kamiSettings;
+        }
+    }
+
+    public static class Server {
+
+        private Server(@NotNull ForgeConfigSpec.Builder builder) {
+
+            /*
+             *
+             * Client configurations
+             *
+             * */
+
+            builder.comment(" SummumSkyblockMod server configuration ! ")
+                    .push("server");
+
+            builder.comment("TEst")
+                            .define("Starting", "Hello World !");
+
+            builder.pop();
+
         }
     }
 }

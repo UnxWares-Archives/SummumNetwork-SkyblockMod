@@ -88,4 +88,9 @@ public class GuiChooseIsland extends Screen {
         this.minecraft.getTextureManager().bind(GUI_TEXTURE_LOCATION);
         this.blit(p_230430_1_, guiLeft, guiTop, 0, 0, this.xSize, this.ySize);
     }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
+    }
 }

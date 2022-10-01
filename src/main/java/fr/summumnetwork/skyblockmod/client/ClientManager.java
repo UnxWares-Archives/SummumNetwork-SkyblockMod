@@ -2,6 +2,7 @@ package fr.summumnetwork.skyblockmod.client;
 
 import fr.summumnetwork.skyblockmod.client.kami.KamiManager;
 import fr.summumnetwork.skyblockmod.client.render.gui.ConvertScreen;
+import fr.summumnetwork.skyblockmod.client.render.gui.CrateScreen;
 import fr.summumnetwork.skyblockmod.core.init.ModContainers;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScreenManager;
