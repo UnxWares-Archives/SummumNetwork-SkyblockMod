@@ -8,6 +8,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.audio.radio.RadioManager;
 import fr.summumnetwork.skyblockmod.client.kami.KamiManager;
 import fr.summumnetwork.skyblockmod.client.kami.modules.KamiFPSModule;
 import fr.summumnetwork.skyblockmod.core.config.ModConfig;
@@ -92,6 +93,8 @@ public class TestCommand implements Command<CommandSource> {
                     } else if (args.get(1).equals("save")) {
                         SkyblockMod.LOGGER.info(ModConfig.CLIENT.getKamiModules().get(KamiFPSModule.class).get());
                     }
+                case "radio":
+                    RadioManager.start();
                 default:
                     break;
             }

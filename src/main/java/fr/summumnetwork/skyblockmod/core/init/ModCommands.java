@@ -21,6 +21,7 @@ public class ModCommands {
 
     public static void register(CommandDispatcher<CommandSource> dispatcher){
         RadioCommand.register(dispatcher);
+        PlayerCommand.register(dispatcher);
         FurnaceCommand.register(dispatcher);
         TestCommand.register(dispatcher);
         ConvertCommand.register(dispatcher);
