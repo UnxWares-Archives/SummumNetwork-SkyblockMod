@@ -1,6 +1,6 @@
 package fr.summumnetwork.skyblockmod.core.network.server;
 
-import fr.summumnetwork.skyblockmod.client.render.gui.island.GuiChooseIsland;
+import fr.summumnetwork.skyblockmod.client.render.gui.island.ChooseIslandScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -53,7 +53,7 @@ public class STestPacket {
     public static void handlePacket(STestPacket packet, Supplier<NetworkEvent.Context> context) {
         Minecraft.getInstance().player.addItem(new ItemStack(Items.DIAMOND));
 
-        Minecraft.getInstance().setScreen(new GuiChooseIsland());
+        Minecraft.getInstance().setScreen(new ChooseIslandScreen());
 
     }
 
