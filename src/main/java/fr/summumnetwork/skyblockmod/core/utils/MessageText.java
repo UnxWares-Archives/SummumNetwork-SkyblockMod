@@ -1,6 +1,7 @@
 package fr.summumnetwork.skyblockmod.core.utils;
 
 import net.minecraft.util.text.TextFormatting;
+import org.lwjgl.system.CallbackI;
 
 /**
  *
@@ -28,5 +29,10 @@ public class MessageText {
     //FURNACE COMMAND MESSAGES
     public static final String ITEM_SMELT = PREFIX + "L'item a été cuit !";
     public static final String ITEM_CANNOT_BE_SMELT = PREFIX + "L'item ne peut être cuit !";
-
+    public static final String SET_GAMEMODE = PREFIX + "Vous venez de passer en mode " + TextFormatting.GOLD;
+    public static final String NO_GAMEMODE_SET = PREFIX + "Veuillez choisir votre mode : \n"+TextFormatting.GOLD+"0"+TextFormatting.WHITE+" -> Survie\n"+TextFormatting.GOLD+"1"+TextFormatting.WHITE+" -> Créatif\n"+TextFormatting.GOLD+"2"+TextFormatting.WHITE+" -> Aventure\n"+TextFormatting.GOLD+"3"+TextFormatting.WHITE+" -> Spectateur";
+    public static final String SPAWNER_GIVE = PREFIX + "Vous venez de reçevoir le spawner à "+ TextFormatting.GOLD;
+    public static final String NO_SPAWNER_SET = PREFIX + "Vous devez entrer un spawner de la liste !";
+    public static final String SET_WARP = PREFIX + "Vous venez de définir le warp "+ TextFormatting.GOLD;
+    public static final String NO_SET_WARP_SET = PREFIX + "Vous devez entrez le nom du warp !";
 }
