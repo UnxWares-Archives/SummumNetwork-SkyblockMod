@@ -12,6 +12,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Hand;
 import net.minecraft.util.NonNullList;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingFallEvent;
@@ -20,6 +21,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.ForgeRegistries;
 
 @Mod.EventBusSubscriber(modid = SkyblockMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.DEDICATED_SERVER)
 public class ServerEventHandler {
@@ -41,7 +43,7 @@ public class ServerEventHandler {
         Item item = player.getItemInHand(Hand.MAIN_HAND).getItem();
 
         BlockedInteractionsItems.stream()
-                .filter(i -> i.getItem() == item)
+                .filter(i -> ForgeRegistries.ITEMS.getValue(new ResourceLocation(i.getItem())) == item)
                 .forEach(i -> {
                     switch (i.getRegion()) {
                         case ALL:
@@ -73,9 +75,8 @@ public class ServerEventHandler {
             Item item = stack.getItem();
 
             BlockedItems.stream()
-                    .filter(i -> i.getItem() == item)
+                    .filter(i -> ForgeRegistries.ITEMS.getValue(new ResourceLocation(i.getItem())) == item)
                     .forEach(i -> {
-                        SkyblockMod.LOGGER.info("Item found");
                         inventory.removeItem(stack);
                     });
         }

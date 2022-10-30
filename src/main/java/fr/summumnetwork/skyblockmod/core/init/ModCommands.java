@@ -23,7 +23,6 @@ public class ModCommands {
         RadioCommand.register(dispatcher);
         PlayerCommand.register(dispatcher);
         FurnaceCommand.register(dispatcher);
-        TestCommand.register(dispatcher);
         ConvertCommand.register(dispatcher);
         CrateCommand.register(dispatcher);
     }

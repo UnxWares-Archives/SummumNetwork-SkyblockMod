@@ -23,7 +23,7 @@ import net.minecraft.util.text.StringTextComponent;
  *
  **/
 
-public class GuiChooseIsland extends Screen {
+public class ChooseIslandScreen extends Screen {
 
     private final ResourceLocation GUI_TEXTURE_LOCATION = new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/island/chooseisland.png");
 
@@ -33,7 +33,7 @@ public class GuiChooseIsland extends Screen {
     private int guiLeft;
     private int guiTop;
 
-    public GuiChooseIsland() {
+    public ChooseIslandScreen() {
         super(new StringTextComponent("Choose Island"));
     }
 

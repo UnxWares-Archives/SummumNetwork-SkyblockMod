@@ -54,7 +54,6 @@ public class SkyblockMod {
 
     private void loadPreFML() {
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> KamiManager::register);
-        //KamiManager.register();
     }
 
     private void loadFML() {

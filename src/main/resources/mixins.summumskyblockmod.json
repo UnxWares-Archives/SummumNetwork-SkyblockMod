@@ -10,8 +10,6 @@
     "MixinContainerScreen"
   ],
   "server": [
-    "MixinContainerScreen",
-    "MixinMainWindow"
   ],
   "injectors": {
     "defaultRequire": 1

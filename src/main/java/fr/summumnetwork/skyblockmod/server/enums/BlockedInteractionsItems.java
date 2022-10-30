@@ -7,12 +7,12 @@ import java.util.stream.Stream;
 
 public enum BlockedInteractionsItems {
 
-    ENDER_PEARL(Items.ENDER_PEARL, WorldsRegion.WITHOUT_IS);
+    ENDER_PEARL("minecraft:ender_pearl", WorldsRegion.WITHOUT_IS);
 
-    Item item;
+    String item;
     WorldsRegion region;
 
-    BlockedInteractionsItems(Item item, WorldsRegion region){
+    BlockedInteractionsItems(String item, WorldsRegion region){
         this.item = item;
         this.region = region;
     }
@@ -21,7 +21,7 @@ public enum BlockedInteractionsItems {
         return Stream.of(BlockedInteractionsItems.values());
     }
 
-    public Item getItem() {
+    public String getItem() {
         return item;
     }
 

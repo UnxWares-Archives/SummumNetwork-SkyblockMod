@@ -124,7 +124,6 @@ dependencies {
     clientShade 'javazoom:jlayer:1.0.1'
     serverShade 'mysql:mysql-connector-java:8.0.30'
     shade 'org.json:json:20220320'
-
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }

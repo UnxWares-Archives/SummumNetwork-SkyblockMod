@@ -1,17 +1,14 @@
 package fr.summumnetwork.skyblockmod.server.enums;
 
-import net.minecraft.item.Item;
-import net.minecraft.item.Items;
-
 import java.util.stream.Stream;
 
 public enum BlockedItems {
 
-    BEDROCK(Items.BEDROCK);
+    BEDROCK("minecraft:bedrock");
 
-    Item item;
+    String item;
 
-    BlockedItems(Item item) {
+    BlockedItems(String item) {
         this.item = item;
     }
 
@@ -19,7 +16,7 @@ public enum BlockedItems {
         return Stream.of(BlockedItems.values());
     }
 
-    public Item getItem() {
+    public String getItem() {
         return item;
     }
 }
