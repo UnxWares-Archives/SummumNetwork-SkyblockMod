@@ -1,6 +1,7 @@
 package fr.summumnetwork.skyblockmod.server.database;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.server.commands.database.WarpDatabase;
 import fr.summumnetwork.skyblockmod.server.radio.database.RadioDatabase;
 
 import java.sql.*;
@@ -31,6 +32,7 @@ public class ModDatabase {
         try {
 
             //Register database classes
+            register(WarpDatabase.class);
             register(RadioDatabase.class);
 
             reloadTimer();

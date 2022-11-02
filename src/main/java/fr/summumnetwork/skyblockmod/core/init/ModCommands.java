@@ -29,5 +29,6 @@ public class ModCommands {
         GamemodeCommand.register(dispatcher);
         SpawnerCommand.register(dispatcher);
         SetwarpCommand.register(dispatcher);
+        WarpCommand.register(dispatcher);
     }
 }

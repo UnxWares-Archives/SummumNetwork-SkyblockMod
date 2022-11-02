@@ -35,4 +35,8 @@ public class MessageText {
     public static final String NO_SPAWNER_SET = PREFIX + "Vous devez entrer un spawner de la liste !";
     public static final String SET_WARP = PREFIX + "Vous venez de définir le warp "+ TextFormatting.GOLD;
     public static final String NO_SET_WARP_SET = PREFIX + "Vous devez entrez le nom du warp !";
+    public static final String WARP_LIST = PREFIX + "Voici la liste des warps :"+ TextFormatting.GOLD;
+    public static final String NO_WARP_EXIST = PREFIX + "Le warp"+ TextFormatting.GOLD;
+    public static final String WARP_TELEPORT = PREFIX + "Vous venez d'être téléporté au warp "+ TextFormatting.GOLD;
+    public static final String NO_WARP_SELECTED = PREFIX + "Vous n'avez mis aucun warp de destination, faites "+ TextFormatting.GOLD + "/warp list "+TextFormatting.WHITE + "pour avoir la liste des warps";
 }

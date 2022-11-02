@@ -48,9 +48,8 @@ public class SetwarpCommand implements Command<CommandSource> {
                 MessageUtils.send(player, MessageText.NO_SET_WARP_SET);
                 return 0;
             }
-            System.out.println("Marche" + Math.round(player.getX()*100.0)/100.0 + "\n" + Math.round(player.getY()*100.0)/100.0 + "\n" + Math.round(player.getZ()*100.0)/100.0);
             WarpDatabase.insertInTable("warps", String.valueOf(args.get(0)), Math.round(player.getX()*100.0)/100.0,Math.round(player.getY()*100.0)/100.0,Math.round(player.getZ()*100.0)/100.0);
-            System.out.println("Pas");
+            MessageUtils.send(player, MessageText.SET_WARP + args.get(0));
         }
         args.clear();
         return 0;
