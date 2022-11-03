@@ -30,5 +30,6 @@ public class ModCommands {
         SpawnerCommand.register(dispatcher);
         SetwarpCommand.register(dispatcher);
         WarpCommand.register(dispatcher);
+        DelwarpCommand.register(dispatcher);
     }
 }

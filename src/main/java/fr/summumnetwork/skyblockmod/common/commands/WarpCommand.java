@@ -6,21 +6,14 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import fr.summumnetwork.skyblockmod.common.commands.radio.args.MusicArgs;
-import fr.summumnetwork.skyblockmod.common.commands.radio.args.SetVoteArgs;
-import fr.summumnetwork.skyblockmod.common.commands.radio.args.VoteArgs;
-import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
-import fr.summumnetwork.skyblockmod.core.network.server.radio.SRadioVotePacket;
 import fr.summumnetwork.skyblockmod.core.utils.MessageText;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
-import fr.summumnetwork.skyblockmod.server.commands.database.WarpDatabase;
+import fr.summumnetwork.skyblockmod.server.commands.database.PositionsDatabase;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
-import net.minecraftforge.fml.network.PacketDistributor;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -70,7 +63,7 @@ public class WarpCommand implements Command<CommandSource> {
                 return 0;
             }
             try {
-                warpList = WarpDatabase.selectFromTable("name", "warps");
+                warpList = PositionsDatabase.selectFromTable("name", "warps");
                 if(args.contains("list")){
                     for(String strings : warpList){
                         warpListString=warpListString+strings+" ";
@@ -81,7 +74,7 @@ public class WarpCommand implements Command<CommandSource> {
                 } else {
                     for(String strings : warpList){
                         if(args.contains(strings)){
-                            player.teleportTo(WarpDatabase.selectFromTablePerName("x", "warps", args.get(0)),WarpDatabase.selectFromTablePerName("y", "warps", args.get(0)),WarpDatabase.selectFromTablePerName("z", "warps", args.get(0)));
+                            player.teleportTo(PositionsDatabase.selectFromWarpTablePerName("x", "warps", args.get(0)), PositionsDatabase.selectFromWarpTablePerName("y", "warps", args.get(0)), PositionsDatabase.selectFromWarpTablePerName("z", "warps", args.get(0)));
                             MessageUtils.send(player, MessageText.WARP_TELEPORT + strings);
                             args.clear();
                             return 0;

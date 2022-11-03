@@ -9,14 +9,12 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.core.utils.MessageText;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
-import fr.summumnetwork.skyblockmod.server.commands.database.WarpDatabase;
+import fr.summumnetwork.skyblockmod.server.commands.database.PositionsDatabase;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.world.GameType;
 import net.minecraft.world.World;
 
-import java.io.Console;
 import java.util.ArrayList;
 
 public class SetwarpCommand implements Command<CommandSource> {
@@ -48,8 +46,18 @@ public class SetwarpCommand implements Command<CommandSource> {
                 MessageUtils.send(player, MessageText.NO_SET_WARP_SET);
                 return 0;
             }
-            WarpDatabase.insertInTable("warps", String.valueOf(args.get(0)), Math.round(player.getX()*100.0)/100.0,Math.round(player.getY()*100.0)/100.0,Math.round(player.getZ()*100.0)/100.0);
-            MessageUtils.send(player, MessageText.SET_WARP + args.get(0));
+            try {
+                PositionsDatabase.insertInWarpTable("warps", String.valueOf(args.get(0)), Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0);
+                MessageUtils.send(player, MessageText.SET_WARP + args.get(0));
+            } catch (Exception e){
+                try {
+                    PositionsDatabase.deleteLinesInWarpTable("warps", args.get(0));
+                    PositionsDatabase.insertInWarpTable("warps", String.valueOf(args.get(0)), Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0);
+                    MessageUtils.send(player, MessageText.SET_WARP + args.get(0));
+                } catch (Exception exception){
+                    SkyblockMod.LOGGER.error("La database n'est pas accessible");
+                }
+            }
         }
         args.clear();
         return 0;
