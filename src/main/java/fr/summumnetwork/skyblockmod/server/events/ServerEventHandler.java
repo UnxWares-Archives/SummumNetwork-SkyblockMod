@@ -111,4 +111,15 @@ public class ServerEventHandler {
             }
         }
     }
+    @SubscribeEvent
+    public static void playerJoin(final PlayerEvent.PlayerLoggedOutEvent e){
+        PlayerEntity player = e.getPlayer();
+        MinecraftServer server = player.getServer();
+        if (server != null) {
+            PlayerList playerList = server.getPlayerList();
+            for (PlayerEntity playerEntity : playerList.getPlayers()) {
+                MessageUtils.send(playerEntity, "Test sans pour sang");
+            }
+        }
+    }
 }

@@ -43,17 +43,17 @@ public class SethomeCommand implements Command<CommandSource> {
 
         if (!world.isClientSide) {
             if (args.size() == 0) {
-                MessageUtils.send(player, MessageText.NO_SET_WARP_SET);
+                MessageUtils.send(player, MessageText.NO_SET_HOME_SET);
                 return 0;
             }
             try {
-                PositionsDatabase.insertInWarpTable("warps", String.valueOf(args.get(0)), Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0);
-                MessageUtils.send(player, MessageText.SET_WARP + args.get(0));
+                PositionsDatabase.insertInHomeTable("homes", player.getName().getString(), String.valueOf(args.get(0)), Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0);
+                MessageUtils.send(player, MessageText.SET_HOME + args.get(0));
             } catch (Exception e){
                 try {
-                    PositionsDatabase.deleteLinesInWarpTable("warps", args.get(0));
-                    PositionsDatabase.insertInWarpTable("warps", String.valueOf(args.get(0)), Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0);
-                    MessageUtils.send(player, MessageText.SET_WARP + args.get(0));
+                    PositionsDatabase.deleteLinesInHomeTable("homes", player.getName().getString(), args.get(0));
+                    PositionsDatabase.insertInHomeTable("homes", player.getName().getString(), String.valueOf(args.get(0)), Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0);
+                    MessageUtils.send(player, MessageText.SET_HOME + args.get(0));
                 } catch (Exception exception){
                     SkyblockMod.LOGGER.error("La database n'est pas accessible");
                 }

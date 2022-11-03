@@ -50,12 +50,43 @@ public class PositionsDatabase implements IModDatabase {
         return result;
     }
 
+    public static ArrayList<String> selectFromHomeTablePerPseudo(String objet, String location, String pseudo) throws SQLException {
+        ArrayList<String> result = new ArrayList<>();
+        ResultSet resultSet;
+
+        resultSet = ModDatabase.performRequest(PositionsDatabase.class,"SELECT `" + objet + "` FROM `" + location + "` WHERE `pseudo` = '" + pseudo + "'");
+
+        while (resultSet.next()){
+            result.add(resultSet.getString(objet));
+        }
+        return result;
+    }
+
+    public static Double selectFromHomeTablePerNameAndPseudo(String objet, String location, String name, String pseudo) throws SQLException {
+        Double result = null;
+        ResultSet resultSet;
+
+        resultSet = ModDatabase.performRequest(PositionsDatabase.class,"SELECT `" + objet + "` FROM `" + location + "` WHERE `name` = '" + name + "' AND `pseudo` = '" + pseudo + "'");
+
+        while (resultSet.next()){
+            result=resultSet.getDouble(objet);
+        }
+        return result;
+    }
+
     public static void insertInWarpTable(String location, String value1, Double value2, Double value3, Double value4){
-        System.out.println("INSERT INTO `" + location + "`(`name`,`x`,`y`,`z`) VALUES ('" + value1 + "'," + value2 + "," + value3 + ","+ value4 +")");
         ModDatabase.performRequest(PositionsDatabase.class,"INSERT INTO `" + location + "`(`name`,`x`,`y`,`z`) VALUES ('" + value1 + "'," + value2 + "," + value3 + ","+ value4 +")");
+    }
+
+    public static void insertInHomeTable(String location, String value1, String value2, Double value3, Double value4, Double value5){
+        ModDatabase.performRequest(PositionsDatabase.class,"INSERT INTO `" + location + "`(`pseudo`,`name`,`x`,`y`,`z`) VALUES ('" + value1 + "','" + value2 + "'," + value3 + ","+ value4 +"," + value5 +")");
     }
 
     public static void deleteLinesInWarpTable(String location, String name){
         ModDatabase.performRequest(PositionsDatabase.class,"DELETE FROM `" + location + "`WHERE `name` = '" + name + "'");
+    }
+
+    public static void deleteLinesInHomeTable(String location, String pseudo, String name){
+        ModDatabase.performRequest(PositionsDatabase.class,"DELETE FROM `" + location + "`WHERE `name` = '" + name + "' AND `pseudo` = '" + pseudo + "'");
     }
 }

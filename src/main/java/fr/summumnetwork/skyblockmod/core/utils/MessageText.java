@@ -39,4 +39,10 @@ public class MessageText {
     public static final String NO_WARP_EXIST = PREFIX + "Le warp"+ TextFormatting.GOLD;
     public static final String WARP_TELEPORT = PREFIX + "Vous venez d'être téléporté au warp "+ TextFormatting.GOLD;
     public static final String NO_WARP_SELECTED = PREFIX + "Vous n'avez mis aucun warp de destination, faites "+ TextFormatting.GOLD + "/warp list "+TextFormatting.WHITE + "pour avoir la liste des warps";
+    public static final String SET_HOME = PREFIX + "Vous venez de définir l'home "+ TextFormatting.GOLD;
+    public static final String NO_SET_HOME_SET = PREFIX + "Vous devez entrez le nom de votre home !";
+    public static final String HOME_LIST = PREFIX + "Voici la liste de vos homes :"+ TextFormatting.GOLD;
+    public static final String NO_HOME_EXIST = PREFIX + "L'home "+ TextFormatting.GOLD;
+    public static final String HOME_TELEPORT = PREFIX + "Vous venez d'être téléporté a l'home "+ TextFormatting.GOLD;
+    public static final String NO_HOME_SELECTED = PREFIX + "Vous n'avez mis aucun home de destination, faites "+ TextFormatting.GOLD + "/home list "+TextFormatting.WHITE + "pour avoir la liste des homes";
 }

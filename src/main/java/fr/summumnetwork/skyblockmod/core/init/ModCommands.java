@@ -31,5 +31,8 @@ public class ModCommands {
         SetwarpCommand.register(dispatcher);
         WarpCommand.register(dispatcher);
         DelwarpCommand.register(dispatcher);
+        SethomeCommand.register(dispatcher);
+        HomeCommand.register(dispatcher);
+        DelhomeCommand.register(dispatcher);
     }
 }

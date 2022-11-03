@@ -69,6 +69,7 @@ public class WarpCommand implements Command<CommandSource> {
                         warpListString=warpListString+strings+" ";
                     }
                     MessageUtils.send(player, MessageText.WARP_LIST + " " + warpListString);
+                    warpList.clear();
                     args.clear();
                     return 0;
                 } else {
@@ -76,12 +77,14 @@ public class WarpCommand implements Command<CommandSource> {
                         if(args.contains(strings)){
                             player.teleportTo(PositionsDatabase.selectFromWarpTablePerName("x", "warps", args.get(0)), PositionsDatabase.selectFromWarpTablePerName("y", "warps", args.get(0)), PositionsDatabase.selectFromWarpTablePerName("z", "warps", args.get(0)));
                             MessageUtils.send(player, MessageText.WARP_TELEPORT + strings);
+                            warpList.clear();
                             args.clear();
                             return 0;
                         }
                     }
                 }
                 MessageUtils.send(player, MessageText.NO_WARP_EXIST + " " + args.get(0) + TextFormatting.WHITE + " n'existe pas !");
+                warpList.clear();
             } catch (SQLException e) {
                 e.printStackTrace();
             }
