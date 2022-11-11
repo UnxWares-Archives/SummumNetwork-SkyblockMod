@@ -10,6 +10,8 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.management.PlayerList;
 import net.minecraft.util.Hand;
 import net.minecraft.util.NonNullList;
 import net.minecraft.util.ResourceLocation;
@@ -17,6 +19,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -96,5 +99,28 @@ public class ServerEventHandler {
         if (e.getEntity().level.toString().equals("ServerLevel[arena]")) return;
 
         e.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void playerJoin(final PlayerEvent.PlayerLoggedInEvent e){
+        PlayerEntity player = e.getPlayer();
+        MinecraftServer server = player.getServer();
+        if (server != null) {
+            PlayerList playerList = server.getPlayerList();
+            for (PlayerEntity playerEntity : playerList.getPlayers()) {
+                MessageUtils.send(playerEntity, "Test");
+            }
+        }
+    }
+    @SubscribeEvent
+    public static void playerJoin(final PlayerEvent.PlayerLoggedOutEvent e){
+        PlayerEntity player = e.getPlayer();
+        MinecraftServer server = player.getServer();
+        if (server != null) {
+            PlayerList playerList = server.getPlayerList();
+            for (PlayerEntity playerEntity : playerList.getPlayers()) {
+                MessageUtils.send(playerEntity, "Test sans pour sang");
+            }
+        }
     }
 }

@@ -25,5 +25,13 @@ public class ModCommands {
         FurnaceCommand.register(dispatcher);
         ConvertCommand.register(dispatcher);
         CrateCommand.register(dispatcher);
+        GamemodeCommand.register(dispatcher);
+        SpawnerCommand.register(dispatcher);
+        SetwarpCommand.register(dispatcher);
+        WarpCommand.register(dispatcher);
+        DelwarpCommand.register(dispatcher);
+        SethomeCommand.register(dispatcher);
+        HomeCommand.register(dispatcher);
+        DelhomeCommand.register(dispatcher);
     }
 }
