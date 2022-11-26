@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.common.commands;
+package fr.summumnetwork.skyblockmod.common.commands.event;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
@@ -6,24 +6,19 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import fr.summumnetwork.skyblockmod.core.utils.MessageText;
-import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
-import fr.summumnetwork.skyblockmod.server.commands.database.PositionsDatabase;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 
 import java.util.ArrayList;
 
-public class DelhomeCommand implements Command<CommandSource> {
-
-    private static final DelhomeCommand CMD = new DelhomeCommand();
+public class EventCommand implements Command<CommandSource> {
+    private static final EventCommand CMD = new EventCommand();
     private static ArrayList<String> args = new ArrayList<>();
 
     public static LiteralCommandNode<CommandSource> register(CommandDispatcher<CommandSource> dispatcher){
-        return dispatcher.register(Commands.literal("delhome")
+        return dispatcher.register(Commands.literal("event")
                 .then(Commands.argument("arg1", StringArgumentType.string())
                         .executes(context -> {
                             args.add(StringArgumentType.getString(context, "arg1"));
@@ -42,16 +37,7 @@ public class DelhomeCommand implements Command<CommandSource> {
         World world = player.level;
 
         if (!world.isClientSide) {
-            if (args.size() == 0) {
-                MessageUtils.send(player, MessageText.NO_SET_HOME_SET);
-                return 0;
-            }
-            try {
-                PositionsDatabase.deleteLinesInHomeTable("homes", player.getName().getString(), args.get(0));
-                MessageUtils.send(player, MessageText.NO_HOME_EXIST + args.get(0) + TextFormatting.WHITE + " a bien été supprimé !");
-            } catch (Exception e){
-                MessageUtils.send(player, MessageText.NO_HOME_EXIST + " " + args.get(0) + TextFormatting.WHITE + " n'existe pas !");
-            }
+
         }
         args.clear();
         return 0;

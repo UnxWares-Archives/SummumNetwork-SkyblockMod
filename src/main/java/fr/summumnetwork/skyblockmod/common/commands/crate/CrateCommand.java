@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.common.commands;
+package fr.summumnetwork.skyblockmod.common.commands.crate;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
@@ -15,7 +15,6 @@ import fr.summumnetwork.skyblockmod.core.enums.CrateType;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;

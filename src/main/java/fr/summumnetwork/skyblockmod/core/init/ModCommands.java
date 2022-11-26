@@ -1,7 +1,20 @@
 package fr.summumnetwork.skyblockmod.core.init;
 
 import com.mojang.brigadier.CommandDispatcher;
-import fr.summumnetwork.skyblockmod.common.commands.*;
+import fr.summumnetwork.skyblockmod.common.commands.crate.CrateCommand;
+import fr.summumnetwork.skyblockmod.common.commands.event.EventCommand;
+import fr.summumnetwork.skyblockmod.common.commands.home.DelhomeCommand;
+import fr.summumnetwork.skyblockmod.common.commands.home.HomeCommand;
+import fr.summumnetwork.skyblockmod.common.commands.home.SethomeCommand;
+import fr.summumnetwork.skyblockmod.common.commands.money.ConvertCommand;
+import fr.summumnetwork.skyblockmod.common.commands.radio.RadioCommand;
+import fr.summumnetwork.skyblockmod.common.commands.radio.player.PlayerCommand;
+import fr.summumnetwork.skyblockmod.common.commands.utilities.FurnaceCommand;
+import fr.summumnetwork.skyblockmod.common.commands.utilities.GamemodeCommand;
+import fr.summumnetwork.skyblockmod.common.commands.utilities.SpawnerCommand;
+import fr.summumnetwork.skyblockmod.common.commands.warp.DelwarpCommand;
+import fr.summumnetwork.skyblockmod.common.commands.warp.SetwarpCommand;
+import fr.summumnetwork.skyblockmod.common.commands.warp.WarpCommand;
 import net.minecraft.command.CommandSource;
 
 /**
@@ -33,5 +46,6 @@ public class ModCommands {
         SethomeCommand.register(dispatcher);
         HomeCommand.register(dispatcher);
         DelhomeCommand.register(dispatcher);
+        EventCommand.register(dispatcher);
     }
 }

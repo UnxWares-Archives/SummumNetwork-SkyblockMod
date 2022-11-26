@@ -1,7 +1,8 @@
 package fr.summumnetwork.skyblockmod.server.database;
 
-import fr.summumnetwork.skyblockmod.server.commands.database.PositionsDatabase;
-import fr.summumnetwork.skyblockmod.server.radio.database.RadioDatabase;
+import fr.summumnetwork.skyblockmod.server.database.event.EventDatabase;
+import fr.summumnetwork.skyblockmod.server.database.positions.PositionsDatabase;
+import fr.summumnetwork.skyblockmod.server.database.radio.RadioDatabase;
 
 import java.sql.*;
 import java.util.HashMap;
@@ -31,6 +32,7 @@ public class ModDatabase {
 
             //Register database classes
             register(PositionsDatabase.class);
+            register(EventDatabase.class);
             register(RadioDatabase.class);
 
             reloadTimer();

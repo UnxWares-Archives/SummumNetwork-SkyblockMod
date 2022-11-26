@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.common.commands;
+package fr.summumnetwork.skyblockmod.common.commands.home;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
@@ -8,7 +8,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import fr.summumnetwork.skyblockmod.core.utils.MessageText;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
-import fr.summumnetwork.skyblockmod.server.commands.database.PositionsDatabase;
+import fr.summumnetwork.skyblockmod.server.database.positions.PositionsDatabase;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;
@@ -31,13 +31,13 @@ import java.util.ArrayList;
  *
  **/
 
-public class WarpCommand implements Command<CommandSource> {
+public class HomeCommand implements Command<CommandSource> {
 
-    private static final WarpCommand CMD = new WarpCommand();
+    private static final HomeCommand CMD = new HomeCommand();
     private static ArrayList<String> args = new ArrayList<>();
 
     public static LiteralCommandNode<CommandSource> register(CommandDispatcher<CommandSource> dispatcher){
-        return dispatcher.register(Commands.literal("warp")
+        return dispatcher.register(Commands.literal("home")
                 .then(Commands.argument("arg1", StringArgumentType.string())
                         .executes(context -> {
                             args.add(StringArgumentType.getString(context, "arg1"));
@@ -54,37 +54,37 @@ public class WarpCommand implements Command<CommandSource> {
         CommandSource source = (CommandSource) context.getSource();
         PlayerEntity player = (PlayerEntity) source.getEntity();
         World world = player.level;
-        ArrayList<String> warpList;
-        String warpListString = "";
+        ArrayList<String> homeList;
+        String homeListString = "";
 
         if (!world.isClientSide) {
             if (args.size() == 0) {
-                MessageUtils.send(player, MessageText.NO_WARP_SELECTED);
+                MessageUtils.send(player, MessageText.NO_HOME_SELECTED);
                 return 0;
             }
             try {
-                warpList = PositionsDatabase.selectFromTable("name", "warps");
+                homeList = PositionsDatabase.selectFromHomeTablePerPseudo("name", "homes", player.getName().getString());
                 if(args.contains("list")){
-                    for(String strings : warpList){
-                        warpListString=warpListString+strings+" ";
+                    for(String strings : homeList){
+                        homeListString=homeListString+strings+" ";
                     }
-                    MessageUtils.send(player, MessageText.WARP_LIST + " " + warpListString);
-                    warpList.clear();
+                    MessageUtils.send(player, MessageText.HOME_LIST + " " + homeListString);
+                    homeList.clear();
                     args.clear();
                     return 0;
                 } else {
-                    for(String strings : warpList){
+                    for(String strings : homeList){
                         if(args.contains(strings)){
-                            player.teleportTo(PositionsDatabase.selectFromWarpTablePerName("x", "warps", args.get(0)), PositionsDatabase.selectFromWarpTablePerName("y", "warps", args.get(0)), PositionsDatabase.selectFromWarpTablePerName("z", "warps", args.get(0)));
-                            MessageUtils.send(player, MessageText.WARP_TELEPORT + strings);
-                            warpList.clear();
+                            player.teleportTo(PositionsDatabase.selectFromHomeTablePerNameAndPseudo("x", "homes", args.get(0), player.getName().getString()), PositionsDatabase.selectFromHomeTablePerNameAndPseudo("y", "homes", args.get(0), player.getName().getString()), PositionsDatabase.selectFromHomeTablePerNameAndPseudo("z", "homes", args.get(0), player.getName().getString()));
+                            MessageUtils.send(player, MessageText.HOME_TELEPORT + strings);
+                            homeList.clear();
                             args.clear();
                             return 0;
                         }
                     }
                 }
-                MessageUtils.send(player, MessageText.NO_WARP_EXIST + " " + args.get(0) + TextFormatting.WHITE + " n'existe pas !");
-                warpList.clear();
+                MessageUtils.send(player, MessageText.NO_HOME_EXIST + args.get(0) + TextFormatting.WHITE + " n'existe pas !");
+                homeList.clear();
             } catch (SQLException e) {
                 e.printStackTrace();
             }
