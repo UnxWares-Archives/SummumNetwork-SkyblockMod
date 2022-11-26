@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.common.commands;
+package fr.summumnetwork.skyblockmod.common.commands.warp;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
@@ -9,7 +9,7 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.core.utils.MessageText;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
-import fr.summumnetwork.skyblockmod.server.commands.database.PositionsDatabase;
+import fr.summumnetwork.skyblockmod.server.database.positions.PositionsDatabase;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;

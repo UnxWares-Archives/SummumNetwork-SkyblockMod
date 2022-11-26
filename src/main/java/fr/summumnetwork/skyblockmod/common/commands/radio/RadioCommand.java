@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.common.commands;
+package fr.summumnetwork.skyblockmod.common.commands.radio;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;

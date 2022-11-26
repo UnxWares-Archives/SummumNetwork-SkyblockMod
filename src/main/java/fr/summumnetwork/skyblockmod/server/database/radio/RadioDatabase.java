@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.server.radio.database;
+package fr.summumnetwork.skyblockmod.server.database.radio;
 
 import fr.summumnetwork.skyblockmod.server.database.IModDatabase;
 import fr.summumnetwork.skyblockmod.server.database.ModDatabase;

@@ -1,7 +1,7 @@
 package fr.summumnetwork.skyblockmod.core.network.client.radio;
 
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
-import fr.summumnetwork.skyblockmod.server.radio.database.RadioDatabase;
+import fr.summumnetwork.skyblockmod.server.database.radio.RadioDatabase;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.network.PacketBuffer;
 import net.minecraftforge.fml.network.NetworkEvent;

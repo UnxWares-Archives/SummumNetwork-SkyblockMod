@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.server.commands.database;
+package fr.summumnetwork.skyblockmod.server.database.event;
 
 import fr.summumnetwork.skyblockmod.server.database.IModDatabase;
 import fr.summumnetwork.skyblockmod.server.database.ModDatabase;
@@ -20,7 +20,7 @@ import java.util.ArrayList;
  *
  **/
 
-public class PositionsDatabase implements IModDatabase {
+public class EventDatabase implements IModDatabase {
     @Override
     public String getConnectionUrl() {
         return "jdbc:mysql://127.0.0.1/positions?user=root&password=";
@@ -30,7 +30,7 @@ public class PositionsDatabase implements IModDatabase {
         ArrayList<String> result = new ArrayList<>();
         ResultSet resultSet;
 
-        resultSet = ModDatabase.performRequest(PositionsDatabase.class, "SELECT `" + objet + "` FROM `" + location + "`");
+        resultSet = ModDatabase.performRequest(EventDatabase.class, "SELECT `" + objet + "` FROM `" + location + "`");
 
         while (resultSet.next()){
             result.add(resultSet.getString(objet));
@@ -42,7 +42,7 @@ public class PositionsDatabase implements IModDatabase {
         Double result = null;
         ResultSet resultSet;
 
-        resultSet = ModDatabase.performRequest(PositionsDatabase.class,"SELECT `" + objet + "` FROM `" + location + "` WHERE `name` = '" + name + "'");
+        resultSet = ModDatabase.performRequest(EventDatabase.class,"SELECT `" + objet + "` FROM `" + location + "` WHERE `name` = '" + name + "'");
 
         while (resultSet.next()){
             result=resultSet.getDouble(objet);
@@ -54,7 +54,7 @@ public class PositionsDatabase implements IModDatabase {
         ArrayList<String> result = new ArrayList<>();
         ResultSet resultSet;
 
-        resultSet = ModDatabase.performRequest(PositionsDatabase.class,"SELECT `" + objet + "` FROM `" + location + "` WHERE `pseudo` = '" + pseudo + "'");
+        resultSet = ModDatabase.performRequest(EventDatabase.class,"SELECT `" + objet + "` FROM `" + location + "` WHERE `pseudo` = '" + pseudo + "'");
 
         while (resultSet.next()){
             result.add(resultSet.getString(objet));
@@ -66,7 +66,7 @@ public class PositionsDatabase implements IModDatabase {
         Double result = null;
         ResultSet resultSet;
 
-        resultSet = ModDatabase.performRequest(PositionsDatabase.class,"SELECT `" + objet + "` FROM `" + location + "` WHERE `name` = '" + name + "' AND `pseudo` = '" + pseudo + "'");
+        resultSet = ModDatabase.performRequest(EventDatabase.class,"SELECT `" + objet + "` FROM `" + location + "` WHERE `name` = '" + name + "' AND `pseudo` = '" + pseudo + "'");
 
         while (resultSet.next()){
             result=resultSet.getDouble(objet);
@@ -75,18 +75,18 @@ public class PositionsDatabase implements IModDatabase {
     }
 
     public static void insertInWarpTable(String location, String value1, Double value2, Double value3, Double value4){
-        ModDatabase.performRequest(PositionsDatabase.class,"INSERT INTO `" + location + "`(`name`,`x`,`y`,`z`) VALUES ('" + value1 + "'," + value2 + "," + value3 + ","+ value4 +")");
+        ModDatabase.performRequest(EventDatabase.class,"INSERT INTO `" + location + "`(`name`,`x`,`y`,`z`) VALUES ('" + value1 + "'," + value2 + "," + value3 + ","+ value4 +")");
     }
 
     public static void insertInHomeTable(String location, String value1, String value2, Double value3, Double value4, Double value5){
-        ModDatabase.performRequest(PositionsDatabase.class,"INSERT INTO `" + location + "`(`pseudo`,`name`,`x`,`y`,`z`) VALUES ('" + value1 + "','" + value2 + "'," + value3 + ","+ value4 +"," + value5 +")");
+        ModDatabase.performRequest(EventDatabase.class,"INSERT INTO `" + location + "`(`pseudo`,`name`,`x`,`y`,`z`) VALUES ('" + value1 + "','" + value2 + "'," + value3 + ","+ value4 +"," + value5 +")");
     }
 
     public static void deleteLinesInWarpTable(String location, String name){
-        ModDatabase.performRequest(PositionsDatabase.class,"DELETE FROM `" + location + "`WHERE `name` = '" + name + "'");
+        ModDatabase.performRequest(EventDatabase.class,"DELETE FROM `" + location + "`WHERE `name` = '" + name + "'");
     }
 
     public static void deleteLinesInHomeTable(String location, String pseudo, String name){
-        ModDatabase.performRequest(PositionsDatabase.class,"DELETE FROM `" + location + "`WHERE `name` = '" + name + "' AND `pseudo` = '" + pseudo + "'");
+        ModDatabase.performRequest(EventDatabase.class,"DELETE FROM `" + location + "`WHERE `name` = '" + name + "' AND `pseudo` = '" + pseudo + "'");
     }
 }

@@ -25,16 +25,16 @@ public class RPCManager {
         if (this.isStarted) return;
         SkyblockMod.LOGGER.info("Starting RPC");
 
-        final String applicationID = "949797525236383905";
+        final String applicationID = "1041389596837150760";
 
         this.handlers.ready = (user) -> SkyblockMod.LOGGER.info(String.format("Discord RPC loaded for %s#%s", user.username, user.discriminator));
         this.rpcLib.Discord_Initialize(applicationID, this.handlers, true, "");
 
         this.RPC.startTimestamp = System.currentTimeMillis() / 1000;
         this.RPC.largeImageText = "SummumNetwork";
-        this.RPC.largeImageKey = "logo_1";
+        this.RPC.largeImageKey = "summumnetwork";
         this.RPC.details = "Chargement du jeu";
-        this.RPC.smallImageKey = "logo_1";
+        this.RPC.smallImageKey = "summumnetwork";
         this.RPC.smallImageText = mc.getUser().getName();
         this.rpcLib.Discord_UpdatePresence(this.RPC);
         this.isStarted = true;
