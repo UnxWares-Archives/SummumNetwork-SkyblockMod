@@ -1,0 +1,161 @@
+package fr.summumnetwork.skyblockmod.common.commands;
+
+import com.google.common.collect.Lists;
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.ArgumentBuilder;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.builder.RequiredArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
+import fr.summumnetwork.skyblockmod.core.permissions.ModPermissions;
+import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
+import net.minecraft.command.CommandSource;
+import net.minecraft.command.Commands;
+import net.minecraft.entity.player.PlayerEntity;
+
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.Arrays;
+
+public class CommandManager {
+
+    private static final CommandRegistry registry = new CommandRegistry();
+
+    public static void registerCommands(CommandDispatcher<CommandSource> dispatcher) {
+
+        //Get all commands from registry
+        registry.getCommands().forEach(executor -> {
+            //Setup argument builder
+            LiteralArgumentBuilder<CommandSource> argumentBuilder = Commands.literal(executor.getName());
+
+            //Get all method of executor
+            for (Method method : executor.getClass().getDeclaredMethods()) {
+
+               //Verify and get annotation
+               if (!method.isAnnotationPresent(CommandHandler.class)) continue;
+               CommandHandler details = method.getAnnotation(CommandHandler.class);
+
+               //Verify if method return statement is a Integer
+               if (!method.getReturnType().toString().equals("int")) return;
+
+               //If are not sub commands
+               if (details.value().isEmpty()) {
+                   //If are not parameters
+                   if (details.parameters().length == 0) {
+                       argumentBuilder.executes((context) -> {
+                           //Verify if player is online
+                           if (!isPlayerOnline(context)) return 1;
+
+                           //Verify permission
+                           if (!asPlayerPermission(context, details)) return 1;
+
+                           //Execute function
+                           int retValue = 1;
+
+                           try {
+                               retValue = (int) method.invoke(executor.getClass().newInstance(), context);
+                           } catch (IllegalAccessException | InvocationTargetException | InstantiationException e) {
+                               throw new RuntimeException(e);
+                           }
+
+                           return retValue;
+                       });
+                   }
+                   //They are parameters to handle
+                   else {
+                       ArrayList<CommandParameters> parameters = Lists.newArrayList();
+
+                       parameters.addAll(Arrays.asList(details.parameters()));
+
+                       /*ArgumentBuilder lastArg = Commands.argument(parameters.get(2).choices.get(0), StringArgumentType.string()).executes(context -> {
+                           //Verify if player is online
+                           if (!isPlayerOnline(context)) return 1;
+
+                           //Verify permission
+                           if (!asPlayerPermission(context, details)) return 1;
+
+                           //Execute function
+                           int retValue = 1;
+
+                           try {
+                               retValue = (int) method.invoke(executor.getClass().newInstance(), context);
+                           } catch (IllegalAccessException | InvocationTargetException | InstantiationException e) {
+                               throw new RuntimeException(e);
+                           }
+
+                           return retValue;
+                       });
+
+
+
+                       ArgumentBuilder bArg = Commands.argument(parameters.get(1).choices.get(0), StringArgumentType.string()).then(lastArg);
+
+                       ArgumentBuilder aArg = Commands.argument(parameters.get(0).choices.get(0), StringArgumentType.string()).then(bArg);*/
+
+                       argumentBuilder.then(generateCommandArgument(parameters, details, method, executor));
+                   }
+
+               }
+            }
+            dispatcher.register(argumentBuilder);
+        });
+    }
+
+    private static ArgumentBuilder generateCommandArgument(ArrayList<CommandParameters> parameters, CommandHandler details, Method method, CommandExecutor executor) {
+        final ArgumentBuilder lastArg = Commands.argument(parameters.get(parameters.size() - 1).choices.get(0), StringArgumentType.string()).executes(context -> {
+            //Verify if player is online
+            if (!isPlayerOnline(context)) return 1;
+
+            //Verify permission
+            if (!asPlayerPermission(context, details)) return 1;
+
+            //Execute function
+            int retValue = 1;
+
+            try {
+                retValue = (int) method.invoke(executor.getClass().newInstance(), context);
+            } catch (IllegalAccessException | InvocationTargetException | InstantiationException e) {
+                throw new RuntimeException(e);
+            }
+
+            return retValue;
+        });
+
+        ArgumentBuilder middleArg = lastArg;
+        ArgumentBuilder firstArg = lastArg;
+
+        for (int i = parameters.size() - 1; i >= 0; i--) {
+            if (i == parameters.size() - 1) continue;
+
+            System.out.println(i);
+
+            firstArg = Commands.argument(parameters.get(i).choices.get(0), StringArgumentType.string()).then(middleArg);
+
+            middleArg = firstArg;
+        }
+
+
+        return firstArg;
+    }
+
+    private static boolean isPlayerOnline(CommandContext<CommandSource> context) {
+        PlayerEntity player = (PlayerEntity) context.getSource().getEntity();
+
+        //Verify if player is online
+        if (player == null) return false;
+        return true;
+    }
+
+    private static boolean asPlayerPermission(CommandContext<CommandSource> context, CommandHandler details) {
+        PlayerEntity player = (PlayerEntity) context.getSource().getEntity();
+
+        if (!details.permission().isEmpty()) {
+            if (!ModPermissions.asPlayerPermission(player.getStringUUID(), details.permission())) {
+                MessageUtils.send(player, "Vous n'avez pas les perms");
+                return false;
+            }
+        }
+        return true;
+    }
+}
