@@ -5,7 +5,6 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import fr.summumnetwork.skyblockmod.core.permissions.ModPermissions;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
@@ -42,26 +41,8 @@ public class CommandManager {
                //If are not sub commands
                if (details.value().isEmpty()) {
                    //If are not parameters
-                   if (details.parameters().length == 0) {
-                       argumentBuilder.executes((context) -> {
-                           //Verify if player is online
-                           if (!isPlayerOnline(context)) return 1;
+                   if (details.parameters().length == 0) argumentBuilder.executes((context) -> performCommand(context, details, method, executor));
 
-                           //Verify permission
-                           if (!asPlayerPermission(context, details)) return 1;
-
-                           //Execute function
-                           int retValue = 1;
-
-                           try {
-                               retValue = (int) method.invoke(executor.getClass().newInstance(), context);
-                           } catch (IllegalAccessException | InvocationTargetException | InstantiationException e) {
-                               throw new RuntimeException(e);
-                           }
-
-                           return retValue;
-                       });
-                   }
                    //They are parameters to handle
                    else {
                        ArrayList<CommandParameters> parameters = Lists.newArrayList();
@@ -93,7 +74,7 @@ public class CommandManager {
 
                        ArgumentBuilder aArg = Commands.argument(parameters.get(0).choices.get(0), StringArgumentType.string()).then(bArg);*/
 
-                       argumentBuilder.then(generateCommandArgument(parameters, details, method, executor));
+                       argumentBuilder.then(generateAllCommandArgument(parameters, details, method, executor));
                    }
 
                }
@@ -102,7 +83,7 @@ public class CommandManager {
         });
     }
 
-    private static ArgumentBuilder generateCommandArgument(ArrayList<CommandParameters> parameters, CommandHandler details, Method method, CommandExecutor executor) {
+    private static ArgumentBuilder generateAllCommandArgument(ArrayList<CommandParameters> parameters, CommandHandler details, Method method, CommandExecutor executor) {
         final ArgumentBuilder lastArg = Commands.argument(parameters.get(parameters.size() - 1).choices.get(0), StringArgumentType.string()).executes(context -> {
             //Verify if player is online
             if (!isPlayerOnline(context)) return 1;
@@ -137,6 +118,38 @@ public class CommandManager {
 
 
         return firstArg;
+    }
+
+    private static ArrayList<ArgumentBuilder> generateAllVariantsOfArgument(CommandParameters parameter, CommandHandler details, Method method, CommandExecutor executor) {
+        ArrayList<ArgumentBuilder> variants = Lists.newArrayList();
+
+        for (String variant : parameter.getVariants()) {
+            System.out.println("Generating variant : " + variant);
+
+            variants.add(Commands.literal(variant)
+                    .executes(context -> performCommand(context, details, method, executor)));
+        }
+
+        return variants;
+    }
+
+    private static int performCommand(CommandContext<CommandSource> context, CommandHandler details, Method method, CommandExecutor executor) {
+        //Verify if player is online
+        if (!isPlayerOnline(context)) return 1;
+
+        //Verify permission
+        if (!asPlayerPermission(context, details)) return 1;
+
+        //Execute function
+        int retValue = 1;
+
+        try {
+            retValue = (int) method.invoke(executor.getClass().newInstance(), context);
+        } catch (IllegalAccessException | InvocationTargetException | InstantiationException e) {
+            throw new RuntimeException(e);
+        }
+
+        return retValue;
     }
 
     private static boolean isPlayerOnline(CommandContext<CommandSource> context) {
