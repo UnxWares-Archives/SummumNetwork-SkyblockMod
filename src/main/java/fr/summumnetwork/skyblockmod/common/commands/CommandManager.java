@@ -11,11 +11,17 @@ import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.server.MinecraftServer;
+import net.minecraftforge.fml.event.lifecycle.FMLDedicatedServerSetupEvent;
+import net.minecraftforge.fml.loading.FMLServerLaunchProvider;
+import net.minecraftforge.fml.loading.FMLServiceProvider;
+import org.codehaus.plexus.util.cli.Arg;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicReference;
 
 public class CommandManager {
 
@@ -49,32 +55,13 @@ public class CommandManager {
 
                        parameters.addAll(Arrays.asList(details.parameters()));
 
-                       /*ArgumentBuilder lastArg = Commands.argument(parameters.get(2).choices.get(0), StringArgumentType.string()).executes(context -> {
-                           //Verify if player is online
-                           if (!isPlayerOnline(context)) return 1;
+                       /*parameters.get(0).getVariants().forEach(variant -> {
+                           argumentBuilder.then(Commands.literal(variant));
+                       });*/
 
-                           //Verify permission
-                           if (!asPlayerPermission(context, details)) return 1;
+                       //argumentBuilder.then(generateAllCommandArgument(parameters, details, method, executor));
 
-                           //Execute function
-                           int retValue = 1;
-
-                           try {
-                               retValue = (int) method.invoke(executor.getClass().newInstance(), context);
-                           } catch (IllegalAccessException | InvocationTargetException | InstantiationException e) {
-                               throw new RuntimeException(e);
-                           }
-
-                           return retValue;
-                       });
-
-
-
-                       ArgumentBuilder bArg = Commands.argument(parameters.get(1).choices.get(0), StringArgumentType.string()).then(lastArg);
-
-                       ArgumentBuilder aArg = Commands.argument(parameters.get(0).choices.get(0), StringArgumentType.string()).then(bArg);*/
-
-                       argumentBuilder.then(generateAllCommandArgument(parameters, details, method, executor));
+                       generateAllCommandArgument(argumentBuilder, parameters, details, method, executor);
                    }
 
                }
@@ -83,25 +70,47 @@ public class CommandManager {
         });
     }
 
-    private static ArgumentBuilder generateAllCommandArgument(ArrayList<CommandParameters> parameters, CommandHandler details, Method method, CommandExecutor executor) {
-        final ArgumentBuilder lastArg = Commands.argument(parameters.get(parameters.size() - 1).choices.get(0), StringArgumentType.string()).executes(context -> {
-            //Verify if player is online
-            if (!isPlayerOnline(context)) return 1;
+    private static ArgumentBuilder generateAllCommandArgument(ArgumentBuilder builder, ArrayList<CommandParameters> parameters, CommandHandler details, Method method, CommandExecutor executor) {
+        /*if (parameters.size() == 1) {
+            parameters.get(0).getVariants().forEach(variant ->
+                    builder.then(Commands.literal(variant).executes(context ->
+                            performCommand(context, details, method, executor))));
+            return builder;
+        }*/
 
-            //Verify permission
-            if (!asPlayerPermission(context, details)) return 1;
+        parameters.get(0).getVariants().forEach(variant -> {
+            ArgumentBuilder finalBuilder = Commands.literal(variant);
 
-            //Execute function
-            int retValue = 1;
+            for (int i = parameters.size() - 1; i >= 0; i--) {
+                if (i == parameters.size() - 1) continue;
 
-            try {
-                retValue = (int) method.invoke(executor.getClass().newInstance(), context);
-            } catch (IllegalAccessException | InvocationTargetException | InstantiationException e) {
-                throw new RuntimeException(e);
+                System.out.println(i);
             }
 
-            return retValue;
+
+
+            /*parameters.get(1).getVariants().forEach(bVariant -> {
+                ArgumentBuilder newC = Commands.literal(bVariant);
+                System.out.println("Step 2");
+
+                parameters.get(2).getVariants().forEach(cVariant -> {
+                    ArgumentBuilder newD = Commands.literal(cVariant).executes(context -> performCommand(context, details, method, executor));
+                    System.out.println("Step 3");
+
+                    newC.then(newD);
+                });
+
+                finalBuilder.then(newC);
+            });*/
+
+            builder.then(finalBuilder);
         });
+
+        return builder;
+
+/*
+        final ArgumentBuilder lastArg = Commands.argument(parameters.get(parameters.size() - 1).getVariants().get(0), StringArgumentType.string()).executes(context ->
+                performCommand(context, details, method, executor));
 
         ArgumentBuilder middleArg = lastArg;
         ArgumentBuilder firstArg = lastArg;
@@ -111,17 +120,17 @@ public class CommandManager {
 
             System.out.println(i);
 
-            firstArg = Commands.argument(parameters.get(i).choices.get(0), StringArgumentType.string()).then(middleArg);
+            firstArg = Commands.argument(parameters.get(i).getVariants().get(0), StringArgumentType.string()).then(middleArg);
 
             middleArg = firstArg;
         }
 
 
-        return firstArg;
+        return firstArg;*/
     }
 
-    private static ArrayList<ArgumentBuilder> generateAllVariantsOfArgument(CommandParameters parameter, CommandHandler details, Method method, CommandExecutor executor) {
-        ArrayList<ArgumentBuilder> variants = Lists.newArrayList();
+    private static ArrayList<ArgumentBuilder<CommandSource, LiteralArgumentBuilder<CommandSource>>> generateAllVariantsOfArgument(CommandParameters parameter, CommandHandler details, Method method, CommandExecutor executor) {
+        ArrayList<ArgumentBuilder<CommandSource, LiteralArgumentBuilder<CommandSource>>> variants = Lists.newArrayList();
 
         for (String variant : parameter.getVariants()) {
             System.out.println("Generating variant : " + variant);
