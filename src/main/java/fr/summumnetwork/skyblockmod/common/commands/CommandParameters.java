@@ -11,10 +11,10 @@ import java.util.ArrayList;
 
 public enum CommandParameters {
 
-    STRING(Lists.newArrayList("string", "as"), StringArgumentType.string()),
-    INT(Lists.newArrayList("int"), IntegerArgumentType.integer()),
-    FLOAT(Lists.newArrayList("float"), FloatArgumentType.floatArg()),
-    PLAYER(Lists.newArrayList("player"), EntityArgument.players());
+    STRING(Lists.newArrayList("string", "as", "ez", "OHIO"), StringArgumentType.string()),
+    INT(Lists.newArrayList(), IntegerArgumentType.integer()),
+    FLOAT(Lists.newArrayList(), FloatArgumentType.floatArg()),
+    PLAYER(Lists.newArrayList(), EntityArgument.players());
 
     final ArrayList<String> variants;
     final ArgumentType type;

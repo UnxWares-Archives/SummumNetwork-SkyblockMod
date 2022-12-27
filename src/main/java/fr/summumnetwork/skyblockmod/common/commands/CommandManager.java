@@ -2,26 +2,30 @@ package fr.summumnetwork.skyblockmod.common.commands;
 
 import com.google.common.collect.Lists;
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.brigadier.arguments.FloatArgumentType;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.suggestion.Suggestions;
+import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import fr.summumnetwork.skyblockmod.core.permissions.ModPermissions;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
+import net.minecraft.command.arguments.EntityArgument;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.server.MinecraftServer;
-import net.minecraftforge.fml.event.lifecycle.FMLDedicatedServerSetupEvent;
-import net.minecraftforge.fml.loading.FMLServerLaunchProvider;
-import net.minecraftforge.fml.loading.FMLServiceProvider;
-import org.codehaus.plexus.util.cli.Arg;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class CommandManager {
 
@@ -47,7 +51,7 @@ public class CommandManager {
                //If are not sub commands
                if (details.value().isEmpty()) {
                    //If are not parameters
-                   if (details.parameters().length == 0) argumentBuilder.executes((context) -> performCommand(context, details, method, executor));
+                   if (details.parameters().length == 0) argumentBuilder.executes((context) -> performCommand(context, null, details, method, executor));
 
                    //They are parameters to handle
                    else {
@@ -55,13 +59,7 @@ public class CommandManager {
 
                        parameters.addAll(Arrays.asList(details.parameters()));
 
-                       /*parameters.get(0).getVariants().forEach(variant -> {
-                           argumentBuilder.then(Commands.literal(variant));
-                       });*/
-
-                       //argumentBuilder.then(generateAllCommandArgument(parameters, details, method, executor));
-
-                       generateAllCommandArgument(argumentBuilder, parameters, details, method, executor);
+                       genCommand(argumentBuilder, parameters, details, method, executor);
                    }
 
                }
@@ -70,94 +68,92 @@ public class CommandManager {
         });
     }
 
-    private static ArgumentBuilder generateAllCommandArgument(ArgumentBuilder builder, ArrayList<CommandParameters> parameters, CommandHandler details, Method method, CommandExecutor executor) {
-        /*if (parameters.size() == 1) {
-            parameters.get(0).getVariants().forEach(variant ->
-                    builder.then(Commands.literal(variant).executes(context ->
-                            performCommand(context, details, method, executor))));
-            return builder;
-        }*/
+    private static void genCommand(ArgumentBuilder<CommandSource, LiteralArgumentBuilder<CommandSource>> builder, ArrayList<CommandParameters> parameters, CommandHandler details, Method method, CommandExecutor executor) {
+        //Get last Possible parameter
+        final CommandParameters lastParam = parameters.get(parameters.size() -1);
 
-        parameters.get(0).getVariants().forEach(variant -> {
-            ArgumentBuilder finalBuilder = Commands.literal(variant);
+        //Create a Builder from the first parameter
+        ArgumentBuilder lastArg = Commands.argument(String.valueOf(parameters.size() - 1), lastParam.getType()).suggests((ctx, sugBuild) ->
+                buildSuggestions(ctx, sugBuild, lastParam)
+                ).executes(ctx -> performCommand(ctx, parameters, details, method, executor));
 
-            for (int i = parameters.size() - 1; i >= 0; i--) {
-                if (i == parameters.size() - 1) continue;
-
-                System.out.println(i);
-            }
-
-
-
-            /*parameters.get(1).getVariants().forEach(bVariant -> {
-                ArgumentBuilder newC = Commands.literal(bVariant);
-                System.out.println("Step 2");
-
-                parameters.get(2).getVariants().forEach(cVariant -> {
-                    ArgumentBuilder newD = Commands.literal(cVariant).executes(context -> performCommand(context, details, method, executor));
-                    System.out.println("Step 3");
-
-                    newC.then(newD);
-                });
-
-                finalBuilder.then(newC);
-            });*/
-
-            builder.then(finalBuilder);
-        });
-
-        return builder;
-
-/*
-        final ArgumentBuilder lastArg = Commands.argument(parameters.get(parameters.size() - 1).getVariants().get(0), StringArgumentType.string()).executes(context ->
-                performCommand(context, details, method, executor));
-
-        ArgumentBuilder middleArg = lastArg;
+        //Initialize FirstArg builder by LastArg
         ArgumentBuilder firstArg = lastArg;
 
+        //Browse each param
         for (int i = parameters.size() - 1; i >= 0; i--) {
-            if (i == parameters.size() - 1) continue;
+            //Skip last param
+            if (i == parameters.size() -1) continue;
+            //Get current param
+            CommandParameters currentParam = parameters.get(i);
 
-            System.out.println(i);
+            //Replace firstArg by the current param
+            firstArg = Commands.argument(String.valueOf(i), currentParam.getType())
+                    .suggests((ctx, sugBuild) -> buildSuggestions(ctx, sugBuild, currentParam))
+                    .then(lastArg);
 
-            firstArg = Commands.argument(parameters.get(i).getVariants().get(0), StringArgumentType.string()).then(middleArg);
-
-            middleArg = firstArg;
+            //Replace lastArg by firstArg
+            lastArg = firstArg;
         }
 
+        //Add firstArg to the builder
+        builder.then(firstArg);
 
-        return firstArg;*/
     }
 
-    private static ArrayList<ArgumentBuilder<CommandSource, LiteralArgumentBuilder<CommandSource>>> generateAllVariantsOfArgument(CommandParameters parameter, CommandHandler details, Method method, CommandExecutor executor) {
-        ArrayList<ArgumentBuilder<CommandSource, LiteralArgumentBuilder<CommandSource>>> variants = Lists.newArrayList();
+    private static CompletableFuture<Suggestions> buildSuggestions(CommandContext<? extends Object> context, SuggestionsBuilder builder, CommandParameters param) {
+        SuggestionsBuilder suggestionsBuilder =
+                new SuggestionsBuilder(builder.getInput(), builder.getStart());
 
-        for (String variant : parameter.getVariants()) {
-            System.out.println("Generating variant : " + variant);
+        param.getVariants().forEach(suggestionsBuilder::suggest);
 
-            variants.add(Commands.literal(variant)
-                    .executes(context -> performCommand(context, details, method, executor)));
-        }
-
-        return variants;
+        return suggestionsBuilder.buildFuture();
     }
 
-    private static int performCommand(CommandContext<CommandSource> context, CommandHandler details, Method method, CommandExecutor executor) {
+    private static int performCommand(CommandContext<CommandSource> context, ArrayList<CommandParameters> parameters, CommandHandler details, Method method, CommandExecutor executor) {
         //Verify if player is online
         if (!isPlayerOnline(context)) return 1;
 
         //Verify permission
         if (!asPlayerPermission(context, details)) return 1;
 
+        //Process user Response
+        List<Object> responseParam = Lists.newArrayList(context);
+        AtomicInteger index = new AtomicInteger();
+        AtomicInteger paramErr = new AtomicInteger();
+
+        parameters.forEach(param -> {
+            ArgumentType type = param.getType();
+
+            System.out.println(type);
+            if (type.toString().equals("string()")) {
+                responseParam.add(StringArgumentType.getString(context, String.valueOf(index.getAndIncrement())));
+            } else if (type.toString().equals("integer()")) {
+                responseParam.add(IntegerArgumentType.getInteger(context, String.valueOf(index.getAndIncrement())));
+            } else if (type.toString().equals("float()")) {
+                responseParam.add(FloatArgumentType.getFloat(context, String.valueOf(index.getAndIncrement())));
+            } else if (type.toString().equals("net.minecraft.command.arguments.EntityArgument@1cb1585")) {
+                try {
+                    responseParam.add(EntityArgument.getPlayers(context, String.valueOf(index.getAndIncrement())));
+                } catch (CommandSyntaxException e) {
+                    System.out.println("An error: " + e.getStackTrace());
+                    paramErr.set(1);
+                }
+            }
+        });
+
         //Execute function
         int retValue = 1;
 
         try {
-            retValue = (int) method.invoke(executor.getClass().newInstance(), context);
+            Object[] args = responseParam.toArray();
+            System.out.println("Args: "+ args);
+            retValue = (int) method.invoke(executor.getClass().newInstance(), args);
         } catch (IllegalAccessException | InvocationTargetException | InstantiationException e) {
             throw new RuntimeException(e);
         }
 
+        if (paramErr.get() == 1) return 1;
         return retValue;
     }
 
