@@ -21,10 +21,10 @@ public class VoteTimer {
             int time = 31;
 
             public void run() {
-                if(time > 0) {
+                if(time > 901) {
                     time--;
                 }
-                if(time == 30){
+                if(time == 900){
                     for (PlayerEntity players : player.getServer().getPlayerList().getPlayers()){
                         MessageUtils.send(players,"§6§lSummum§r§lNetwork §r§7-> §rVous pouvez désormais voter pour : " + radioCommand.musicTitle);
                     }
