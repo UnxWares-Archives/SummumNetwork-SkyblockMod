@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.common.commands.utilities;
+package fr.summumnetwork.skyblockmod.common.commands.impl.home;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
@@ -8,21 +8,22 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import fr.summumnetwork.skyblockmod.core.utils.MessageText;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
+import fr.summumnetwork.skyblockmod.server.database.positions.PositionsDatabase;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.world.GameType;
+import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 
 import java.util.ArrayList;
 
-public class GamemodeCommand implements Command<CommandSource> {
+public class DelhomeCommand implements Command<CommandSource> {
 
-    private static final GamemodeCommand CMD = new GamemodeCommand();
+    private static final DelhomeCommand CMD = new DelhomeCommand();
     private static ArrayList<String> args = new ArrayList<>();
 
     public static LiteralCommandNode<CommandSource> register(CommandDispatcher<CommandSource> dispatcher){
-        return dispatcher.register(Commands.literal("gm")
+        return dispatcher.register(Commands.literal("delhome")
                 .then(Commands.argument("arg1", StringArgumentType.string())
                         .executes(context -> {
                             args.add(StringArgumentType.getString(context, "arg1"));
@@ -42,29 +43,14 @@ public class GamemodeCommand implements Command<CommandSource> {
 
         if (!world.isClientSide) {
             if (args.size() == 0) {
-                MessageUtils.send(player, MessageText.NO_GAMEMODE_SET);
+                MessageUtils.send(player, MessageText.NO_SET_HOME_SET);
                 return 0;
             }
-            switch (args.get(0)) {
-                case "0":
-                    player.setGameMode(GameType.SURVIVAL);
-                    MessageUtils.send(player, MessageText.SET_GAMEMODE + "Survie");
-                    break;
-                case "1":
-                    player.setGameMode(GameType.CREATIVE);
-                    MessageUtils.send(player, MessageText.SET_GAMEMODE + "Créatif");
-                    break;
-                case "2":
-                    player.setGameMode(GameType.ADVENTURE);
-                    MessageUtils.send(player, MessageText.SET_GAMEMODE + "Aventure");
-                    break;
-                case "3":
-                    player.setGameMode(GameType.SPECTATOR);
-                    MessageUtils.send(player, MessageText.SET_GAMEMODE + "Spectateur");
-                    break;
-                default:
-                    MessageUtils.send(player, MessageText.NO_GAMEMODE_SET);
-                    break;
+            try {
+                PositionsDatabase.deleteLinesInHomeTable("homes", player.getName().getString(), args.get(0));
+                MessageUtils.send(player, MessageText.NO_HOME_EXIST + args.get(0) + TextFormatting.WHITE + " a bien été supprimé !");
+            } catch (Exception e){
+                MessageUtils.send(player, MessageText.NO_HOME_EXIST + " " + args.get(0) + TextFormatting.WHITE + " n'existe pas !");
             }
         }
         args.clear();

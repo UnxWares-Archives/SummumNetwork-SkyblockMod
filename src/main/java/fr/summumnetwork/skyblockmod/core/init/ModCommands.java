@@ -1,20 +1,20 @@
 package fr.summumnetwork.skyblockmod.core.init;
 
 import com.mojang.brigadier.CommandDispatcher;
-import fr.summumnetwork.skyblockmod.common.commands.crate.CrateCommand;
-import fr.summumnetwork.skyblockmod.common.commands.event.EventCommand;
-import fr.summumnetwork.skyblockmod.common.commands.home.DelhomeCommand;
-import fr.summumnetwork.skyblockmod.common.commands.home.HomeCommand;
-import fr.summumnetwork.skyblockmod.common.commands.home.SethomeCommand;
-import fr.summumnetwork.skyblockmod.common.commands.money.ConvertCommand;
-import fr.summumnetwork.skyblockmod.common.commands.radio.RadioCommand;
-import fr.summumnetwork.skyblockmod.common.commands.radio.player.PlayerCommand;
-import fr.summumnetwork.skyblockmod.common.commands.utilities.FurnaceCommand;
-import fr.summumnetwork.skyblockmod.common.commands.utilities.GamemodeCommand;
-import fr.summumnetwork.skyblockmod.common.commands.utilities.SpawnerCommand;
-import fr.summumnetwork.skyblockmod.common.commands.warp.DelwarpCommand;
-import fr.summumnetwork.skyblockmod.common.commands.warp.SetwarpCommand;
-import fr.summumnetwork.skyblockmod.common.commands.warp.WarpCommand;
+import fr.summumnetwork.skyblockmod.common.commands.impl.crate.CrateCommand;
+import fr.summumnetwork.skyblockmod.common.commands.impl.event.EventCommand;
+import fr.summumnetwork.skyblockmod.common.commands.impl.home.DelhomeCommand;
+import fr.summumnetwork.skyblockmod.common.commands.impl.home.HomeCommand;
+import fr.summumnetwork.skyblockmod.common.commands.impl.home.SethomeCommand;
+import fr.summumnetwork.skyblockmod.common.commands.impl.money.ConvertCommand;
+import fr.summumnetwork.skyblockmod.common.commands.impl.radio.RadioCommand;
+import fr.summumnetwork.skyblockmod.common.commands.impl.radio.player.PlayerCommand;
+import fr.summumnetwork.skyblockmod.common.commands.impl.utilities.FurnaceCommand;
+import fr.summumnetwork.skyblockmod.common.commands.impl.utilities.GamemodeCommand;
+import fr.summumnetwork.skyblockmod.common.commands.impl.utilities.SpawnerCommand;
+import fr.summumnetwork.skyblockmod.common.commands.impl.warp.DelwarpCommand;
+import fr.summumnetwork.skyblockmod.common.commands.impl.warp.SetwarpCommand;
+import fr.summumnetwork.skyblockmod.common.commands.impl.warp.WarpCommand;
 import net.minecraft.command.CommandSource;
 
 /**

@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.common.commands.home;
+package fr.summumnetwork.skyblockmod.common.commands.impl.home;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;

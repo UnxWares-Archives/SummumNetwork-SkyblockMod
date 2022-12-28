@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.common.commands.warp;
+package fr.summumnetwork.skyblockmod.common.commands.impl.utilities;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
@@ -6,24 +6,23 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.core.utils.MessageText;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
-import fr.summumnetwork.skyblockmod.server.database.positions.PositionsDatabase;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.world.GameType;
 import net.minecraft.world.World;
 
 import java.util.ArrayList;
 
-public class SetwarpCommand implements Command<CommandSource> {
+public class GamemodeCommand implements Command<CommandSource> {
 
-    private static final SetwarpCommand CMD = new SetwarpCommand();
+    private static final GamemodeCommand CMD = new GamemodeCommand();
     private static ArrayList<String> args = new ArrayList<>();
 
     public static LiteralCommandNode<CommandSource> register(CommandDispatcher<CommandSource> dispatcher){
-        return dispatcher.register(Commands.literal("setwarp")
+        return dispatcher.register(Commands.literal("gm")
                 .then(Commands.argument("arg1", StringArgumentType.string())
                         .executes(context -> {
                             args.add(StringArgumentType.getString(context, "arg1"));
@@ -43,20 +42,29 @@ public class SetwarpCommand implements Command<CommandSource> {
 
         if (!world.isClientSide) {
             if (args.size() == 0) {
-                MessageUtils.send(player, MessageText.NO_SET_WARP_SET);
+                MessageUtils.send(player, MessageText.NO_GAMEMODE_SET);
                 return 0;
             }
-            try {
-                PositionsDatabase.insertInWarpTable("warps", String.valueOf(args.get(0)), Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0);
-                MessageUtils.send(player, MessageText.SET_WARP + args.get(0));
-            } catch (Exception e){
-                try {
-                    PositionsDatabase.deleteLinesInWarpTable("warps", args.get(0));
-                    PositionsDatabase.insertInWarpTable("warps", String.valueOf(args.get(0)), Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0);
-                    MessageUtils.send(player, MessageText.SET_WARP + args.get(0));
-                } catch (Exception exception){
-                    SkyblockMod.LOGGER.error("La database n'est pas accessible");
-                }
+            switch (args.get(0)) {
+                case "0":
+                    player.setGameMode(GameType.SURVIVAL);
+                    MessageUtils.send(player, MessageText.SET_GAMEMODE + "Survie");
+                    break;
+                case "1":
+                    player.setGameMode(GameType.CREATIVE);
+                    MessageUtils.send(player, MessageText.SET_GAMEMODE + "Créatif");
+                    break;
+                case "2":
+                    player.setGameMode(GameType.ADVENTURE);
+                    MessageUtils.send(player, MessageText.SET_GAMEMODE + "Aventure");
+                    break;
+                case "3":
+                    player.setGameMode(GameType.SPECTATOR);
+                    MessageUtils.send(player, MessageText.SET_GAMEMODE + "Spectateur");
+                    break;
+                default:
+                    MessageUtils.send(player, MessageText.NO_GAMEMODE_SET);
+                    break;
             }
         }
         args.clear();

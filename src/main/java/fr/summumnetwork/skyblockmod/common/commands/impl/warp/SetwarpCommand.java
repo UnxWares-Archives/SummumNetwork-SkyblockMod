@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.common.commands.home;
+package fr.summumnetwork.skyblockmod.common.commands.impl.warp;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
@@ -17,13 +17,13 @@ import net.minecraft.world.World;
 
 import java.util.ArrayList;
 
-public class SethomeCommand implements Command<CommandSource> {
+public class SetwarpCommand implements Command<CommandSource> {
 
-    private static final SethomeCommand CMD = new SethomeCommand();
+    private static final SetwarpCommand CMD = new SetwarpCommand();
     private static ArrayList<String> args = new ArrayList<>();
 
     public static LiteralCommandNode<CommandSource> register(CommandDispatcher<CommandSource> dispatcher){
-        return dispatcher.register(Commands.literal("sethome")
+        return dispatcher.register(Commands.literal("setwarp")
                 .then(Commands.argument("arg1", StringArgumentType.string())
                         .executes(context -> {
                             args.add(StringArgumentType.getString(context, "arg1"));
@@ -43,17 +43,17 @@ public class SethomeCommand implements Command<CommandSource> {
 
         if (!world.isClientSide) {
             if (args.size() == 0) {
-                MessageUtils.send(player, MessageText.NO_SET_HOME_SET);
+                MessageUtils.send(player, MessageText.NO_SET_WARP_SET);
                 return 0;
             }
             try {
-                PositionsDatabase.insertInHomeTable("homes", player.getName().getString(), String.valueOf(args.get(0)), Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0);
-                MessageUtils.send(player, MessageText.SET_HOME + args.get(0));
+                PositionsDatabase.insertInWarpTable("warps", String.valueOf(args.get(0)), Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0);
+                MessageUtils.send(player, MessageText.SET_WARP + args.get(0));
             } catch (Exception e){
                 try {
-                    PositionsDatabase.deleteLinesInHomeTable("homes", player.getName().getString(), args.get(0));
-                    PositionsDatabase.insertInHomeTable("homes", player.getName().getString(), String.valueOf(args.get(0)), Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0);
-                    MessageUtils.send(player, MessageText.SET_HOME + args.get(0));
+                    PositionsDatabase.deleteLinesInWarpTable("warps", args.get(0));
+                    PositionsDatabase.insertInWarpTable("warps", String.valueOf(args.get(0)), Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0);
+                    MessageUtils.send(player, MessageText.SET_WARP + args.get(0));
                 } catch (Exception exception){
                     SkyblockMod.LOGGER.error("La database n'est pas accessible");
                 }

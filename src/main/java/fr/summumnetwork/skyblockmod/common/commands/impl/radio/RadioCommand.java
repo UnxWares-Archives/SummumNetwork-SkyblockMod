@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.common.commands.radio;
+package fr.summumnetwork.skyblockmod.common.commands.impl.radio;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
@@ -6,9 +6,9 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import fr.summumnetwork.skyblockmod.common.commands.radio.args.MusicArgs;
-import fr.summumnetwork.skyblockmod.common.commands.radio.args.SetVoteArgs;
-import fr.summumnetwork.skyblockmod.common.commands.radio.args.VoteArgs;
+import fr.summumnetwork.skyblockmod.common.commands.impl.radio.args.MusicArgs;
+import fr.summumnetwork.skyblockmod.common.commands.impl.radio.args.SetVoteArgs;
+import fr.summumnetwork.skyblockmod.common.commands.impl.radio.args.VoteArgs;
 import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
 import fr.summumnetwork.skyblockmod.core.network.server.radio.SRadioVotePacket;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;

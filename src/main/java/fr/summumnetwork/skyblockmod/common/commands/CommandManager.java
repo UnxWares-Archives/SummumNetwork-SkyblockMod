@@ -1,6 +1,7 @@
 package fr.summumnetwork.skyblockmod.common.commands;
 
 import com.google.common.collect.Lists;
+import com.google.common.collect.Maps;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.FloatArgumentType;
@@ -10,7 +11,6 @@ import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import fr.summumnetwork.skyblockmod.core.permissions.ModPermissions;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
@@ -23,6 +23,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -37,6 +38,9 @@ public class CommandManager {
         registry.getCommands().forEach(executor -> {
             //Setup argument builder
             LiteralArgumentBuilder<CommandSource> argumentBuilder = Commands.literal(executor.getName());
+
+            //Setup a Map for multi cmd
+            HashMap<Method, String> methodsToCombine = Maps.newHashMap();
 
             //Get all method of executor
             for (Method method : executor.getClass().getDeclaredMethods()) {
@@ -62,8 +66,21 @@ public class CommandManager {
                        genCommand(argumentBuilder, parameters, details, method, executor);
                    }
 
+               } else {
+                    methodsToCombine.put(method, details.value());
                }
             }
+
+            methodsToCombine.forEach(((method, name) -> {
+                CommandHandler details = method.getAnnotation(CommandHandler.class);
+
+                ArrayList<CommandParameters> parameters = Lists.newArrayList();
+
+                parameters.addAll(Arrays.asList(details.parameters()));
+
+                argumentBuilder.then(Commands.literal(name).then(genSubCommand(parameters, details, method, executor)));
+            }));
+
             dispatcher.register(argumentBuilder);
         });
     }
@@ -101,7 +118,41 @@ public class CommandManager {
 
     }
 
-    private static CompletableFuture<Suggestions> buildSuggestions(CommandContext<? extends Object> context, SuggestionsBuilder builder, CommandParameters param) {
+    private static ArgumentBuilder genSubCommand( ArrayList<CommandParameters> parameters, CommandHandler details, Method method, CommandExecutor executor) {
+        //Get last Possible parameter
+        final CommandParameters lastParam = parameters.get(parameters.size() -1);
+
+        //Create a Builder from the first parameter
+        ArgumentBuilder lastArg = Commands.argument(String.valueOf(parameters.size() - 1), lastParam.getType()).suggests((ctx, sugBuild) ->
+                buildSuggestions(ctx, sugBuild, lastParam)
+        ).executes(ctx -> performCommand(ctx, parameters, details, method, executor));
+
+        //Initialize FirstArg builder by LastArg
+        ArgumentBuilder firstArg = lastArg;
+
+        //Browse each param
+        for (int i = parameters.size() - 1; i >= 0; i--) {
+            //Skip last param
+            if (i == parameters.size() -1) continue;
+            //Get current param
+            CommandParameters currentParam = parameters.get(i);
+
+            //Replace firstArg by the current param
+            firstArg = Commands.argument(String.valueOf(i), currentParam.getType())
+                    .suggests((ctx, sugBuild) -> buildSuggestions(ctx, sugBuild, currentParam))
+                    .then(lastArg);
+
+            //Replace lastArg by firstArg
+            lastArg = firstArg;
+        }
+
+        //Add firstArg to the builder
+        return firstArg;
+    }
+
+    private static CompletableFuture buildSuggestions(CommandContext<? extends Object> context, SuggestionsBuilder builder, CommandParameters param) {
+        if (!param.getAsCustomVariants()) return param.getType().listSuggestions(context, builder);
+
         SuggestionsBuilder suggestionsBuilder =
                 new SuggestionsBuilder(builder.getInput(), builder.getStart());
 
@@ -125,18 +176,17 @@ public class CommandManager {
         parameters.forEach(param -> {
             ArgumentType type = param.getType();
 
-            System.out.println(type);
-            if (type.toString().equals("string()")) {
+            //Verify type and get the response
+            if (type instanceof StringArgumentType){
                 responseParam.add(StringArgumentType.getString(context, String.valueOf(index.getAndIncrement())));
-            } else if (type.toString().equals("integer()")) {
+            } else if (type instanceof IntegerArgumentType) {
                 responseParam.add(IntegerArgumentType.getInteger(context, String.valueOf(index.getAndIncrement())));
-            } else if (type.toString().equals("float()")) {
+            } else if (type instanceof FloatArgumentType) {
                 responseParam.add(FloatArgumentType.getFloat(context, String.valueOf(index.getAndIncrement())));
-            } else if (type.toString().equals("net.minecraft.command.arguments.EntityArgument@1cb1585")) {
+            } else if (type instanceof EntityArgument){
                 try {
                     responseParam.add(EntityArgument.getPlayers(context, String.valueOf(index.getAndIncrement())));
                 } catch (CommandSyntaxException e) {
-                    System.out.println("An error: " + e.getStackTrace());
                     paramErr.set(1);
                 }
             }
@@ -147,7 +197,6 @@ public class CommandManager {
 
         try {
             Object[] args = responseParam.toArray();
-            System.out.println("Args: "+ args);
             retValue = (int) method.invoke(executor.getClass().newInstance(), args);
         } catch (IllegalAccessException | InvocationTargetException | InstantiationException e) {
             throw new RuntimeException(e);
