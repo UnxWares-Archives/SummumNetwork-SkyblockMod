@@ -6,7 +6,6 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import fr.summumnetwork.skyblockmod.common.commands.radio.args.MusicArgs;
 import fr.summumnetwork.skyblockmod.common.commands.radio.args.SetVoteArgs;
 import fr.summumnetwork.skyblockmod.common.commands.radio.args.VoteArgs;
 import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
@@ -79,11 +78,8 @@ public class RadioCommand implements Command<CommandSource> {
                 return 0;
             }
             switch (args.get(0)) {
-                case "music":
-                    new MusicArgs(player, args, world);
-                    break;
                 case "vote":
-                    new VoteArgs(player, args, votePerPlayer, votesAreOpen, numberOfGoodVotes, numberOfBadVotes);
+                    new VoteArgs(player, args, votePerPlayer, votesAreOpen, this);
                     break;
                 case "setvote":
                     new SetVoteArgs(this, player, args);
@@ -92,9 +88,6 @@ public class RadioCommand implements Command<CommandSource> {
                     MessageUtils.send(player, "§6§lSummum§r§lNetwork §r§7-> §rRadio");
                     MessageUtils.send(player, "§6/radio vote yes §7-> §rPermet d'émettre un vote positif");
                     MessageUtils.send(player, "§6/radio vote no §7-> §rPermet d'émettre un vote négatif");
-                    MessageUtils.send(player, "§6/radio music list §7-> §rAffiche la liste des musiques disponibles");
-                    MessageUtils.send(player, "§6/radio music on-vote §7-> §rAffiche la musique en cours de vote");
-                    MessageUtils.send(player, "§6/radio music request §7-> §rAffiche la liste des musiques votées par les joueurs");
                     MessageUtils.send(player, "§6/radio setvote <id> §7-> §rPermet de lancer un vote");
                     break;
             }

@@ -18,13 +18,13 @@ public class VoteTimer {
         final ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
 
         final Runnable runnable = new Runnable() {
-            int time = 901;
+            int time = 31;
 
             public void run() {
                 if(time > 0) {
                     time--;
                 }
-                if(time == 900){
+                if(time == 30){
                     for (PlayerEntity players : player.getServer().getPlayerList().getPlayers()){
                         MessageUtils.send(players,"§6§lSummum§r§lNetwork §r§7-> §rVous pouvez désormais voter pour : " + radioCommand.musicTitle);
                     }
