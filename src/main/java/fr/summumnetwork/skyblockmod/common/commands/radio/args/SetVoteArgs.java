@@ -29,14 +29,11 @@ public class SetVoteArgs {
             MessageUtils.send(player,"§6§lSummum§r§lNetwork §r§7-> §rRadio");
             MessageUtils.send(player,"§6/radio vote yes §7-> §rPermet d'émettre un vote positif");
             MessageUtils.send(player,"§6/radio vote no §7-> §rPermet d'émettre un vote négatif");
-            MessageUtils.send(player,"§6/radio music list §7-> §rAffiche la liste des musiques disponibles");
-            MessageUtils.send(player,"§6/radio music on-vote §7-> §rAffiche la musique en cours de vote");
-            MessageUtils.send(player,"§6/radio music request §7-> §rAffiche la liste des musiques votées par les joueurs");
             MessageUtils.send(player,"§6/radio setvote <id> §7-> §rPermet de lancer un vote");
             return;
         }
         if(radioCommand.votesAreOpen){
-            MessageUtils.send(player,"§6§lSummum§r§lNetwork §r§7-> &rUn vote est déjà en cours !");
+            MessageUtils.send(player,"§6§lSummum§r§lNetwork §r§7-> §rUn vote est déjà en cours !");
             return;
         }
         try {
