@@ -1,46 +1,27 @@
 package fr.summumnetwork.skyblockmod.common.commands.impl.utilities;
 
-import com.mojang.brigadier.Command;
-import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.mojang.brigadier.tree.LiteralCommandNode;
+import fr.summumnetwork.skyblockmod.common.commands.CommandExecutor;
+import fr.summumnetwork.skyblockmod.common.commands.CommandHandler;
+import fr.summumnetwork.skyblockmod.common.commands.CommandParameters;
 import fr.summumnetwork.skyblockmod.core.utils.MessageText;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
+import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import net.minecraft.command.CommandSource;
-import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.FurnaceRecipe;
 import net.minecraft.item.crafting.IRecipeType;
 import net.minecraft.util.Hand;
 
-/**
- *
- * SummumSkyblock Mod
- *
- * @author SummumNetwork Team
- * @version 1.0
- * @since 02-03-2022
- * @link https://www.summum-network.net
- *
- * SummumNetwork© All right Reserved
- *
- **/
-
-public class FurnaceCommand implements Command<CommandSource> {
-
-    private static final FurnaceCommand CMD = new FurnaceCommand();
-
-    public static LiteralCommandNode<CommandSource> register(CommandDispatcher<CommandSource> dispatcher) {
-        return dispatcher.register(Commands.literal("furnace")
-                .executes(CMD));
+public class FurnaceCommand extends CommandExecutor{
+    public FurnaceCommand() {
+        super("furnace");
     }
 
-    @Override
-    public int run(CommandContext<CommandSource> context) throws CommandSyntaxException {
-        CommandSource source = (CommandSource) context.getSource();
-        PlayerEntity player = (PlayerEntity) source.getEntity();
+    @CommandHandler()
+    public int handle(CommandContext<CommandSource> context) {
+        PlayerEntity player = (PlayerEntity) context.getSource().getEntity();
         ItemStack it = null;
         ItemStack baseItem = player.getMainHandItem();
 
@@ -52,13 +33,10 @@ public class FurnaceCommand implements Command<CommandSource> {
                 }
             }
         }
-        if (it == null) { MessageUtils.send(player, MessageText.ITEM_CANNOT_BE_SMELT); return 1; }
+        if (it == null) { PlayerUtils.showInformation(player, MessageText.ITEM_CANNOT_BE_SMELT); return 1; }
         player.setItemInHand(Hand.MAIN_HAND, it);
-        MessageUtils.send(player, MessageText.ITEM_SMELT);
-
+        PlayerUtils.showInformation(player, MessageText.ITEM_SMELT);
 
         return 0;
     }
 }
-
-

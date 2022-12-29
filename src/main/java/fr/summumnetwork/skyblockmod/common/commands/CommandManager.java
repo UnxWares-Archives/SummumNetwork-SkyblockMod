@@ -55,8 +55,10 @@ public class CommandManager {
                //If are not sub commands
                if (details.value().isEmpty()) {
                    //If are not parameters
-                   if (details.parameters().length == 0) argumentBuilder.executes((context) -> performCommand(context, null, details, method, executor));
-
+                   if (details.parameters().length == 0) {
+                       System.out.println("Try to preform");
+                       argumentBuilder.executes((context) -> performCommand(context, Lists.newArrayList(), details, method, executor));
+                   }
                    //They are parameters to handle
                    else {
                        ArrayList<CommandParameters> parameters = Lists.newArrayList();

@@ -9,7 +9,7 @@ import fr.summumnetwork.skyblockmod.common.commands.impl.home.SethomeCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.money.ConvertCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.radio.RadioCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.radio.player.PlayerCommand;
-import fr.summumnetwork.skyblockmod.common.commands.impl.utilities.FurnaceCommand;
+import fr.summumnetwork.skyblockmod.common.commands.impl.utilities.OldFurnaceCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.utilities.GamemodeCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.utilities.SpawnerCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.warp.DelwarpCommand;
@@ -35,7 +35,7 @@ public class ModCommands {
     public static void register(CommandDispatcher<CommandSource> dispatcher){
         RadioCommand.register(dispatcher);
         PlayerCommand.register(dispatcher);
-        FurnaceCommand.register(dispatcher);
+        //OldFurnaceCommand.register(dispatcher);
         ConvertCommand.register(dispatcher);
         CrateCommand.register(dispatcher);
         GamemodeCommand.register(dispatcher);
