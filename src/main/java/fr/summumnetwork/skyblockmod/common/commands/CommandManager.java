@@ -12,6 +12,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
+import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.core.permissions.ModPermissions;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
 import net.minecraft.command.CommandSource;
@@ -19,7 +20,6 @@ import net.minecraft.command.Commands;
 import net.minecraft.command.arguments.EntityArgument;
 import net.minecraft.entity.player.PlayerEntity;
 
-import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -63,7 +63,7 @@ public class CommandManager {
 
                        parameters.addAll(Arrays.asList(details.parameters()));
 
-                       genCommand(argumentBuilder, parameters, details, method, executor);
+                       argumentBuilder.then(genCommand(parameters, details, method, executor));
                    }
 
                } else {
@@ -78,54 +78,38 @@ public class CommandManager {
 
                 parameters.addAll(Arrays.asList(details.parameters()));
 
-                argumentBuilder.then(Commands.literal(name).then(genSubCommand(parameters, details, method, executor)));
+                argumentBuilder.then(Commands.literal(name).then(genCommand(parameters, details, method, executor)));
             }));
 
             dispatcher.register(argumentBuilder);
         });
     }
 
-    private static void genCommand(ArgumentBuilder<CommandSource, LiteralArgumentBuilder<CommandSource>> builder, ArrayList<CommandParameters> parameters, CommandHandler details, Method method, CommandExecutor executor) {
+    private static ArgumentBuilder genCommand(ArrayList<CommandParameters> parameters, CommandHandler details, Method method, CommandExecutor executor) {
         //Get last Possible parameter
         final CommandParameters lastParam = parameters.get(parameters.size() -1);
 
-        //Create a Builder from the first parameter
-        ArgumentBuilder lastArg = Commands.argument(String.valueOf(parameters.size() - 1), lastParam.getType()).suggests((ctx, sugBuild) ->
-                buildSuggestions(ctx, sugBuild, lastParam)
-                ).executes(ctx -> performCommand(ctx, parameters, details, method, executor));
-
-        //Initialize FirstArg builder by LastArg
-        ArgumentBuilder firstArg = lastArg;
-
-        //Browse each param
-        for (int i = parameters.size() - 1; i >= 0; i--) {
-            //Skip last param
-            if (i == parameters.size() -1) continue;
-            //Get current param
-            CommandParameters currentParam = parameters.get(i);
-
-            //Replace firstArg by the current param
-            firstArg = Commands.argument(String.valueOf(i), currentParam.getType())
-                    .suggests((ctx, sugBuild) -> buildSuggestions(ctx, sugBuild, currentParam))
-                    .then(lastArg);
-
-            //Replace lastArg by firstArg
-            lastArg = firstArg;
-        }
-
-        //Add firstArg to the builder
-        builder.then(firstArg);
-
-    }
-
-    private static ArgumentBuilder genSubCommand( ArrayList<CommandParameters> parameters, CommandHandler details, Method method, CommandExecutor executor) {
-        //Get last Possible parameter
-        final CommandParameters lastParam = parameters.get(parameters.size() -1);
-
-        //Create a Builder from the first parameter
-        ArgumentBuilder lastArg = Commands.argument(String.valueOf(parameters.size() - 1), lastParam.getType()).suggests((ctx, sugBuild) ->
+        //Create a Builder from the last parameter
+        ArgumentBuilder lastPotentialArg = Commands.argument(String.valueOf(parameters.size() - 1), lastParam.getType()).suggests((ctx, sugBuild) ->
                 buildSuggestions(ctx, sugBuild, lastParam)
         ).executes(ctx -> performCommand(ctx, parameters, details, method, executor));
+        
+        ArgumentBuilder lastArg = null;
+
+        if (lastParam.isOptional()) {
+            try {
+                CommandParameters beforeLastArg = parameters.get(parameters.size() - 2);
+
+                System.out.println("Generating last potential arg");
+                lastArg = Commands.argument(String.valueOf(parameters.size() - 2), beforeLastArg.getType()).suggests((ctx, sugBuild) ->
+                                buildSuggestions(ctx, sugBuild, parameters.get(parameters.size() - 2))
+                        ).executes(ctx -> performCommand(ctx, parameters, details, method, executor))
+                        .then(lastPotentialArg);
+            } catch (ArrayIndexOutOfBoundsException e) {
+                SkyblockMod.LOGGER.error("[CommandManager] An error occurred on loading " + executor.getName() + ": last parameter cannot be optional if is single");
+                return Commands.literal("");
+            }
+        } else lastArg = lastPotentialArg;
 
         //Initialize FirstArg builder by LastArg
         ArgumentBuilder firstArg = lastArg;
@@ -134,6 +118,8 @@ public class CommandManager {
         for (int i = parameters.size() - 1; i >= 0; i--) {
             //Skip last param
             if (i == parameters.size() -1) continue;
+            if (parameters.size() - 2 == i && lastParam.isOptional()) continue;
+
             //Get current param
             CommandParameters currentParam = parameters.get(i);
 
@@ -150,8 +136,8 @@ public class CommandManager {
         return firstArg;
     }
 
-    private static CompletableFuture buildSuggestions(CommandContext<? extends Object> context, SuggestionsBuilder builder, CommandParameters param) {
-        if (!param.getAsCustomVariants()) return param.getType().listSuggestions(context, builder);
+    private static CompletableFuture<? extends com.mojang.brigadier.suggestion.Suggestions> buildSuggestions(CommandContext<? extends Object> context, SuggestionsBuilder builder, CommandParameters param) {
+        if (!param.asCustomVariants()) return param.getType().listSuggestions(context, builder);
 
         SuggestionsBuilder suggestionsBuilder =
                 new SuggestionsBuilder(builder.getInput(), builder.getStart());
@@ -164,7 +150,6 @@ public class CommandManager {
     private static int performCommand(CommandContext<CommandSource> context, ArrayList<CommandParameters> parameters, CommandHandler details, Method method, CommandExecutor executor) {
         //Verify if player is online
         if (!isPlayerOnline(context)) return 1;
-
         //Verify permission
         if (!asPlayerPermission(context, details)) return 1;
 
@@ -174,21 +159,27 @@ public class CommandManager {
         AtomicInteger paramErr = new AtomicInteger();
 
         parameters.forEach(param -> {
-            ArgumentType type = param.getType();
+            ArgumentType<? extends Object> type = param.getType();
 
             //Verify type and get the response
             if (type instanceof StringArgumentType){
-                responseParam.add(StringArgumentType.getString(context, String.valueOf(index.getAndIncrement())));
+                try {
+                    responseParam.add(StringArgumentType.getString(context, String.valueOf(index.getAndIncrement())));
+                } catch (IllegalArgumentException e) {responseParam.add(null); }
             } else if (type instanceof IntegerArgumentType) {
-                responseParam.add(IntegerArgumentType.getInteger(context, String.valueOf(index.getAndIncrement())));
+                try {
+                    responseParam.add(IntegerArgumentType.getInteger(context, String.valueOf(index.getAndIncrement())));
+                } catch (IllegalArgumentException e) {responseParam.add(null);}
             } else if (type instanceof FloatArgumentType) {
-                responseParam.add(FloatArgumentType.getFloat(context, String.valueOf(index.getAndIncrement())));
+                try {
+                    responseParam.add(FloatArgumentType.getFloat(context, String.valueOf(index.getAndIncrement())));
+                }catch (IllegalArgumentException e) {responseParam.add(null);}
             } else if (type instanceof EntityArgument){
                 try {
                     responseParam.add(EntityArgument.getPlayers(context, String.valueOf(index.getAndIncrement())));
                 } catch (CommandSyntaxException e) {
                     paramErr.set(1);
-                }
+                } catch (IllegalArgumentException e) {responseParam.add(null);}
             }
         });
 
@@ -198,8 +189,9 @@ public class CommandManager {
         try {
             Object[] args = responseParam.toArray();
             retValue = (int) method.invoke(executor.getClass().newInstance(), args);
-        } catch (IllegalAccessException | InvocationTargetException | InstantiationException e) {
-            throw new RuntimeException(e);
+        } catch (Exception e) {
+            SkyblockMod.LOGGER.error("[CommandManager] An error on executing command " + executor.getName() + ": " + e.getMessage());
+            return 1;
         }
 
         if (paramErr.get() == 1) return 1;

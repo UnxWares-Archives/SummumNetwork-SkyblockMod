@@ -7,6 +7,8 @@ import java.util.ArrayList;
 public class CommandRegistry {
     private final ArrayList<CommandExecutor> COMMANDS = Lists.newArrayList();
 
+    private final CommandExecutor TEST = register(new TestCommand());
+
     private CommandExecutor register(CommandExecutor command) {
         COMMANDS.add(command);
         return command;
