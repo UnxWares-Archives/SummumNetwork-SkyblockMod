@@ -2,15 +2,13 @@ package fr.summumnetwork.skyblockmod.common.tiles;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
-import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.items.CrateKeyItem;
-import fr.summumnetwork.skyblockmod.core.init.ModTileEntities;
+import fr.summumnetwork.skyblockmod.core.init.TileEntitiesRegistry;
 import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
 import fr.summumnetwork.skyblockmod.core.network.server.SOpenCratePacket;
 import fr.summumnetwork.skyblockmod.server.crates.CrateManager;
 import fr.summumnetwork.skyblockmod.core.enums.CrateType;
 import net.minecraft.block.BlockState;
-import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompoundNBT;
@@ -40,7 +38,7 @@ public class CrateTile extends TileEntity {
     private boolean blockDisabled;
 
     public CrateTile() {
-        super(ModTileEntities.CRATE_TILE.get());
+        super(TileEntitiesRegistry.CRATE_TILE.get());
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
             blockDisabled = true;
         });

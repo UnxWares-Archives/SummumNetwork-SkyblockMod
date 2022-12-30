@@ -1,7 +1,6 @@
 package fr.summumnetwork.skyblockmod.core.init;
 
 import com.mojang.brigadier.CommandDispatcher;
-import fr.summumnetwork.skyblockmod.common.commands.impl.crate.CrateCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.event.EventCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.home.DelhomeCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.home.HomeCommand;
@@ -9,9 +8,7 @@ import fr.summumnetwork.skyblockmod.common.commands.impl.home.SethomeCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.money.ConvertCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.radio.RadioCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.radio.player.PlayerCommand;
-import fr.summumnetwork.skyblockmod.common.commands.impl.utilities.OldFurnaceCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.utilities.GamemodeCommand;
-import fr.summumnetwork.skyblockmod.common.commands.impl.utilities.SpawnerCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.warp.DelwarpCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.warp.SetwarpCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.warp.WarpCommand;
@@ -37,9 +34,8 @@ public class ModCommands {
         PlayerCommand.register(dispatcher);
         //OldFurnaceCommand.register(dispatcher);
         ConvertCommand.register(dispatcher);
-        CrateCommand.register(dispatcher);
+        //OldCrateCommand.register(dispatcher);
         GamemodeCommand.register(dispatcher);
-        SpawnerCommand.register(dispatcher);
         SetwarpCommand.register(dispatcher);
         WarpCommand.register(dispatcher);
         DelwarpCommand.register(dispatcher);

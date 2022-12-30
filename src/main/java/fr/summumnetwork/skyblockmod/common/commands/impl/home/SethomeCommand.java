@@ -7,8 +7,8 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.core.utils.MessageText;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
+import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import fr.summumnetwork.skyblockmod.server.database.positions.PositionsDatabase;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
@@ -43,17 +43,17 @@ public class SethomeCommand implements Command<CommandSource> {
 
         if (!world.isClientSide) {
             if (args.size() == 0) {
-                MessageUtils.send(player, MessageText.NO_SET_HOME_SET);
+                MessageUtils.send(player, ServerResponses.NO_SET_HOME_SET.getMessage());
                 return 0;
             }
             try {
                 PositionsDatabase.insertInHomeTable("homes", player.getName().getString(), String.valueOf(args.get(0)), Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0);
-                MessageUtils.send(player, MessageText.SET_HOME + args.get(0));
+                MessageUtils.send(player, ServerResponses.SET_HOME.getMessage() + args.get(0));
             } catch (Exception e){
                 try {
                     PositionsDatabase.deleteLinesInHomeTable("homes", player.getName().getString(), args.get(0));
                     PositionsDatabase.insertInHomeTable("homes", player.getName().getString(), String.valueOf(args.get(0)), Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0);
-                    MessageUtils.send(player, MessageText.SET_HOME + args.get(0));
+                    MessageUtils.send(player, ServerResponses.SET_HOME.getMessage() + args.get(0));
                 } catch (Exception exception){
                     SkyblockMod.LOGGER.error("La database n'est pas accessible");
                 }

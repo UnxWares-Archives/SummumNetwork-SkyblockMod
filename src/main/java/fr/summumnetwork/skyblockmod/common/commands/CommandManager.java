@@ -19,7 +19,6 @@ import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.command.arguments.BlockPosArgument;
 import net.minecraft.command.arguments.EntityArgument;
-import net.minecraft.command.arguments.RotationArgument;
 import net.minecraft.command.arguments.Vec3Argument;
 import net.minecraft.entity.player.PlayerEntity;
 
@@ -59,7 +58,6 @@ public class CommandManager {
                if (details.value().isEmpty()) {
                    //If are not parameters
                    if (details.parameters().length == 0) {
-                       System.out.println("Try to preform");
                        argumentBuilder.executes((context) -> performCommand(context, Lists.newArrayList(), details, method, executor));
                    }
                    //They are parameters to handle
@@ -77,13 +75,18 @@ public class CommandManager {
             }
 
             methodsToCombine.forEach(((method, name) -> {
+
                 CommandHandler details = method.getAnnotation(CommandHandler.class);
 
-                ArrayList<CommandParameters> parameters = Lists.newArrayList();
+                if (details.parameters().length == 0) {
+                    argumentBuilder.then(Commands.literal(name).executes(context -> performCommand(context, Lists.newArrayList(), details, method, executor)));
+                } else {
+                    ArrayList<CommandParameters> parameters = Lists.newArrayList();
 
-                parameters.addAll(Arrays.asList(details.parameters()));
+                    parameters.addAll(Arrays.asList(details.parameters()));
 
-                argumentBuilder.then(Commands.literal(name).then(genCommand(parameters, details, method, executor)));
+                    argumentBuilder.then(Commands.literal(name).then(genCommand(parameters, details, method, executor)));
+                }
             }));
 
             dispatcher.register(argumentBuilder);

@@ -1,0 +1,42 @@
+package fr.summumnetwork.skyblockmod.core.utils;
+
+import net.minecraft.util.text.TextFormatting;
+
+public enum ServerResponses {
+
+    MISSING_PERMISSIONS("Vous n'avez pas la permission !"),
+    DONT_USE_HERE("Vous ne pouvez pas utiliser ceci dans cette \" + TextFormatting.GOLD + \"\" + TextFormatting.BOLD +  \"zone \" + TextFormatting.WHITE + \"!"),
+    DONT_HAVE_ITEM("Vous ne pouvez pas avoir ceci dans votre " + TextFormatting.GOLD + "" + TextFormatting.BOLD +  "inventaire " + TextFormatting.WHITE + "!"),
+    DONT_PVP_HERE("Vous ne pouvez pas " + TextFormatting.GOLD + "" + TextFormatting.BOLD +  "pvp " + TextFormatting.WHITE + "ici !"),
+    FEATURE_NOT_AVAILABLE("Cette fonctionnalité n'est pas disponible"),
+    ITEM_SMELT("L'item a été cuit !"),
+    ITEM_CANNOT_BE_SMELT("L'item ne peut être cuit !"),
+    SET_GAMEMODE("Vous venez de passer en mode " + TextFormatting.GOLD),
+    NO_GAMEMODE_SET("Veuillez choisir votre mode : \n"+TextFormatting.GOLD+"0"+TextFormatting.WHITE+" -> Survie\n"+TextFormatting.GOLD+"1"+TextFormatting.WHITE+" -> Créatif\n"+TextFormatting.GOLD+"2"+TextFormatting.WHITE+" -> Aventure\n"+TextFormatting.GOLD+"3"+TextFormatting.WHITE+" -> Spectateur"),
+    SPAWNER_GIVE("Vous venez de reçevoir le spawner à "+ TextFormatting.GOLD),
+    NO_SPAWNER_SET("Vous devez entrer un spawner de la liste !"),
+    SET_WARP("Vous venez de définir le warp "+ TextFormatting.GOLD),
+    NO_SET_WARP_SET("Vous devez entrez le nom du warp !"),
+    WARP_LIST("Voici la liste des warps :"+ TextFormatting.GOLD),
+    NO_WARP_EXIST("Le warp"+ TextFormatting.GOLD),
+    WARP_TELEPORT("Vous venez d'être téléporté au warp "+ TextFormatting.GOLD),
+    NO_WARP_SELECTED("Vous n'avez mis aucun warp de destination, faites "+ TextFormatting.GOLD + "/warp list "+TextFormatting.WHITE + "pour avoir la liste des warps"),
+    SET_HOME("Vous venez de définir l'home "+ TextFormatting.GOLD),
+    NO_SET_HOME_SET("Vous devez entrez le nom de votre home !"),
+    HOME_LIST("Voici la liste de vos homes :"+ TextFormatting.GOLD),
+    NO_HOME_EXIST("L'home "+ TextFormatting.GOLD),
+    HOME_TELEPORT("Vous venez d'être téléporté a l'home "+ TextFormatting.GOLD),
+    NO_HOME_SELECTED("Vous n'avez mis aucun home de destination, faites "+ TextFormatting.GOLD + "/home list "+TextFormatting.WHITE + "pour avoir la liste des homes"),
+    INCORRECT_BLOCK("Le bloc désigné est incorrect !")
+    ;
+
+    private final String message;
+    ServerResponses(String message) {
+        String PREFIX = TextFormatting.GOLD + "" + TextFormatting.BOLD + "Summum" + TextFormatting.WHITE + "" + TextFormatting.BOLD + "Network " + TextFormatting.GRAY + "-> " + TextFormatting.WHITE;
+        this.message = PREFIX + message;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+}

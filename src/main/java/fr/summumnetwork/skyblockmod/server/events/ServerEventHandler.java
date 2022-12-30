@@ -1,8 +1,8 @@
 package fr.summumnetwork.skyblockmod.server.events;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.core.utils.MessageText;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
+import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import fr.summumnetwork.skyblockmod.server.enums.BlockedInteractionsItems;
 import fr.summumnetwork.skyblockmod.server.enums.BlockedItems;
 import fr.summumnetwork.skyblockmod.server.farm.FarmManager;
@@ -90,7 +90,7 @@ public class ServerEventHandler {
         if (!(e.getTarget() instanceof PlayerEntity)) return;
         if (!e.getPlayer().level.toString().equals("ServerLevel[arena]")) return;
         e.setCanceled(true);
-        MessageUtils.send(e.getPlayer(), MessageText.DONT_PVP_HERE);
+        MessageUtils.send(e.getPlayer(), ServerResponses.DONT_PVP_HERE.getMessage());
     }
 
     @SubscribeEvent

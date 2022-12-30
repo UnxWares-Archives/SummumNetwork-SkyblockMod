@@ -6,8 +6,8 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import fr.summumnetwork.skyblockmod.core.utils.MessageText;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
+import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;
@@ -42,28 +42,28 @@ public class GamemodeCommand implements Command<CommandSource> {
 
         if (!world.isClientSide) {
             if (args.size() == 0) {
-                MessageUtils.send(player, MessageText.NO_GAMEMODE_SET);
+                MessageUtils.send(player, ServerResponses.NO_GAMEMODE_SET.getMessage());
                 return 0;
             }
             switch (args.get(0)) {
                 case "0":
                     player.setGameMode(GameType.SURVIVAL);
-                    MessageUtils.send(player, MessageText.SET_GAMEMODE + "Survie");
+                    MessageUtils.send(player, ServerResponses.SET_GAMEMODE.getMessage() + "Survie");
                     break;
                 case "1":
                     player.setGameMode(GameType.CREATIVE);
-                    MessageUtils.send(player, MessageText.SET_GAMEMODE + "Créatif");
+                    MessageUtils.send(player, ServerResponses.SET_GAMEMODE.getMessage() + "Créatif");
                     break;
                 case "2":
                     player.setGameMode(GameType.ADVENTURE);
-                    MessageUtils.send(player, MessageText.SET_GAMEMODE + "Aventure");
+                    MessageUtils.send(player, ServerResponses.SET_GAMEMODE.getMessage() + "Aventure");
                     break;
                 case "3":
                     player.setGameMode(GameType.SPECTATOR);
-                    MessageUtils.send(player, MessageText.SET_GAMEMODE + "Spectateur");
+                    MessageUtils.send(player, ServerResponses.SET_GAMEMODE.getMessage() + "Spectateur");
                     break;
                 default:
-                    MessageUtils.send(player, MessageText.NO_GAMEMODE_SET);
+                    MessageUtils.send(player, ServerResponses.NO_GAMEMODE_SET.getMessage());
                     break;
             }
         }

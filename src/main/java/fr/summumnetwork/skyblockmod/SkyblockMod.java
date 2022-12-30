@@ -2,10 +2,10 @@ package fr.summumnetwork.skyblockmod;
 
 import fr.summumnetwork.skyblockmod.client.ClientManager;
 import fr.summumnetwork.skyblockmod.client.kami.KamiManager;
-import fr.summumnetwork.skyblockmod.core.init.ModBlocks;
-import fr.summumnetwork.skyblockmod.core.init.ModContainers;
-import fr.summumnetwork.skyblockmod.core.init.ModItems;
-import fr.summumnetwork.skyblockmod.core.init.ModTileEntities;
+import fr.summumnetwork.skyblockmod.core.init.BlocksRegistry;
+import fr.summumnetwork.skyblockmod.core.init.ContainersRegistry;
+import fr.summumnetwork.skyblockmod.core.init.ItemsRegistry;
+import fr.summumnetwork.skyblockmod.core.init.TileEntitiesRegistry;
 import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
 import fr.summumnetwork.skyblockmod.core.permissions.ModPermissions;
 import fr.summumnetwork.skyblockmod.server.ServerManager;
@@ -59,10 +59,10 @@ public class SkyblockMod {
     private void loadFML() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
 
-        ModItems.ITEMS.register(bus);
-        ModBlocks.BLOCKS.register(bus);
-        ModTileEntities.TILES.register(bus);
-        ModContainers.CONTAINERS.register(bus);
+        ItemsRegistry.ITEMS.register(bus);
+        BlocksRegistry.BLOCKS.register(bus);
+        TileEntitiesRegistry.TILES.register(bus);
+        ContainersRegistry.CONTAINERS.register(bus);
 
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
 

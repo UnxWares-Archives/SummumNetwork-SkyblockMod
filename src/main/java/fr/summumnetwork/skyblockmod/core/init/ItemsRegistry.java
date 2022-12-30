@@ -5,7 +5,6 @@ import fr.summumnetwork.skyblockmod.common.groups.ModGroups;
 import fr.summumnetwork.skyblockmod.common.items.CoinItem;
 import fr.summumnetwork.skyblockmod.common.items.CrateKeyItem;
 import net.minecraft.item.Item;
-import net.minecraft.item.Items;
 import net.minecraftforge.fml.RegistryObject;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -23,7 +22,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  *
  **/
 
-public class ModItems {
+public class ItemsRegistry {
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, SkyblockMod.MOD_ID);
 

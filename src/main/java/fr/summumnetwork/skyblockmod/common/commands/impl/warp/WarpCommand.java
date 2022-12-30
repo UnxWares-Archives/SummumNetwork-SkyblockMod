@@ -6,8 +6,8 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import fr.summumnetwork.skyblockmod.core.utils.MessageText;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
+import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import fr.summumnetwork.skyblockmod.server.database.positions.PositionsDatabase;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
@@ -59,7 +59,7 @@ public class WarpCommand implements Command<CommandSource> {
 
         if (!world.isClientSide) {
             if (args.size() == 0) {
-                MessageUtils.send(player, MessageText.NO_WARP_SELECTED);
+                MessageUtils.send(player, ServerResponses.NO_WARP_SELECTED.getMessage());
                 return 0;
             }
             try {
@@ -68,7 +68,7 @@ public class WarpCommand implements Command<CommandSource> {
                     for(String strings : warpList){
                         warpListString=warpListString+strings+" ";
                     }
-                    MessageUtils.send(player, MessageText.WARP_LIST + " " + warpListString);
+                    MessageUtils.send(player, ServerResponses.WARP_LIST.getMessage() + " " + warpListString);
                     warpList.clear();
                     args.clear();
                     return 0;
@@ -76,14 +76,14 @@ public class WarpCommand implements Command<CommandSource> {
                     for(String strings : warpList){
                         if(args.contains(strings)){
                             player.teleportTo(PositionsDatabase.selectFromWarpTablePerName("x", "warps", args.get(0)), PositionsDatabase.selectFromWarpTablePerName("y", "warps", args.get(0)), PositionsDatabase.selectFromWarpTablePerName("z", "warps", args.get(0)));
-                            MessageUtils.send(player, MessageText.WARP_TELEPORT + strings);
+                            MessageUtils.send(player, ServerResponses.WARP_TELEPORT.getMessage() + strings);
                             warpList.clear();
                             args.clear();
                             return 0;
                         }
                     }
                 }
-                MessageUtils.send(player, MessageText.NO_WARP_EXIST + " " + args.get(0) + TextFormatting.WHITE + " n'existe pas !");
+                MessageUtils.send(player, ServerResponses.NO_WARP_EXIST.getMessage() + " " + args.get(0) + TextFormatting.WHITE + " n'existe pas !");
                 warpList.clear();
             } catch (SQLException e) {
                 e.printStackTrace();

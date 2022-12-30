@@ -3,10 +3,8 @@ package fr.summumnetwork.skyblockmod.common.commands.impl.utilities;
 import com.mojang.brigadier.context.CommandContext;
 import fr.summumnetwork.skyblockmod.common.commands.CommandExecutor;
 import fr.summumnetwork.skyblockmod.common.commands.CommandHandler;
-import fr.summumnetwork.skyblockmod.common.commands.CommandParameters;
-import fr.summumnetwork.skyblockmod.core.utils.MessageText;
-import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
+import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import net.minecraft.command.CommandSource;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
@@ -33,9 +31,9 @@ public class FurnaceCommand extends CommandExecutor{
                 }
             }
         }
-        if (it == null) { PlayerUtils.showInformation(player, MessageText.ITEM_CANNOT_BE_SMELT); return 1; }
+        if (it == null) { PlayerUtils.showInformation(player, ServerResponses.ITEM_CANNOT_BE_SMELT.getMessage()); return 1; }
         player.setItemInHand(Hand.MAIN_HAND, it);
-        PlayerUtils.showInformation(player, MessageText.ITEM_SMELT);
+        PlayerUtils.showInformation(player, ServerResponses.ITEM_SMELT.getMessage());
 
         return 0;
     }
