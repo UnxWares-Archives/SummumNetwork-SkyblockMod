@@ -105,22 +105,20 @@ public class ServerEventHandler {
     public static void playerJoin(final PlayerEvent.PlayerLoggedInEvent e){
         PlayerEntity player = e.getPlayer();
         MinecraftServer server = player.getServer();
-        if (server != null) {
-            PlayerList playerList = server.getPlayerList();
-            for (PlayerEntity playerEntity : playerList.getPlayers()) {
-                MessageUtils.send(playerEntity, "Test");
-            }
+        if (server == null) return;
+        PlayerList playerList = server.getPlayerList();
+        for (PlayerEntity playerEntity : playerList.getPlayers()) {
+            MessageUtils.send(playerEntity, player.getName().getString() + " vient de rejoindre le serveur");
         }
     }
     @SubscribeEvent
-    public static void playerJoin(final PlayerEvent.PlayerLoggedOutEvent e){
+    public static void playerQuit(final PlayerEvent.PlayerLoggedOutEvent e) {
         PlayerEntity player = e.getPlayer();
         MinecraftServer server = player.getServer();
-        if (server != null) {
-            PlayerList playerList = server.getPlayerList();
-            for (PlayerEntity playerEntity : playerList.getPlayers()) {
-                MessageUtils.send(playerEntity, "Test sans pour sang");
-            }
+        if (server == null) return;
+        PlayerList playerList = server.getPlayerList();
+        for (PlayerEntity playerEntity : playerList.getPlayers()) {
+            MessageUtils.send(playerEntity, player.getName().getString() + " vient de quitter le serveur");
         }
     }
 }

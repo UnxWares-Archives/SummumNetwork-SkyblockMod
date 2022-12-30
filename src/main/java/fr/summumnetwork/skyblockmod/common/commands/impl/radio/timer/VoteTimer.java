@@ -18,10 +18,10 @@ public class VoteTimer {
         final ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
 
         final Runnable runnable = new Runnable() {
-            int time = 901;
+            int time = 31;
 
             public void run() {
-                if(time > 0) {
+                if(time > 901) {
                     time--;
                 }
                 if(time == 900){
