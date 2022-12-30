@@ -2,13 +2,11 @@ package fr.summumnetwork.skyblockmod.client;
 
 import fr.summumnetwork.skyblockmod.client.kami.KamiManager;
 import fr.summumnetwork.skyblockmod.client.render.gui.ConvertScreen;
-import fr.summumnetwork.skyblockmod.client.render.gui.CrateScreen;
-import fr.summumnetwork.skyblockmod.core.init.ModContainers;
+import fr.summumnetwork.skyblockmod.core.init.ContainersRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScreenManager;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.fml.ModContainer;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
@@ -38,6 +36,6 @@ public class ClientManager {
 
     private void clientSetup(FMLClientSetupEvent e) {
         KamiManager.loadModules();
-        ScreenManager.register(ModContainers.CONVERT.get(), ConvertScreen::new);
+        ScreenManager.register(ContainersRegistry.CONVERT.get(), ConvertScreen::new);
     }
 }
