@@ -17,7 +17,10 @@ import fr.summumnetwork.skyblockmod.core.permissions.ModPermissions;
 import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
+import net.minecraft.command.arguments.BlockPosArgument;
 import net.minecraft.command.arguments.EntityArgument;
+import net.minecraft.command.arguments.RotationArgument;
+import net.minecraft.command.arguments.Vec3Argument;
 import net.minecraft.entity.player.PlayerEntity;
 
 import java.lang.reflect.Method;
@@ -179,6 +182,16 @@ public class CommandManager {
             } else if (type instanceof EntityArgument){
                 try {
                     responseParam.add(EntityArgument.getPlayers(context, String.valueOf(index.getAndIncrement())));
+                } catch (CommandSyntaxException e) {
+                    paramErr.set(1);
+                } catch (IllegalArgumentException e) {responseParam.add(null);}
+            } else if (type instanceof Vec3Argument) {
+                try {
+                    responseParam.add(Vec3Argument.getCoordinates(context, String.valueOf(index.getAndIncrement())));
+                } catch (IllegalArgumentException e) {responseParam.add(null);}
+            } else if (type instanceof BlockPosArgument) {
+                try {
+                    responseParam.add(BlockPosArgument.getLoadedBlockPos(context, String.valueOf(index.getAndIncrement())));
                 } catch (CommandSyntaxException e) {
                     paramErr.set(1);
                 } catch (IllegalArgumentException e) {responseParam.add(null);}
