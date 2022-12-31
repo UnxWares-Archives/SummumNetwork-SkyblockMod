@@ -208,6 +208,8 @@ public class CommandManager {
             Object[] args = responseParam.toArray();
             retValue = (int) method.invoke(executor.getClass().newInstance(), args);
         } catch (Exception e) {
+            if (SkyblockMod.DEBUG_MODE) e.printStackTrace();
+
             SkyblockMod.LOGGER.error("[CommandManager] An error on executing command " + executor.getName() + ": " + e.getMessage());
             return 1;
         }

@@ -1,5 +1,6 @@
 package fr.summumnetwork.skyblockmod.mixins;
 
+import fr.summumnetwork.skyblockmod.SkyblockMod;
 import net.minecraft.client.MainWindow;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.glfw.GLFW;
@@ -17,6 +18,11 @@ public abstract class MixinMainWindow {
     @Inject(at = @At(value = "HEAD"), method = "Lnet/minecraft/client/MainWindow;setTitle(Ljava/lang/String;)V", cancellable = true)
     public void setTitle(CallbackInfo info) {
         info.cancel();
-        GLFW.glfwSetWindowTitle(getWindow(), "SummumNetwork Skyblock • " + Minecraft.getInstance().getUser().getName() + " (DEV MODE)");
+        String windowTitle;
+
+        if (SkyblockMod.DEBUG_MODE) windowTitle = "SummumNetwork Skyblock • " + Minecraft.getInstance().getUser().getName() + " (DEBUG MODE)";
+        else windowTitle = "SummumNetwork Skyblock • " + Minecraft.getInstance().getUser().getName() + " ";
+
+        GLFW.glfwSetWindowTitle(getWindow(), windowTitle);
     }
 }
