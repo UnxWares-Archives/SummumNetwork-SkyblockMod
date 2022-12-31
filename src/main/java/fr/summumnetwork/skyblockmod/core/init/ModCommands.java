@@ -6,8 +6,6 @@ import fr.summumnetwork.skyblockmod.common.commands.impl.home.DelhomeCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.home.HomeCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.home.SethomeCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.money.ConvertCommand;
-import fr.summumnetwork.skyblockmod.common.commands.impl.radio.RadioCommand;
-import fr.summumnetwork.skyblockmod.common.commands.impl.radio.player.PlayerCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.utilities.GamemodeCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.warp.DelwarpCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.warp.SetwarpCommand;
@@ -30,11 +28,7 @@ import net.minecraft.command.CommandSource;
 public class ModCommands {
 
     public static void register(CommandDispatcher<CommandSource> dispatcher){
-        RadioCommand.register(dispatcher);
-        PlayerCommand.register(dispatcher);
-        //OldFurnaceCommand.register(dispatcher);
         ConvertCommand.register(dispatcher);
-        //OldCrateCommand.register(dispatcher);
         GamemodeCommand.register(dispatcher);
         SetwarpCommand.register(dispatcher);
         WarpCommand.register(dispatcher);

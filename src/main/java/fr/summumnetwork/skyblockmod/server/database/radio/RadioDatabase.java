@@ -23,7 +23,7 @@ import java.util.ArrayList;
 public class RadioDatabase implements IModDatabase {
     @Override
     public String getConnectionUrl() {
-        return "jdbc:mysql://192.168.0.14/snc_radio?user=snc_radio&password=K8huL8N8rrnuaWqK73p99mNHW6zSSnAdjq58nQ288925mT947FnW5AyRmB99JGiG4JpA2wQQXZ2wz92mpK3m23DXmkj3iX7MUf389Q9MQ2TyEy9cLRv2S2g4b6ekm9yY";
+        return "jdbc:mysql://localhost/radiodb?user=root&password=";
     }
 
     public static ArrayList<String> selectFromTable(String objet, String location) throws SQLException {

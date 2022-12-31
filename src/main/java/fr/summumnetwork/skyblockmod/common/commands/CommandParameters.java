@@ -26,6 +26,8 @@ public enum CommandParameters {
     OPTIONAL_PLAYER(Lists.newArrayList(), EntityArgument.players(), false, true),
     OPTIONAL_VEC3(Lists.newArrayList(), Vec3Argument.vec3(), false, true),
     OPTIONAL_BLOCKPOS(Lists.newArrayList(), BlockPosArgument.blockPos(), false, true),
+
+    YES_OR_NO(Lists.newArrayList("yes", "no"), StringArgumentType.string(), true, false)
     ;
 
     private final ArrayList<String> variants;
