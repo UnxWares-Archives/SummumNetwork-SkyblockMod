@@ -1,7 +1,6 @@
 package fr.summumnetwork.skyblockmod.common.commands.impl.radio.timer;
 
-import fr.summumnetwork.skyblockmod.common.commands.impl.radio.RadioCommand;
-import fr.summumnetwork.skyblockmod.common.commands.impl.radio.RadioValues;
+import fr.summumnetwork.skyblockmod.common.commands.impl.radio.values.RadioValues;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import fr.summumnetwork.skyblockmod.server.database.radio.RadioDatabase;

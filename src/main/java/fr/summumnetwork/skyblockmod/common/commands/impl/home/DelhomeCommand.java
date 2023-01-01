@@ -6,7 +6,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
+import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import fr.summumnetwork.skyblockmod.server.database.positions.PositionsDatabase;
 import net.minecraft.command.CommandSource;
@@ -43,14 +43,14 @@ public class DelhomeCommand implements Command<CommandSource> {
 
         if (!world.isClientSide) {
             if (args.size() == 0) {
-                MessageUtils.send(player, ServerResponses.NO_SET_HOME_SET.getMessage());
+
                 return 0;
             }
             try {
                 PositionsDatabase.deleteLinesInHomeTable("homes", player.getName().getString(), args.get(0));
-                MessageUtils.send(player, ServerResponses.NO_HOME_EXIST.getMessage() + args.get(0) + TextFormatting.WHITE + " a bien été supprimé !");
+                PlayerUtils.showInformation(player, ServerResponses.NO_HOME_EXIST.getMessage() + args.get(0) + TextFormatting.WHITE + " a bien été supprimé !");
             } catch (Exception e){
-                MessageUtils.send(player, ServerResponses.NO_HOME_EXIST.getMessage() + " " + args.get(0) + TextFormatting.WHITE + " n'existe pas !");
+                PlayerUtils.showInformation(player, ServerResponses.NO_HOME_EXIST.getMessage() + " " + args.get(0) + TextFormatting.WHITE + " n'existe pas !");
             }
         }
         args.clear();

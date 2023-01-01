@@ -14,7 +14,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.core.permissions.ModPermissions;
-import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
+import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.command.arguments.BlockPosArgument;
@@ -231,7 +231,7 @@ public class CommandManager {
 
         if (!details.permission().isEmpty()) {
             if (!ModPermissions.asPlayerPermission(player.getStringUUID(), details.permission())) {
-                MessageUtils.send(player, "Vous n'avez pas les perms");
+                PlayerUtils.showInformation(player, "Vous n'avez pas les perms");
                 return false;
             }
         }

@@ -26,26 +26,69 @@ public class PositionsDatabase implements IModDatabase {
         return "jdbc:mysql://127.0.0.1/positions?user=root&password=";
     }
 
-    public static ArrayList<String> selectFromTable(String objet, String location) throws SQLException {
+    public static ArrayList<String> selectFromTable(String objet, String location){
         ArrayList<String> result = new ArrayList<>();
         ResultSet resultSet;
 
         resultSet = ModDatabase.performRequest(PositionsDatabase.class, "SELECT `" + objet + "` FROM `" + location + "`");
 
-        while (resultSet.next()){
+        try{while (resultSet.next()){
             result.add(resultSet.getString(objet));
+        }}catch (SQLException e){
+            e.printStackTrace();
         }
         return result;
     }
 
-    public static Double selectFromWarpTablePerName(String objet, String location, String name) throws SQLException {
+    public static ArrayList<String> selectFromTableAndList(ArrayList<String> arrayList, String additionalString){
+        arrayList.add(additionalString);
+        return arrayList;
+    }
+
+    public static Double selectFromWarpTablePerName(String objet, String location, String name) {
         Double result = null;
         ResultSet resultSet;
 
         resultSet = ModDatabase.performRequest(PositionsDatabase.class,"SELECT `" + objet + "` FROM `" + location + "` WHERE `name` = '" + name + "'");
 
-        while (resultSet.next()){
-            result=resultSet.getDouble(objet);
+        try {
+            while (resultSet.next()){
+                result=resultSet.getDouble(objet);
+            }
+        } catch (SQLException e){
+            e.printStackTrace();
+        }
+        return result;
+    }
+
+    public static Float selectFromWarpTablePerNameOrient(String objet, String location, String name) {
+        Float result = null;
+        ResultSet resultSet;
+
+        resultSet = ModDatabase.performRequest(PositionsDatabase.class,"SELECT `" + objet + "` FROM `" + location + "` WHERE `name` = '" + name + "'");
+
+        try {
+            while (resultSet.next()){
+                result=resultSet.getFloat(objet);
+            }
+        } catch (SQLException e){
+            e.printStackTrace();
+        }
+        return result;
+    }
+
+    public static String selectFromWarpTablePerNameWorld(String objet, String location, String name) {
+        String result = null;
+        ResultSet resultSet;
+
+        resultSet = ModDatabase.performRequest(PositionsDatabase.class,"SELECT `" + objet + "` FROM `" + location + "` WHERE `name` = '" + name + "'");
+
+        try {
+            while (resultSet.next()){
+                result=resultSet.getString(objet);
+            }
+        } catch (SQLException e){
+            e.printStackTrace();
         }
         return result;
     }
@@ -74,8 +117,8 @@ public class PositionsDatabase implements IModDatabase {
         return result;
     }
 
-    public static void insertInWarpTable(String location, String value1, Double value2, Double value3, Double value4){
-        ModDatabase.performRequest(PositionsDatabase.class,"INSERT INTO `" + location + "`(`name`,`x`,`y`,`z`) VALUES ('" + value1 + "'," + value2 + "," + value3 + ","+ value4 +")");
+    public static void insertInWarpTable(String location, String value1, Double value2, Double value3, Double value4, Float value5, Float value6, String value7){
+        ModDatabase.performRequest(PositionsDatabase.class,"INSERT INTO `" + location + "`(`name`,`x`,`y`,`z`,`yaw`,`pitch`,`world`) VALUES ('" + value1 + "'," + value2 + "," + value3 + ","+ value4 +"," + value5 +"," + value6 +",'" + value7 +"')");
     }
 
     public static void insertInHomeTable(String location, String value1, String value2, Double value3, Double value4, Double value5){

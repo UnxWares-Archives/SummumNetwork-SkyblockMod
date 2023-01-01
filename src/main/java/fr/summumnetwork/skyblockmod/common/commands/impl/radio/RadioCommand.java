@@ -5,15 +5,14 @@ import fr.summumnetwork.skyblockmod.common.commands.CommandExecutor;
 import fr.summumnetwork.skyblockmod.common.commands.CommandHandler;
 import fr.summumnetwork.skyblockmod.common.commands.CommandParameters;
 import fr.summumnetwork.skyblockmod.common.commands.impl.radio.timer.VoteTimer;
+import fr.summumnetwork.skyblockmod.common.commands.impl.radio.values.RadioValues;
 import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
 import fr.summumnetwork.skyblockmod.core.network.server.radio.SRadioVotePacket;
-import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import fr.summumnetwork.skyblockmod.server.database.radio.RadioDatabase;
 import net.minecraft.command.CommandSource;
 import net.minecraft.entity.player.ServerPlayerEntity;
-import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.fml.network.PacketDistributor;
 
 import java.sql.SQLException;
@@ -66,7 +65,7 @@ public class RadioCommand extends CommandExecutor {
         ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
         if(player == null) return 1;
         if(RadioValues.votesAreOpen){
-            MessageUtils.send(player, ServerResponses.VOTE_ON.getMessage());
+            PlayerUtils.showInformation(player, ServerResponses.VOTE_ON.getMessage());
             return 0;
         }
         try {
