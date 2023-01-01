@@ -2,7 +2,6 @@ package fr.summumnetwork.skyblockmod.common.event;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.commands.CommandManager;
-import fr.summumnetwork.skyblockmod.core.init.ModCommands;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -24,7 +23,6 @@ import net.minecraftforge.fml.common.Mod;
 public class CommonEventHandler {
     @SubscribeEvent
     public static void onCommandRegister(RegisterCommandsEvent e) {
-        ModCommands.register(e.getDispatcher());
         CommandManager.registerCommands(e.getDispatcher());
     }
 }

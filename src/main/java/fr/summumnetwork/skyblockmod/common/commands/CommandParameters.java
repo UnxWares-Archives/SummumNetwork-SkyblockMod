@@ -5,9 +5,9 @@ import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import fr.summumnetwork.skyblockmod.server.database.positions.PositionsDatabase;
 import net.minecraft.command.arguments.BlockPosArgument;
 import net.minecraft.command.arguments.EntityArgument;
-import net.minecraft.command.arguments.RotationArgument;
 import net.minecraft.command.arguments.Vec3Argument;
 
 import java.util.ArrayList;
@@ -27,7 +27,10 @@ public enum CommandParameters {
     OPTIONAL_VEC3(Lists.newArrayList(), Vec3Argument.vec3(), false, true),
     OPTIONAL_BLOCKPOS(Lists.newArrayList(), BlockPosArgument.blockPos(), false, true),
 
-    YES_OR_NO(Lists.newArrayList("yes", "no"), StringArgumentType.string(), true, false)
+    YES_OR_NO(Lists.newArrayList("yes", "no"), StringArgumentType.string(), true),
+    WARPS_LIST(PositionsDatabase.selectFromTableAndList(PositionsDatabase.selectFromTable("name", "warps"), "list"), StringArgumentType.string(), true),
+    WARPS(PositionsDatabase.selectFromTable("name", "warps"), StringArgumentType.string(), true),
+    GAMEMODES(Lists.newArrayList("0","1","2","3","survival","creative","adventure","spectator"), StringArgumentType.string(), true)
     ;
 
     private final ArrayList<String> variants;

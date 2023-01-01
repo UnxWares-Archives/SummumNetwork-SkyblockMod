@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.common.commands.impl.radio;
+package fr.summumnetwork.skyblockmod.common.commands.impl.radio.values;
 
 import net.minecraft.entity.player.PlayerEntity;
 

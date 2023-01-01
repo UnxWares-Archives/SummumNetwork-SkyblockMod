@@ -1,6 +1,6 @@
 package fr.summumnetwork.skyblockmod.core.utils;
 
-import fr.summumnetwork.skyblockmod.common.commands.impl.radio.RadioValues;
+import fr.summumnetwork.skyblockmod.common.commands.impl.radio.values.RadioValues;
 import net.minecraft.util.text.TextFormatting;
 
 public enum ServerResponses {
@@ -17,13 +17,11 @@ public enum ServerResponses {
     SPAWNER_GIVE("Vous venez de reçevoir le spawner à "+ TextFormatting.GOLD),
     NO_SPAWNER_SET("Vous devez entrer un spawner de la liste !"),
     SET_WARP("Vous venez de définir le warp "+ TextFormatting.GOLD),
-    NO_SET_WARP_SET("Vous devez entrez le nom du warp !"),
     WARP_LIST("Voici la liste des warps :"+ TextFormatting.GOLD),
     NO_WARP_EXIST("Le warp"+ TextFormatting.GOLD),
     WARP_TELEPORT("Vous venez d'être téléporté au warp "+ TextFormatting.GOLD),
     NO_WARP_SELECTED("Vous n'avez mis aucun warp de destination, faites "+ TextFormatting.GOLD + "/warp list "+TextFormatting.WHITE + "pour avoir la liste des warps"),
     SET_HOME("Vous venez de définir l'home "+ TextFormatting.GOLD),
-    NO_SET_HOME_SET("Vous devez entrez le nom de votre home !"),
     HOME_LIST("Voici la liste de vos homes :"+ TextFormatting.GOLD),
     NO_HOME_EXIST("L'home "+ TextFormatting.GOLD),
     HOME_TELEPORT("Vous venez d'être téléporté a l'home "+ TextFormatting.GOLD),
@@ -35,7 +33,8 @@ public enum ServerResponses {
     VOTE_ON("Un vote est déjà en cours !"),
     START_VOTE("Vous pouvez désormais voter pour : " + TextFormatting.GOLD),
     END_GOOD_VOTE("La musique " +TextFormatting.GOLD + RadioValues.musicTitle + TextFormatting.WHITE +" sera diffusée prochainement sur la radio (Ratio : "+TextFormatting.GOLD),
-    END_BAD_VOTE("La musique " +TextFormatting.GOLD + RadioValues.musicTitle + TextFormatting.WHITE +" ne sera pas diffusée sur la radio (Ratio : "+TextFormatting.GOLD)
+    END_BAD_VOTE("La musique " +TextFormatting.GOLD + RadioValues.musicTitle + TextFormatting.WHITE +" ne sera pas diffusée sur la radio (Ratio : "+TextFormatting.GOLD),
+    DATABASE_INACCESSIBLE("La base de donnée est inaccessible !"),
     ;
 
     private final String message;

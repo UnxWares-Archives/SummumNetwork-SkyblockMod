@@ -1,59 +1,28 @@
 package fr.summumnetwork.skyblockmod.common.commands.impl.warp;
 
-import com.mojang.brigadier.Command;
-import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.mojang.brigadier.tree.LiteralCommandNode;
-import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
+import fr.summumnetwork.skyblockmod.common.commands.CommandExecutor;
+import fr.summumnetwork.skyblockmod.common.commands.CommandHandler;
+import fr.summumnetwork.skyblockmod.common.commands.CommandParameters;
+import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import fr.summumnetwork.skyblockmod.server.database.positions.PositionsDatabase;
 import net.minecraft.command.CommandSource;
-import net.minecraft.command.Commands;
-import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.text.TextFormatting;
-import net.minecraft.world.World;
 
-import java.util.ArrayList;
+public class DelwarpCommand extends CommandExecutor {
+    public DelwarpCommand() {super("delwarp");}
 
-public class DelwarpCommand implements Command<CommandSource> {
-
-    private static final DelwarpCommand CMD = new DelwarpCommand();
-    private static ArrayList<String> args = new ArrayList<>();
-
-    public static LiteralCommandNode<CommandSource> register(CommandDispatcher<CommandSource> dispatcher){
-        return dispatcher.register(Commands.literal("delwarp")
-                .then(Commands.argument("arg1", StringArgumentType.string())
-                        .executes(context -> {
-                            args.add(StringArgumentType.getString(context, "arg1"));
-                            CMD.run(context);
-                            return 0;
-                        })
-                )
-                .executes(CMD)
-        );
-    }
-
-    @Override
-    public int run(CommandContext<CommandSource> context) throws CommandSyntaxException {
-        CommandSource source = (CommandSource) context.getSource();
-        PlayerEntity player = (PlayerEntity) source.getEntity();
-        World world = player.level;
-
-        if (!world.isClientSide) {
-            if (args.size() == 0) {
-                MessageUtils.send(player, ServerResponses.NO_SET_WARP_SET.getMessage());
-                return 0;
-            }
-            try {
-                PositionsDatabase.deleteLinesInWarpTable("warps", args.get(0));
-                MessageUtils.send(player, ServerResponses.NO_WARP_EXIST.getMessage() + " " + args.get(0) + TextFormatting.WHITE + " a bien été supprimé !");
-            } catch (Exception e){
-                MessageUtils.send(player, ServerResponses.NO_WARP_EXIST.getMessage() + " " + args.get(0) + TextFormatting.WHITE + " n'existe pas !");
-            }
+    @CommandHandler(parameters = {CommandParameters.WARPS})
+    public int handle(CommandContext<CommandSource> context, String warp){
+        ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
+        try {
+            PositionsDatabase.deleteLinesInWarpTable("warps", warp);
+            PlayerUtils.showInformation(player, ServerResponses.NO_WARP_EXIST.getMessage() + " " + warp + TextFormatting.WHITE + " a bien été supprimé !");
+        } catch (Exception e){
+            PlayerUtils.showInformation(player, ServerResponses.NO_WARP_EXIST.getMessage() + " " + warp + TextFormatting.WHITE + " n'existe pas !");
         }
-        args.clear();
         return 0;
     }
 }

@@ -3,7 +3,6 @@ package fr.summumnetwork.skyblockmod.core.network;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.core.network.client.CGetCrateRewardsPacket;
 import fr.summumnetwork.skyblockmod.core.network.client.CTestPacket;
-import fr.summumnetwork.skyblockmod.core.network.client.radio.CRadioListRequestPacket;
 import fr.summumnetwork.skyblockmod.core.network.server.SOpenCratePacket;
 import fr.summumnetwork.skyblockmod.core.network.server.SPlayerPacket;
 import fr.summumnetwork.skyblockmod.core.network.server.STestPacket;
@@ -41,7 +40,6 @@ public class ModNetwork {
         CHANNEL.registerMessage(1, STestPacket.class, STestPacket::encode, STestPacket::decode, STestPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         //Radio Packets
         CHANNEL.registerMessage(2, SRadioVotePacket.class, SRadioVotePacket::encode, SRadioVotePacket::decode, SRadioVotePacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-        CHANNEL.registerMessage(3, CRadioListRequestPacket.class, CRadioListRequestPacket::encode, CRadioListRequestPacket::decode, CRadioListRequestPacket::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(4, SPlayerPacket.class, SPlayerPacket::encode, SPlayerPacket::decode, SPlayerPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         //Crate Packets
         CHANNEL.registerMessage(5, SOpenCratePacket.class, SOpenCratePacket::encode, SOpenCratePacket::decode, SOpenCratePacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));

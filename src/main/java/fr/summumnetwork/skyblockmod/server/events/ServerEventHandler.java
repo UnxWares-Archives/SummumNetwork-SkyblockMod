@@ -1,7 +1,7 @@
 package fr.summumnetwork.skyblockmod.server.events;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
+import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import fr.summumnetwork.skyblockmod.server.enums.BlockedInteractionsItems;
 import fr.summumnetwork.skyblockmod.server.enums.BlockedItems;
@@ -90,7 +90,7 @@ public class ServerEventHandler {
         if (!(e.getTarget() instanceof PlayerEntity)) return;
         if (!e.getPlayer().level.toString().equals("ServerLevel[arena]")) return;
         e.setCanceled(true);
-        MessageUtils.send(e.getPlayer(), ServerResponses.DONT_PVP_HERE.getMessage());
+        PlayerUtils.showInformation(e.getPlayer(), ServerResponses.DONT_PVP_HERE.getMessage());
     }
 
     @SubscribeEvent
@@ -108,7 +108,7 @@ public class ServerEventHandler {
         if (server == null) return;
         PlayerList playerList = server.getPlayerList();
         for (PlayerEntity playerEntity : playerList.getPlayers()) {
-            MessageUtils.send(playerEntity, player.getName().getString() + " vient de rejoindre le serveur");
+            PlayerUtils.showInformation(playerEntity, player.getName().getString() + " vient de rejoindre le serveur");
         }
     }
     @SubscribeEvent
@@ -118,7 +118,7 @@ public class ServerEventHandler {
         if (server == null) return;
         PlayerList playerList = server.getPlayerList();
         for (PlayerEntity playerEntity : playerList.getPlayers()) {
-            MessageUtils.send(playerEntity, player.getName().getString() + " vient de quitter le serveur");
+            PlayerUtils.showInformation(playerEntity, player.getName().getString() + " vient de quitter le serveur");
         }
     }
 }

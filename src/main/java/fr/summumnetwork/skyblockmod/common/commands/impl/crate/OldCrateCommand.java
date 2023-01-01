@@ -10,8 +10,8 @@ import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.items.CrateKeyItem;
 import fr.summumnetwork.skyblockmod.common.tiles.CrateTile;
 import fr.summumnetwork.skyblockmod.core.init.ItemsRegistry;
-import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
 import fr.summumnetwork.skyblockmod.core.enums.CrateType;
+import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;
@@ -99,14 +99,14 @@ public class OldCrateCommand implements Command<CommandSource> {
                             if (world.getBlockEntity(blockPos) instanceof CrateTile) {
                                 CrateTile tile = (CrateTile) world.getBlockEntity(blockPos);
 
-                                MessageUtils.send(player, "type: " + tile.getCrateType().getId());
-                                MessageUtils.send(player, "name: " + tile.getName());
-                                MessageUtils.send(player, "permission: " + tile.getPermission());
-                                MessageUtils.send(player, "loots: " + tile.getLoots());
+                                PlayerUtils.showInformation(player, "type: " + tile.getCrateType().getId());
+                                PlayerUtils.showInformation(player, "name: " + tile.getName());
+                                PlayerUtils.showInformation(player, "permission: " + tile.getPermission());
+                                PlayerUtils.showInformation(player, "loots: " + tile.getLoots());
                             }
 
                         } catch (Exception e) {
-                            MessageUtils.send(player, "No data");
+                            PlayerUtils.showInformation(player, "No data");
                         }
                     }
                     break;
@@ -130,7 +130,7 @@ public class OldCrateCommand implements Command<CommandSource> {
                             }
 
                         } catch (Exception e) {
-                            MessageUtils.send(player, "No data");
+                            PlayerUtils.showInformation(player, "No data");
                         }
                     }
                     break;

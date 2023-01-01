@@ -1,73 +1,36 @@
 package fr.summumnetwork.skyblockmod.common.commands.impl.utilities;
 
-import com.mojang.brigadier.Command;
-import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.mojang.brigadier.tree.LiteralCommandNode;
-import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
+import fr.summumnetwork.skyblockmod.common.commands.CommandExecutor;
+import fr.summumnetwork.skyblockmod.common.commands.CommandHandler;
+import fr.summumnetwork.skyblockmod.common.commands.CommandParameters;
+import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import net.minecraft.command.CommandSource;
-import net.minecraft.command.Commands;
-import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.world.GameType;
-import net.minecraft.world.World;
 
-import java.util.ArrayList;
+public class GamemodeCommand extends CommandExecutor {
+    public GamemodeCommand() {super("gamemode");}
 
-public class GamemodeCommand implements Command<CommandSource> {
-
-    private static final GamemodeCommand CMD = new GamemodeCommand();
-    private static ArrayList<String> args = new ArrayList<>();
-
-    public static LiteralCommandNode<CommandSource> register(CommandDispatcher<CommandSource> dispatcher){
-        return dispatcher.register(Commands.literal("gm")
-                .then(Commands.argument("arg1", StringArgumentType.string())
-                        .executes(context -> {
-                            args.add(StringArgumentType.getString(context, "arg1"));
-                            CMD.run(context);
-                            return 0;
-                        })
-                )
-                .executes(CMD)
-        );
-    }
-
-    @Override
-    public int run(CommandContext<CommandSource> context) throws CommandSyntaxException {
-        CommandSource source = (CommandSource) context.getSource();
-        PlayerEntity player = (PlayerEntity) source.getEntity();
-        World world = player.level;
-
-        if (!world.isClientSide) {
-            if (args.size() == 0) {
-                MessageUtils.send(player, ServerResponses.NO_GAMEMODE_SET.getMessage());
-                return 0;
-            }
-            switch (args.get(0)) {
-                case "0":
-                    player.setGameMode(GameType.SURVIVAL);
-                    MessageUtils.send(player, ServerResponses.SET_GAMEMODE.getMessage() + "Survie");
-                    break;
-                case "1":
-                    player.setGameMode(GameType.CREATIVE);
-                    MessageUtils.send(player, ServerResponses.SET_GAMEMODE.getMessage() + "Créatif");
-                    break;
-                case "2":
-                    player.setGameMode(GameType.ADVENTURE);
-                    MessageUtils.send(player, ServerResponses.SET_GAMEMODE.getMessage() + "Aventure");
-                    break;
-                case "3":
-                    player.setGameMode(GameType.SPECTATOR);
-                    MessageUtils.send(player, ServerResponses.SET_GAMEMODE.getMessage() + "Spectateur");
-                    break;
-                default:
-                    MessageUtils.send(player, ServerResponses.NO_GAMEMODE_SET.getMessage());
-                    break;
-            }
+    @CommandHandler(parameters = {CommandParameters.GAMEMODES})
+    public int handle(CommandContext<CommandSource> context, String gamemode){
+        ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
+        if(gamemode.equals("0") || gamemode.equals("survival")){
+            player.setGameMode(GameType.SURVIVAL);
+            PlayerUtils.showInformation(player, ServerResponses.SET_GAMEMODE.getMessage() + "Survie");
+        } else if (gamemode.equals("1") || gamemode.equals("creative")){
+            player.setGameMode(GameType.CREATIVE);
+            PlayerUtils.showInformation(player, ServerResponses.SET_GAMEMODE.getMessage() + "Créatif");
+        } else if (gamemode.equals("2") || gamemode.equals("adventure")){
+            player.setGameMode(GameType.ADVENTURE);
+            PlayerUtils.showInformation(player, ServerResponses.SET_GAMEMODE.getMessage() + "Aventure");
+        } else if (gamemode.equals("3") || gamemode.equals("spectator")){
+            player.setGameMode(GameType.SPECTATOR);
+            PlayerUtils.showInformation(player, ServerResponses.SET_GAMEMODE.getMessage() + "Spectateur");
+        } else {
+            PlayerUtils.showInformation(player, ServerResponses.NO_GAMEMODE_SET.getMessage());
         }
-        args.clear();
         return 0;
     }
 }

@@ -1,6 +1,6 @@
 package fr.summumnetwork.skyblockmod.server.clearlag;
 
-import fr.summumnetwork.skyblockmod.core.utils.MessageUtils;
+import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.server.ServerManager;
 import net.minecraft.entity.player.PlayerEntity;
 
@@ -22,7 +22,7 @@ public class ClearLagTimer {
                 }
                 if (time == 30 || time == 15) {
                     for (PlayerEntity players : ServerManager.getServer().getPlayerList().getPlayers()){
-                        MessageUtils.send(players, "§6§lSummum§r§lNetwork §r§7-> §rLes entités seront supprimés dans §6" + time + " secondes !");
+                        PlayerUtils.showInformation(players, "§6§lSummum§r§lNetwork §r§7-> §rLes entités seront supprimés dans §6" + time + " secondes !");
                     }
                 }
                 if (time <= 0) {
