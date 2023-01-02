@@ -17,9 +17,9 @@ import net.minecraft.world.World;
 
 import java.util.ArrayList;
 
-public class SethomeCommand implements Command<CommandSource> {
+public class OldSethomeCommand implements Command<CommandSource> {
 
-    private static final SethomeCommand CMD = new SethomeCommand();
+    private static final OldSethomeCommand CMD = new OldSethomeCommand();
     private static ArrayList<String> args = new ArrayList<>();
 
     public static LiteralCommandNode<CommandSource> register(CommandDispatcher<CommandSource> dispatcher){

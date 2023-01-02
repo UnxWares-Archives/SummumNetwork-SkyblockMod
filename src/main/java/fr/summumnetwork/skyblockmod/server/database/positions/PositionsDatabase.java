@@ -93,6 +93,54 @@ public class PositionsDatabase implements IModDatabase {
         return result;
     }
 
+    public static Double selectFromSpawnTable(String objet, String location) {
+        Double result = null;
+        ResultSet resultSet;
+
+        resultSet = ModDatabase.performRequest(PositionsDatabase.class,"SELECT `" + objet + "` FROM `" + location + "`");
+
+        try {
+            while (resultSet.next()){
+                result=resultSet.getDouble(objet);
+            }
+        } catch (SQLException e){
+            e.printStackTrace();
+        }
+        return result;
+    }
+
+    public static Float selectFromSpawnTableOrient(String objet, String location) {
+        Float result = null;
+        ResultSet resultSet;
+
+        resultSet = ModDatabase.performRequest(PositionsDatabase.class,"SELECT `" + objet + "` FROM `" + location + "`");
+
+        try {
+            while (resultSet.next()){
+                result=resultSet.getFloat(objet);
+            }
+        } catch (SQLException e){
+            e.printStackTrace();
+        }
+        return result;
+    }
+
+    public static String selectFromSpawnTableWorld(String objet, String location) {
+        String result = null;
+        ResultSet resultSet;
+
+        resultSet = ModDatabase.performRequest(PositionsDatabase.class,"SELECT `" + objet + "` FROM `" + location + "`");
+
+        try {
+            while (resultSet.next()){
+                result=resultSet.getString(objet);
+            }
+        } catch (SQLException e){
+            e.printStackTrace();
+        }
+        return result;
+    }
+
     public static ArrayList<String> selectFromHomeTablePerPseudo(String objet, String location, String pseudo) throws SQLException {
         ArrayList<String> result = new ArrayList<>();
         ResultSet resultSet;
@@ -125,8 +173,16 @@ public class PositionsDatabase implements IModDatabase {
         ModDatabase.performRequest(PositionsDatabase.class,"INSERT INTO `" + location + "`(`pseudo`,`name`,`x`,`y`,`z`) VALUES ('" + value1 + "','" + value2 + "'," + value3 + ","+ value4 +"," + value5 +")");
     }
 
+    public static void insertInSpawnTable(String location, Double value1, Double value2, Double value3, Float value4, Float value5, String value6){
+        ModDatabase.performRequest(PositionsDatabase.class,"INSERT INTO `" + location + "`(`x`,`y`,`z`,`yaw`,`pitch`,`world`) VALUES (" + value1 + "," + value2 + ","+ value3 +"," + value4 +"," + value5 +",'" + value6 +"')");
+    }
+
     public static void deleteLinesInWarpTable(String location, String name){
         ModDatabase.performRequest(PositionsDatabase.class,"DELETE FROM `" + location + "`WHERE `name` = '" + name + "'");
+    }
+
+    public static void deleteLinesInSpawnTable(String location){
+        ModDatabase.performRequest(PositionsDatabase.class,"DELETE FROM `" + location + "`");
     }
 
     public static void deleteLinesInHomeTable(String location, String pseudo, String name){

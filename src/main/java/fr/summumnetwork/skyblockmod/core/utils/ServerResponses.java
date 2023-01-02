@@ -35,6 +35,8 @@ public enum ServerResponses {
     END_GOOD_VOTE("La musique " +TextFormatting.GOLD + RadioValues.musicTitle + TextFormatting.WHITE +" sera diffusée prochainement sur la radio (Ratio : "+TextFormatting.GOLD),
     END_BAD_VOTE("La musique " +TextFormatting.GOLD + RadioValues.musicTitle + TextFormatting.WHITE +" ne sera pas diffusée sur la radio (Ratio : "+TextFormatting.GOLD),
     DATABASE_INACCESSIBLE("La base de donnée est inaccessible !"),
+    SPAWN_SET("La position du spawn a bien été défini !"),
+    SPAWN_TELEPORT("Vous venez d'être téléporté au spawn !"),
     ;
 
     private final String message;

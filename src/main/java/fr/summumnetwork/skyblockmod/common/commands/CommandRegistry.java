@@ -5,6 +5,8 @@ import fr.summumnetwork.skyblockmod.common.commands.impl.crate.CrateCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.money.ConvertCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.radio.RadioCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.radio.player.PlayerCommand;
+import fr.summumnetwork.skyblockmod.common.commands.impl.spawn.SetspawnCommand;
+import fr.summumnetwork.skyblockmod.common.commands.impl.spawn.SpawnCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.utilities.FurnaceCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.utilities.GamemodeCommand;
 import fr.summumnetwork.skyblockmod.common.commands.impl.warp.DelwarpCommand;
@@ -25,6 +27,8 @@ public class CommandRegistry {
     private final CommandExecutor DELWARP = register(new DelwarpCommand());
     private final CommandExecutor CONVERT = register(new ConvertCommand());
     private final CommandExecutor GAMEMODE = register(new GamemodeCommand());
+    private final CommandExecutor SETSPAWN = register(new SetspawnCommand());
+    private final CommandExecutor SPAWN = register(new SpawnCommand());
 
     private CommandExecutor register(CommandExecutor command) {
         COMMANDS.add(command);

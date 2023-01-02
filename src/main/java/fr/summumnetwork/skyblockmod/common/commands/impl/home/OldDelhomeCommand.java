@@ -17,9 +17,9 @@ import net.minecraft.world.World;
 
 import java.util.ArrayList;
 
-public class DelhomeCommand implements Command<CommandSource> {
+public class OldDelhomeCommand implements Command<CommandSource> {
 
-    private static final DelhomeCommand CMD = new DelhomeCommand();
+    private static final OldDelhomeCommand CMD = new OldDelhomeCommand();
     private static ArrayList<String> args = new ArrayList<>();
 
     public static LiteralCommandNode<CommandSource> register(CommandDispatcher<CommandSource> dispatcher){
