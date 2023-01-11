@@ -1,6 +1,7 @@
 package fr.summumnetwork.skyblockmod.server.database;
 
 import fr.summumnetwork.skyblockmod.server.database.event.EventDatabase;
+import fr.summumnetwork.skyblockmod.server.database.ip.IpDatabase;
 import fr.summumnetwork.skyblockmod.server.database.positions.PositionsDatabase;
 import fr.summumnetwork.skyblockmod.server.database.radio.RadioDatabase;
 
@@ -31,6 +32,7 @@ public class ModDatabase {
         try {
 
             //Register database classes
+            register(IpDatabase.class);
             register(PositionsDatabase.class);
             register(EventDatabase.class);
             register(RadioDatabase.class);
