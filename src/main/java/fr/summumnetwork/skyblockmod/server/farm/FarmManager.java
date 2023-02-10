@@ -14,7 +14,7 @@ public class FarmManager {
         PlayerEntity player = e.getPlayer();
         Block block = e.getState().getBlock();
 
-        if (PermissionsManager.asPlayerPermission(player.getStringUUID(), "summum.farm.break")) return;
+        //if (PermissionsManager.asPlayerPermission(player.getStringUUID(), "summum.farm.break")) return;
 
         e.setCanceled(true);
 
