@@ -9,7 +9,6 @@ import fr.summumnetwork.skyblockmod.core.network.server.STestPacket;
 import fr.summumnetwork.skyblockmod.core.network.server.radio.SRadioVotePacket;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.network.NetworkDirection;
-import net.minecraftforge.fml.network.NetworkRegistry;
 import net.minecraftforge.fml.network.simple.SimpleChannel;
 
 import java.util.Optional;
@@ -27,11 +26,11 @@ import java.util.Optional;
  *
  **/
 
-public class ModNetwork {
+public class NetworkRegistry {
 
     public static final String NETWORK_VERSION = "1";
 
-    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
+    public static final SimpleChannel CHANNEL = net.minecraftforge.fml.network.NetworkRegistry.newSimpleChannel(
       new ResourceLocation(SkyblockMod.MOD_ID, "network"), () -> NETWORK_VERSION,
       version -> version.equals(NETWORK_VERSION), version -> version.equals(NETWORK_VERSION));
 

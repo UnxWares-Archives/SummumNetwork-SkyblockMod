@@ -13,7 +13,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.core.permissions.ModPermissions;
+import fr.summumnetwork.skyblockmod.core.permissions.PermissionsManager;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
@@ -230,7 +230,7 @@ public class CommandManager {
         PlayerEntity player = (PlayerEntity) context.getSource().getEntity();
 
         if (!details.permission().isEmpty()) {
-            if (!ModPermissions.asPlayerPermission(player.getStringUUID(), details.permission())) {
+            if (!PermissionsManager.asPlayerPermission(player.getStringUUID(), details.permission())) {
                 PlayerUtils.showInformation(player, "Vous n'avez pas les perms");
                 return false;
             }

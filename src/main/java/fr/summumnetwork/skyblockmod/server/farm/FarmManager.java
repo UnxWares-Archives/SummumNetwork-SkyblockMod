@@ -1,6 +1,6 @@
 package fr.summumnetwork.skyblockmod.server.farm;
 
-import fr.summumnetwork.skyblockmod.core.permissions.ModPermissions;
+import fr.summumnetwork.skyblockmod.core.permissions.PermissionsManager;
 import fr.summumnetwork.skyblockmod.server.enums.FarmAllowedCrops;
 import net.minecraft.block.Block;
 import net.minecraft.block.CropsBlock;
@@ -14,7 +14,7 @@ public class FarmManager {
         PlayerEntity player = e.getPlayer();
         Block block = e.getState().getBlock();
 
-        if (ModPermissions.asPlayerPermission(player.getStringUUID(), "summum.farm.break")) return;
+        if (PermissionsManager.asPlayerPermission(player.getStringUUID(), "summum.farm.break")) return;
 
         e.setCanceled(true);
 

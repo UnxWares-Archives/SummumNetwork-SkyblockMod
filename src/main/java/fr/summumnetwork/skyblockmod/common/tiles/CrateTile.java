@@ -4,7 +4,7 @@ import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import fr.summumnetwork.skyblockmod.common.items.CrateKeyItem;
 import fr.summumnetwork.skyblockmod.core.init.TileEntitiesRegistry;
-import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
+import fr.summumnetwork.skyblockmod.core.network.NetworkRegistry;
 import fr.summumnetwork.skyblockmod.core.network.server.SOpenCratePacket;
 import fr.summumnetwork.skyblockmod.server.crates.CrateManager;
 import fr.summumnetwork.skyblockmod.core.enums.CrateType;
@@ -95,7 +95,7 @@ public class CrateTile extends TileEntity {
         getRewardLoots(player.getGameProfile().getName());
 
         if (skipAnimation) getRewards(player.getGameProfile().getName());
-        else ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player.getServer().getPlayerList().getPlayer(player.getUUID())), new SOpenCratePacket(this.getLoots(), rewards.get(player.getGameProfile().getName())));
+        else NetworkRegistry.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player.getServer().getPlayerList().getPlayer(player.getUUID())), new SOpenCratePacket(this.getLoots(), rewards.get(player.getGameProfile().getName())));
     }
 
     private void getRewardLoots(String username) {

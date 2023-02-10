@@ -6,8 +6,8 @@ import fr.summumnetwork.skyblockmod.core.init.BlocksRegistry;
 import fr.summumnetwork.skyblockmod.core.init.ContainersRegistry;
 import fr.summumnetwork.skyblockmod.core.init.ItemsRegistry;
 import fr.summumnetwork.skyblockmod.core.init.TileEntitiesRegistry;
-import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
-import fr.summumnetwork.skyblockmod.core.permissions.ModPermissions;
+import fr.summumnetwork.skyblockmod.core.network.NetworkRegistry;
+import fr.summumnetwork.skyblockmod.core.permissions.PermissionsManager;
 import fr.summumnetwork.skyblockmod.server.ServerManager;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -85,7 +85,7 @@ public class SkyblockMod {
     }
 
     private void setup(final FMLCommonSetupEvent event) {
-        ModNetwork.init();
-        ModPermissions.init();
+        NetworkRegistry.init();
+        PermissionsManager.init();
     }
 }

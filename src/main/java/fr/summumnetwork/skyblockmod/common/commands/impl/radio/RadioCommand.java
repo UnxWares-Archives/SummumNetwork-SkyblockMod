@@ -6,7 +6,7 @@ import fr.summumnetwork.skyblockmod.common.commands.CommandHandler;
 import fr.summumnetwork.skyblockmod.common.commands.CommandParameters;
 import fr.summumnetwork.skyblockmod.common.commands.impl.radio.timer.VoteTimer;
 import fr.summumnetwork.skyblockmod.common.commands.impl.radio.values.RadioValues;
-import fr.summumnetwork.skyblockmod.core.network.ModNetwork;
+import fr.summumnetwork.skyblockmod.core.network.NetworkRegistry;
 import fr.summumnetwork.skyblockmod.core.network.server.radio.SRadioVotePacket;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
@@ -25,7 +25,7 @@ public class RadioCommand extends CommandExecutor {
     @CommandHandler
     public int handle(CommandContext<CommandSource> context){
         ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
-        ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new SRadioVotePacket(RadioValues.musicTitle));
+        NetworkRegistry.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new SRadioVotePacket(RadioValues.musicTitle));
         return 0;
     }
 

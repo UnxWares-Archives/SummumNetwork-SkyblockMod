@@ -7,7 +7,7 @@ import org.json.JSONObject;
 
 import java.util.Objects;
 
-public class ModPermissions {
+public class PermissionsManager {
 
     public static void init() {
 
