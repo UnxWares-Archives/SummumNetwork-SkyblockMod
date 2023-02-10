@@ -48,51 +48,17 @@ public class ServerEventHandler {
 
     @SubscribeEvent
     public static void onPlayerInteract(final PlayerInteractEvent e) {
-        PlayerEntity player = e.getPlayer();
-        Item item = player.getItemInHand(Hand.MAIN_HAND).getItem();
-
-        BlockedInteractionsItems.stream()
-                .filter(i -> ForgeRegistries.ITEMS.getValue(new ResourceLocation(i.getItem())) == item)
-                .forEach(i -> {
-                    switch (i.getRegion()) {
-                        case ALL:
-                            e.setCanceled(true);
-                            break;
-                        case WITHOUT_IS:
-                            if (player.level.toString().equals("ServerLevel[bskyblock_world]")) return;
-                            if (player.level.toString().equals("ServerLevel[bskyblock_world_end]")) return;
-                            if (player.level.toString().equals("ServerLevel[bskyblock_world_nether]")) return;
-                            e.setCanceled(true);
-                            break;
-                        case WITHOUT_IS_ARENA:
-                            if (player.level.toString().equals("ServerLevel[bskyblock_world]")) return;
-                            if (player.level.toString().equals("ServerLevel[bskyblock_world_end]")) return;
-                            if (player.level.toString().equals("ServerLevel[bskyblock_world_nether]")) return;
-                            if (player.level.toString().equals("ServerLevel[arena]")) return;
-                            e.setCanceled(true);
-                            break;
-                    }
-                });
+        BlockedInteractionsItems.BlockedInteractionsItemsHandler.handlePlayerInteractions(e);
     }
 
     @SubscribeEvent
     public static void onPlayerTick(final TickEvent.PlayerTickEvent e) {
-        PlayerInventory inventory = e.player.inventory;
-        NonNullList<ItemStack> items = inventory.items;
-
-        for (ItemStack stack : items) {
-            Item item = stack.getItem();
-
-            BlockedItems.stream()
-                    .filter(i -> ForgeRegistries.ITEMS.getValue(new ResourceLocation(i.getItem())) == item)
-                    .forEach(i -> {
-                        inventory.removeItem(stack);
-                    });
-        }
+        BlockedItems.BlockedItemsHandler.handlePlayerTick(e);
     }
 
     @SubscribeEvent
     public static void onAttackEntity(final AttackEntityEvent e) {
+        //TODO MOVE LATER
         if (!(e.getTarget() instanceof PlayerEntity)) return;
         if (!e.getPlayer().level.toString().equals("ServerLevel[arena]")) return;
         e.setCanceled(true);
@@ -101,6 +67,7 @@ public class ServerEventHandler {
 
     @SubscribeEvent
     public static void onLivingFall(final LivingFallEvent e) {
+        //TODO MOVE LATER
         if (!(e.getEntity() instanceof PlayerEntity)) return;
         if (e.getEntity().level.toString().equals("ServerLevel[arena]")) return;
 
@@ -109,29 +76,10 @@ public class ServerEventHandler {
 
     @SubscribeEvent
     public static void playerJoin(final PlayerEvent.PlayerLoggedInEvent e){
-        ServerPlayerEntity player = (ServerPlayerEntity) e.getPlayer();
-        MinecraftServer server = player.getServer();
-        if (server == null) return;
-        if (!IpDatabase.selectFromTable("pseudo", "ips").contains(player.getName().getString())){
-            //Message de bienvenue
-            //Création du truc dans autorisations
-        }
-        if (!IpDatabase.selectFromTablePerPlayer("ip","ips", player.getName().getString()).contains(player.getIpAddress())){
-            IpDatabase.insert2ObjectInTable("ips", "pseudo", "ip", player.getName().getString(), player.getIpAddress());
-        }
-        PlayerList playerList = server.getPlayerList();
-        for (PlayerEntity playerEntity : playerList.getPlayers()) {
-            PlayerUtils.showInformation(playerEntity, player.getName().getString() + " vient de rejoindre le serveur");
-        }
+        PlayerConnectionHandler.handlePlayerConnection(e);
     }
     @SubscribeEvent
     public static void playerQuit(final PlayerEvent.PlayerLoggedOutEvent e) {
-        ServerPlayerEntity player = (ServerPlayerEntity) e.getPlayer();
-        MinecraftServer server = player.getServer();
-        if (server == null) return;
-        PlayerList playerList = server.getPlayerList();
-        for (PlayerEntity playerEntity : playerList.getPlayers()) {
-            PlayerUtils.showInformation(playerEntity, player.getName().getString() + " vient de quitter le serveur");
-        }
+        PlayerConnectionHandler.handlePlayerDisconnection(e);
     }
 }

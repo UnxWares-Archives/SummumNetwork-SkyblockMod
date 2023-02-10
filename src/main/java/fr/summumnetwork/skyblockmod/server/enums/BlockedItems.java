@@ -1,5 +1,13 @@
 package fr.summumnetwork.skyblockmod.server.enums;
 
+import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.NonNullList;
+import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.registries.ForgeRegistries;
+
 import java.util.stream.Stream;
 
 public enum BlockedItems {
@@ -18,5 +26,23 @@ public enum BlockedItems {
 
     public String getItem() {
         return item;
+    }
+
+    public static class BlockedItemsHandler {
+
+        public static void handlePlayerTick(TickEvent.PlayerTickEvent e) {
+            PlayerInventory inventory = e.player.inventory;
+            NonNullList<ItemStack> items = inventory.items;
+
+            for (ItemStack stack : items) {
+                Item item = stack.getItem();
+
+                BlockedItems.stream()
+                        .filter(i -> ForgeRegistries.ITEMS.getValue(new ResourceLocation(i.getItem())) == item)
+                        .forEach(i -> {
+                            inventory.removeItem(stack);
+                        });
+            }
+        }
     }
 }
