@@ -34,9 +34,6 @@ public class ClientEventHandler {
             SkyblockMod.LOGGER.info("Gui bentobox open");
             e.setCanceled(true);
             Minecraft.getInstance().setScreen(new ChooseIslandScreen());
-        } else if (e.getGui() != null && e.getGui() instanceof MainMenuScreen) {
-            SkyblockMod.LOGGER.info("PoTATOES");
-            GLFW.glfwSetWindowAttrib(Minecraft.getInstance().getWindow().getWindow(), GLFW.GLFW_RESIZABLE, GLFW.GLFW_TRUE);
         }
     }
 

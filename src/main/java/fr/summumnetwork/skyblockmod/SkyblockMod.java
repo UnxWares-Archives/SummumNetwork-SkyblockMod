@@ -69,7 +69,6 @@ public class SkyblockMod {
 
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, fr.summumnetwork.skyblockmod.core.config.ModConfig.CLIENT_SPECS));
         DistExecutor.unsafeRunWhenOn(Dist.DEDICATED_SERVER, () -> () -> ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, fr.summumnetwork.skyblockmod.core.config.ModConfig.SERVER_SPECS));
-        
 
     }
 

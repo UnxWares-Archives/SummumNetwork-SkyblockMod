@@ -14,13 +14,13 @@ public class PlayerConnectionHandler {
         ServerPlayerEntity player = (ServerPlayerEntity) e.getPlayer();
         MinecraftServer server = player.getServer();
         if (server == null) return;
-        if (!IpDatabase.selectFromTable("pseudo", "ips").contains(player.getName().getString())){
+        /*if (!IpDatabase.selectFromTable("pseudo", "ips").contains(player.getName().getString())){
             //Message de bienvenue
             //Création du truc dans autorisations
         }
         if (!IpDatabase.selectFromTablePerPlayer("ip","ips", player.getName().getString()).contains(player.getIpAddress())){
             IpDatabase.insert2ObjectInTable("ips", "pseudo", "ip", player.getName().getString(), player.getIpAddress());
-        }
+        }*/
         PlayerList playerList = server.getPlayerList();
         for (PlayerEntity playerEntity : playerList.getPlayers()) {
             PlayerUtils.showInformation(playerEntity, player.getName().getString() + " vient de rejoindre le serveur");
