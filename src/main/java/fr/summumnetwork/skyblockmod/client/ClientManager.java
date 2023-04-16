@@ -7,6 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScreenManager;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
@@ -32,10 +33,11 @@ public class ClientManager {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::clientSetup);
 
         rpcManager.startRPC(Minecraft.getInstance());
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> KamiManager::register);
     }
 
     private void clientSetup(FMLClientSetupEvent e) {
-        KamiManager.loadModules();
+        //KamiManager.loadModules();
         ScreenManager.register(ContainersRegistry.CONVERT.get(), ConvertScreen::new);
     }
 }

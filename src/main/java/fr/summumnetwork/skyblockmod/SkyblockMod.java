@@ -54,7 +54,7 @@ public class SkyblockMod {
     }
 
     private void loadPreFML() {
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> KamiManager::register);
+
     }
 
     private void loadFML() {
@@ -69,7 +69,6 @@ public class SkyblockMod {
 
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, fr.summumnetwork.skyblockmod.core.config.ModConfig.CLIENT_SPECS));
         DistExecutor.unsafeRunWhenOn(Dist.DEDICATED_SERVER, () -> () -> ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, fr.summumnetwork.skyblockmod.core.config.ModConfig.SERVER_SPECS));
-
     }
 
     private void loadManagers() {

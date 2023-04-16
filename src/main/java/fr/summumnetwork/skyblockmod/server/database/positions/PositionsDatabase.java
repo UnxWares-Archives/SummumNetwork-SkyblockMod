@@ -32,6 +32,8 @@ public class PositionsDatabase implements IModDatabase {
 
         resultSet = ModDatabase.performRequest(PositionsDatabase.class, "SELECT `" + objet + "` FROM `" + location + "`");
 
+        if (resultSet == null) return result;
+
         try{while (resultSet.next()){
             result.add(resultSet.getString(objet));
         }}catch (SQLException e){
