@@ -47,13 +47,6 @@ public class ClientEventHandler {
     @SubscribeEvent
     public static void renderGameOverlay(final RenderGameOverlayEvent.Post e) {
         KamiManager.renderOverlay(e);
-
-        if (!isFontInit) {
-            isFontInit = true;
-            ClientManager.setFontManager(new FontManager("Segoe UI.ttf", 128, FontManager.Lang.FR, true, 0.0f, 10.0f, 0.0f));
-        }
-
-        FontRenderer.drawString(e.getMatrixStack(), ClientManager.getFontManager(), "Hey !", 20, 100, 0.4f, Color.WHITE);
     }
 }
 

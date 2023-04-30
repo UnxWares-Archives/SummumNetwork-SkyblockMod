@@ -28,9 +28,13 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 @OnlyIn(Dist.CLIENT)
 public class ClientManager {
-
+    private static boolean isClientInitialized = false;
     private final RPCManager rpcManager = new RPCManager();
     private static FontManager fontManager;
+
+    public static void prepareClientInitialisation() {
+        fontManager = new FontManager("Segoe UI.ttf", 128, FontManager.Lang.FR, true, 0.0f, 10.0f, 0.0f);
+    }
 
     public void init() {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::clientSetup);
@@ -44,11 +48,15 @@ public class ClientManager {
         ScreenManager.register(ContainersRegistry.CONVERT.get(), ConvertScreen::new);
     }
 
-    public static FontManager getFontManager() {
-        return fontManager;
+    public static boolean isClientInitialized() {
+        return isClientInitialized;
     }
 
-    public static void setFontManager(FontManager fontManager) {
-        ClientManager.fontManager = fontManager;
+    public static void setClientInitialized(boolean clientInitialized) {
+        isClientInitialized = clientInitialized;
+    }
+
+    public static FontManager getFontManager() {
+        return fontManager;
     }
 }
