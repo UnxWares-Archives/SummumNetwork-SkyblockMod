@@ -1,6 +1,7 @@
 package fr.summumnetwork.skyblockmod.client;
 
 import fr.summumnetwork.skyblockmod.client.kami.KamiManager;
+import fr.summumnetwork.skyblockmod.client.render.font.FontManager;
 import fr.summumnetwork.skyblockmod.client.render.gui.ConvertScreen;
 import fr.summumnetwork.skyblockmod.core.init.ContainersRegistry;
 import net.minecraft.client.Minecraft;
@@ -10,6 +11,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+
 
 /**
  *
@@ -27,17 +29,26 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 @OnlyIn(Dist.CLIENT)
 public class ClientManager {
 
-    private static final RPCManager rpcManager = new RPCManager();
+    private final RPCManager rpcManager = new RPCManager();
+    private static FontManager fontManager;
 
     public void init() {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::clientSetup);
 
-        rpcManager.startRPC(Minecraft.getInstance());
+        this.rpcManager.startRPC(Minecraft.getInstance());
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> KamiManager::register);
     }
 
     private void clientSetup(FMLClientSetupEvent e) {
         //KamiManager.loadModules();
         ScreenManager.register(ContainersRegistry.CONVERT.get(), ConvertScreen::new);
+    }
+
+    public static FontManager getFontManager() {
+        return fontManager;
+    }
+
+    public static void setFontManager(FontManager fontManager) {
+        ClientManager.fontManager = fontManager;
     }
 }
