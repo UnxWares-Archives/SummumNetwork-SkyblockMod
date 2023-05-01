@@ -1,5 +1,7 @@
 package fr.summumnetwork.skyblockmod.client;
 
+import com.google.common.collect.Maps;
+import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.kami.KamiManager;
 import fr.summumnetwork.skyblockmod.client.render.font.FontManager;
 import fr.summumnetwork.skyblockmod.client.render.gui.ConvertScreen;
@@ -11,6 +13,8 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+
+import java.util.*;
 
 
 /**
@@ -29,13 +33,17 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 @OnlyIn(Dist.CLIENT)
 public class ClientManager {
 
+    private final ClientLoader clientLoader = new ClientLoader(this);
     private final RPCManager rpcManager = new RPCManager();
-    private static FontManager fontManager;
+    private FontManager fontManager;
 
     public void init() {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::clientSetup);
 
-        this.rpcManager.startRPC(Minecraft.getInstance());
+        /*Add Client Initialisation Stages*/
+        this.clientLoader.addInitialisationStage(ClientInitialisationStage.LOAD_DISCORD_INTEGRATION, () -> this.rpcManager.startRPC(Minecraft.getInstance()));
+        this.clientLoader.addInitialisationStage(ClientInitialisationStage.LOAD_ASSETS, () -> SkyblockMod.LOGGER.info("Loading assets"));
+
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> KamiManager::register);
     }
 
@@ -44,11 +52,15 @@ public class ClientManager {
         ScreenManager.register(ContainersRegistry.CONVERT.get(), ConvertScreen::new);
     }
 
-    public static FontManager getFontManager() {
-        return fontManager;
+    public ClientLoader getClientLoader() {
+        return clientLoader;
     }
 
-    public static void setFontManager(FontManager fontManager) {
-        ClientManager.fontManager = fontManager;
+    public void setFontManager(FontManager fontManager) {
+        this.fontManager = fontManager;
+    }
+
+    public FontManager getFontManager() {
+        return this.fontManager;
     }
 }
