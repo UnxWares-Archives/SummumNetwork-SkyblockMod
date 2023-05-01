@@ -86,4 +86,12 @@ public class SkyblockMod {
         NetworkRegistry.init();
         PermissionsManager.init();
     }
+
+    public static ClientManager getClientManager() {
+        return clientManager;
+    }
+
+    public static ServerManager getServerManager() {
+        return serverManager;
+    }
 }

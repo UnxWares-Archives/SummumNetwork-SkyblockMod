@@ -3,6 +3,7 @@ package fr.summumnetwork.skyblockmod.mixins;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.platform.GlStateManager;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.ClientInitialisationStage;
 import fr.summumnetwork.skyblockmod.client.ClientManager;
 import fr.summumnetwork.skyblockmod.client.render.font.FontRenderer;
 import net.minecraft.client.Minecraft;
@@ -15,7 +16,7 @@ import net.minecraft.resources.IAsyncReloader;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Util;
 import net.minecraft.util.math.MathHelper;
-import org.lwjgl.opengl.GL11;
+import org.lwjgl.glfw.GLFW;
 import org.lwjgl.opengl.GL30;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -48,16 +49,21 @@ public abstract class MixinResourceLoadProgressGui extends LoadingGui {
     private final Tessellator tessellator = Tessellator.getInstance();
     private final BufferBuilder bufferBuilder = tessellator.getBuilder();
 
+    private final ClientManager clientManager = SkyblockMod.getClientManager();
+
+    private float currentClientProgress = (float) this.clientManager.getClientLoader().getCurrentInitialisationProgress() / 100;
+
     private int scaledWidth;
     private int scaledHeight;
+    private boolean isClientInitialisation = false;
 
     @Inject(at = @At(value = "HEAD"), method = "Lnet/minecraft/client/gui/ResourceLoadProgressGui;render(Lcom/mojang/blaze3d/matrix/MatrixStack;IIF)V", cancellable = true)
     public void render(MatrixStack pMatrixStack, int pMouseX, int pMouseY, float pPartialTicks, CallbackInfo ci) {
-        if (!ClientManager.isClientInitialized()) {
-            ClientManager.setClientInitialized(true);
-            ClientManager.prepareClientInitialisation();
+        if (!this.clientManager.getClientLoader().isClientInitialized()) {
+            clientManager.getClientLoader().prepareClientInitialisation();
+            GLFW.glfwSetWindowTitle(this.minecraft.getWindow().getWindow(), "SummumNetwork Skyblock • Initialisation du Client");
+            this.isClientInitialisation = true;
         }
-
 
         this.scaledWidth = this.minecraft.getWindow().getGuiScaledWidth();
         this.scaledHeight = this.minecraft.getWindow().getGuiScaledHeight();
@@ -86,28 +92,38 @@ public abstract class MixinResourceLoadProgressGui extends LoadingGui {
         /*Show Progression Bar*/
         float f3 = this.reload.getActualProgress();
         this.currentProgress = MathHelper.clamp(this.currentProgress * 0.95F + f3 * 0.050000012F, 0.0F, 1.0F);
-        SkyblockMod.LOGGER.info(this.currentProgress);
-        this.drawProgressionBar(this.currentProgress);
 
-        /*Show Text With Initialisation Stage*/
-        FontRenderer.drawString(pMatrixStack, ClientManager.getFontManager(), "Preparation  du  Client", scaledWidth * 3 / 0.955f - (ClientManager.getFontManager().getWidth("Preparation  du  Client") / 2), (scaledHeight / 0.08f) / 5 / 0.72f, 0.08f, Color.WHITE);
-
-        /* Finish minecraft Initialisation */
-        if (f >= 2.0F) {
-            this.minecraft.setOverlay((LoadingGui)null);
+        if (this.isClientInitialisation && this.clientManager.getClientLoader().getCurrentInitialisationStage() != ClientInitialisationStage.LOAD_ASSETS) {
+            this.currentClientProgress = MathHelper.clamp(this.currentClientProgress * 0.958F +
+                    (float) this.clientManager.getClientLoader().getCurrentInitialisationProgress() / 100 * 0.050000012F, 0.0F, 1.0F);
+            this.drawProgressionBar(this.currentClientProgress);
+        } else {
+            this.drawProgressionBar(this.currentProgress);
         }
 
-        if (this.fadeOutStart == -1L && this.reload.isDone() && (!this.fadeIn || f1 >= 2.0F)) {
-            this.fadeOutStart = Util.getMillis(); // Moved up to guard against inf loops caused by callback
-            try {
-                this.reload.checkExceptions();
-                this.onFinish.accept(Optional.empty());
-            } catch (Throwable throwable) {
-                this.onFinish.accept(Optional.of(throwable));
+        /*Show Text With Initialisation Stage*/
+        FontRenderer.drawString(pMatrixStack, this.clientManager.getFontManager(), this.clientManager.getClientLoader().getCurrentInitialisationStage().getMessage(),
+                scaledWidth * 3 / 0.955f - (this.clientManager.getFontManager().getWidth(this.clientManager.getClientLoader().getCurrentInitialisationStage().getMessage()) / 2),
+                (scaledHeight / 0.08f) / 5 / 0.72f, 0.08f, Color.WHITE);
+
+        /* Finish minecraft Initialisation */
+        if (this.clientManager.getClientLoader().getCurrentInitialisationStage() == ClientInitialisationStage.LOAD_ASSETS) {
+            if (f >= 2.0F) {
+                this.minecraft.setOverlay((LoadingGui)null);
             }
 
-            if (this.minecraft.screen != null) {
-                this.minecraft.screen.init(this.minecraft, this.minecraft.getWindow().getGuiScaledWidth(), this.minecraft.getWindow().getGuiScaledHeight());
+            if (this.fadeOutStart == -1L && this.reload.isDone() && (!this.fadeIn || f1 >= 2.0F)) {
+                this.fadeOutStart = Util.getMillis(); // Moved up to guard against inf loops caused by callback
+                try {
+                    this.reload.checkExceptions();
+                    this.onFinish.accept(Optional.empty());
+                } catch (Throwable throwable) {
+                    this.onFinish.accept(Optional.of(throwable));
+                }
+
+                if (this.minecraft.screen != null) {
+                    this.minecraft.screen.init(this.minecraft, this.minecraft.getWindow().getGuiScaledWidth(), this.minecraft.getWindow().getGuiScaledHeight());
+                }
             }
         }
 
