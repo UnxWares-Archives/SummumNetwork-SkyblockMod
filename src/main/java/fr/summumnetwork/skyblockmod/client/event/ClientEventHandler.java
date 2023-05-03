@@ -1,21 +1,17 @@
 package fr.summumnetwork.skyblockmod.client.event;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.client.ClientManager;
 import fr.summumnetwork.skyblockmod.client.kami.KamiManager;
-import fr.summumnetwork.skyblockmod.client.render.font.FontManager;
-import fr.summumnetwork.skyblockmod.client.render.font.FontRenderer;
 import fr.summumnetwork.skyblockmod.client.render.gui.island.ChooseIslandScreen;
+import fr.summumnetwork.skyblockmod.core.network.impl.client2server.C2STestPacketData;
+import fr.summumnetwork.skyblockmod.core.network.impl.server2client.S2CTestPacketData;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screen.MainMenuScreen;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import org.lwjgl.glfw.GLFW;
-
-import java.awt.*;
 
 /**
  *
@@ -32,8 +28,6 @@ import java.awt.*;
 
 @Mod.EventBusSubscriber(modid = SkyblockMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class ClientEventHandler {
-
-    private static boolean isFontInit = false;
 
     @SubscribeEvent
     public static void onGuiOpen(final GuiOpenEvent e) {
