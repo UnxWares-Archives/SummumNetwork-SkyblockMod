@@ -49,9 +49,7 @@ public class SRadioVotePacket {
 
     @OnlyIn(Dist.CLIENT)
     public static void handlePacket(SRadioVotePacket packet, Supplier<NetworkEvent.Context> context) {
-
         Minecraft.getInstance().setScreen(new GuiRadioVote());
-
     }
 
 }
