@@ -6,8 +6,7 @@ import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.tiles.CrateTile;
-import fr.summumnetwork.skyblockmod.core.network.NetworkRegistry;
-import fr.summumnetwork.skyblockmod.core.network.client.CGetCrateRewardsPacket;
+import fr.summumnetwork.skyblockmod.core.network.impl.c2s.C2SCreateRewardsPacketData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.renderer.IRenderTypeBuffer;
@@ -176,6 +175,6 @@ public class CrateScreen extends Screen {
     @Override
     public void onClose() {
         super.onClose();
-        NetworkRegistry.CHANNEL.sendToServer(new CGetCrateRewardsPacket(Minecraft.getInstance().getUser().getName()));
+        new C2SCreateRewardsPacketData(Minecraft.getInstance().getUser().getName()).sendToServer();
     }
 }

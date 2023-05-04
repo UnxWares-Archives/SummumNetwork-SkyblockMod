@@ -3,13 +3,10 @@ package fr.summumnetwork.skyblockmod.client.event;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.kami.KamiManager;
 import fr.summumnetwork.skyblockmod.client.render.gui.island.ChooseIslandScreen;
-import fr.summumnetwork.skyblockmod.core.network.impl.client2server.C2STestPacketData;
-import fr.summumnetwork.skyblockmod.core.network.impl.server2client.S2CTestPacketData;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 

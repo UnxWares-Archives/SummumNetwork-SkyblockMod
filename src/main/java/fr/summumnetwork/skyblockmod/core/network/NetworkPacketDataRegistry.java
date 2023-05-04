@@ -1,12 +1,12 @@
 package fr.summumnetwork.skyblockmod.core.network;
 
 
-import fr.summumnetwork.skyblockmod.core.network.impl.client2server.C2STestPacketData;
-import fr.summumnetwork.skyblockmod.core.network.impl.server2client.S2CTestPacketData;
+import fr.summumnetwork.skyblockmod.core.network.impl.c2s.C2SCreateRewardsPacketData;
+import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CTestPacketData;
 
 public enum NetworkPacketDataRegistry {
 
-    C2S_TEST(0, C2STestPacketData.class),
+    C2S_CRATE(0, C2SCreateRewardsPacketData.class),
     S2C_TEST(1, S2CTestPacketData.class);
 
     private final int id;

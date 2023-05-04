@@ -1,20 +1,21 @@
-package fr.summumnetwork.skyblockmod.core.network.impl.client2server;
+package fr.summumnetwork.skyblockmod.core.network.impl.s2c;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.core.network.NetworkPacketDataRegistry;
-import fr.summumnetwork.skyblockmod.core.network.C2SPacketData;
+import fr.summumnetwork.skyblockmod.core.network.S2CPacketData;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.PacketBuffer;
 import net.minecraftforge.fml.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
-public class C2STestPacketData extends C2SPacketData {
+public class S2CTestPacketData extends S2CPacketData {
 
     private String message;
 
-    public C2STestPacketData() {}
+    public S2CTestPacketData() {}
 
-    public C2STestPacketData(String message) {
+    public S2CTestPacketData(String message) {
         this.message = message;
     }
 
@@ -30,11 +31,12 @@ public class C2STestPacketData extends C2SPacketData {
 
     @Override
     public void process(Supplier<NetworkEvent.Context> context) {
-        SkyblockMod.LOGGER.info("[C2STestPacketData] -> " + this.message);
+        Minecraft.getInstance().player.abilities.flying = false;
+        SkyblockMod.LOGGER.info("[S2CTestPacketData] -> " + this.message);
     }
 
     @Override
     public int getId() {
-        return NetworkPacketDataRegistry.C2S_TEST.getId();
+        return NetworkPacketDataRegistry.S2C_TEST.getId();
     }
 }
