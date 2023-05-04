@@ -4,10 +4,11 @@
   "minVersion": "JAVA_8",
   "compatibilityLevel": "JAVA_8",
   "client": [
+    "MixinContainerScreen",
     "MixinEarlyLoaderGUI",
+    "MixinMainMenuScreen",
     "MixinMainWindow",
-    "MixinResourceLoadProgressGui",
-    "MixinContainerScreen"
+    "MixinResourceLoadProgressGui"
   ],
   "server": [
   ],
