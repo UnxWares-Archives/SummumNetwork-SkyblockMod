@@ -17,7 +17,7 @@ public class SpawnCommand extends CommandExecutor {
         ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
         PlayerUtils.changeWorld(player, PositionsDatabase.selectFromSpawnTableWorld("world", "spawn"));
         player.teleportTo(player.getLevel(), PositionsDatabase.selectFromSpawnTable("x", "spawn"), PositionsDatabase.selectFromSpawnTable("y", "spawn"), PositionsDatabase.selectFromSpawnTable("z", "spawn"), PositionsDatabase.selectFromSpawnTableOrient("yaw", "spawn"), PositionsDatabase.selectFromSpawnTableOrient("pitch", "spawn"));
-        PlayerUtils.showInformation(player, ServerResponses.SPAWN_TELEPORT.getMessage());
+        PlayerUtils.showInformationInChat(player, ServerResponses.SPAWN_TELEPORT.getMessage());
         return 0;
     }
 }

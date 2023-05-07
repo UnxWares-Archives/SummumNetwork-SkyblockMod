@@ -18,18 +18,18 @@ public class GamemodeCommand extends CommandExecutor {
         ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
         if(gamemode.equals("0") || gamemode.equals("survival")){
             player.setGameMode(GameType.SURVIVAL);
-            PlayerUtils.showInformation(player, ServerResponses.SET_GAMEMODE.getMessage() + "Survie");
+            PlayerUtils.showInformationInChat(player, ServerResponses.SET_GAMEMODE.getMessage() + "Survie");
         } else if (gamemode.equals("1") || gamemode.equals("creative")){
             player.setGameMode(GameType.CREATIVE);
-            PlayerUtils.showInformation(player, ServerResponses.SET_GAMEMODE.getMessage() + "Créatif");
+            PlayerUtils.showInformationInChat(player, ServerResponses.SET_GAMEMODE.getMessage() + "Créatif");
         } else if (gamemode.equals("2") || gamemode.equals("adventure")){
             player.setGameMode(GameType.ADVENTURE);
-            PlayerUtils.showInformation(player, ServerResponses.SET_GAMEMODE.getMessage() + "Aventure");
+            PlayerUtils.showInformationInChat(player, ServerResponses.SET_GAMEMODE.getMessage() + "Aventure");
         } else if (gamemode.equals("3") || gamemode.equals("spectator")){
             player.setGameMode(GameType.SPECTATOR);
-            PlayerUtils.showInformation(player, ServerResponses.SET_GAMEMODE.getMessage() + "Spectateur");
+            PlayerUtils.showInformationInChat(player, ServerResponses.SET_GAMEMODE.getMessage() + "Spectateur");
         } else {
-            PlayerUtils.showInformation(player, ServerResponses.NO_GAMEMODE_SET.getMessage());
+            PlayerUtils.showInformationInChat(player, ServerResponses.NO_GAMEMODE_SET.getMessage());
         }
         return 0;
     }

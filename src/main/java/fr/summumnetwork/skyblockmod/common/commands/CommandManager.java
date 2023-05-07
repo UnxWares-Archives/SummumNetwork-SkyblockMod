@@ -231,7 +231,7 @@ public class CommandManager {
 
         if (!details.permission().isEmpty()) {
             if (!PermissionsManager.asPlayerPermission(player.getStringUUID(), details.permission())) {
-                PlayerUtils.showInformation(player, "Vous n'avez pas les perms");
+                PlayerUtils.showInformationInChat(player, "Vous n'avez pas les perms");
                 return false;
             }
         }

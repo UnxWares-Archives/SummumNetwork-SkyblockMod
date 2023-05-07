@@ -31,12 +31,12 @@ public class VoteTimer {
                     if (RadioValues.numberOfGoodVotes >= RadioValues.numberOfBadVotes) {
                         RadioDatabase.insert4ObjectInTable("request", "title", "author", "path", "number of votes", title, author, path, String.valueOf(RadioValues.numberOfGoodVotes));
                         for (ServerPlayerEntity players : Objects.requireNonNull(player.getServer()).getPlayerList().getPlayers()){
-                            PlayerUtils.showInformation(players, ServerResponses.END_GOOD_VOTE.getMessage() +RadioValues.numberOfGoodVotes+ TextFormatting.WHITE+"/"+TextFormatting.GOLD+RadioValues.numberOfBadVotes+TextFormatting.WHITE+") !");
+                            PlayerUtils.showInformationInChat(players, ServerResponses.END_GOOD_VOTE.getMessage() +RadioValues.numberOfGoodVotes+ TextFormatting.WHITE+"/"+TextFormatting.GOLD+RadioValues.numberOfBadVotes+TextFormatting.WHITE+") !");
                             RadioValues.votePerPlayer.remove(players);
                         }
                     } else {
                         for (ServerPlayerEntity players : Objects.requireNonNull(player.getServer()).getPlayerList().getPlayers()){
-                            PlayerUtils.showInformation(players, ServerResponses.END_BAD_VOTE.getMessage() +RadioValues.numberOfGoodVotes+TextFormatting.WHITE+"/"+TextFormatting.GOLD+RadioValues.numberOfBadVotes+TextFormatting.WHITE+") !");
+                            PlayerUtils.showInformationInChat(players, ServerResponses.END_BAD_VOTE.getMessage() +RadioValues.numberOfGoodVotes+TextFormatting.WHITE+"/"+TextFormatting.GOLD+RadioValues.numberOfBadVotes+TextFormatting.WHITE+") !");
                             RadioValues.votePerPlayer.remove(players);
                         }
                     }

@@ -18,14 +18,14 @@ public class SetwarpCommand extends CommandExecutor {
         ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
         try {
             PositionsDatabase.insertInWarpTable("warps", newWarp, Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0, player.yRot, player.xRot, player.getLevel().getServer().getWorldData().getLevelName());
-            PlayerUtils.showInformation(player, ServerResponses.SET_WARP.getMessage() + newWarp);
+            PlayerUtils.showInformationInChat(player, ServerResponses.SET_WARP.getMessage() + newWarp);
         } catch (Exception e){
             try {
                 PositionsDatabase.deleteLinesInWarpTable("warps", newWarp);
                 PositionsDatabase.insertInWarpTable("warps", newWarp, Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0, player.yRot, player.xRot, player.getLevel().getServer().getWorldData().getLevelName());
-                PlayerUtils.showInformation(player, ServerResponses.SET_WARP.getMessage() + newWarp);
+                PlayerUtils.showInformationInChat(player, ServerResponses.SET_WARP.getMessage() + newWarp);
             } catch (Exception exception){
-                PlayerUtils.showInformation(player, ServerResponses.DATABASE_INACCESSIBLE.getMessage());
+                PlayerUtils.showInformationInChat(player, ServerResponses.DATABASE_INACCESSIBLE.getMessage());
             }
         }
         return 0;

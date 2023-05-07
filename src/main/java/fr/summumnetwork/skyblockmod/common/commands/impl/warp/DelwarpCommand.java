@@ -19,9 +19,9 @@ public class DelwarpCommand extends CommandExecutor {
         ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
         try {
             PositionsDatabase.deleteLinesInWarpTable("warps", warp);
-            PlayerUtils.showInformation(player, ServerResponses.NO_WARP_EXIST.getMessage() + " " + warp + TextFormatting.WHITE + " a bien été supprimé !");
+            PlayerUtils.showInformationInChat(player, ServerResponses.NO_WARP_EXIST.getMessage() + " " + warp + TextFormatting.WHITE + " a bien été supprimé !");
         } catch (Exception e){
-            PlayerUtils.showInformation(player, ServerResponses.NO_WARP_EXIST.getMessage() + " " + warp + TextFormatting.WHITE + " n'existe pas !");
+            PlayerUtils.showInformationInChat(player, ServerResponses.NO_WARP_EXIST.getMessage() + " " + warp + TextFormatting.WHITE + " n'existe pas !");
         }
         return 0;
     }

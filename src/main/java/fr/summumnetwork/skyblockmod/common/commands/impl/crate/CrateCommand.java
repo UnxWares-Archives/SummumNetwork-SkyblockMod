@@ -27,16 +27,16 @@ public class CrateCommand extends CommandExecutor {
     @CommandHandler(value = "info", parameters = { CommandParameters.BLOCKPOS })
     public int handleInfo(CommandContext<CommandSource> context, BlockPos blockPos) {
         ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
-        if (!(Objects.requireNonNull(player).getLevel().getBlockEntity(blockPos) instanceof CrateTile)) {PlayerUtils.showInformation(player, ServerResponses.INCORRECT_BLOCK.getMessage()); return 1;}
+        if (!(Objects.requireNonNull(player).getLevel().getBlockEntity(blockPos) instanceof CrateTile)) {PlayerUtils.showInformationInChat(player, ServerResponses.INCORRECT_BLOCK.getMessage()); return 1;}
         CrateTile tile = (CrateTile) Objects.requireNonNull(player).getLevel().getBlockEntity(blockPos);
 
-        if (Objects.requireNonNull(tile).getCrateType() == null) { PlayerUtils.showInformation(player, ServerResponses.INCORRECT_BLOCK.getMessage()); return 1; }
+        if (Objects.requireNonNull(tile).getCrateType() == null) { PlayerUtils.showInformationInChat(player, ServerResponses.INCORRECT_BLOCK.getMessage()); return 1; }
 
-        PlayerUtils.showInformation(player, "============================");
-        PlayerUtils.showInformation(player, "    " + TextFormatting.GOLD + tile.getName() + " Crate");
-        PlayerUtils.showInformation(player, TextFormatting.GOLD + "# ID: " + TextFormatting.WHITE + tile.getCrateType().getId());
-        PlayerUtils.showInformation(player, TextFormatting.GOLD + "# PERMISSION: " + TextFormatting.WHITE + tile.getPermission());
-        PlayerUtils.showInformation(player, "----------------------------");
+        PlayerUtils.showInformationInChat(player, "============================");
+        PlayerUtils.showInformationInChat(player, "    " + TextFormatting.GOLD + tile.getName() + " Crate");
+        PlayerUtils.showInformationInChat(player, TextFormatting.GOLD + "# ID: " + TextFormatting.WHITE + tile.getCrateType().getId());
+        PlayerUtils.showInformationInChat(player, TextFormatting.GOLD + "# PERMISSION: " + TextFormatting.WHITE + tile.getPermission());
+        PlayerUtils.showInformationInChat(player, "----------------------------");
 
         return 0;
     }
@@ -44,7 +44,7 @@ public class CrateCommand extends CommandExecutor {
     @CommandHandler(value = "set", parameters = { CommandParameters.BLOCKPOS, CommandParameters.STRING })
     public int handleSet(CommandContext<CommandSource> context, BlockPos blockPos, String pType) {
         ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
-        if (!(Objects.requireNonNull(player).getLevel().getBlockEntity(blockPos) instanceof CrateTile)) {PlayerUtils.showInformation(player, ServerResponses.INCORRECT_BLOCK.getMessage()); return 1;}
+        if (!(Objects.requireNonNull(player).getLevel().getBlockEntity(blockPos) instanceof CrateTile)) {PlayerUtils.showInformationInChat(player, ServerResponses.INCORRECT_BLOCK.getMessage()); return 1;}
         CrateTile tile = (CrateTile) Objects.requireNonNull(player).getLevel().getBlockEntity(blockPos);
 
         for (CrateType type : CrateType.values()) {

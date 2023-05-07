@@ -31,9 +31,9 @@ public class FurnaceCommand extends CommandExecutor{
                 }
             }
         }
-        if (it == null) { PlayerUtils.showInformation(player, ServerResponses.ITEM_CANNOT_BE_SMELT.getMessage()); return 1; }
+        if (it == null) { PlayerUtils.showInformationInChat(player, ServerResponses.ITEM_CANNOT_BE_SMELT.getMessage()); return 1; }
         player.setItemInHand(Hand.MAIN_HAND, it);
-        PlayerUtils.showInformation(player, ServerResponses.ITEM_SMELT.getMessage());
+        PlayerUtils.showInformationInChat(player, ServerResponses.ITEM_SMELT.getMessage());
 
         return 0;
     }

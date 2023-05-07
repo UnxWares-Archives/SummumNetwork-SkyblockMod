@@ -23,7 +23,7 @@ public class WarpCommand extends CommandExecutor {
             for (String strings : WarpValues.warpList) {
                 WarpValues.warpListString = WarpValues.warpListString + strings + " ";
             }
-            PlayerUtils.showInformation(player, ServerResponses.WARP_LIST.getMessage() + " " + WarpValues.warpListString);
+            PlayerUtils.showInformationInChat(player, ServerResponses.WARP_LIST.getMessage() + " " + WarpValues.warpListString);
             WarpValues.warpListString = "";
             WarpValues.warpList.clear();
             return 0;
@@ -32,13 +32,13 @@ public class WarpCommand extends CommandExecutor {
             if(warp.equals(strings)){
                 PlayerUtils.changeWorld(player, PositionsDatabase.selectFromWarpTablePerNameWorld("world", "warps", warp));
                 player.teleportTo(player.getLevel(),PositionsDatabase.selectFromWarpTablePerName("x", "warps", warp), PositionsDatabase.selectFromWarpTablePerName("y", "warps", warp), PositionsDatabase.selectFromWarpTablePerName("z", "warps", warp), PositionsDatabase.selectFromWarpTablePerNameOrient("yaw", "warps", warp), PositionsDatabase.selectFromWarpTablePerNameOrient("pitch", "warps", warp));
-                PlayerUtils.showInformation(player, ServerResponses.WARP_TELEPORT.getMessage() + strings);
+                PlayerUtils.showInformationInChat(player, ServerResponses.WARP_TELEPORT.getMessage() + strings);
                 WarpValues.warpListString = "";
                 WarpValues.warpList.clear();
                 return 0;
             }
         }
-        PlayerUtils.showInformation(player, ServerResponses.NO_WARP_EXIST.getMessage() + " " + warp + TextFormatting.WHITE + " n'existe pas !");
+        PlayerUtils.showInformationInChat(player, ServerResponses.NO_WARP_EXIST.getMessage() + " " + warp + TextFormatting.WHITE + " n'existe pas !");
         WarpValues.warpListString = "";
         WarpValues.warpList.clear();
         return 0;

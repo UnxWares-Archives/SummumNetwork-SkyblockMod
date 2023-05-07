@@ -18,9 +18,9 @@ public class SetspawnCommand extends CommandExecutor {
         try {
             PositionsDatabase.deleteLinesInSpawnTable("spawn");
             PositionsDatabase.insertInSpawnTable("spawn", Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0, player.yRot, player.xRot, player.getLevel().getServer().getWorldData().getLevelName());
-            PlayerUtils.showInformation(player, ServerResponses.SPAWN_SET.getMessage());
+            PlayerUtils.showInformationInChat(player, ServerResponses.SPAWN_SET.getMessage());
         } catch (Exception e){
-            PlayerUtils.showInformation(player, ServerResponses.DATABASE_INACCESSIBLE.getMessage());
+            PlayerUtils.showInformationInChat(player, ServerResponses.DATABASE_INACCESSIBLE.getMessage());
         }
         return 0;
     }

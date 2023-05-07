@@ -48,12 +48,12 @@ public class OldSethomeCommand implements Command<CommandSource> {
             }
             try {
                 PositionsDatabase.insertInHomeTable("homes", player.getName().getString(), String.valueOf(args.get(0)), Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0);
-                PlayerUtils.showInformation(player, ServerResponses.SET_HOME.getMessage() + args.get(0));
+                PlayerUtils.showInformationInChat(player, ServerResponses.SET_HOME.getMessage() + args.get(0));
             } catch (Exception e){
                 try {
                     PositionsDatabase.deleteLinesInHomeTable("homes", player.getName().getString(), args.get(0));
                     PositionsDatabase.insertInHomeTable("homes", player.getName().getString(), String.valueOf(args.get(0)), Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0);
-                    PlayerUtils.showInformation(player, ServerResponses.SET_HOME.getMessage() + args.get(0));
+                    PlayerUtils.showInformationInChat(player, ServerResponses.SET_HOME.getMessage() + args.get(0));
                 } catch (Exception exception){
                     SkyblockMod.LOGGER.error("La database n'est pas accessible");
                 }

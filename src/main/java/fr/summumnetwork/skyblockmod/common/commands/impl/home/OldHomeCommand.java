@@ -59,7 +59,7 @@ public class OldHomeCommand implements Command<CommandSource> {
 
         if (!world.isClientSide) {
             if (args.size() == 0) {
-                PlayerUtils.showInformation(player, ServerResponses.NO_HOME_SELECTED.getMessage());
+                PlayerUtils.showInformationInChat(player, ServerResponses.NO_HOME_SELECTED.getMessage());
                 return 0;
             }
             try {
@@ -68,7 +68,7 @@ public class OldHomeCommand implements Command<CommandSource> {
                     for(String strings : homeList){
                         homeListString=homeListString+strings+" ";
                     }
-                    PlayerUtils.showInformation(player, ServerResponses.HOME_LIST.getMessage() + " " + homeListString);
+                    PlayerUtils.showInformationInChat(player, ServerResponses.HOME_LIST.getMessage() + " " + homeListString);
                     homeList.clear();
                     args.clear();
                     return 0;
@@ -76,14 +76,14 @@ public class OldHomeCommand implements Command<CommandSource> {
                     for(String strings : homeList){
                         if(args.contains(strings)){
                             player.teleportTo(PositionsDatabase.selectFromHomeTablePerNameAndPseudo("x", "homes", args.get(0), player.getName().getString()), PositionsDatabase.selectFromHomeTablePerNameAndPseudo("y", "homes", args.get(0), player.getName().getString()), PositionsDatabase.selectFromHomeTablePerNameAndPseudo("z", "homes", args.get(0), player.getName().getString()));
-                            PlayerUtils.showInformation(player, ServerResponses.HOME_TELEPORT.getMessage() + strings);
+                            PlayerUtils.showInformationInChat(player, ServerResponses.HOME_TELEPORT.getMessage() + strings);
                             homeList.clear();
                             args.clear();
                             return 0;
                         }
                     }
                 }
-                PlayerUtils.showInformation(player, ServerResponses.NO_HOME_EXIST.getMessage() + args.get(0) + TextFormatting.WHITE + " n'existe pas !");
+                PlayerUtils.showInformationInChat(player, ServerResponses.NO_HOME_EXIST.getMessage() + args.get(0) + TextFormatting.WHITE + " n'existe pas !");
                 homeList.clear();
             } catch (SQLException e) {
                 e.printStackTrace();

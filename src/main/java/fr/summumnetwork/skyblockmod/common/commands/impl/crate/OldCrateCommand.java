@@ -99,14 +99,14 @@ public class OldCrateCommand implements Command<CommandSource> {
                             if (world.getBlockEntity(blockPos) instanceof CrateTile) {
                                 CrateTile tile = (CrateTile) world.getBlockEntity(blockPos);
 
-                                PlayerUtils.showInformation(player, "type: " + tile.getCrateType().getId());
-                                PlayerUtils.showInformation(player, "name: " + tile.getName());
-                                PlayerUtils.showInformation(player, "permission: " + tile.getPermission());
-                                PlayerUtils.showInformation(player, "loots: " + tile.getLoots());
+                                PlayerUtils.showInformationInChat(player, "type: " + tile.getCrateType().getId());
+                                PlayerUtils.showInformationInChat(player, "name: " + tile.getName());
+                                PlayerUtils.showInformationInChat(player, "permission: " + tile.getPermission());
+                                PlayerUtils.showInformationInChat(player, "loots: " + tile.getLoots());
                             }
 
                         } catch (Exception e) {
-                            PlayerUtils.showInformation(player, "No data");
+                            PlayerUtils.showInformationInChat(player, "No data");
                         }
                     }
                     break;
@@ -130,7 +130,7 @@ public class OldCrateCommand implements Command<CommandSource> {
                             }
 
                         } catch (Exception e) {
-                            PlayerUtils.showInformation(player, "No data");
+                            PlayerUtils.showInformationInChat(player, "No data");
                         }
                     }
                     break;

@@ -34,28 +34,28 @@ public class RadioCommand extends CommandExecutor {
         ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
         if(player == null) return 1;
         if(!(arg.equals("yes")) && !(arg.equals("no"))){
-            PlayerUtils.showInformation(player, "§6§lSummum§r§lNetwork §r§7-> §rRadio");
-            PlayerUtils.showInformation(player,"§6/radio vote yes §7-> §rPermet d'émettre un vote positif");
-            PlayerUtils.showInformation(player,"§6/radio vote no §7-> §rPermet d'émettre un vote négatif");
+            PlayerUtils.showInformationInChat(player, "§6§lSummum§r§lNetwork §r§7-> §rRadio");
+            PlayerUtils.showInformationInChat(player,"§6/radio vote yes §7-> §rPermet d'émettre un vote positif");
+            PlayerUtils.showInformationInChat(player,"§6/radio vote no §7-> §rPermet d'émettre un vote négatif");
             return 0;
         }
         if (RadioValues.votePerPlayer.contains(player)) {
-            PlayerUtils.showInformation(player, ServerResponses.YOU_ALREADY_VOTE.getMessage());
+            PlayerUtils.showInformationInChat(player, ServerResponses.YOU_ALREADY_VOTE.getMessage());
             return 0;
         }
         if (!RadioValues.votesAreOpen) {
-            PlayerUtils.showInformation(player, ServerResponses.NO_VOTE.getMessage());
+            PlayerUtils.showInformationInChat(player, ServerResponses.NO_VOTE.getMessage());
             return 0;
         }
         if(arg.equals("yes")){
             RadioValues.votePerPlayer.add(player);
             RadioValues.numberOfGoodVotes = RadioValues.numberOfGoodVotes + 1;
-            PlayerUtils.showInformation(player, ServerResponses.VOTE_IS_GOOD.getMessage());
+            PlayerUtils.showInformationInChat(player, ServerResponses.VOTE_IS_GOOD.getMessage());
         }
         else {
             RadioValues.votePerPlayer.add(player);
             RadioValues.numberOfBadVotes = RadioValues.numberOfBadVotes + 1;
-            PlayerUtils.showInformation(player, ServerResponses.VOTE_IS_GOOD.getMessage());
+            PlayerUtils.showInformationInChat(player, ServerResponses.VOTE_IS_GOOD.getMessage());
         }
         return 0;
     }
@@ -65,7 +65,7 @@ public class RadioCommand extends CommandExecutor {
         ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
         if(player == null) return 1;
         if(RadioValues.votesAreOpen){
-            PlayerUtils.showInformation(player, ServerResponses.VOTE_ON.getMessage());
+            PlayerUtils.showInformationInChat(player, ServerResponses.VOTE_ON.getMessage());
             return 0;
         }
         try {
@@ -79,7 +79,7 @@ public class RadioCommand extends CommandExecutor {
             RadioValues.musicTitle = title + " - " + author;
             RadioValues.votesAreOpen = true;
             for (ServerPlayerEntity players : Objects.requireNonNull(player.getServer()).getPlayerList().getPlayers()){
-                PlayerUtils.showInformation(players, ServerResponses.START_VOTE.getMessage() + RadioValues.musicTitle);
+                PlayerUtils.showInformationInChat(players, ServerResponses.START_VOTE.getMessage() + RadioValues.musicTitle);
                 System.out.println(RadioValues.musicTitle);
             }
             VoteTimer.init(player, id, title, author, path);

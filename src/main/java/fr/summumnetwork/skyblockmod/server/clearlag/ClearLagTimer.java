@@ -22,7 +22,7 @@ public class ClearLagTimer {
                 }
                 if (time == 30 || time == 15) {
                     for (PlayerEntity players : ServerManager.getServer().getPlayerList().getPlayers()){
-                        PlayerUtils.showInformation(players, "§6§lSummum§r§lNetwork §r§7-> §rLes entités seront supprimés dans §6" + time + " secondes !");
+                        PlayerUtils.showInformationInChat(players, "§6§lSummum§r§lNetwork §r§7-> §rLes entités seront supprimés dans §6" + time + " secondes !");
                     }
                 }
                 if (time <= 0) {

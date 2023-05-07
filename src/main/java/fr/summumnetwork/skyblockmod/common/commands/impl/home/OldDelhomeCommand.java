@@ -48,9 +48,9 @@ public class OldDelhomeCommand implements Command<CommandSource> {
             }
             try {
                 PositionsDatabase.deleteLinesInHomeTable("homes", player.getName().getString(), args.get(0));
-                PlayerUtils.showInformation(player, ServerResponses.NO_HOME_EXIST.getMessage() + args.get(0) + TextFormatting.WHITE + " a bien été supprimé !");
+                PlayerUtils.showInformationInChat(player, ServerResponses.NO_HOME_EXIST.getMessage() + args.get(0) + TextFormatting.WHITE + " a bien été supprimé !");
             } catch (Exception e){
-                PlayerUtils.showInformation(player, ServerResponses.NO_HOME_EXIST.getMessage() + " " + args.get(0) + TextFormatting.WHITE + " n'existe pas !");
+                PlayerUtils.showInformationInChat(player, ServerResponses.NO_HOME_EXIST.getMessage() + " " + args.get(0) + TextFormatting.WHITE + " n'existe pas !");
             }
         }
         args.clear();
