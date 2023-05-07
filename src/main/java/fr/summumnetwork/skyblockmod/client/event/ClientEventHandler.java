@@ -1,6 +1,8 @@
 package fr.summumnetwork.skyblockmod.client.event;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.ClientManager;
+import fr.summumnetwork.skyblockmod.client.kami.KamiModulesManager;
 import fr.summumnetwork.skyblockmod.client.render.gui.island.ChooseIslandScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
@@ -34,6 +36,10 @@ public class ClientEventHandler {
         }
     }
 
+    @SubscribeEvent
+    public static void onRenderOverlay(final RenderGameOverlayEvent e) {
+        SkyblockMod.getClientManager().getKamiModulesManager().renderGameOverlay(e);
+    }
 }
 
 

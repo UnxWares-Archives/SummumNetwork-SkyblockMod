@@ -32,9 +32,7 @@ public enum NetworkPacketDataRegistry {
 
     public static IPacketData getById(int id) {
         for (NetworkPacketDataRegistry v : values()) {
-            if (v.getId() == id) {
-                return v.getPacketData();
-            }
+            if (v.getId() == id) return v.getPacketData();
         }
 
         return null;

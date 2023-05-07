@@ -62,4 +62,8 @@ public class ClientManager {
     public FontManager getFontManager() {
         return this.fontManager;
     }
+
+    public KamiModulesManager getKamiModulesManager() {
+        return kamiModulesManager;
+    }
 }

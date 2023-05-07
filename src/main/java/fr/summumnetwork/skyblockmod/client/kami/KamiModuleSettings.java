@@ -1,0 +1,75 @@
+package fr.summumnetwork.skyblockmod.client.kami;
+
+import static fr.summumnetwork.skyblockmod.client.kami.KamiModuleSettingsCategory.*;
+
+public class KamiModuleSettings {
+
+    private KamiModuleSettingsEntry.StringEntry moduleName = new KamiModuleSettingsEntry.StringEntry(GENERAL, "Default Name");
+    private KamiModuleSettingsEntry.IntEntry x = new KamiModuleSettingsEntry.IntEntry(GENERAL, 0);;
+    private KamiModuleSettingsEntry.IntEntry y = new KamiModuleSettingsEntry.IntEntry(GENERAL, 0);;
+    private KamiModuleSettingsEntry.IntEntry width = new KamiModuleSettingsEntry.IntEntry(GENERAL, 0);;
+    private KamiModuleSettingsEntry.IntEntry height = new KamiModuleSettingsEntry.IntEntry(GENERAL, 0);;
+
+    public KamiModuleSettingsEntry.StringEntry getModuleName() {
+        return moduleName;
+    }
+
+    public KamiModuleSettingsEntry.IntEntry getX() {
+        return x;
+    }
+
+    public KamiModuleSettingsEntry.IntEntry getY() {
+        return y;
+    }
+
+    public KamiModuleSettingsEntry.IntEntry getWidth() {
+        return width;
+    }
+
+    public KamiModuleSettingsEntry.IntEntry getHeight() {
+        return height;
+    }
+
+    public static class Builder {
+        private KamiModuleSettingsEntry.StringEntry moduleName;
+        private KamiModuleSettingsEntry.IntEntry x;
+        private KamiModuleSettingsEntry.IntEntry y;
+        private KamiModuleSettingsEntry.IntEntry width;
+        private KamiModuleSettingsEntry.IntEntry height;
+
+        public Builder setModuleName(KamiModuleSettingsEntry.StringEntry moduleName) {
+            this.moduleName = moduleName;
+            return this;
+        }
+
+        public Builder setX(KamiModuleSettingsEntry.IntEntry x) {
+            this.x = x;
+            return this;
+        }
+
+        public Builder setY(KamiModuleSettingsEntry.IntEntry y) {
+            this.y = y;
+            return this;
+        }
+
+        public Builder setWidth(KamiModuleSettingsEntry.IntEntry width) {
+            this.width = width;
+            return this;
+        }
+
+        public Builder setHeight(KamiModuleSettingsEntry.IntEntry height) {
+            this.height = height;
+            return this;
+        }
+
+        public KamiModuleSettings build() {
+            KamiModuleSettings settings = new KamiModuleSettings();
+            settings.moduleName = this.moduleName;
+            settings.x = this.x;
+            settings.y = this.y;
+            settings.width = this.width;
+            settings.height = this.height;
+            return settings;
+        }
+    }
+}
