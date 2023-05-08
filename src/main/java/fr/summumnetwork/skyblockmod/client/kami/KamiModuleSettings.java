@@ -4,11 +4,16 @@ import static fr.summumnetwork.skyblockmod.client.kami.KamiModuleSettingsCategor
 
 public class KamiModuleSettings {
 
+    private KamiModuleSettingsEntry.BooleanEntry isModuleEnabled = new KamiModuleSettingsEntry.BooleanEntry(GENERAL, true);
     private KamiModuleSettingsEntry.StringEntry moduleName = new KamiModuleSettingsEntry.StringEntry(GENERAL, "Default Name");
-    private KamiModuleSettingsEntry.IntEntry x = new KamiModuleSettingsEntry.IntEntry(GENERAL, 0);;
-    private KamiModuleSettingsEntry.IntEntry y = new KamiModuleSettingsEntry.IntEntry(GENERAL, 0);;
-    private KamiModuleSettingsEntry.IntEntry width = new KamiModuleSettingsEntry.IntEntry(GENERAL, 0);;
-    private KamiModuleSettingsEntry.IntEntry height = new KamiModuleSettingsEntry.IntEntry(GENERAL, 0);;
+    private KamiModuleSettingsEntry.IntEntry x = new KamiModuleSettingsEntry.IntEntry(GENERAL, 0);
+    private KamiModuleSettingsEntry.IntEntry y = new KamiModuleSettingsEntry.IntEntry(GENERAL, 0);
+    private KamiModuleSettingsEntry.IntEntry width = new KamiModuleSettingsEntry.IntEntry(GENERAL, 0);
+    private KamiModuleSettingsEntry.IntEntry height = new KamiModuleSettingsEntry.IntEntry(GENERAL, 0);
+
+    public KamiModuleSettingsEntry.BooleanEntry getIsModuleEnabled() {
+        return isModuleEnabled;
+    }
 
     public KamiModuleSettingsEntry.StringEntry getModuleName() {
         return moduleName;
@@ -31,11 +36,17 @@ public class KamiModuleSettings {
     }
 
     public static class Builder {
+        private KamiModuleSettingsEntry.BooleanEntry isModuleEnabled;
         private KamiModuleSettingsEntry.StringEntry moduleName;
         private KamiModuleSettingsEntry.IntEntry x;
         private KamiModuleSettingsEntry.IntEntry y;
         private KamiModuleSettingsEntry.IntEntry width;
         private KamiModuleSettingsEntry.IntEntry height;
+
+        public Builder setModuleEnabled(KamiModuleSettingsEntry.BooleanEntry isModuleEnabled) {
+            this.isModuleEnabled = isModuleEnabled;
+            return this;
+        }
 
         public Builder setModuleName(KamiModuleSettingsEntry.StringEntry moduleName) {
             this.moduleName = moduleName;
@@ -64,6 +75,7 @@ public class KamiModuleSettings {
 
         public KamiModuleSettings build() {
             KamiModuleSettings settings = new KamiModuleSettings();
+            settings.isModuleEnabled = this.isModuleEnabled;
             settings.moduleName = this.moduleName;
             settings.x = this.x;
             settings.y = this.y;

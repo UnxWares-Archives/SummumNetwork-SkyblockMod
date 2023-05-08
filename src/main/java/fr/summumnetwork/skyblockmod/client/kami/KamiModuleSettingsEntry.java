@@ -59,4 +59,23 @@ public class KamiModuleSettingsEntry {
         }
     }
 
+    public static class BooleanEntry {
+
+        private final KamiModuleSettingsCategory category;
+        private final boolean entry;
+
+        public BooleanEntry(KamiModuleSettingsCategory category, boolean entry) {
+            this.category = category;
+            this.entry = entry;
+        }
+
+        public KamiModuleSettingsCategory getCategory() {
+            return category;
+        }
+
+        public boolean getEntry() {
+            return entry;
+        }
+    }
+
 }

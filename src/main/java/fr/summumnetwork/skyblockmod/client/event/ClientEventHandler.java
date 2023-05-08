@@ -37,7 +37,7 @@ public class ClientEventHandler {
     }
 
     @SubscribeEvent
-    public static void onRenderOverlay(final RenderGameOverlayEvent e) {
+    public static void onRenderOverlay(final RenderGameOverlayEvent.Post e) {
         SkyblockMod.getClientManager().getKamiModulesManager().renderGameOverlay(e);
     }
 }

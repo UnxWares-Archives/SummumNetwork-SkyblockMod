@@ -31,21 +31,45 @@ public class KamiModulesManager {
             try {
                 module.loadSettings(kamiSettingsManager.loadConfigFile(id));
             } catch (IOException e) {
-                e.printStackTrace();
+                SkyblockMod.LOGGER.warn("[Kami] Erreur est survenue pendant la recuperation du module (" + id + ")");
             }
         });
     }
 
-    public void saveModuleSettings(String id) {
+    public boolean isModuleEnabled(String id) {
+        return registeredModules.get(id).isModuleEnabled;
+    }
+
+    public void enableModule(String id) {
+        registeredModules.get(id).isModuleEnabled = true;
+        this.saveModule(id);
+    }
+
+    public void disableModule(String id) {
+        registeredModules.get(id).isModuleEnabled = false;
+        this.saveModule(id);
+    }
+
+    public void saveModule(String id) {
         try {
             registeredModules.get(id).saveSettings();
         } catch (IOException e) {
             e.printStackTrace();
+            SkyblockMod.LOGGER.warn("[Kami] Erreur est survenue pendant le sauvegarde du module (" + id + ")");
         }
     }
 
-    public void renderGameOverlay(RenderGameOverlayEvent e) {
-        registeredModules.forEach((id, module) -> module.renderOverlay(e));
+    public void renderGameOverlay(RenderGameOverlayEvent.Post e) {
+        if (e.getType() != RenderGameOverlayEvent.ElementType.EXPERIENCE) return;
+
+        registeredModules.forEach((id, module) -> {
+            if (!module.isModuleEnabled) return;
+            module.renderOverlay(e);
+        });
+    }
+
+    public HashMap<String, KamiModule> getRegisteredModules() {
+        return registeredModules;
     }
 
     public KamiSettingsManager getKamiSettingsManager() {

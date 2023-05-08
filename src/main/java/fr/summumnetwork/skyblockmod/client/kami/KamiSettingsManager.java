@@ -7,19 +7,21 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Collections;
 import java.util.Objects;
 
 public class KamiSettingsManager {
 
-    private Gson GSON = new Gson();
+    private final Gson GSON = new Gson();
+    private final Path configDirectory = Paths.get("config/kami");
 
     public void saveConfigFile(String id, KamiModuleSettings settings) throws IOException {
         File file = new File("config/kami/" + id + ".kami");
 
         if (!file.exists()) {
-            Files.createDirectory(Paths.get("config/kami"));
+            if (!Files.exists(configDirectory)) Files.createDirectory(configDirectory);
             Files.createFile(Paths.get(file.getPath()));
         }
 
