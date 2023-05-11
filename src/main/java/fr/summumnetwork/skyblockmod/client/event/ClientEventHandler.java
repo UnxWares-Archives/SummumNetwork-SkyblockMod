@@ -3,10 +3,12 @@ package fr.summumnetwork.skyblockmod.client.event;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.ClientManager;
 import fr.summumnetwork.skyblockmod.client.kami.KamiModulesManager;
+import fr.summumnetwork.skyblockmod.client.keybindings.KeybindingHandler;
 import fr.summumnetwork.skyblockmod.client.render.gui.island.ChooseIslandScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.GuiOpenEvent;
+import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -26,6 +28,11 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = SkyblockMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class ClientEventHandler {
+
+    @SubscribeEvent
+    public static void onKeybindingHandle(final InputEvent.KeyInputEvent e) {
+        KeybindingHandler.handleKeybinding(e);
+    }
 
     @SubscribeEvent
     public static void onGuiOpen(final GuiOpenEvent e) {

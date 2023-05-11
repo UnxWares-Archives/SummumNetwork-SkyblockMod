@@ -2,6 +2,7 @@ package fr.summumnetwork.skyblockmod.client;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.kami.KamiModulesManager;
+import fr.summumnetwork.skyblockmod.client.keybindings.KeybindingRegistry;
 import fr.summumnetwork.skyblockmod.client.render.font.FontManager;
 import fr.summumnetwork.skyblockmod.client.render.gui.ConvertScreen;
 import fr.summumnetwork.skyblockmod.core.init.ContainersRegistry;
@@ -43,12 +44,12 @@ public class ClientManager {
         this.clientLoader.addInitialisationStage(ClientInitialisationStage.LOAD_DISCORD_INTEGRATION, () -> this.rpcManager.startRPC(Minecraft.getInstance()));
         this.clientLoader.addInitialisationStage(ClientInitialisationStage.LOAD_KAMI_MODULES, this.kamiModulesManager::loadModules);
         this.clientLoader.addInitialisationStage(ClientInitialisationStage.LOAD_ASSETS, () -> SkyblockMod.LOGGER.info("Loading assets"));
-
     }
 
     private void clientSetup(FMLClientSetupEvent e) {
         //KamiManager.loadModules();
         ScreenManager.register(ContainersRegistry.CONVERT.get(), ConvertScreen::new);
+        KeybindingRegistry.registerKeybindings();
     }
 
     public ClientLoader getClientLoader() {

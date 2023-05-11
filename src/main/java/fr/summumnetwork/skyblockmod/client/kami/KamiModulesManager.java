@@ -75,4 +75,9 @@ public class KamiModulesManager {
     public KamiSettingsManager getKamiSettingsManager() {
         return kamiSettingsManager;
     }
+
+    public void showKamiMainScreen() {
+        //TODO KAMI MAIN SCREEN
+        SkyblockMod.LOGGER.info("[KAMI] -> Showing Main Screen");
+    }
 }
