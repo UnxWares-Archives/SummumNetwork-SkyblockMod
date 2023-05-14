@@ -1,10 +1,8 @@
 package fr.summumnetwork.skyblockmod.client.event;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.client.ClientManager;
-import fr.summumnetwork.skyblockmod.client.kami.KamiModulesManager;
 import fr.summumnetwork.skyblockmod.client.keybindings.KeybindingHandler;
-import fr.summumnetwork.skyblockmod.client.render.gui.island.ChooseIslandScreen;
+import fr.summumnetwork.skyblockmod.client.rendering.screen.island.ChooseIslandScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.GuiOpenEvent;
@@ -44,7 +42,7 @@ public class ClientEventHandler {
     }
 
     @SubscribeEvent
-    public static void onRenderOverlay(final RenderGameOverlayEvent.Post e) {
+    public static void onRenderOverlay(final RenderGameOverlayEvent.Pre e) {
         SkyblockMod.getClientManager().getKamiModulesManager().renderGameOverlay(e);
     }
 }

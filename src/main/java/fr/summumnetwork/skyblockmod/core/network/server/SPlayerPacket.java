@@ -1,6 +1,6 @@
 package fr.summumnetwork.skyblockmod.core.network.server;
 
-import fr.summumnetwork.skyblockmod.client.render.gui.radio.RadioPlayerScreen;
+import fr.summumnetwork.skyblockmod.client.rendering.screen.radio.RadioPlayerScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.PacketBuffer;
 import net.minecraftforge.api.distmarker.Dist;

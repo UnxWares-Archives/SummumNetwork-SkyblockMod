@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.client.render.button;
+package fr.summumnetwork.skyblockmod.client.rendering.button;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.systems.RenderSystem;

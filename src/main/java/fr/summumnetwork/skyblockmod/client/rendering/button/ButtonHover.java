@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.client.render.button;
+package fr.summumnetwork.skyblockmod.client.rendering.button;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import net.minecraft.util.ResourceLocation;

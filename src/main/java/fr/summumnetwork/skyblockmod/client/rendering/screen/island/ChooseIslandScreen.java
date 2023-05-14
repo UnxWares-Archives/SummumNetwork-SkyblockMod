@@ -1,8 +1,8 @@
-package fr.summumnetwork.skyblockmod.client.render.gui.island;
+package fr.summumnetwork.skyblockmod.client.rendering.screen.island;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.client.render.button.ButtonHover;
+import fr.summumnetwork.skyblockmod.client.rendering.button.ButtonHover;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.entity.player.PlayerEntity;

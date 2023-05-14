@@ -6,7 +6,7 @@ public interface IKamiModule {
 
     void onLoad();
     void onUnload();
-    default void renderOverlay(RenderGameOverlayEvent.Post e) {}
+    default void renderOverlay(RenderGameOverlayEvent.Pre e) {}
     String getId();
     KamiModuleSettings getDefaultSettings();
 }

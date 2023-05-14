@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.client.render.font;
+package fr.summumnetwork.skyblockmod.client.rendering.font;
 
 import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;

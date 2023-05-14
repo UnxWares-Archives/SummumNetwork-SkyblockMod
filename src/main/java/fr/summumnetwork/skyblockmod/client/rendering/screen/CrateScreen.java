@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.client.render.gui;
+package fr.summumnetwork.skyblockmod.client.rendering.screen;
 
 import com.google.common.collect.Lists;
 import com.mojang.blaze3d.matrix.MatrixStack;

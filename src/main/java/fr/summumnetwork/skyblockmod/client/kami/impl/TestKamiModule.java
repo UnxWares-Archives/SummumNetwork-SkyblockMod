@@ -26,7 +26,7 @@ public class TestKamiModule extends KamiModule {
     }
 
     @Override
-    public void renderOverlay(RenderGameOverlayEvent.Post e) {
+    public void renderOverlay(RenderGameOverlayEvent.Pre e) {
         RenderSystem.enableBlend();
         RenderSystem.disableTexture();
         RenderSystem.defaultBlendFunc();

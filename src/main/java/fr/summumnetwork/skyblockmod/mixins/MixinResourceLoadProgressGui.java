@@ -5,7 +5,7 @@ import com.mojang.blaze3d.platform.GlStateManager;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.ClientInitialisationStage;
 import fr.summumnetwork.skyblockmod.client.ClientManager;
-import fr.summumnetwork.skyblockmod.client.render.font.FontRenderer;
+import fr.summumnetwork.skyblockmod.client.rendering.font.FontRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.LoadingGui;
 import net.minecraft.client.gui.ResourceLoadProgressGui;

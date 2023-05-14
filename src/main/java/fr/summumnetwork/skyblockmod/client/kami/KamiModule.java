@@ -15,12 +15,12 @@ public abstract class KamiModule implements IKamiModule {
     protected Tessellator tessellator = Tessellator.getInstance();
     protected BufferBuilder bufferBuilder = tessellator.getBuilder();
 
-    protected boolean isModuleEnabled;
-    protected String moduleName;
-    protected int x;
-    protected int y;
-    protected int width;
-    protected int height;
+    public boolean isModuleEnabled;
+    public String moduleName;
+    public int x;
+    public int y;
+    public int width;
+    public int height;
 
     protected void loadSettings(KamiModuleSettings settings) {
         this.isModuleEnabled = settings.getIsModuleEnabled().getEntry();
@@ -43,7 +43,9 @@ public abstract class KamiModule implements IKamiModule {
                         .build());
     }
 
-    protected void displayModuleBorder() {
+    public void displayModuleBorder() {
+        if (!isModuleEnabled) return;
+
         RenderSystem.enableBlend();
         RenderSystem.disableTexture();
         RenderSystem.defaultBlendFunc();

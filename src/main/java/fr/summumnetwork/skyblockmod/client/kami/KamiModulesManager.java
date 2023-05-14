@@ -2,6 +2,8 @@ package fr.summumnetwork.skyblockmod.client.kami;
 
 import com.google.common.collect.Maps;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.rendering.screen.kami.KamiMainScreen;
+import net.minecraft.client.Minecraft;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 
 import java.io.IOException;
@@ -11,6 +13,8 @@ public class KamiModulesManager {
 
     private final KamiSettingsManager kamiSettingsManager = new KamiSettingsManager();
     private final HashMap<String, KamiModule> registeredModules = Maps.newHashMap();
+
+    private boolean disableCrosshairs = false;
 
     public void loadModules() {
         SkyblockMod.LOGGER.info("[Kami] -> Chargement des Modules !");
@@ -59,8 +63,9 @@ public class KamiModulesManager {
         }
     }
 
-    public void renderGameOverlay(RenderGameOverlayEvent.Post e) {
-        if (e.getType() != RenderGameOverlayEvent.ElementType.EXPERIENCE) return;
+    public void renderGameOverlay(RenderGameOverlayEvent.Pre e) {
+        if (e.getType() == RenderGameOverlayEvent.ElementType.CROSSHAIRS && this.disableCrosshairs) e.setCanceled(true);
+        if (e.getType() != RenderGameOverlayEvent.ElementType.ALL) return;
 
         registeredModules.forEach((id, module) -> {
             if (!module.isModuleEnabled) return;
@@ -77,7 +82,11 @@ public class KamiModulesManager {
     }
 
     public void showKamiMainScreen() {
-        //TODO KAMI MAIN SCREEN
-        SkyblockMod.LOGGER.info("[KAMI] -> Showing Main Screen");
+        this.disableCrosshairs = true;
+        Minecraft.getInstance().setScreen(new KamiMainScreen());
+    }
+
+    public void enableCrosshairs() {
+        this.disableCrosshairs = false;
     }
 }

@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.client.render.font;
+package fr.summumnetwork.skyblockmod.client.rendering.font;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import net.minecraft.util.math.vector.Matrix4f;

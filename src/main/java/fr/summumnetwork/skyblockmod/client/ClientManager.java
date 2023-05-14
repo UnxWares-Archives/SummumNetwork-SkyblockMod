@@ -3,8 +3,8 @@ package fr.summumnetwork.skyblockmod.client;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.kami.KamiModulesManager;
 import fr.summumnetwork.skyblockmod.client.keybindings.KeybindingRegistry;
-import fr.summumnetwork.skyblockmod.client.render.font.FontManager;
-import fr.summumnetwork.skyblockmod.client.render.gui.ConvertScreen;
+import fr.summumnetwork.skyblockmod.client.rendering.font.FontManager;
+import fr.summumnetwork.skyblockmod.client.rendering.screen.ConvertScreen;
 import fr.summumnetwork.skyblockmod.core.init.ContainersRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScreenManager;
@@ -12,8 +12,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-
-import java.util.*;
 
 
 /**
