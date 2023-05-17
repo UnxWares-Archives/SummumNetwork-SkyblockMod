@@ -5,8 +5,11 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.kami.KamiModule;
 import fr.summumnetwork.skyblockmod.client.kami.KamiModulesManager;
+import fr.summumnetwork.skyblockmod.client.rendering.RenderUtils;
+import fr.summumnetwork.skyblockmod.client.rendering.button.TexturedButton;
 import net.minecraft.client.gui.IngameGui;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.widget.button.Button;
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.WorldVertexBufferUploader;
@@ -19,6 +22,9 @@ import org.lwjgl.opengl.GL11;
 public class KamiMainScreen extends Screen {
 
     private final KamiModulesManager modulesManager = SkyblockMod.getClientManager().getKamiModulesManager();
+
+    private final TexturedButton modulesMenuButton = new TexturedButton(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/kami/kami_main.png"),
+            0, 0, 55, 14, 0f, 0.85f, 0.6f, 1f, (button) -> System.out.println("Button Pressed"));
 
     private KamiModule selectedModule;
     private int scaledWidth;
@@ -39,36 +45,23 @@ public class KamiMainScreen extends Screen {
 
     @Override
     public void render(MatrixStack pMatrixStack, int pMouseX, int pMouseY, float pPartialTicks) {
-        this.renderMiddleElements(pMatrixStack);
+        this.renderMiddleElements(pMatrixStack, pMouseX, pMouseY, pPartialTicks);
         super.render(pMatrixStack, pMouseX, pMouseY, pPartialTicks);
         modulesManager.getRegisteredModules().forEach((id, module) -> module.displayModuleBorder());
     }
 
-    private void renderMiddleElements(MatrixStack matrixStack) {
-        Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferBuilder = tessellator.getBuilder();
-
+    private void renderMiddleElements(MatrixStack matrixStack, int mouseX, int mouseY, float partialTicks) {
         int imageWidth = 110;
         int imageHeight = 85;
-        float xPoint = (float) this.scaledWidth / 2 - (float) imageWidth / 2;
-        float yPoint = (float) this.scaledHeight / 2 - (float) imageHeight / 2 - this.entryAnimationTick;
+        int xPoint = this.scaledWidth / 2 - imageWidth / 2;
+        int yPoint = this.scaledHeight / 2 - imageHeight / 2 - this.entryAnimationTick;
 
-        RenderSystem.enableBlend();
-        RenderSystem.enableTexture();
-        RenderSystem.defaultBlendFunc();
-        this.minecraft.getTextureManager().bind(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/kami/kami_main.png"));
+        RenderUtils.renderTexturedRect(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/kami/kami_main.png"),
+                xPoint, yPoint, imageWidth, imageHeight, 0f, 0f, 1f, 0.85f);
 
-        bufferBuilder.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_TEX);
-        bufferBuilder.vertex(xPoint, yPoint + 0, 0).uv(0, 0).endVertex();
-        bufferBuilder.vertex(xPoint, yPoint + imageHeight, 0).uv(0, 0.85f).endVertex();
-        bufferBuilder.vertex(xPoint + imageWidth, yPoint + imageHeight, 0).uv(1, 0.85f).endVertex();
-        bufferBuilder.vertex(xPoint + imageWidth, yPoint + 0, 0).uv(1, 0).endVertex();
+        this.modulesMenuButton.updateBounds(xPoint + (imageWidth / 2) - (48 / 2), yPoint + imageHeight - 8);
 
-        bufferBuilder.end();
-        WorldVertexBufferUploader.end(bufferBuilder);
-
-        RenderSystem.bindTexture(0);
-        RenderSystem.disableBlend();
+        this.modulesMenuButton.render(matrixStack, mouseX, mouseY, partialTicks);
     }
 
     @Override
@@ -79,6 +72,9 @@ public class KamiMainScreen extends Screen {
                 return true;
             }
         }
+
+        if (this.modulesMenuButton.isMouseOver(pMouseX, pMouseY)) this.modulesMenuButton.onPress();
+
         return super.mouseClicked(pMouseX, pMouseY, pButton);
     }
 

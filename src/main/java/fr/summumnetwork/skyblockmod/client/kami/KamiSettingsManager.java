@@ -1,6 +1,7 @@
 package fr.summumnetwork.skyblockmod.client.kami;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonSyntaxException;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 
 import java.io.File;
@@ -33,6 +34,11 @@ public class KamiSettingsManager {
 
         if (!file.exists()) return Objects.requireNonNull(KamiModulesRegistry.findById(id)).getKamiModule().getDefaultSettings();
 
-        return GSON.fromJson(new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8), KamiModuleSettings.class);
+        try {
+            return GSON.fromJson(new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8), KamiModuleSettings.class);
+        } catch (JsonSyntaxException e) {
+            return Objects.requireNonNull(KamiModulesRegistry.findById(id)).getKamiModule().getDefaultSettings();
+        }
+
     }
 }
