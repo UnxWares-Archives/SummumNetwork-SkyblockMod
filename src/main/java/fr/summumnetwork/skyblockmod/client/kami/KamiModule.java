@@ -12,11 +12,13 @@ import java.io.IOException;
 
 public abstract class KamiModule implements IKamiModule {
 
+    protected KamiModulesManager modulesManager = SkyblockMod.getClientManager().getKamiModulesManager();
     protected Tessellator tessellator = Tessellator.getInstance();
     protected BufferBuilder bufferBuilder = tessellator.getBuilder();
 
     public boolean isModuleEnabled;
     public String moduleName;
+    public KamiModuleSettings.Flags[] flags;
     public int x;
     public int y;
     public int width;
@@ -25,8 +27,9 @@ public abstract class KamiModule implements IKamiModule {
     protected void loadSettings(KamiModuleSettings settings) {
         this.isModuleEnabled = settings.getIsModuleEnabled().getEntry();
         this.moduleName = getDefaultSettings().getModuleName().getEntry();
-        this.x = settings.getX().getEntry();
-        this.y = settings.getY().getEntry();
+        this.flags = getDefaultSettings().getFlags();
+        this.x = this.modulesManager.hasModuleFlag(getId(), KamiModuleSettings.Flags.STATIC_POS) ? getDefaultSettings().getX().getEntry() : settings.getX().getEntry();
+        this.y = this.modulesManager.hasModuleFlag(getId(), KamiModuleSettings.Flags.STATIC_POS) ? getDefaultSettings().getY().getEntry() : settings.getY().getEntry();
         this.width = getDefaultSettings().getWidth().getEntry();
         this.height = getDefaultSettings().getHeight().getEntry();
     }
@@ -40,6 +43,7 @@ public abstract class KamiModule implements IKamiModule {
                         .setY(new KamiModuleSettingsEntry.IntEntry(KamiModuleSettingsCategory.GENERAL, this.y))
                         .setWidth(new KamiModuleSettingsEntry.IntEntry(KamiModuleSettingsCategory.GENERAL, this.width))
                         .setHeight(new KamiModuleSettingsEntry.IntEntry(KamiModuleSettingsCategory.GENERAL, this.height))
+                        .setFlags(this.flags)
                         .build());
     }
 

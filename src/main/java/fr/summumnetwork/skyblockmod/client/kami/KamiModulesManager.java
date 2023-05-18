@@ -7,6 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.HashMap;
 
 public class KamiModulesManager {
@@ -19,13 +20,9 @@ public class KamiModulesManager {
     public void loadModules() {
         SkyblockMod.LOGGER.info("[Kami] -> Chargement des Modules !");
 
-        KamiModulesRegistry.stream().forEach(module -> {
-            registeredModules.put(module.getId(), module.getKamiModule());
-        });
+        KamiModulesRegistry.stream().forEach(module -> registeredModules.put(module.getId(), module.getKamiModule()));
 
-        registeredModules.forEach((id, module) -> {
-            module.onLoad();
-        });
+        registeredModules.forEach((id, module) -> module.onLoad());
 
         this.loadModulesSettings();
     }
@@ -61,6 +58,11 @@ public class KamiModulesManager {
             e.printStackTrace();
             SkyblockMod.LOGGER.warn("[Kami] Erreur est survenue pendant le sauvegarde du module (" + id + ")");
         }
+    }
+
+    public boolean hasModuleFlag(String id, KamiModuleSettings.Flags flag) {
+        return Arrays.stream(registeredModules.get(id).flags)
+                .anyMatch(flags -> flags == flag);
     }
 
     public void renderGameOverlay(RenderGameOverlayEvent.Pre e) {

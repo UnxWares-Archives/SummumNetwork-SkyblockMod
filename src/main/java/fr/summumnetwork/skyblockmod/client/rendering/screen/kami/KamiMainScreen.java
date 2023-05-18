@@ -3,12 +3,16 @@ package fr.summumnetwork.skyblockmod.client.rendering.screen.kami;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.kami.KamiModule;
+import fr.summumnetwork.skyblockmod.client.kami.KamiModuleSettings;
 import fr.summumnetwork.skyblockmod.client.kami.KamiModulesManager;
 import fr.summumnetwork.skyblockmod.client.rendering.RenderUtils;
 import fr.summumnetwork.skyblockmod.client.rendering.button.TexturedButton;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.TranslationTextComponent;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.Objects;
 
 public class KamiMainScreen extends Screen {
 
@@ -28,14 +32,14 @@ public class KamiMainScreen extends Screen {
 
     @Override
     protected void init() {
-        this.scaledWidth = this.minecraft.getWindow().getGuiScaledWidth();
+        this.scaledWidth = Objects.requireNonNull(this.minecraft).getWindow().getGuiScaledWidth();
         this.scaledHeight = this.minecraft.getWindow().getGuiScaledHeight();
 
         this.entryAnimationTick = 0;
     }
 
     @Override
-    public void render(MatrixStack pMatrixStack, int pMouseX, int pMouseY, float pPartialTicks) {
+    public void render(@NotNull MatrixStack pMatrixStack, int pMouseX, int pMouseY, float pPartialTicks) {
         super.render(pMatrixStack, pMouseX, pMouseY, pPartialTicks);
         modulesManager.getRegisteredModules().forEach((id, module) -> module.displayModuleBorder());
         this.renderMiddleElements(pMatrixStack, pMouseX, pMouseY, pPartialTicks);
@@ -58,7 +62,7 @@ public class KamiMainScreen extends Screen {
     @Override
     public boolean mouseClicked(double pMouseX, double pMouseY, int pButton) {
         for (KamiModule module : modulesManager.getRegisteredModules().values()) {
-            if (isMouseInModule(module, pMouseX, pMouseY)) {
+            if (isMouseInModule(module, pMouseX, pMouseY) && !this.modulesManager.hasModuleFlag(module.getId(), KamiModuleSettings.Flags.STATIC_POS)) {
                 this.selectedModule = module;
                 return true;
             }

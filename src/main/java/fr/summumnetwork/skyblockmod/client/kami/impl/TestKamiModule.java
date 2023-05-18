@@ -59,6 +59,7 @@ public class TestKamiModule extends KamiModule {
                 .setY(new KamiModuleSettingsEntry.IntEntry(KamiModuleSettingsCategory.GENERAL, 10))
                 .setWidth(new KamiModuleSettingsEntry.IntEntry(KamiModuleSettingsCategory.GENERAL, 100))
                 .setHeight(new KamiModuleSettingsEntry.IntEntry(KamiModuleSettingsCategory.GENERAL, 100))
+                .setFlags(new KamiModuleSettings.Flags[]{KamiModuleSettings.Flags.STATIC_POS})
                 .build();
     }
 }

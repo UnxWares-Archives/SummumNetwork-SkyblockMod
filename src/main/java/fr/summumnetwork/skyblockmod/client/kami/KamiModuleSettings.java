@@ -10,6 +10,7 @@ public class KamiModuleSettings {
     private KamiModuleSettingsEntry.IntEntry y = new KamiModuleSettingsEntry.IntEntry(GENERAL, 0);
     private KamiModuleSettingsEntry.IntEntry width = new KamiModuleSettingsEntry.IntEntry(GENERAL, 0);
     private KamiModuleSettingsEntry.IntEntry height = new KamiModuleSettingsEntry.IntEntry(GENERAL, 0);
+    private Flags[] flags = {};
 
     public KamiModuleSettingsEntry.BooleanEntry getIsModuleEnabled() {
         return isModuleEnabled;
@@ -35,6 +36,10 @@ public class KamiModuleSettings {
         return height;
     }
 
+    public Flags[] getFlags() {
+        return flags;
+    }
+
     public static class Builder {
         private KamiModuleSettingsEntry.BooleanEntry isModuleEnabled;
         private KamiModuleSettingsEntry.StringEntry moduleName;
@@ -42,6 +47,7 @@ public class KamiModuleSettings {
         private KamiModuleSettingsEntry.IntEntry y;
         private KamiModuleSettingsEntry.IntEntry width;
         private KamiModuleSettingsEntry.IntEntry height;
+        private Flags[] flags;
 
         public Builder setModuleEnabled(KamiModuleSettingsEntry.BooleanEntry isModuleEnabled) {
             this.isModuleEnabled = isModuleEnabled;
@@ -73,6 +79,11 @@ public class KamiModuleSettings {
             return this;
         }
 
+        public Builder setFlags(Flags[] flags) {
+            this.flags = flags;
+            return this;
+        }
+
         public KamiModuleSettings build() {
             KamiModuleSettings settings = new KamiModuleSettings();
             settings.isModuleEnabled = this.isModuleEnabled;
@@ -81,7 +92,12 @@ public class KamiModuleSettings {
             settings.y = this.y;
             settings.width = this.width;
             settings.height = this.height;
+            settings.flags = this.flags;
             return settings;
         }
+    }
+
+    public enum Flags {
+        STATIC_POS()
     }
 }
