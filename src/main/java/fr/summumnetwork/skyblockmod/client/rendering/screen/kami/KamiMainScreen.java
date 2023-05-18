@@ -17,14 +17,17 @@ import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.client.settings.AttackIndicatorStatus;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.TranslationTextComponent;
+import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import org.lwjgl.opengl.GL11;
+
+import java.util.Objects;
 
 public class KamiMainScreen extends Screen {
 
     private final KamiModulesManager modulesManager = SkyblockMod.getClientManager().getKamiModulesManager();
 
     private final TexturedButton modulesMenuButton = new TexturedButton(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/kami/kami_main.png"),
-            0, 0, 55, 14, 0f, 0.85f, 0.6f, 1f, (button) -> System.out.println("Button Pressed"));
+            0, 0, 55, 13, 0f, 0.85f, 0.6f, 1f, (button) -> System.out.println("Button Pressed"));
 
     private KamiModule selectedModule;
     private int scaledWidth;
@@ -45,9 +48,9 @@ public class KamiMainScreen extends Screen {
 
     @Override
     public void render(MatrixStack pMatrixStack, int pMouseX, int pMouseY, float pPartialTicks) {
-        this.renderMiddleElements(pMatrixStack, pMouseX, pMouseY, pPartialTicks);
         super.render(pMatrixStack, pMouseX, pMouseY, pPartialTicks);
         modulesManager.getRegisteredModules().forEach((id, module) -> module.displayModuleBorder());
+        this.renderMiddleElements(pMatrixStack, pMouseX, pMouseY, pPartialTicks);
     }
 
     private void renderMiddleElements(MatrixStack matrixStack, int mouseX, int mouseY, float partialTicks) {

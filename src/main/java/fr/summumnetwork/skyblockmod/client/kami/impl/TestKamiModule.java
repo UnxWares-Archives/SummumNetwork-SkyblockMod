@@ -31,15 +31,15 @@ public class TestKamiModule extends KamiModule {
         RenderSystem.disableTexture();
         RenderSystem.defaultBlendFunc();
 
-        this.bufferBuilder.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
+        bufferBuilder.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
 
-        this.bufferBuilder.vertex(this.x, this.y, 0).color(255, 255, 255, 255).endVertex();
-        this.bufferBuilder.vertex(this.x, this.y + this.height, 0).color(255, 255, 255, 255).endVertex();
-        this.bufferBuilder.vertex(this.x + this.width, this.y + this.height, 0).color(255, 255, 255, 255).endVertex();
-        this.bufferBuilder.vertex(this.x + this.width, this.y, 0).color(255, 255, 255, 255).endVertex();
+        bufferBuilder.vertex(this.x, this.y, 0).color(255, 200, 255, 255).endVertex();
+        bufferBuilder.vertex(this.x, this.y + this.height, 0).color(255, 200, 255, 255).endVertex();
+        bufferBuilder.vertex(this.x + this.width, this.y + this.height, 0).color(255, 200, 255, 255).endVertex();
+        bufferBuilder.vertex(this.x + this.width, this.y, 0).color(255, 200, 255, 255).endVertex();
 
-        this.bufferBuilder.end();
-        WorldVertexBufferUploader.end(this.bufferBuilder);
+        bufferBuilder.end();
+        WorldVertexBufferUploader.end(bufferBuilder);
 
         RenderSystem.enableTexture();
         RenderSystem.disableBlend();

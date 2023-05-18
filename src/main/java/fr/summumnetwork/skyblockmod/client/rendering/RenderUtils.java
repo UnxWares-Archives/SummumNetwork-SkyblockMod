@@ -18,8 +18,8 @@ public class RenderUtils {
         BufferBuilder bufferBuilder = tessellator.getBuilder();
 
         RenderSystem.enableBlend();
-        RenderSystem.enableTexture();
         RenderSystem.defaultBlendFunc();
+        RenderSystem.enableTexture();
         minecraft.getTextureManager().bind(resource);
 
         bufferBuilder.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_TEX);

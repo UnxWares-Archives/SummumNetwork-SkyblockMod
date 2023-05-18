@@ -14,7 +14,7 @@ public class KamiModulesManager {
     private final KamiSettingsManager kamiSettingsManager = new KamiSettingsManager();
     private final HashMap<String, KamiModule> registeredModules = Maps.newHashMap();
 
-    private boolean disableCrosshairs = false;
+    private boolean isEditModeEnabled = false;
 
     public void loadModules() {
         SkyblockMod.LOGGER.info("[Kami] -> Chargement des Modules !");
@@ -64,7 +64,7 @@ public class KamiModulesManager {
     }
 
     public void renderGameOverlay(RenderGameOverlayEvent.Pre e) {
-        if (e.getType() == RenderGameOverlayEvent.ElementType.CROSSHAIRS && this.disableCrosshairs) e.setCanceled(true);
+        if (e.getType() == RenderGameOverlayEvent.ElementType.CROSSHAIRS && this.isEditModeEnabled) e.setCanceled(true);
         if (e.getType() != RenderGameOverlayEvent.ElementType.ALL) return;
 
         registeredModules.forEach((id, module) -> {
@@ -82,11 +82,11 @@ public class KamiModulesManager {
     }
 
     public void showKamiMainScreen() {
-        this.disableCrosshairs = true;
+        this.isEditModeEnabled = true;
         Minecraft.getInstance().setScreen(new KamiMainScreen());
     }
 
     public void enableCrosshairs() {
-        this.disableCrosshairs = false;
+        this.isEditModeEnabled = false;
     }
 }
