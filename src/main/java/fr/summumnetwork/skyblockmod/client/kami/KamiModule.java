@@ -24,11 +24,11 @@ public abstract class KamiModule implements IKamiModule {
 
     protected void loadSettings(KamiModuleSettings settings) {
         this.isModuleEnabled = settings.getIsModuleEnabled().getEntry();
-        this.moduleName = settings.getModuleName().getEntry();
+        this.moduleName = getDefaultSettings().getModuleName().getEntry();
         this.x = settings.getX().getEntry();
         this.y = settings.getY().getEntry();
-        this.width = settings.getWidth().getEntry();
-        this.height = settings.getHeight().getEntry();
+        this.width = getDefaultSettings().getWidth().getEntry();
+        this.height = getDefaultSettings().getHeight().getEntry();
     }
 
     protected void saveSettings() throws IOException {
