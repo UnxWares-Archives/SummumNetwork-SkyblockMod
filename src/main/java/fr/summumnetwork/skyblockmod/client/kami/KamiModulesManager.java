@@ -20,7 +20,10 @@ public class KamiModulesManager {
     public void loadModules() {
         SkyblockMod.LOGGER.info("[Kami] -> Chargement des Modules !");
 
-        KamiModulesRegistry.stream().forEach(module -> registeredModules.put(module.getId(), module.getKamiModule()));
+        KamiModulesRegistry.stream().forEach(module -> {
+            if (module.isDebugModule() && !SkyblockMod.DEBUG_MODE) return;
+            registeredModules.put(module.getId(), module.getKamiModule());
+        });
 
         registeredModules.forEach((id, module) -> module.onLoad());
 

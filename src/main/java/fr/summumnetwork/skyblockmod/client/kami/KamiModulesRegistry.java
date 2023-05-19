@@ -10,9 +10,22 @@ public enum KamiModulesRegistry {
 
     private final String id;
     private final KamiModule kamiModule;
+    private final boolean isDebugModule;
 
     KamiModulesRegistry(String id, Class<? extends KamiModule> module) {
         this.id = id;
+        this.isDebugModule = false;
+
+        try {
+            this.kamiModule = module.newInstance();
+        } catch (InstantiationException | IllegalAccessException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    KamiModulesRegistry(String id, Class<? extends KamiModule> module, boolean isDebugModule) {
+        this.id = id;
+        this.isDebugModule = isDebugModule;
 
         try {
             this.kamiModule = module.newInstance();
@@ -23,6 +36,10 @@ public enum KamiModulesRegistry {
 
     public String getId() {
         return id;
+    }
+
+    public boolean isDebugModule() {
+        return isDebugModule;
     }
 
     public KamiModule getKamiModule() {
