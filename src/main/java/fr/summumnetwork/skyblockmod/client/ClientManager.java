@@ -1,6 +1,7 @@
 package fr.summumnetwork.skyblockmod.client;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.debug.ClientDebugManager;
 import fr.summumnetwork.skyblockmod.client.kami.KamiModulesManager;
 import fr.summumnetwork.skyblockmod.client.keybindings.KeybindingRegistry;
 import fr.summumnetwork.skyblockmod.client.rendering.font.FontManager;
@@ -33,6 +34,7 @@ public class ClientManager {
     private final ClientLoader clientLoader = new ClientLoader(this);
     private final RPCManager rpcManager = new RPCManager();
     private final KamiModulesManager kamiModulesManager = new KamiModulesManager();
+    private final ClientDebugManager clientDebugManager = new ClientDebugManager();
     private FontManager fontManager;
 
     public void init() {
@@ -64,5 +66,9 @@ public class ClientManager {
 
     public KamiModulesManager getKamiModulesManager() {
         return kamiModulesManager;
+    }
+
+    public ClientDebugManager getClientDebugManager() {
+        return clientDebugManager;
     }
 }

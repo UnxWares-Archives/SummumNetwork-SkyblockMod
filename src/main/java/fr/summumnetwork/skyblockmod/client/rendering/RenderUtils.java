@@ -9,6 +9,8 @@ import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
+import java.awt.*;
+
 public class RenderUtils {
 
     private static final Minecraft minecraft = Minecraft.getInstance();
@@ -31,6 +33,54 @@ public class RenderUtils {
         WorldVertexBufferUploader.end(bufferBuilder);
 
         RenderSystem.bindTexture(0);
+        RenderSystem.disableBlend();
+    }
+
+    public static void renderColoredRect(int x, int y, int width, int height, Color color) {
+        float r = color.getRed() / 255.0F;
+        float g = color.getGreen() / 255.0F;
+        float b = color.getBlue() / 255.0F;
+
+        Tessellator tessellator = Tessellator.getInstance();
+        BufferBuilder bufferBuilder = tessellator.getBuilder();
+
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.disableTexture();
+
+        bufferBuilder.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
+        bufferBuilder.vertex(x, y, 0).color(r, g, b, 1.0f).endVertex();
+        bufferBuilder.vertex(x, y + height, 0).color(r, g, b, 1.0f).endVertex();
+        bufferBuilder.vertex(x + width, y + height, 0).color(r, g, b, 1.0f).endVertex();
+        bufferBuilder.vertex(x + width, y, 0).color(r, g, b, 1.0f).endVertex();
+        bufferBuilder.end();
+        WorldVertexBufferUploader.end(bufferBuilder);
+
+        RenderSystem.enableTexture();
+        RenderSystem.disableBlend();
+    }
+
+    public static void renderColoredRect(int x, int y, int width, int height, Color color, float alpha) {
+        float r = color.getRed() / 255.0F;
+        float g = color.getGreen() / 255.0F;
+        float b = color.getBlue() / 255.0F;
+
+        Tessellator tessellator = Tessellator.getInstance();
+        BufferBuilder bufferBuilder = tessellator.getBuilder();
+
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.disableTexture();
+
+        bufferBuilder.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
+        bufferBuilder.vertex(x, y, 0).color(r, g, b, alpha).endVertex();
+        bufferBuilder.vertex(x, y + height, 0).color(r, g, b, alpha).endVertex();
+        bufferBuilder.vertex(x + width, y + height, 0).color(r, g, b, alpha).endVertex();
+        bufferBuilder.vertex(x + width, y, 0).color(r, g, b, alpha).endVertex();
+        bufferBuilder.end();
+        WorldVertexBufferUploader.end(bufferBuilder);
+
+        RenderSystem.enableTexture();
         RenderSystem.disableBlend();
     }
 }
