@@ -1,7 +1,7 @@
 package fr.summumnetwork.skyblockmod.client;
 
 import com.google.common.collect.Maps;
-import fr.summumnetwork.skyblockmod.client.render.font.FontManager;
+import fr.summumnetwork.skyblockmod.client.rendering.font.FontManager;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;

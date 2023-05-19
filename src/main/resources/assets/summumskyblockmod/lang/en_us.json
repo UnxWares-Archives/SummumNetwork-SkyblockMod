@@ -11,5 +11,9 @@
   "tooltip.summumskyblockmod.crate_key.legend": "legend",
 
   "itemGroup.summum_items_tab": "Summum Items",
-  "itemGroup.summum_blocks_tab": "Summum Blocks"
+  "itemGroup.summum_blocks_tab": "Summum Blocks",
+
+  "key.category.summumskyblockmod.kami": "KAMI",
+
+  "key.summumskyblockmod.kami-main-screen": "Show KAMI main screen"
 }

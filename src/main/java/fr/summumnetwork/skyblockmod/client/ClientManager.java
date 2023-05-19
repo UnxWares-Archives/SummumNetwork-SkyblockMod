@@ -1,20 +1,17 @@
 package fr.summumnetwork.skyblockmod.client;
 
-import com.google.common.collect.Maps;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.client.kami.KamiManager;
-import fr.summumnetwork.skyblockmod.client.render.font.FontManager;
-import fr.summumnetwork.skyblockmod.client.render.gui.ConvertScreen;
+import fr.summumnetwork.skyblockmod.client.kami.KamiModulesManager;
+import fr.summumnetwork.skyblockmod.client.keybindings.KeybindingRegistry;
+import fr.summumnetwork.skyblockmod.client.rendering.font.FontManager;
+import fr.summumnetwork.skyblockmod.client.rendering.screen.ConvertScreen;
 import fr.summumnetwork.skyblockmod.core.init.ContainersRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScreenManager;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-
-import java.util.*;
 
 
 /**
@@ -35,6 +32,7 @@ public class ClientManager {
 
     private final ClientLoader clientLoader = new ClientLoader(this);
     private final RPCManager rpcManager = new RPCManager();
+    private final KamiModulesManager kamiModulesManager = new KamiModulesManager();
     private FontManager fontManager;
 
     public void init() {
@@ -42,14 +40,14 @@ public class ClientManager {
 
         /*Add Client Initialisation Stages*/
         this.clientLoader.addInitialisationStage(ClientInitialisationStage.LOAD_DISCORD_INTEGRATION, () -> this.rpcManager.startRPC(Minecraft.getInstance()));
+        this.clientLoader.addInitialisationStage(ClientInitialisationStage.LOAD_KAMI_MODULES, this.kamiModulesManager::loadModules);
         this.clientLoader.addInitialisationStage(ClientInitialisationStage.LOAD_ASSETS, () -> SkyblockMod.LOGGER.info("Loading assets"));
-
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> KamiManager::register);
     }
 
     private void clientSetup(FMLClientSetupEvent e) {
         //KamiManager.loadModules();
         ScreenManager.register(ContainersRegistry.CONVERT.get(), ConvertScreen::new);
+        KeybindingRegistry.registerKeybindings();
     }
 
     public ClientLoader getClientLoader() {
@@ -62,5 +60,9 @@ public class ClientManager {
 
     public FontManager getFontManager() {
         return this.fontManager;
+    }
+
+    public KamiModulesManager getKamiModulesManager() {
+        return kamiModulesManager;
     }
 }

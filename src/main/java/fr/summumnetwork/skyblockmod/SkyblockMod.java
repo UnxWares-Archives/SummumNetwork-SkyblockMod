@@ -1,7 +1,6 @@
 package fr.summumnetwork.skyblockmod;
 
 import fr.summumnetwork.skyblockmod.client.ClientManager;
-import fr.summumnetwork.skyblockmod.client.kami.KamiManager;
 import fr.summumnetwork.skyblockmod.core.init.BlocksRegistry;
 import fr.summumnetwork.skyblockmod.core.init.ContainersRegistry;
 import fr.summumnetwork.skyblockmod.core.init.ItemsRegistry;
