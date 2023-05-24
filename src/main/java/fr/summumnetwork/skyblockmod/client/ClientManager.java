@@ -42,6 +42,7 @@ public class ClientManager {
 
         /*Add Client Initialisation Stages*/
         this.clientLoader.addInitialisationStage(ClientInitialisationStage.LOAD_DISCORD_INTEGRATION, () -> this.rpcManager.startRPC(Minecraft.getInstance()));
+        if (SkyblockMod.DEBUG_MODE) this.clientLoader.addInitialisationStage(ClientInitialisationStage.LOAD_DEBUG_FEATURES, this.clientDebugManager::loadDebugManager);
         this.clientLoader.addInitialisationStage(ClientInitialisationStage.LOAD_KAMI_MODULES, this.kamiModulesManager::loadModules);
         this.clientLoader.addInitialisationStage(ClientInitialisationStage.LOAD_ASSETS, () -> SkyblockMod.LOGGER.info("Loading assets"));
     }

@@ -1,6 +1,8 @@
 package fr.summumnetwork.skyblockmod.client.rendering;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.rendering.font.FontManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.Tessellator;
@@ -14,6 +16,7 @@ import java.awt.*;
 public class RenderUtils {
 
     private static final Minecraft minecraft = Minecraft.getInstance();
+    public static final FontManager fontManager = SkyblockMod.getClientManager().getFontManager();
 
     public static void renderTexturedRect(ResourceLocation resource, int x, int y, int width, int height, float uMin, float vMin, float uMax, float vMax) {
         Tessellator tessellator = Tessellator.getInstance();
