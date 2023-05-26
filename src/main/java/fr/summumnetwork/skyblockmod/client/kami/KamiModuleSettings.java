@@ -98,6 +98,6 @@ public class KamiModuleSettings {
     }
 
     public enum Flags {
-        STATIC_POS()
+        STATIC_POS();
     }
 }

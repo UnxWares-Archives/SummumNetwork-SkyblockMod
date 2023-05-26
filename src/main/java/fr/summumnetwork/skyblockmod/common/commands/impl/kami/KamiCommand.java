@@ -33,7 +33,7 @@ public class KamiCommand extends CommandExecutor {
         this.kamiModulesManager.getRegisteredModules().forEach((id, module) -> {
             String moduleStatus = this.kamiModulesManager.isModuleEnabled(id) ? enabledModuleDiscriminator : disabledModuleDiscriminator;
 
-            PlayerUtils.showInformation(Objects.requireNonNull(player), moduleStatus + " -> " + id);
+            PlayerUtils.showInformationInChat(Objects.requireNonNull(player), moduleStatus + " -> " + id);
         });
 
         return 0;
@@ -45,7 +45,7 @@ public class KamiCommand extends CommandExecutor {
 
         this.kamiModulesManager.enableModule(id);
 
-        PlayerUtils.showInformation(Objects.requireNonNull(player), TextFormatting.WHITE + "[" + TextFormatting.GREEN + id + TextFormatting.WHITE + "]" +
+        PlayerUtils.showInformationInChat(Objects.requireNonNull(player), TextFormatting.WHITE + "[" + TextFormatting.GREEN + id + TextFormatting.WHITE + "]" +
                 " Module Enabled !");
 
         return 0;
@@ -57,7 +57,7 @@ public class KamiCommand extends CommandExecutor {
 
         this.kamiModulesManager.disableModule(id);
 
-        PlayerUtils.showInformation(Objects.requireNonNull(player), TextFormatting.WHITE + "[" + TextFormatting.GREEN + id + TextFormatting.WHITE + "]" +
+        PlayerUtils.showInformationInChat(Objects.requireNonNull(player), TextFormatting.WHITE + "[" + TextFormatting.GREEN + id + TextFormatting.WHITE + "]" +
                 " Module Disabled !");
 
         return 0;

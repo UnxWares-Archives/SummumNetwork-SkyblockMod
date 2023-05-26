@@ -7,5 +7,8 @@ public class KeybindingHandler {
 
     public static void handleKeybinding(InputEvent.KeyInputEvent e) {
         if (KeybindingRegistry.KAMI_MAIN_SCREEN.consumeClick()) SkyblockMod.getClientManager().getKamiModulesManager().showKamiMainScreen();
+        if (KeybindingRegistry.DEBUG_MENU.consumeClick()) SkyblockMod.getClientManager().getClientDebugManager().showDebugMenu();
+
+        SkyblockMod.getClientManager().getClientDebugManager().handleKey(e);
     }
 }

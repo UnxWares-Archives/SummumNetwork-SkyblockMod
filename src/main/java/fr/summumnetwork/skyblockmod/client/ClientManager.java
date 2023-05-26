@@ -1,6 +1,7 @@
 package fr.summumnetwork.skyblockmod.client;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.debug.ClientDebugManager;
 import fr.summumnetwork.skyblockmod.client.kami.KamiModulesManager;
 import fr.summumnetwork.skyblockmod.client.keybindings.KeybindingRegistry;
 import fr.summumnetwork.skyblockmod.client.rendering.font.FontManager;
@@ -33,6 +34,7 @@ public class ClientManager {
     private final ClientLoader clientLoader = new ClientLoader(this);
     private final RPCManager rpcManager = new RPCManager();
     private final KamiModulesManager kamiModulesManager = new KamiModulesManager();
+    private final ClientDebugManager clientDebugManager = new ClientDebugManager();
     private FontManager fontManager;
 
     public void init() {
@@ -40,6 +42,7 @@ public class ClientManager {
 
         /*Add Client Initialisation Stages*/
         this.clientLoader.addInitialisationStage(ClientInitialisationStage.LOAD_DISCORD_INTEGRATION, () -> this.rpcManager.startRPC(Minecraft.getInstance()));
+        if (SkyblockMod.DEBUG_MODE) this.clientLoader.addInitialisationStage(ClientInitialisationStage.LOAD_DEBUG_FEATURES, this.clientDebugManager::loadDebugManager);
         this.clientLoader.addInitialisationStage(ClientInitialisationStage.LOAD_KAMI_MODULES, this.kamiModulesManager::loadModules);
         this.clientLoader.addInitialisationStage(ClientInitialisationStage.LOAD_ASSETS, () -> SkyblockMod.LOGGER.info("Loading assets"));
     }
@@ -64,5 +67,9 @@ public class ClientManager {
 
     public KamiModulesManager getKamiModulesManager() {
         return kamiModulesManager;
+    }
+
+    public ClientDebugManager getClientDebugManager() {
+        return clientDebugManager;
     }
 }
