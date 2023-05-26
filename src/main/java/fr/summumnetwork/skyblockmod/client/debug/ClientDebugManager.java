@@ -3,7 +3,6 @@ package fr.summumnetwork.skyblockmod.client.debug;
 import com.google.common.collect.Lists;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.kami.KamiModulesRegistry;
-import fr.summumnetwork.skyblockmod.client.kami.impl.debug.DebugMenuKamiModule;
 import net.minecraftforge.client.event.InputEvent;
 import org.lwjgl.glfw.GLFW;
 
@@ -11,41 +10,22 @@ import java.util.ArrayList;
 
 public class ClientDebugManager {
 
-    private final ArrayList<DebugCategoryEntry> categoryEntries = Lists.newArrayList();
+    private final ArrayList<DebugCategoryEntry> debugCategories = Lists.newArrayList();
 
-    private DebugMenuKamiModule debugMenuKamiModule;
-    private int selectedCategory;
+    private DebugCategoryEntry selectedCategory = null;
+    private int categoriesHeight;
+    private int selectedCategoryIndex;
+
+    private int selectedEntriesHeight;
+    private int selectedEntryIndex;
 
     public void loadDebugManager() {
-        this.debugMenuKamiModule = (DebugMenuKamiModule) SkyblockMod.getClientManager().getKamiModulesManager().getRegisteredModules().get(KamiModulesRegistry.DEBUG_MENU.getId());
         this.registerCategories();
+        this.categoriesHeight = this.getDebugCategories().size() * this.getEntryHeight();
     }
 
     private void registerCategories() {
-        categoryEntries.add(new DebugCategoryEntry("Guis", Lists.newArrayList(
-                new DebugEntry("Create", () -> System.out.println("Hey !")),
-                new DebugEntry("Hey", () -> System.out.println("2"))
-        )));
-        categoryEntries.add(new DebugCategoryEntry("Players", Lists.newArrayList(
-                new DebugEntry("123", () -> System.out.println("Hey !123")),
-                new DebugEntry("12322222", () -> System.out.println("2124124"))
-        )));
-        categoryEntries.add(new DebugCategoryEntry("asd", Lists.newArrayList(
-                new DebugEntry("Create", () -> System.out.println("Hey !")),
-                new DebugEntry("Hey", () -> System.out.println("2"))
-        )));
-        categoryEntries.add(new DebugCategoryEntry("1234", Lists.newArrayList(
-                new DebugEntry("123", () -> System.out.println("Hey !123")),
-                new DebugEntry("12322222", () -> System.out.println("2124124"))
-        )));
-        categoryEntries.add(new DebugCategoryEntry("xcb", Lists.newArrayList(
-                new DebugEntry("Create", () -> System.out.println("Hey !")),
-                new DebugEntry("Hey", () -> System.out.println("2"))
-        )));
-        categoryEntries.add(new DebugCategoryEntry("7568", Lists.newArrayList(
-                new DebugEntry("123", () -> System.out.println("Hey !123")),
-                new DebugEntry("12322222", () -> System.out.println("2124124"))
-        )));
+
     }
 
     public void showDebugMenu() {
@@ -57,22 +37,74 @@ public class ClientDebugManager {
 
     public void handleKey(InputEvent.KeyInputEvent e) {
         if (!this.isModuleEnabled()) return;
+        if (e.getAction() != GLFW.GLFW_PRESS) return;
 
-        if (e.getKey() == GLFW.GLFW_KEY_DOWN && e.getAction() == GLFW.GLFW_PRESS) {
-            if (this.selectedCategory >= this.getCategoryEntries().size() - 1) this.selectedCategory = 0;
-            else this.selectedCategory++;
-        } else if (e.getKey() == GLFW.GLFW_KEY_UP && e.getAction() == GLFW.GLFW_PRESS) {
-            if (this.selectedCategory <= 0) this.selectedCategory = this.getCategoryEntries().size() - 1;
-            else this.selectedCategory--;
+        switch (e.getKey()) {
+            case GLFW.GLFW_KEY_DOWN:
+                if (this.selectedCategory != null) {
+                    if (this.selectedEntryIndex >= this.getSelectedCategory().getEntries().size() - 1) this.selectedEntryIndex = 0;
+                    else this.selectedEntryIndex++;
+                    break;
+                }
+
+                if (this.selectedCategoryIndex >= this.getDebugCategories().size() - 1) this.selectedCategoryIndex = 0;
+                else this.selectedCategoryIndex++;
+                break;
+
+            case GLFW.GLFW_KEY_UP:
+                if (this.selectedCategory != null) {
+                    if (this.selectedEntryIndex <= 0) this.selectedEntryIndex = this.selectedCategory.getEntries().size() - 1;
+                    else this.selectedEntryIndex--;
+                    break;
+                }
+
+                if (this.selectedCategoryIndex <= 0) this.selectedCategoryIndex = this.getDebugCategories().size() - 1;
+                else this.selectedCategoryIndex--;
+                break;
+
+            case GLFW.GLFW_KEY_ENTER:
+                if (this.selectedCategory == null) {
+                    this.selectedCategory = this.getDebugCategories().get(this.selectedCategoryIndex);
+                    this.selectedEntriesHeight = this.selectedCategory.getEntries().size() * this.getEntryHeight();
+                } else
+                    this.getSelectedCategory().getEntries().get(this.getSelectedEntryIndex()).getListener().execute();
+                break;
+
+            case GLFW.GLFW_KEY_BACKSPACE:
+                if (this.selectedCategory == null) SkyblockMod.getClientManager().getKamiModulesManager().disableModule(KamiModulesRegistry.DEBUG_MENU.getId());
+
+                this.selectedCategory = null;
+                this.selectedEntriesHeight = 0;
+                break;
         }
     }
 
-    public ArrayList<DebugCategoryEntry> getCategoryEntries() {
-        return categoryEntries;
+    public ArrayList<DebugCategoryEntry> getDebugCategories() {
+        return debugCategories;
     }
 
-    public int getSelectedCategory() {
+    public int getEntryHeight() {
+        return 10;
+    }
+
+    public int getCategoriesHeight() {
+        return categoriesHeight;
+    }
+
+    public int getSelectedCategoryIndex() {
+        return selectedCategoryIndex;
+    }
+
+    public DebugCategoryEntry getSelectedCategory() {
         return selectedCategory;
+    }
+
+    public int getSelectedEntriesHeight() {
+        return selectedEntriesHeight;
+    }
+
+    public int getSelectedEntryIndex() {
+        return selectedEntryIndex;
     }
 
     public boolean isModuleEnabled() {
