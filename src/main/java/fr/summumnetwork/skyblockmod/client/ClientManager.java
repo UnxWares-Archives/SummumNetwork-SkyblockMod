@@ -48,7 +48,6 @@ public class ClientManager {
     }
 
     private void clientSetup(FMLClientSetupEvent e) {
-        //KamiManager.loadModules();
         ScreenManager.register(ContainersRegistry.CONVERT.get(), ConvertScreen::new);
         KeybindingRegistry.registerKeybindings();
     }
