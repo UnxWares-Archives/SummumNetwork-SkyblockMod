@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.server.crates;
+package fr.summumnetwork.skyblockmod.server.gameplay.crates;
 
 import org.json.JSONException;
 import org.json.JSONObject;

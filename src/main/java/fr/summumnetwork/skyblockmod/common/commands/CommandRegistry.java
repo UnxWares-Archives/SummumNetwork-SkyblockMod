@@ -32,7 +32,7 @@ public class CommandRegistry {
     private final CommandExecutor GAMEMODE = register(new GamemodeCommand());
     private final CommandExecutor SETSPAWN = register(new SetspawnCommand());
     private final CommandExecutor SPAWN = register(new SpawnCommand());
-    private final CommandExecutor KAMI = register(new KamiCommand());
+    //private final CommandExecutor KAMI = register(new KamiCommand());
 
     private CommandExecutor register(CommandExecutor command) {
         COMMANDS.add(command);

@@ -6,7 +6,7 @@ import fr.summumnetwork.skyblockmod.common.items.CrateKeyItem;
 import fr.summumnetwork.skyblockmod.core.init.TileEntitiesRegistry;
 import fr.summumnetwork.skyblockmod.core.network.NetworkRegistry;
 import fr.summumnetwork.skyblockmod.core.network.server.SOpenCratePacket;
-import fr.summumnetwork.skyblockmod.server.crates.CrateManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.crates.CrateManager;
 import fr.summumnetwork.skyblockmod.core.enums.CrateType;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;

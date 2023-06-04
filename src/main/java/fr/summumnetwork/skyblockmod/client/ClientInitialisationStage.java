@@ -6,7 +6,7 @@ public enum ClientInitialisationStage {
     LOAD_DISCORD_INTEGRATION("Chargement  de  l'intégration  Discord"),
     LOAD_DEBUG_FEATURES("Chargement  des  fonctionalités  DEBUG"),
     LOAD_KAMI_MODULES("Chargement  de  KAMI"),
-    STAGE4("Stage 4"),
+    LOAD_GAMEPLAY_MODULES("Chargement  des  modules"),
     STAGE5("Stage 5"),
     LOAD_ASSETS("Chargement  des  assets"),
     ;

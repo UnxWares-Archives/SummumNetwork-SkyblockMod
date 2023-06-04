@@ -1,9 +1,8 @@
-package fr.summumnetwork.skyblockmod.server.crates;
+package fr.summumnetwork.skyblockmod.server.gameplay.crates;
 
 import fr.summumnetwork.skyblockmod.core.enums.CrateType;
 import org.json.JSONObject;
 
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 

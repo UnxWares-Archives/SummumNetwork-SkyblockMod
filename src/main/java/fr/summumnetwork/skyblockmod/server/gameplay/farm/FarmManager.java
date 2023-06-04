@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.server.farm;
+package fr.summumnetwork.skyblockmod.server.gameplay.farm;
 
 import fr.summumnetwork.skyblockmod.core.permissions.PermissionsManager;
 import fr.summumnetwork.skyblockmod.server.enums.FarmAllowedCrops;

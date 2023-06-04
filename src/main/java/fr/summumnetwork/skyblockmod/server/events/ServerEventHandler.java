@@ -5,7 +5,7 @@ import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import fr.summumnetwork.skyblockmod.server.enums.BlockedInteractionsItems;
 import fr.summumnetwork.skyblockmod.server.enums.BlockedItems;
-import fr.summumnetwork.skyblockmod.server.farm.FarmManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.farm.FarmManager;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;

@@ -1,6 +1,7 @@
 package fr.summumnetwork.skyblockmod;
 
 import fr.summumnetwork.skyblockmod.client.ClientManager;
+import fr.summumnetwork.skyblockmod.core.aizen.AizenModuleLoader;
 import fr.summumnetwork.skyblockmod.core.init.BlocksRegistry;
 import fr.summumnetwork.skyblockmod.core.init.ContainersRegistry;
 import fr.summumnetwork.skyblockmod.core.init.ItemsRegistry;
@@ -47,6 +48,8 @@ public class SkyblockMod {
     @OnlyIn(Dist.DEDICATED_SERVER)
     private static ServerManager serverManager;
 
+    private static AizenModuleLoader aizenModuleLoader;
+
     public SkyblockMod() {
         this.loadPreFML();
         this.loadFML();
@@ -54,7 +57,7 @@ public class SkyblockMod {
     }
 
     private void loadPreFML() {
-
+        aizenModuleLoader = new AizenModuleLoader();
     }
 
     private void loadFML() {
@@ -67,8 +70,8 @@ public class SkyblockMod {
 
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
 
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, fr.summumnetwork.skyblockmod.core.config.ModConfig.CLIENT_SPECS));
-        DistExecutor.unsafeRunWhenOn(Dist.DEDICATED_SERVER, () -> () -> ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, fr.summumnetwork.skyblockmod.core.config.ModConfig.SERVER_SPECS));
+        //DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, fr.summumnetwork.skyblockmod.core.config.ModConfig.CLIENT_SPECS));
+        //DistExecutor.unsafeRunWhenOn(Dist.DEDICATED_SERVER, () -> () -> ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, fr.summumnetwork.skyblockmod.core.config.ModConfig.SERVER_SPECS));
     }
 
     private void loadManagers() {
@@ -86,6 +89,10 @@ public class SkyblockMod {
         NetworkManager.registerPackets();
         NetworkRegistry.init();
         PermissionsManager.init();
+    }
+
+    public static AizenModuleLoader getAizenModuleLoader() {
+        return aizenModuleLoader;
     }
 
     public static ClientManager getClientManager() {
