@@ -2,7 +2,6 @@ package fr.summumnetwork.skyblockmod.server;
 
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.server.api.ModAPI;
 import fr.summumnetwork.skyblockmod.server.gameplay.clearlag.ClearLagManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.crates.CrateManager;
 import fr.summumnetwork.skyblockmod.server.database.ModDatabase;
@@ -24,7 +23,6 @@ public class ServerManager {
         SkyblockMod.getAizenModuleLoader().loadServerModules();
 
         ModDatabase.init();
-        ModAPI.init();
         CrateManager.init();
         ClearLagManager.init();
     }

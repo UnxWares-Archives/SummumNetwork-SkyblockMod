@@ -7,7 +7,7 @@ import fr.summumnetwork.skyblockmod.common.commands.CommandParameters;
 import fr.summumnetwork.skyblockmod.common.items.CrateKeyItem;
 import fr.summumnetwork.skyblockmod.common.tiles.CrateTile;
 import fr.summumnetwork.skyblockmod.core.enums.CrateType;
-import fr.summumnetwork.skyblockmod.core.init.ItemsRegistry;
+import fr.summumnetwork.skyblockmod.core.registries.ItemsRegistry;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import net.minecraft.command.CommandSource;

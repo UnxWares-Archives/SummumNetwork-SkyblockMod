@@ -6,7 +6,7 @@ import fr.summumnetwork.skyblockmod.client.kami.KamiModulesManager;
 import fr.summumnetwork.skyblockmod.client.keybindings.KeybindingRegistry;
 import fr.summumnetwork.skyblockmod.client.rendering.font.FontManager;
 import fr.summumnetwork.skyblockmod.client.rendering.screen.ConvertScreen;
-import fr.summumnetwork.skyblockmod.core.init.ContainersRegistry;
+import fr.summumnetwork.skyblockmod.core.registries.ContainersRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScreenManager;
 import net.minecraftforge.api.distmarker.Dist;

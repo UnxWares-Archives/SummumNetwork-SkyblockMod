@@ -3,7 +3,6 @@ package fr.summumnetwork.skyblockmod.common.slots;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.inventory.IInventory;
-import net.minecraft.inventory.container.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
@@ -11,7 +10,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 
-public class ModSlot {
+public class ConvertSlot {
 
     private final int slot;
     public final IInventory container;
@@ -19,7 +18,7 @@ public class ModSlot {
     public final int x;
     public final int y;
 
-    public ModSlot(IInventory p_i1824_1_, int p_i1824_2_, int p_i1824_3_, int p_i1824_4_) {
+    public ConvertSlot(IInventory p_i1824_1_, int p_i1824_2_, int p_i1824_3_, int p_i1824_4_) {
         this.container = p_i1824_1_;
         this.slot = p_i1824_2_;
         this.x = p_i1824_3_;
@@ -111,7 +110,7 @@ public class ModSlot {
      * @param other
      * @return true if the other slot is in the same inventory
      */
-    public boolean isSameInventory(ModSlot other) {
+    public boolean isSameInventory(ConvertSlot other) {
         return this.container == other.container;
     }
 
@@ -123,7 +122,7 @@ public class ModSlot {
      * @param sprite The sprite located on that atlas.
      * @return this, to allow chaining.
      */
-    public ModSlot setBackground(ResourceLocation atlas, ResourceLocation sprite) {
+    public ConvertSlot setBackground(ResourceLocation atlas, ResourceLocation sprite) {
         this.backgroundPair = Pair.of(atlas, sprite);
         return this;
     }
