@@ -151,6 +151,7 @@ task clientJar(type: ShadowJar) {
     from sourceSets.main.output
     group 'summum runs'
     exclude 'fr/summumnetwork/skyblockmod/server/**'
+    exclude 'fr/summumnetwork/skyblockmod/mixins/server/**'
     classifier 'client'
 }
 
@@ -160,6 +161,7 @@ task serverJar(type: ShadowJar) {
     from sourceSets.main.output
     group 'summum runs'
     exclude 'fr/summumnetwork/skyblockmod/client/**'
+    exclude 'fr/summumnetwork/skyblockmod/mixins/client/**'
     exclude 'club/minnced/discord/**'
     classifier 'server'
 }

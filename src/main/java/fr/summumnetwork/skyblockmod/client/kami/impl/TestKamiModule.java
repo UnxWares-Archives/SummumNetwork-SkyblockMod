@@ -9,11 +9,16 @@ import org.lwjgl.opengl.GL11;
 
 import java.io.IOException;
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class TestKamiModule extends KamiModule {
 
     @Override
     public void onLoad() {
-
     }
 
     @Override
@@ -53,7 +58,7 @@ public class TestKamiModule extends KamiModule {
     @Override
     public KamiModuleSettings getDefaultSettings() {
         return new KamiModuleSettings.Builder()
-                .setModuleEnabled(new KamiModuleSettingsEntry.BooleanEntry(KamiModuleSettingsCategory.GENERAL, true))
+                .setModuleEnabled(new KamiModuleSettingsEntry.BooleanEntry(KamiModuleSettingsCategory.GENERAL, false))
                 .setModuleName(new KamiModuleSettingsEntry.StringEntry(KamiModuleSettingsCategory.GENERAL, "Test Module"))
                 .setX(new KamiModuleSettingsEntry.IntEntry(KamiModuleSettingsCategory.GENERAL, 10))
                 .setY(new KamiModuleSettingsEntry.IntEntry(KamiModuleSettingsCategory.GENERAL, 10))

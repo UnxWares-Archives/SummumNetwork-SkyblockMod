@@ -5,18 +5,11 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.StringTextComponent;
 
-/**
+/*
+ * (c) SummumNetwork 2022-2023.
  *
- * SummumSkyblock Mod
- *
- * @author SummumNetwork Team
- * @version 1.0
- * @since 02-03-2022
- * @link https://www.summum-network.net
- *
- * SummumNetwork© All right Reserved
- *
- **/
+ * SummumNetwork All right Reserved
+ */
 
 public class ButtonHover extends ModButton {
     static ResourceLocation buttonTexture = new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/button/hover.png");

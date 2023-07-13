@@ -6,21 +6,13 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.network.NetworkEvent;
 
-import java.util.Objects;
 import java.util.function.Supplier;
 
-/**
+/*
+ * (c) SummumNetwork 2022-2023.
  *
- * SummumSkyblock Mod
- *
- * @author SummumNetwork Team
- * @version 1.0
- * @since 02-03-2022
- * @link https://www.summum-network.net
- *
- * SummumNetwork© All right Reserved
- *
- **/
+ * SummumNetwork All right Reserved
+ */
 
 public class STestPacket {
 

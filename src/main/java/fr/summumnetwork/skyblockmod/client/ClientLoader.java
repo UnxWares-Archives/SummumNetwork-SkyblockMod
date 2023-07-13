@@ -6,6 +6,12 @@ import fr.summumnetwork.skyblockmod.client.rendering.font.FontManager;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class ClientLoader {
 
     private final ClientManager clientManager;
@@ -35,7 +41,7 @@ public class ClientLoader {
         final AtomicInteger completedStages = new AtomicInteger(0);
 
         timer.schedule(new TimerTask() {
-            Iterator<Map.Entry<ClientInitialisationStage, ClientInitialisationCallback>> iterator = clientInitialisationStages.entrySet().iterator();
+            final Iterator<Map.Entry<ClientInitialisationStage, ClientInitialisationCallback>> iterator = clientInitialisationStages.entrySet().iterator();
             @Override
             public void run() {
                 if (iterator.hasNext()) {

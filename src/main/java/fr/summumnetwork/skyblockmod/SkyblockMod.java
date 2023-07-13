@@ -2,12 +2,12 @@ package fr.summumnetwork.skyblockmod;
 
 import fr.summumnetwork.skyblockmod.client.ClientManager;
 import fr.summumnetwork.skyblockmod.core.aizen.AizenModuleLoader;
+import fr.summumnetwork.skyblockmod.core.network.NetworkManager;
+import fr.summumnetwork.skyblockmod.core.network.NetworkRegistry;
 import fr.summumnetwork.skyblockmod.core.registries.BlocksRegistry;
 import fr.summumnetwork.skyblockmod.core.registries.ContainersRegistry;
 import fr.summumnetwork.skyblockmod.core.registries.ItemsRegistry;
 import fr.summumnetwork.skyblockmod.core.registries.TileEntitiesRegistry;
-import fr.summumnetwork.skyblockmod.core.network.NetworkManager;
-import fr.summumnetwork.skyblockmod.core.network.NetworkRegistry;
 import fr.summumnetwork.skyblockmod.server.ServerManager;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -19,18 +19,11 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
+/*
+ * (c) SummumNetwork 2022-2023.
  *
- * SummumSkyblock Mod
- *
- * @author SummumNetwork Team
- * @version 1.0
- * @since 02-03-2022
- * @link https://www.summum-network.net
- *
- * SummumNetwork© All right Reserved
- *
- **/
+ * SummumNetwork All right Reserved
+ */
 
 @Mod(SkyblockMod.MOD_ID)
 public class SkyblockMod {

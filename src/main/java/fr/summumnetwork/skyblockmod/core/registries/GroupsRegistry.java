@@ -1,24 +1,15 @@
 package fr.summumnetwork.skyblockmod.core.registries;
 
-import fr.summumnetwork.skyblockmod.core.registries.BlocksRegistry;
-import fr.summumnetwork.skyblockmod.core.registries.ItemsRegistry;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
 
 import javax.annotation.Nullable;
 
-/**
+/*
+ * (c) SummumNetwork 2022-2023.
  *
- * SummumSkyblock Mod
- *
- * @author SummumNetwork Team
- * @version 1.0
- * @since 02-03-2022
- * @link https://www.summum-network.net
- *
- * SummumNetwork© All right Reserved
- *
- **/
+ * SummumNetwork All right Reserved
+ */
 
 public class GroupsRegistry {
 

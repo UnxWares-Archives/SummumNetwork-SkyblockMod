@@ -5,9 +5,11 @@ import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import fr.summumnetwork.skyblockmod.server.enums.BlockedInteractionsItems;
 import fr.summumnetwork.skyblockmod.server.enums.BlockedItems;
+import fr.summumnetwork.skyblockmod.server.gameplay.commands.ServerCommandManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.farm.FarmManager;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
@@ -16,6 +18,12 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
 
 @Mod.EventBusSubscriber(modid = SkyblockMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.DEDICATED_SERVER)
 public class ServerEventHandler {
@@ -60,11 +68,17 @@ public class ServerEventHandler {
     }
 
     @SubscribeEvent
-    public static void playerJoin(final PlayerEvent.PlayerLoggedInEvent e){
+    public static void onPlayerJoin(final PlayerEvent.PlayerLoggedInEvent e) {
         PlayerConnectionHandler.handlePlayerConnection(e);
     }
+
     @SubscribeEvent
-    public static void playerQuit(final PlayerEvent.PlayerLoggedOutEvent e) {
+    public static void onPlayerQuit(final PlayerEvent.PlayerLoggedOutEvent e) {
         PlayerConnectionHandler.handlePlayerDisconnection(e);
+    }
+
+    @SubscribeEvent
+    public static void onCommandRegister(RegisterCommandsEvent e) {
+        ServerCommandManager.registerCommands(e.getDispatcher());
     }
 }

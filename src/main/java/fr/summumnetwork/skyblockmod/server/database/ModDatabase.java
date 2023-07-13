@@ -12,23 +12,17 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
-/**
+/*
+ * (c) SummumNetwork 2022-2023.
  *
- * SummumSkyblock Mod
- *
- * @author SummumNetwork Team
- * @version 1.0
- * @since 02-03-2022
- * @link https://www.summum-network.net
- *
- * SummumNetwork© All right Reserved
- *
- **/
+ * SummumNetwork All right Reserved
+ */
+
 public class ModDatabase {
 
     private static Map<Class<? extends IModDatabase>, Connection> databases = new HashMap<Class<? extends IModDatabase>, Connection>();
 
-    public static void init(){
+    public static void init() {
         try {
 
             //Register database classes

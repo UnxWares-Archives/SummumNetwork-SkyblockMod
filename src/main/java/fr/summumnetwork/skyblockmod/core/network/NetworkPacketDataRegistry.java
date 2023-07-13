@@ -4,10 +4,17 @@ package fr.summumnetwork.skyblockmod.core.network;
 import fr.summumnetwork.skyblockmod.core.network.impl.c2s.C2SCreateRewardsPacketData;
 import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CTestPacketData;
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public enum NetworkPacketDataRegistry {
 
     C2S_CRATE(0, C2SCreateRewardsPacketData.class),
-    S2C_TEST(1, S2CTestPacketData.class);
+    S2C_TEST(1, S2CTestPacketData.class),
+    ;
 
     private final int id;
     private final IPacketData packetData;

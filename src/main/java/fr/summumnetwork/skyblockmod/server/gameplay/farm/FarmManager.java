@@ -1,12 +1,19 @@
 package fr.summumnetwork.skyblockmod.server.gameplay.farm;
 
-import fr.summumnetwork.skyblockmod.core.permissions.PermissionsManager;
 import fr.summumnetwork.skyblockmod.server.enums.FarmAllowedCrops;
 import net.minecraft.block.Block;
 import net.minecraft.block.CropsBlock;
 import net.minecraft.block.StemGrownBlock;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraftforge.event.world.BlockEvent;
+
+;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
 
 public class FarmManager {
 
