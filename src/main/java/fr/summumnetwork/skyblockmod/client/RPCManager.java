@@ -55,6 +55,8 @@ public class RPCManager {
             this.rpcLib.Discord_Shutdown();
             this.isStarted = false;
         }, "SummumRPC-Handler").start();
+
+        SkyblockMod.getClientManager().getClientLoader().nextStage();
     }
 
     @FunctionalInterface

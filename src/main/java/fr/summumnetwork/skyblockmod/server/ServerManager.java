@@ -1,10 +1,7 @@
 package fr.summumnetwork.skyblockmod.server;
 
 
-import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.server.gameplay.clearlag.ClearLagManager;
-import fr.summumnetwork.skyblockmod.server.gameplay.crates.CrateManager;
-import fr.summumnetwork.skyblockmod.server.database.ModDatabase;
+import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -15,16 +12,12 @@ import net.minecraftforge.fml.server.ServerLifecycleHooks;
 @OnlyIn(Dist.DEDICATED_SERVER)
 public class ServerManager {
 
-    private static final MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+    private final GameplayManager gameplayManager = new GameplayManager();
 
     public void init() {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::serverSetup);
 
-        SkyblockMod.getAizenModuleLoader().loadServerModules();
-
-        ModDatabase.init();
-        CrateManager.init();
-        ClearLagManager.init();
+        this.gameplayManager.init();
     }
 
     private void serverSetup(FMLDedicatedServerSetupEvent e) {
@@ -32,6 +25,10 @@ public class ServerManager {
     }
 
     public static MinecraftServer getServer() {
-        return server;
+        return ServerLifecycleHooks.getCurrentServer();
+    }
+
+    public GameplayManager getGameplayManager() {
+        return gameplayManager;
     }
 }

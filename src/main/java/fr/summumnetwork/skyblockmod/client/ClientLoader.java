@@ -1,10 +1,11 @@
 package fr.summumnetwork.skyblockmod.client;
 
 import com.google.common.collect.Maps;
-import fr.summumnetwork.skyblockmod.client.rendering.font.FontManager;
+import fr.summumnetwork.skyblockmod.client.ui.font.FontManager;
 
-import java.util.*;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -17,7 +18,9 @@ public class ClientLoader {
     private final ClientManager clientManager;
     private boolean isClientInitialized = false;
     private final HashMap<ClientInitialisationStage, ClientInitialisationCallback> clientInitialisationStages = Maps.newLinkedHashMap();
+    private Iterator<Map.Entry<ClientInitialisationStage, ClientInitialisationCallback>> stageIterator;
     private ClientInitialisationStage currentInitialisationStage;
+    private int completedStage;
     private int currentInitialisationProgress;
 
     public ClientLoader(ClientManager clientManager) {
@@ -37,24 +40,24 @@ public class ClientLoader {
     }
 
     private void initializeClient() {
-        Timer timer = new Timer();
-        final AtomicInteger completedStages = new AtomicInteger(0);
+        this.stageIterator = clientInitialisationStages.entrySet().iterator();
 
-        timer.schedule(new TimerTask() {
-            final Iterator<Map.Entry<ClientInitialisationStage, ClientInitialisationCallback>> iterator = clientInitialisationStages.entrySet().iterator();
-            @Override
-            public void run() {
-                if (iterator.hasNext()) {
-                    Map.Entry<ClientInitialisationStage, ClientInitialisationCallback> entry = iterator.next();
-                    setCurrentInitialisationStage(entry.getKey());
-                    entry.getValue().execute();
-                    int currentProgress = completedStages.incrementAndGet() * 100 / clientInitialisationStages.size();
-                    setCurrentInitialisationProgress(currentProgress);
-                }
-            }
-        }, 0, 1000);
+        Map.Entry<ClientInitialisationStage, ClientInitialisationCallback> entry = this.stageIterator.next();
+        setCurrentInitialisationStage(entry.getKey());
+        entry.getValue().execute();
+        int currentProgress = ++this.completedStage * 100 / clientInitialisationStages.size();
+        setCurrentInitialisationProgress(currentProgress);
     }
 
+    public void nextStage() {
+        if (!this.stageIterator.hasNext()) return;
+
+        Map.Entry<ClientInitialisationStage, ClientInitialisationCallback> entry = this.stageIterator.next();
+        setCurrentInitialisationStage(entry.getKey());
+        entry.getValue().execute();
+        int currentProgress = ++this.completedStage * 100 / clientInitialisationStages.size();
+        setCurrentInitialisationProgress(currentProgress);
+    }
 
     public boolean isClientInitialized() {
         return this.isClientInitialized;
@@ -78,5 +81,30 @@ public class ClientLoader {
 
     public int getCurrentInitialisationProgress() {
         return currentInitialisationProgress;
+    }
+
+    public enum ClientInitialisationStage {
+
+        PREPARE_CLIENT("Preparation  du  Client"),
+        LOAD_DISCORD_INTEGRATION("Chargement  de  l'intégration  Discord"),
+        LOAD_DEBUG_FEATURES("Chargement  des  fonctionalités  DEBUG"),
+        LOAD_GAMEPLAY_MODULES("Chargement  des  modules"),
+        LOAD_ASSETS("Chargement  des  resources"),
+        ;
+
+        final String message;
+
+        ClientInitialisationStage(String message) {
+            this.message = message;
+        }
+
+        public String getMessage() {
+            return message;
+        }
+    }
+
+    @FunctionalInterface
+    public interface ClientInitialisationCallback {
+        void execute();
     }
 }

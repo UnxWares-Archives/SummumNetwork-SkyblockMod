@@ -5,7 +5,7 @@ import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import fr.summumnetwork.skyblockmod.server.enums.BlockedInteractionsItems;
 import fr.summumnetwork.skyblockmod.server.enums.BlockedItems;
-import fr.summumnetwork.skyblockmod.server.gameplay.commands.ServerCommandManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.farm.FarmManager;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraftforge.api.distmarker.Dist;
@@ -79,6 +79,6 @@ public class ServerEventHandler {
 
     @SubscribeEvent
     public static void onCommandRegister(RegisterCommandsEvent e) {
-        ServerCommandManager.registerCommands(e.getDispatcher());
+        CommandManager.registerCommands(e.getDispatcher());
     }
 }

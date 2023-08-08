@@ -2,7 +2,6 @@ package fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.money;
 
 import com.mojang.brigadier.context.CommandContext;
 import fr.summumnetwork.skyblockmod.common.containers.ConvertContainer;
-import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandEntry;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandExecutor;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandHandler;
 import net.minecraft.command.CommandSource;
@@ -15,7 +14,6 @@ import net.minecraftforge.fml.network.NetworkHooks;
  * SummumNetwork All right Reserved
  */
 
-@CommandEntry()
 public class ConvertCommand extends CommandExecutor {
     public ConvertCommand() {
         super("convert");

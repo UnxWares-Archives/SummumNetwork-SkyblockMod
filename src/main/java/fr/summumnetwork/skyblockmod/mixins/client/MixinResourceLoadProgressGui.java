@@ -3,9 +3,9 @@ package fr.summumnetwork.skyblockmod.mixins.client;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.platform.GlStateManager;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.client.ClientInitialisationStage;
+import fr.summumnetwork.skyblockmod.client.ClientLoader;
 import fr.summumnetwork.skyblockmod.client.ClientManager;
-import fr.summumnetwork.skyblockmod.client.rendering.font.FontRenderer;
+import fr.summumnetwork.skyblockmod.client.ui.font.FontRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.LoadingGui;
 import net.minecraft.client.gui.ResourceLoadProgressGui;
@@ -105,7 +105,7 @@ public abstract class MixinResourceLoadProgressGui extends LoadingGui {
         float f3 = this.reload.getActualProgress();
         this.currentProgress = MathHelper.clamp(this.currentProgress * 0.95F + f3 * 0.050000012F, 0.0F, 1.0F);
 
-        if (this.isClientInitialisation && this.clientManager.getClientLoader().getCurrentInitialisationStage() != ClientInitialisationStage.LOAD_ASSETS) {
+        if (this.isClientInitialisation && this.clientManager.getClientLoader().getCurrentInitialisationStage() != ClientLoader.ClientInitialisationStage.LOAD_ASSETS) {
             this.currentClientProgress = MathHelper.clamp(this.currentClientProgress * 0.958F +
                     (float) this.clientManager.getClientLoader().getCurrentInitialisationProgress() / 100 * 0.050000012F, 0.0F, 1.0F);
             this.drawProgressionBar(this.currentClientProgress);
@@ -119,7 +119,7 @@ public abstract class MixinResourceLoadProgressGui extends LoadingGui {
                 (scaledHeight / 0.08f) / 5 / 0.72f, 0.08f, Color.WHITE);
 
         /* Finish minecraft Initialisation */
-        if (this.clientManager.getClientLoader().getCurrentInitialisationStage() == ClientInitialisationStage.LOAD_ASSETS) {
+        if (this.clientManager.getClientLoader().getCurrentInitialisationStage() == ClientLoader.ClientInitialisationStage.LOAD_ASSETS) {
             if (f >= 2.0F) {
                 this.minecraft.setOverlay((LoadingGui)null);
             }

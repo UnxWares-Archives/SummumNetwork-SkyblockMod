@@ -4,7 +4,6 @@ import com.mojang.brigadier.context.CommandContext;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import fr.summumnetwork.skyblockmod.server.database.positions.PositionsDatabase;
-import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandEntry;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandExecutor;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandHandler;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandParameters;
@@ -17,7 +16,6 @@ import net.minecraft.entity.player.ServerPlayerEntity;
  * SummumNetwork All right Reserved
  */
 
-@CommandEntry()
 public class SetwarpCommand extends CommandExecutor {
     public SetwarpCommand() {
         super("setwarp");

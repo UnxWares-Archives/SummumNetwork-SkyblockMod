@@ -2,7 +2,8 @@ package fr.summumnetwork.skyblockmod.client.debug;
 
 import com.google.common.collect.Lists;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.client.kami.KamiModulesRegistry;
+import fr.summumnetwork.skyblockmod.client.gameplay.kami.KamiModulesManager;
+import fr.summumnetwork.skyblockmod.client.gameplay.kami.KamiModulesRegistry;
 import net.minecraftforge.client.event.InputEvent;
 import org.lwjgl.glfw.GLFW;
 
@@ -12,6 +13,7 @@ public class ClientDebugManager {
 
     private final ArrayList<DebugCategoryEntry> debugCategories = Lists.newArrayList();
 
+    private KamiModulesManager kamiModulesManager;
     private DebugCategoryEntry selectedCategory = null;
     private int categoriesHeight;
     private int selectedCategoryIndex;
@@ -20,8 +22,11 @@ public class ClientDebugManager {
     private int selectedEntryIndex;
 
     public void loadDebugManager() {
+        this.kamiModulesManager = SkyblockMod.getClientManager().getGameplayManager().getKamiModulesManager();
         this.registerCategories();
         this.categoriesHeight = this.getDebugCategories().size() * this.getEntryHeight();
+
+        SkyblockMod.getClientManager().getClientLoader().nextStage();
     }
 
     private void registerCategories() {
@@ -30,9 +35,9 @@ public class ClientDebugManager {
 
     public void showDebugMenu() {
         if (!SkyblockMod.DEBUG_MODE) return;
-        if (SkyblockMod.getClientManager().getKamiModulesManager().isModuleEnabled(KamiModulesRegistry.DEBUG_MENU.getId()))
-            SkyblockMod.getClientManager().getKamiModulesManager().disableModule(KamiModulesRegistry.DEBUG_MENU.getId());
-        else SkyblockMod.getClientManager().getKamiModulesManager().enableModule(KamiModulesRegistry.DEBUG_MENU.getId());
+        if (this.kamiModulesManager.isModuleEnabled(KamiModulesRegistry.DEBUG_MENU.getId()))
+            this.kamiModulesManager.disableModule(KamiModulesRegistry.DEBUG_MENU.getId());
+        else this.kamiModulesManager.enableModule(KamiModulesRegistry.DEBUG_MENU.getId());
     }
 
     public void handleKey(InputEvent.KeyInputEvent e) {
@@ -71,7 +76,7 @@ public class ClientDebugManager {
                 break;
 
             case GLFW.GLFW_KEY_BACKSPACE:
-                if (this.selectedCategory == null) SkyblockMod.getClientManager().getKamiModulesManager().disableModule(KamiModulesRegistry.DEBUG_MENU.getId());
+                if (this.selectedCategory == null) this.kamiModulesManager.disableModule(KamiModulesRegistry.DEBUG_MENU.getId());
 
                 this.selectedCategory = null;
                 this.selectedEntriesHeight = 0;
@@ -108,6 +113,6 @@ public class ClientDebugManager {
     }
 
     public boolean isModuleEnabled() {
-        return SkyblockMod.getClientManager().getKamiModulesManager().isModuleEnabled(KamiModulesRegistry.DEBUG_MENU.getId());
+        return this.kamiModulesManager.isModuleEnabled(KamiModulesRegistry.DEBUG_MENU.getId());
     }
 }

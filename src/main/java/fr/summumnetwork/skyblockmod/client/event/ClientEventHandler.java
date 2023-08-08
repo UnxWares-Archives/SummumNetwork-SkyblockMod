@@ -1,11 +1,8 @@
 package fr.summumnetwork.skyblockmod.client.event;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.client.keybindings.KeybindingHandler;
-import fr.summumnetwork.skyblockmod.client.rendering.screen.island.ChooseIslandScreen;
-import net.minecraft.client.Minecraft;
+import fr.summumnetwork.skyblockmod.client.gameplay.keybindings.KeybindingHandler;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -26,17 +23,8 @@ public class ClientEventHandler {
     }
 
     @SubscribeEvent
-    public static void onGuiOpen(final GuiOpenEvent e) {
-        if (e.getGui() != null && e.getGui().getNarrationMessage().contains("{SummumSkyblockMod}->GuiChooseIsland|^vyR3LvFyW@3uozM")) {
-            SkyblockMod.LOGGER.info("Gui bentobox open");
-            e.setCanceled(true);
-            Minecraft.getInstance().setScreen(new ChooseIslandScreen());
-        }
-    }
-
-    @SubscribeEvent
     public static void onRenderOverlay(final RenderGameOverlayEvent.Pre e) {
-        SkyblockMod.getClientManager().getKamiModulesManager().renderGameOverlay(e);
+        SkyblockMod.getClientManager().getGameplayManager().getKamiModulesManager().renderGameOverlay(e);
     }
 }
 

@@ -1,6 +1,6 @@
 package fr.summumnetwork.skyblockmod.core.network.server.radio;
 
-import fr.summumnetwork.skyblockmod.client.rendering.screen.radio.GuiRadioVote;
+import fr.summumnetwork.skyblockmod.client.ui.screen.radio.GuiRadioVote;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.PacketBuffer;
 import net.minecraftforge.api.distmarker.Dist;

@@ -1,7 +1,6 @@
 package fr.summumnetwork.skyblockmod;
 
 import fr.summumnetwork.skyblockmod.client.ClientManager;
-import fr.summumnetwork.skyblockmod.core.aizen.AizenModuleLoader;
 import fr.summumnetwork.skyblockmod.core.network.NetworkManager;
 import fr.summumnetwork.skyblockmod.core.network.NetworkRegistry;
 import fr.summumnetwork.skyblockmod.core.registries.BlocksRegistry;
@@ -38,17 +37,13 @@ public class SkyblockMod {
     @OnlyIn(Dist.DEDICATED_SERVER)
     private static ServerManager serverManager;
 
-    private static AizenModuleLoader aizenModuleLoader;
-
     public SkyblockMod() {
         this.loadPreFML();
         this.loadFML();
         this.loadManagers();
     }
 
-    private void loadPreFML() {
-        aizenModuleLoader = new AizenModuleLoader();
-    }
+    private void loadPreFML() {}
 
     private void loadFML() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -75,10 +70,6 @@ public class SkyblockMod {
     private void setup(final FMLCommonSetupEvent event) {
         NetworkManager.registerPackets();
         NetworkRegistry.init();
-    }
-
-    public static AizenModuleLoader getAizenModuleLoader() {
-        return aizenModuleLoader;
     }
 
     public static ClientManager getClientManager() {

@@ -1,7 +1,7 @@
 package fr.summumnetwork.skyblockmod.mixins.client;
 
 import com.google.common.collect.Lists;
-import fr.summumnetwork.skyblockmod.client.rendering.screen.KCodeEEScreen;
+import fr.summumnetwork.skyblockmod.client.ui.screen.KCodeEEScreen;
 import net.minecraft.client.gui.screen.MainMenuScreen;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.util.text.ITextComponent;

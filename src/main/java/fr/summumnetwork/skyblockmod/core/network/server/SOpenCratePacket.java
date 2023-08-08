@@ -1,6 +1,6 @@
 package fr.summumnetwork.skyblockmod.core.network.server;
 
-import fr.summumnetwork.skyblockmod.client.rendering.screen.CrateScreen;
+import fr.summumnetwork.skyblockmod.client.ui.screen.CrateScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketBuffer;

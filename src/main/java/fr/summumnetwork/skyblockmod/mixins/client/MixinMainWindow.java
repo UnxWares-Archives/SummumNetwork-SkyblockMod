@@ -29,7 +29,7 @@ public abstract class MixinMainWindow {
     @Shadow
     public abstract long getWindow();
 
-    @Inject(at = @At(value = "HEAD"), method = "Lnet/minecraft/client/MainWindow;setTitle(Ljava/lang/String;)V", cancellable = true)
+    @Inject(at = @At(value = "HEAD"), method = "setTitle(Ljava/lang/String;)V", cancellable = true)
     public void setTitle(CallbackInfo info) {
         info.cancel();
         String windowTitle;
@@ -40,7 +40,7 @@ public abstract class MixinMainWindow {
         GLFW.glfwSetWindowTitle(getWindow(), windowTitle);
     }
 
-    @Inject(at = @At(value = "HEAD"), method = "Lnet/minecraft/client/MainWindow;setIcon(Ljava/io/InputStream;Ljava/io/InputStream;)V", cancellable = true)
+    @Inject(at = @At(value = "HEAD"), method = "setIcon(Ljava/io/InputStream;Ljava/io/InputStream;)V", cancellable = true)
     public void setIcon(CallbackInfo info) {
         info.cancel();
 

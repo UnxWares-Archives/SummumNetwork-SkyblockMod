@@ -7,7 +7,6 @@ import fr.summumnetwork.skyblockmod.core.enums.CrateType;
 import fr.summumnetwork.skyblockmod.core.registries.ItemsRegistry;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
-import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandEntry;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandExecutor;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandHandler;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandParameters;
@@ -26,7 +25,6 @@ import java.util.Objects;
  * SummumNetwork All right Reserved
  */
 
-@CommandEntry()
 public class CrateCommand extends CommandExecutor {
 
     public CrateCommand() {

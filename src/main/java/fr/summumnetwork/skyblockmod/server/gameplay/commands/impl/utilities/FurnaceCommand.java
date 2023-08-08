@@ -3,7 +3,6 @@ package fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.utilities;
 import com.mojang.brigadier.context.CommandContext;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
-import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandEntry;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandExecutor;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandHandler;
 import net.minecraft.command.CommandSource;
@@ -19,7 +18,6 @@ import net.minecraft.util.Hand;
  * SummumNetwork All right Reserved
  */
 
-@CommandEntry()
 public class FurnaceCommand extends CommandExecutor {
     public FurnaceCommand() {
         super("furnace");
