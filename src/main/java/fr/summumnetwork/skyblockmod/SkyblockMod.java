@@ -28,7 +28,7 @@ import org.apache.logging.log4j.Logger;
 @Mod(SkyblockMod.MOD_ID)
 public class SkyblockMod {
 
-    public static final String MOD_ID = "summumskyblockmod";
+    public static final String MOD_ID = "skyblockmod";
     public static final Boolean DEBUG_MODE = true;
     public static final Logger LOGGER = LogManager.getLogger();
 

@@ -3,11 +3,11 @@ loaderVersion="[35,)" #mandatory
 license="All rights reserved SummumNetwork" #mandatory https://choosealicense.com/
 
 [[mods]] #mandatory
-modId="summumskyblockmod" #mandatory
-version="1.0" #mandatory
-displayName="SummumSkyblock Mod" #mandatory
-logoFile="icon.png" #optional
-credits="SummumNetwork Team" #optional
-authors="SummumNetwork Team" #optional
-description='''
+modId = "skyblockmod" #mandatory
+version = "1.0" #mandatory
+displayName = "Skyblock Mod" #mandatory
+logoFile = "icon.png" #optional
+credits = "SummumNetwork Team" #optional
+authors = "SummumNetwork Team" #optional
+description = '''
 ''' #mandatory
