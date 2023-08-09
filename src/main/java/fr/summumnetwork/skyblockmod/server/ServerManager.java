@@ -1,6 +1,7 @@
 package fr.summumnetwork.skyblockmod.server;
 
 
+import fr.summumnetwork.skyblockmod.server.config.ConfigManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.api.distmarker.Dist;
@@ -12,11 +13,13 @@ import net.minecraftforge.fml.server.ServerLifecycleHooks;
 @OnlyIn(Dist.DEDICATED_SERVER)
 public class ServerManager {
 
+    private final ConfigManager configManager = new ConfigManager();
     private final GameplayManager gameplayManager = new GameplayManager();
 
     public void init() {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::serverSetup);
 
+        this.configManager.loadServerConfig();
         this.gameplayManager.init();
     }
 
@@ -26,6 +29,10 @@ public class ServerManager {
 
     public static MinecraftServer getServer() {
         return ServerLifecycleHooks.getCurrentServer();
+    }
+
+    public ConfigManager getConfigManager() {
+        return configManager;
     }
 
     public GameplayManager getGameplayManager() {
