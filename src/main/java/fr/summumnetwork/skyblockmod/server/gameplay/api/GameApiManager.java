@@ -25,6 +25,7 @@ import java.net.URL;
 
 public class GameApiManager extends HttpService {
 
+    private final boolean DISABLE_BRIDGE = false;
     private final Gson gson;
 
     private ServerConfig serverConfig;
@@ -48,6 +49,11 @@ public class GameApiManager extends HttpService {
             throw new RuntimeException(e);
         }
 
+        if (this.DISABLE_BRIDGE) {
+            SkyblockMod.LOGGER.warn("[GameApiManager] The GameAPI Bridge was disabled !");
+            return;
+        }
+
         SkyblockMod.LOGGER.info("[GameApiManager] Authenticating server with the GameApi");
         final AuthenticationRequest authRequest = new AuthenticationRequest(this.serverConfig.getApplicationId(), this.serverConfig.getApplicationSecret());
         AuthenticationResponse authResponse = this.makeRequest("/auth/login", authRequest, AuthenticationResponse.class);
@@ -61,6 +67,12 @@ public class GameApiManager extends HttpService {
     }
 
     public <T extends GameApiResponse> T makeRequest(final String endpoint, final Object request, final Class<T> responseT) {
+        if (this.DISABLE_BRIDGE) {
+            SkyblockMod.LOGGER.warn("[GameApiManager] The GameAPI was been DISABLED !");
+            SkyblockMod.LOGGER.warn("[GameApiManager] No more requests will be processed !");
+            return null;
+        }
+
         try {
             return this.performRequest(endpoint, request, responseT);
         } catch (GameApiException e) {
