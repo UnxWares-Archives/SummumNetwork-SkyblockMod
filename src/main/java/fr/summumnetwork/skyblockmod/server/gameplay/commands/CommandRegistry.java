@@ -7,6 +7,7 @@ package fr.summumnetwork.skyblockmod.server.gameplay.commands;
  */
 
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.crate.CrateCommand;
+import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.dimension.DimTpCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.home.HomeCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.money.ConvertCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.radio.RadioCommand;
@@ -31,6 +32,7 @@ public enum CommandRegistry {
     WARP(WarpCommand.class),
     SET_WARP(SetwarpCommand.class),
     DEL_WARP(DelwarpCommand.class),
+    DIM_TP(DimTpCommand.class),
     ;
 
     private final CommandExecutor command;

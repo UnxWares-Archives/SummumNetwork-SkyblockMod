@@ -1,6 +1,6 @@
 {
   "parent": "block/cube_all",
   "textures": {
-    "all": "summumskyblockmod:block/crate_block"
+    "all": "skyblockmod:block/crate_block"
   }
 }

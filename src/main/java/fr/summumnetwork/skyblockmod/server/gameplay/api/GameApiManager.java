@@ -25,7 +25,7 @@ import java.net.URL;
 
 public class GameApiManager extends HttpService {
 
-    private final boolean DISABLE_BRIDGE = false;
+    private final boolean DISABLE_BRIDGE = true;
     private final Gson gson;
 
     private ServerConfig serverConfig;

@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "summumskyblockmod:item/crate_key"
+    "layer0": "skyblockmod:item/crate_key"
   }
 }
