@@ -73,7 +73,7 @@ public class DimensionManager {
             public Entity placeEntity(Entity entity, ServerWorld currentWorld, ServerWorld destWorld, float yaw, Function<Boolean, Entity> repositionEntity) {
                 entity.setLevel(destinationWorld);
                 destinationWorld.addDuringPortalTeleport((ServerPlayerEntity) entity);
-                entity.moveTo(dimInfo.getSpawnX(), dimInfo.getSpawnY(), dimInfo.getSpawnZ());
+                entity.moveTo(dimInfo.getSpawnX(), dimInfo.getSpawnY(), dimInfo.getSpawnZ(), dimInfo.getSpawnYaw(), dimInfo.getSpawnPitch());
                 entity.teleportTo(dimInfo.getSpawnX(), dimInfo.getSpawnY(), dimInfo.getSpawnZ());
                 return entity;
             }

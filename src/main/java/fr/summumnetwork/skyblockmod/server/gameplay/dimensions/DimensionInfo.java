@@ -12,19 +12,16 @@ public class DimensionInfo {
     private final double spawnX;
     private final double spawnY;
     private final double spawnZ;
-
-    public DimensionInfo(String name, double spawnX, double spawnY, double spawnZ) {
-        this.name = name;
-        this.spawnX = spawnX;
-        this.spawnY = spawnY;
-        this.spawnZ = spawnZ;
-    }
+    private final float spawnYaw;
+    private final float spawnPitch;
 
     public DimensionInfo() {
         this.name = "dimension_name";
         this.spawnX = 0.0d;
         this.spawnY = 0.0d;
         this.spawnZ = 0.0d;
+        this.spawnYaw = 0.0f;
+        this.spawnPitch = 0.0f;
     }
 
     public String getName() {
@@ -41,5 +38,13 @@ public class DimensionInfo {
 
     public double getSpawnZ() {
         return spawnZ;
+    }
+
+    public float getSpawnYaw() {
+        return spawnYaw;
+    }
+
+    public float getSpawnPitch() {
+        return spawnPitch;
     }
 }
