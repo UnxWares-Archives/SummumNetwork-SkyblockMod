@@ -12,6 +12,10 @@ import net.minecraft.world.server.ServerWorld;
 public enum DimensionRegistry {
 
     ISLANDS("islands"),
+    FARM("farm"),
+    MINE("mine"),
+    AFK("afk"),
+    ARENA("arena"),
     ;
 
     private final String name;
