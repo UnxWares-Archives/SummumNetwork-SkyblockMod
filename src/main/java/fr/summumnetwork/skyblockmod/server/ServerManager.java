@@ -7,6 +7,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.event.lifecycle.FMLDedicatedServerSetupEvent;
+import net.minecraftforge.fml.event.server.FMLServerStoppingEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.server.ServerLifecycleHooks;
 
@@ -23,8 +24,12 @@ public class ServerManager {
         this.gameplayManager.init();
     }
 
-    private void serverSetup(FMLDedicatedServerSetupEvent e) {
+    private void serverSetup(final FMLDedicatedServerSetupEvent e) {
 
+    }
+
+    private void serverStopping(final FMLServerStoppingEvent e) {
+        this.getGameplayManager().shutdown();
     }
 
     public static MinecraftServer getServer() {
