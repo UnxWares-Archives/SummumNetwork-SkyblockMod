@@ -17,13 +17,14 @@ import fr.summumnetwork.skyblockmod.server.gameplay.api.exceptions.GameApiUnavai
 import fr.summumnetwork.skyblockmod.server.gameplay.api.requests.AuthenticationRequest;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.AuthenticationResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.GameApiResponse;
+import fr.summumnetwork.skyblockmod.server.http.ClientHttpService;
 import org.apache.commons.lang3.StringUtils;
 
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
 
-public class GameApiManager extends HttpService {
+public class GameApiManager extends ClientHttpService {
 
     private final boolean DISABLE_BRIDGE = true;
     private final Gson gson;

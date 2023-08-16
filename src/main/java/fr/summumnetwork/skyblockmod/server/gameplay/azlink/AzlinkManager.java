@@ -2,7 +2,10 @@ package fr.summumnetwork.skyblockmod.server.gameplay.azlink;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.server.config.ServerConfig;
-import fr.summumnetwork.skyblockmod.server.http.ServerHttpService;
+
+import java.io.IOException;
+import java.net.MalformedURLException;
+import java.net.URL;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -12,33 +15,49 @@ import fr.summumnetwork.skyblockmod.server.http.ServerHttpService;
 
 public class AzlinkManager {
 
-    private String azUrl;
+    private final boolean DISABLE_BRIDGE = true;
+
+    private URL azUrl;
     private String azKey;
-    private ServerHttpService serverHttpService;
+    private AzlinkServer azlinkServer;
+    private AzlinkClient azlinkClient;
 
     public void init() {
         SkyblockMod.LOGGER.info("[AzlinkManager] Initializing Azuriom Link !");
 
         final ServerConfig serverConfig = SkyblockMod.getServerManager().getConfigManager().getServerConfig();
-        this.azUrl = serverConfig.getAzUrl();
+        try {
+            this.azUrl = new URL(serverConfig.getAzUrl());
+        } catch (MalformedURLException e) {
+            SkyblockMod.LOGGER.error("[AzlinkManager] Failed to fetch azUrl from server configuration !");
+            throw new RuntimeException(e);
+        }
         this.azKey = serverConfig.getAzKey();
 
         SkyblockMod.LOGGER.info("[AzlinkManager] Starting Web Server");
-        this.serverHttpService = new AzlinkServer();
-        this.serverHttpService.start(serverConfig.getAzlinkPort(), new AzlinkHandler(this));
+        this.azlinkServer = new AzlinkServer();
+        this.azlinkServer.start(serverConfig.getAzlinkPort(), new AzlinkHandler(this));
 
-
+        this.azlinkClient = new AzlinkClient(this);
+        this.azlinkClient.setUserAgent("AzLink java v1.0");
+        try {
+            this.azlinkClient.verifyStatus();
+            SkyblockMod.LOGGER.info("[AzlinkManager] Successfully connected to " + this.azUrl.toString());
+        } catch (IOException e) {
+            SkyblockMod.LOGGER.error("[AzlinkManager] Unable to verify the website connection: " + this.azUrl.toString());
+            throw new RuntimeException(e);
+        }
     }
 
     public void fetch() {
-        SkyblockMod.LOGGER.info("fetching !!");
+
     }
 
     public void shutdown() {
-        this.serverHttpService.shutdown();
+        this.azlinkServer.shutdown();
     }
 
-    public String getAzUrl() {
+    public URL getAzUrl() {
         return azUrl;
     }
 

@@ -1,10 +1,4 @@
-package fr.summumnetwork.skyblockmod.server.gameplay.api;
-
-/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
+package fr.summumnetwork.skyblockmod.server.http;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import org.apache.commons.io.IOUtils;
@@ -16,8 +10,15 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.Map;
 
-public abstract class HttpService {
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
+public abstract class ClientHttpService {
 
     private String userAgent;
     private String accessToken;
@@ -40,6 +41,24 @@ public abstract class HttpService {
         return this.processConnectionResponse(connection);
     }
 
+    public String performGetRequest(final URL url, Map<String, String> customHeaders) throws IOException {
+        Validate.notNull(url);
+        final HttpURLConnection connection = this.createHttpConnection(url);
+
+        if (this.accessToken != null) connection.setRequestProperty("Authorization", "Bearer " + this.accessToken);
+
+        SkyblockMod.LOGGER.error(this.userAgent);
+
+        if (customHeaders != null) {
+            for (Map.Entry<String, String> entry : customHeaders.entrySet()) {
+                SkyblockMod.LOGGER.info(entry.getKey() + " " + entry.getValue());
+                connection.setRequestProperty(entry.getKey(), entry.getValue());
+            }
+        }
+
+        return this.processConnectionResponse(connection);
+    }
+
     public String performPostRequest(final URL url, final String postJson) throws IOException {
         Validate.notNull(url);
         Validate.notNull(postJson);
@@ -49,6 +68,31 @@ public abstract class HttpService {
         if (this.accessToken != null) connection.setRequestProperty("Authorization", "Bearer " + this.accessToken);
         connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
         connection.setRequestProperty("Content-Length", String.valueOf(postJsonBytes.length));
+        connection.setDoOutput(true);
+
+        OutputStream outputStream = connection.getOutputStream();
+        IOUtils.write(postJsonBytes, outputStream);
+        IOUtils.closeQuietly(outputStream);
+
+        return this.processConnectionResponse(connection);
+    }
+
+    public String performPostRequest(final URL url, final String postJson, Map<String, String> customHeaders) throws IOException {
+        Validate.notNull(url);
+        Validate.notNull(postJson);
+        final HttpURLConnection connection = this.createHttpConnection(url);
+        final byte[] postJsonBytes = postJson.getBytes(StandardCharsets.UTF_8);
+
+        if (this.accessToken != null) connection.setRequestProperty("Authorization", "Bearer " + this.accessToken);
+        connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+        connection.setRequestProperty("Content-Length", String.valueOf(postJsonBytes.length));
+
+        if (customHeaders != null) {
+            for (Map.Entry<String, String> entry : customHeaders.entrySet()) {
+                connection.setRequestProperty(entry.getKey(), entry.getValue());
+            }
+        }
+
         connection.setDoOutput(true);
 
         OutputStream outputStream = connection.getOutputStream();
