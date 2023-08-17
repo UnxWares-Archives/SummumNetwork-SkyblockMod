@@ -11,6 +11,8 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -32,74 +34,98 @@ public abstract class ClientHttpService {
         return connection;
     }
 
-    public String performGetRequest(final URL url) throws IOException {
-        Validate.notNull(url);
-        final HttpURLConnection connection = this.createHttpConnection(url);
+    public CompletableFuture<String> performGetRequest(final URL url) {
+        return CompletableFuture.supplyAsync(() -> {
+            try {
+                Validate.notNull(url);
+                final HttpURLConnection connection = this.createHttpConnection(url);
 
-        if (this.accessToken != null) connection.setRequestProperty("Authorization", "Bearer " + this.accessToken);
+                if (this.accessToken != null) connection.setRequestProperty("Authorization", "Bearer " + this.accessToken);
 
-        return this.processConnectionResponse(connection);
-    }
-
-    public String performGetRequest(final URL url, Map<String, String> customHeaders) throws IOException {
-        Validate.notNull(url);
-        final HttpURLConnection connection = this.createHttpConnection(url);
-
-        if (this.accessToken != null) connection.setRequestProperty("Authorization", "Bearer " + this.accessToken);
-
-        SkyblockMod.LOGGER.error(this.userAgent);
-
-        if (customHeaders != null) {
-            for (Map.Entry<String, String> entry : customHeaders.entrySet()) {
-                SkyblockMod.LOGGER.info(entry.getKey() + " " + entry.getValue());
-                connection.setRequestProperty(entry.getKey(), entry.getValue());
+                return this.processConnectionResponse(connection);
+            } catch (IOException e) {
+                throw new CompletionException(e);
             }
-        }
-
-        return this.processConnectionResponse(connection);
+        });
     }
 
-    public String performPostRequest(final URL url, final String postJson) throws IOException {
-        Validate.notNull(url);
-        Validate.notNull(postJson);
-        final HttpURLConnection connection = this.createHttpConnection(url);
-        final byte[] postJsonBytes = postJson.getBytes(StandardCharsets.UTF_8);
+    public CompletableFuture<String> performGetRequest(final URL url, Map<String, String> customHeaders) {
+        return CompletableFuture.supplyAsync(() -> {
+            try {
+                Validate.notNull(url);
+                final HttpURLConnection connection = this.createHttpConnection(url);
 
-        if (this.accessToken != null) connection.setRequestProperty("Authorization", "Bearer " + this.accessToken);
-        connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-        connection.setRequestProperty("Content-Length", String.valueOf(postJsonBytes.length));
-        connection.setDoOutput(true);
+                if (this.accessToken != null) connection.setRequestProperty("Authorization", "Bearer " + this.accessToken);
 
-        OutputStream outputStream = connection.getOutputStream();
-        IOUtils.write(postJsonBytes, outputStream);
-        IOUtils.closeQuietly(outputStream);
+                SkyblockMod.LOGGER.error(this.userAgent);
 
-        return this.processConnectionResponse(connection);
-    }
+                if (customHeaders != null) {
+                    for (Map.Entry<String, String> entry : customHeaders.entrySet()) {
+                        SkyblockMod.LOGGER.info(entry.getKey() + " " + entry.getValue());
+                        connection.setRequestProperty(entry.getKey(), entry.getValue());
+                    }
+                }
 
-    public String performPostRequest(final URL url, final String postJson, Map<String, String> customHeaders) throws IOException {
-        Validate.notNull(url);
-        Validate.notNull(postJson);
-        final HttpURLConnection connection = this.createHttpConnection(url);
-        final byte[] postJsonBytes = postJson.getBytes(StandardCharsets.UTF_8);
-
-        if (this.accessToken != null) connection.setRequestProperty("Authorization", "Bearer " + this.accessToken);
-        connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-        connection.setRequestProperty("Content-Length", String.valueOf(postJsonBytes.length));
-
-        if (customHeaders != null) {
-            for (Map.Entry<String, String> entry : customHeaders.entrySet()) {
-                connection.setRequestProperty(entry.getKey(), entry.getValue());
+                return this.processConnectionResponse(connection);
+            } catch (IOException e) {
+                throw new CompletionException(e);
             }
-        }
+        });
+    }
 
-        connection.setDoOutput(true);
+    public CompletableFuture<String> performPostRequest(final URL url, final String postJson) {
+        return CompletableFuture.supplyAsync(() -> {
+            try {
+                Validate.notNull(url);
+                Validate.notNull(postJson);
+                final HttpURLConnection connection = this.createHttpConnection(url);
+                final byte[] postJsonBytes = postJson.getBytes(StandardCharsets.UTF_8);
 
-        OutputStream outputStream = connection.getOutputStream();
-        IOUtils.write(postJsonBytes, outputStream);
-        IOUtils.closeQuietly(outputStream);
+                if (this.accessToken != null) connection.setRequestProperty("Authorization", "Bearer " + this.accessToken);
+                connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+                connection.setRequestProperty("Content-Length", String.valueOf(postJsonBytes.length));
+                connection.setDoOutput(true);
 
-        return this.processConnectionResponse(connection);
+                OutputStream outputStream = connection.getOutputStream();
+                IOUtils.write(postJsonBytes, outputStream);
+                IOUtils.closeQuietly(outputStream);
+
+                return this.processConnectionResponse(connection);
+            } catch (IOException e) {
+                throw new CompletionException(e);
+            }
+        });
+    }
+
+    public CompletableFuture<String> performPostRequest(final URL url, final String postJson, Map<String, String> customHeaders) throws IOException {
+        return CompletableFuture.supplyAsync(() -> {
+            try {
+                Validate.notNull(url);
+                Validate.notNull(postJson);
+                final HttpURLConnection connection = this.createHttpConnection(url);
+                final byte[] postJsonBytes = postJson.getBytes(StandardCharsets.UTF_8);
+
+                if (this.accessToken != null) connection.setRequestProperty("Authorization", "Bearer " + this.accessToken);
+                connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+                connection.setRequestProperty("Content-Length", String.valueOf(postJsonBytes.length));
+
+                if (customHeaders != null) {
+                    for (Map.Entry<String, String> entry : customHeaders.entrySet()) {
+                        connection.setRequestProperty(entry.getKey(), entry.getValue());
+                    }
+                }
+
+                connection.setDoOutput(true);
+
+                OutputStream outputStream = connection.getOutputStream();
+                IOUtils.write(postJsonBytes, outputStream);
+                IOUtils.closeQuietly(outputStream);
+
+                return this.processConnectionResponse(connection);
+            } catch (IOException e) {
+                throw new CompletionException(e);
+            }
+        });
     }
 
     private String processConnectionResponse(HttpURLConnection connection) throws IOException {

@@ -3,7 +3,6 @@ package fr.summumnetwork.skyblockmod.server.gameplay.azlink;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.server.config.ServerConfig;
 
-import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
 
@@ -40,13 +39,14 @@ public class AzlinkManager {
 
         this.azlinkClient = new AzlinkClient(this);
         this.azlinkClient.setUserAgent("AzLink java v1.0");
-        try {
-            this.azlinkClient.verifyStatus();
-            SkyblockMod.LOGGER.info("[AzlinkManager] Successfully connected to " + this.azUrl.toString());
-        } catch (IOException e) {
-            SkyblockMod.LOGGER.error("[AzlinkManager] Unable to verify the website connection: " + this.azUrl.toString());
-            throw new RuntimeException(e);
-        }
+
+        this.azlinkClient.verifyStatus()
+                .thenRun(() -> SkyblockMod.LOGGER.info("[AzlinkManager] Successfully connected to " + this.azUrl))
+                .exceptionally(ex -> {
+                    SkyblockMod.LOGGER.error("[AzlinkManager] Unable to connect to website: " + ex.getMessage());
+                    return null;
+                });
+
     }
 
     public void fetch() {

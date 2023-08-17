@@ -10,10 +10,10 @@ import com.google.common.collect.Maps;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.server.http.ClientHttpService;
 
-import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 
 public class AzlinkClient extends ClientHttpService {
 
@@ -23,8 +23,8 @@ public class AzlinkClient extends ClientHttpService {
         this.azlinkManager = azlinkManager;
     }
 
-    public void verifyStatus() throws IOException {
-        this.performGetRequest(this.getUrl("api/azlink"), this.getCustomHeaders());
+    public CompletableFuture<String> verifyStatus() {
+        return this.performGetRequest(this.getUrl("api/azlink"), this.getCustomHeaders());
     }
 
     private Map<String, String> getCustomHeaders() {
