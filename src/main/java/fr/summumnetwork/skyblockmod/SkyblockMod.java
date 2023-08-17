@@ -7,6 +7,7 @@ import fr.summumnetwork.skyblockmod.core.registries.BlocksRegistry;
 import fr.summumnetwork.skyblockmod.core.registries.ContainersRegistry;
 import fr.summumnetwork.skyblockmod.core.registries.ItemsRegistry;
 import fr.summumnetwork.skyblockmod.core.registries.TileEntitiesRegistry;
+import fr.summumnetwork.skyblockmod.core.scheduler.SchedulerManager;
 import fr.summumnetwork.skyblockmod.server.ServerManager;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -37,6 +38,8 @@ public class SkyblockMod {
     @OnlyIn(Dist.DEDICATED_SERVER)
     private static ServerManager serverManager;
 
+    private static SchedulerManager schedulerManager;
+
     public SkyblockMod() {
         this.loadPreFML();
         this.loadFML();
@@ -65,6 +68,8 @@ public class SkyblockMod {
             serverManager = new ServerManager();
             serverManager.init();
         });
+        schedulerManager = new SchedulerManager();
+        schedulerManager.init();
     }
 
     private void setup(final FMLCommonSetupEvent event) {
@@ -78,5 +83,9 @@ public class SkyblockMod {
 
     public static ServerManager getServerManager() {
         return serverManager;
+    }
+
+    public static SchedulerManager getSchedulerManager() {
+        return schedulerManager;
     }
 }

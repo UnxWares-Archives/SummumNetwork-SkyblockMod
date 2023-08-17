@@ -50,7 +50,7 @@ public class AzlinkManager {
     }
 
     public void fetch() {
-
+        SkyblockMod.LOGGER.info("Fetching AZ");
     }
 
     public void shutdown() {

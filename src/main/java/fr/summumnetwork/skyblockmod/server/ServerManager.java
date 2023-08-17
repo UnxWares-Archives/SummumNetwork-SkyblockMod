@@ -1,6 +1,7 @@
 package fr.summumnetwork.skyblockmod.server;
 
 
+import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.server.config.ConfigManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import net.minecraft.server.MinecraftServer;
@@ -30,6 +31,7 @@ public class ServerManager {
 
     private void serverStopping(final FMLServerStoppingEvent e) {
         this.getGameplayManager().shutdown();
+        SkyblockMod.getSchedulerManager().shutdown();
     }
 
     public static MinecraftServer getServer() {
