@@ -2,6 +2,7 @@ package fr.summumnetwork.skyblockmod.server.gameplay.azlink;
 
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
+import com.google.common.collect.Maps;
 import com.google.common.collect.Streams;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.server.ServerManager;
@@ -19,6 +20,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
@@ -31,6 +33,7 @@ import java.util.concurrent.TimeUnit;
 public class AzlinkManager {
 
     private final boolean DISABLE_BRIDGE = true;
+    private final Map<String, AzlinkResponse.AzlinkUserInfo> users;
 
     private URL azUrl;
     private String azKey;
@@ -38,6 +41,10 @@ public class AzlinkManager {
     private AzlinkClient azlinkClient;
     private Instant lastFetch;
     private Instant lastFullDataFetch;
+
+    public AzlinkManager() {
+        this.users = Maps.newConcurrentMap();
+    }
 
     public void init() {
         SkyblockMod.LOGGER.info("[AzlinkManager] Initializing Azuriom Link !");
@@ -96,6 +103,12 @@ public class AzlinkManager {
                 .thenAcceptAsync(res -> {
                     if (res == null) return;
 
+                    if (res.getUsers() != null) {
+                        for (AzlinkResponse.AzlinkUserInfo user : res.getUsers()) {
+                            this.users.put(user.getName(), user);
+                        }
+                    }
+
                     if (res.getCommands().isEmpty()) return;
 
                     this.dispatchCommands(res.getCommands());
@@ -118,6 +131,19 @@ public class AzlinkManager {
         }
     }
 
+    public CompletableFuture<AzlinkResponse.AzlinkUserInfo> editUserInfo(AzlinkResponse.AzlinkUserInfo user,
+                                                                         AzlinkEditMoneyResult.MoneyAction action, double amount) {
+        return this.azlinkClient.editMoney(user, action, amount)
+                .thenApply(result -> {
+                    user.setMoney(result.getNewBalance());
+                    return user;
+                });
+    }
+
+    public Optional<AzlinkResponse.AzlinkUserInfo> getUserByName(String name) {
+       return Optional.of(this.users.get(name));
+    }
+
     private AzlinkServerData getServerData(boolean fullData) {
         List<AzlinkPlayerData> players = Lists.newArrayList();
         ServerManager.getServer().getPlayerList().getPlayers()
@@ -125,8 +151,6 @@ public class AzlinkManager {
         final int maxPlayers = ServerManager.getServer().getMaxPlayers();
         final double cpuUsage = SystemUtils.getCpuUsage();
 
-
-        //TODO TPS
         final String version = ServerManager.getServer().getServerVersion();
         final AzlinkSystemData system = fullData ? new AzlinkSystemData(SystemUtils.getMemoryUsage(), cpuUsage) : null;
         final AzlinkWorldData world = fullData ? new AzlinkWorldData(TpsMonitor.getServerTps(), Streams.stream(ServerManager.getServer().getAllLevels())

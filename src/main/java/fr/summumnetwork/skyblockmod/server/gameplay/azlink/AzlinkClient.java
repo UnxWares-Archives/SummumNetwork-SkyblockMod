@@ -9,6 +9,7 @@ package fr.summumnetwork.skyblockmod.server.gameplay.azlink;
 import com.google.common.collect.Maps;
 import com.google.gson.Gson;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.server.gameplay.azlink.data.AzlinkEditMoneyResult;
 import fr.summumnetwork.skyblockmod.server.gameplay.azlink.data.AzlinkResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.azlink.data.AzlinkServerData;
 import fr.summumnetwork.skyblockmod.server.http.ClientHttpService;
@@ -33,15 +34,22 @@ public class AzlinkClient extends ClientHttpService {
     }
 
     public CompletableFuture<AzlinkResponse> postData(AzlinkServerData data) {
-        SkyblockMod.LOGGER.info("REQ: " + this.gson.toJson(data));
         final CompletableFuture<String> asyncResult = this.performPostRequest(this.getUrl("api/azlink"), this.gson.toJson(data), this.getCustomHeaders());
 
-        return asyncResult.thenApply(jsonResult -> {
-            SkyblockMod.LOGGER.info(jsonResult);
-            return this.gson.fromJson(jsonResult, AzlinkResponse.class);
-                })
+        return asyncResult.thenApply(jsonResult -> this.gson.fromJson(jsonResult, AzlinkResponse.class))
                 .exceptionally(ex -> {
                     SkyblockMod.LOGGER.warn("[AzlinkManager] Unable to post data ", ex);
+                    return null;
+                });
+    }
+
+    public CompletableFuture<AzlinkEditMoneyResult> editMoney(AzlinkResponse.AzlinkUserInfo user, AzlinkEditMoneyResult.MoneyAction action, double amount) {
+        final CompletableFuture<String> asyncResult = this.performPostRequest(this.getUrl("api/azlink/user" + user.getId() + "/money/" + action.getValue()),
+                "{ \"amount\": \"" + amount + "\" }", this.getCustomHeaders());
+
+        return asyncResult.thenApply(jsonResult -> this.gson.fromJson(jsonResult, AzlinkEditMoneyResult.class))
+                .exceptionally(ex -> {
+                    SkyblockMod.LOGGER.warn("[AzlinkManager] Unable to edit money ", ex);
                     return null;
                 });
     }
