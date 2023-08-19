@@ -29,6 +29,7 @@ public class SchedulerManager {
 
     public void shutdown() {
         this.executorService.shutdown();
+        this.executorService.shutdownNow();
     }
 
     public void update() {
@@ -42,9 +43,14 @@ public class SchedulerManager {
         }
     }
 
-    public void scheduleNewTickedTask(long intervalMillis, Runnable task) {
+    public void scheduleNewIntervalTask(long intervalMillis, Runnable task) {
         if (intervalMillis <= 0) throw new IllegalArgumentException("Interval must be grater than 0 !");
         this.scheduledTasks.put(task, new ScheduledTask(intervalMillis, task));
+    }
+
+    public void scheduleNewDelayedTask(long delayMillis, Runnable task) {
+        if (delayMillis <= 0) throw new IllegalArgumentException("Interval must be grater than 0 !");
+        this.executorService.schedule(task, delayMillis, TimeUnit.MILLISECONDS);
     }
 
     private static class ScheduledTask {

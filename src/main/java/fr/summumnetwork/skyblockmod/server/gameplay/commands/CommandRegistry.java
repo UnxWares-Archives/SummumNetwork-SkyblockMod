@@ -15,6 +15,7 @@ import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.spawn.Setspawn
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.spawn.SpawnCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.utilities.FurnaceCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.utilities.GamemodeCommand;
+import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.utilities.TpsCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.warp.DelwarpCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.warp.SetwarpCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.warp.WarpCommand;
@@ -33,6 +34,7 @@ public enum CommandRegistry {
     SET_WARP(SetwarpCommand.class),
     DEL_WARP(DelwarpCommand.class),
     DIM_TP(DimTpCommand.class),
+    TPS(TpsCommand.class),
     ;
 
     private final CommandExecutor command;

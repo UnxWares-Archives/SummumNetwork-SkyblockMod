@@ -97,7 +97,7 @@ public abstract class ClientHttpService {
         });
     }
 
-    public CompletableFuture<String> performPostRequest(final URL url, final String postJson, Map<String, String> customHeaders) throws IOException {
+    public CompletableFuture<String> performPostRequest(final URL url, final String postJson, Map<String, String> customHeaders) {
         return CompletableFuture.supplyAsync(() -> {
             try {
                 Validate.notNull(url);

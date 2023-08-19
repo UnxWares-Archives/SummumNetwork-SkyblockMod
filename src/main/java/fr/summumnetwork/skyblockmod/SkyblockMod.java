@@ -46,7 +46,10 @@ public class SkyblockMod {
         this.loadManagers();
     }
 
-    private void loadPreFML() {}
+    private void loadPreFML() {
+        schedulerManager = new SchedulerManager();
+        schedulerManager.init();
+    }
 
     private void loadFML() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -68,8 +71,6 @@ public class SkyblockMod {
             serverManager = new ServerManager();
             serverManager.init();
         });
-        schedulerManager = new SchedulerManager();
-        schedulerManager.init();
     }
 
     private void setup(final FMLCommonSetupEvent event) {
