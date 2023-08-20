@@ -9,6 +9,9 @@ public class ServerConfig {
 
     private final String gameApiUrl;
     private final String gameApiUserAgent;
+    private final String azUrl;
+    private final String azKey;
+    private final int azlinkPort;
     private final String applicationId;
     private final String applicationSecret;
     private final List<DimensionInfo> dimensions;
@@ -16,6 +19,9 @@ public class ServerConfig {
     public ServerConfig() {
         this.gameApiUrl = "http://apiHost/";
         this.gameApiUserAgent = "UserAgent";
+        this.azUrl = "http://azuriom/";
+        this.azKey = "azKey";
+        this.azlinkPort = 0;
         this.applicationId = "yourGameApiApplicationID";
         this.applicationSecret = "yourGameApiApplicationSecret";
         this.dimensions = Lists.newArrayList(new DimensionInfo());
@@ -27,6 +33,18 @@ public class ServerConfig {
 
     public String getGameApiUserAgent() {
         return gameApiUserAgent;
+    }
+
+    public String getAzUrl() {
+        return azUrl;
+    }
+
+    public String getAzKey() {
+        return azKey;
+    }
+
+    public int getAzlinkPort() {
+        return azlinkPort;
     }
 
     public String getApplicationId() {

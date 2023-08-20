@@ -29,6 +29,11 @@ import net.minecraftforge.fml.common.Mod;
 public class ServerEventHandler {
 
     @SubscribeEvent
+    public static void onServerTick(final TickEvent.ServerTickEvent e) {
+        ServerTickHandler.onServerTick(e);
+    }
+
+    @SubscribeEvent
     public static void onBlockBreak(final BlockEvent.BreakEvent e) {
         PlayerEntity player = e.getPlayer();
 

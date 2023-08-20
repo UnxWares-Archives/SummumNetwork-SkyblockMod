@@ -10,20 +10,19 @@ import com.google.gson.Gson;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.server.config.ServerConfig;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.exceptions.GameApiException;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.exceptions.GameApiForbiddenException;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.exceptions.GameApiUnauthorizedException;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.exceptions.GameApiUnavailableException;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.exceptions.*;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.requests.AuthenticationRequest;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.AuthenticationResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.GameApiResponse;
+import fr.summumnetwork.skyblockmod.server.http.ClientHttpService;
 import org.apache.commons.lang3.StringUtils;
 
-import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 
-public class GameApiManager extends HttpService {
+public class GameApiManager extends ClientHttpService {
 
     private final boolean DISABLE_BRIDGE = true;
     private final Gson gson;
@@ -86,26 +85,35 @@ public class GameApiManager extends HttpService {
         try {
             final URL url = new URL(this.baseUrl, endpoint);
 
-            final String jsonResult = request == null ? this.performGetRequest(url) :
+            final CompletableFuture<String> asyncResult = request == null ? this.performGetRequest(url) :
                     this.performPostRequest(url, this.gson.toJson(request));
-            final T result = this.gson.fromJson(jsonResult, responseT);
 
-            if (result == null) return null;
+            T response = asyncResult.thenApply(jsonResult -> {
+                        final T result = this.gson.fromJson(jsonResult, responseT);
 
-            if (StringUtils.isNotBlank(result.getError())) {
-                switch (result.getError()) {
-                    case "Unauthorized":
-                        throw new GameApiUnauthorizedException(String.valueOf(result.getStatusCode()));
-                    case "Forbidden":
-                        throw new GameApiForbiddenException(String.valueOf(result.getStatusCode()));
-                    default:
+                        if (result == null) return null;
+
+                        if (StringUtils.isNotBlank(result.getError())) {
+                            switch (result.getError()) {
+                                case "Unauthorized":
+                                    throw new CompletionException(new GameApiUnauthorizedException(String.valueOf(result.getStatusCode())));
+                                case "Forbidden":
+                                    throw new CompletionException(new GameApiForbiddenException(String.valueOf(result.getStatusCode())));
+                                default:
+                                    return result;
+                            }
+                        }
+
                         return result;
-                }
-            }
+                    })
+                    .exceptionally(ex -> {
+                        throw new CompletionException(new GameApiUnavailableException("Failed to contact GameApi Server at " + endpoint));
+                    })
+                    .join();
 
-            return result;
-        } catch (IOException e) {
-            throw new GameApiUnavailableException("Failed to contact GameApi Server at " + endpoint);
+            return response;
+        } catch (MalformedURLException e) {
+            throw new GameApiMalformedUrlException("Malformed GameApi Server url " + this.baseUrl + "/" + endpoint);
         }
     }
 }
