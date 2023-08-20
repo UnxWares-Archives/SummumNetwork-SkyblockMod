@@ -1,5 +1,7 @@
 package fr.summumnetwork.skyblockmod.server.gameplay.commands;
 
+import fr.summumnetwork.skyblockmod.common.arguments.AbstractArgumentType;
+
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -15,9 +17,9 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface CommandHandler {
 
-    public String value() default "";
+    String value() default "";
 
-    public String permission() default "";
+    String permission() default "";
 
-    public CommandParameters[] parameters() default {};
+    Class<? extends AbstractArgumentType>[] parameters() default {};
 }

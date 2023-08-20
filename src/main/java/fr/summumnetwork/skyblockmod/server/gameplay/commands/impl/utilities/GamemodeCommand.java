@@ -1,11 +1,11 @@
 package fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.utilities;
 
 import com.mojang.brigadier.context.CommandContext;
+import fr.summumnetwork.skyblockmod.common.arguments.StringArgumentType;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandExecutor;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandHandler;
-import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandParameters;
 import net.minecraft.command.CommandSource;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.world.GameType;
@@ -21,7 +21,7 @@ public class GamemodeCommand extends CommandExecutor {
         super("gamemode");
     }
 
-    @CommandHandler(parameters = {CommandParameters.GAMEMODES})
+    @CommandHandler(parameters = {StringArgumentType.class})
     public int handle(CommandContext<CommandSource> context, String gamemode) {
         ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
         if (gamemode.equals("0") || gamemode.equals("survival")) {

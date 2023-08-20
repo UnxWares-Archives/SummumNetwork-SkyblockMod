@@ -6,6 +6,7 @@ import fr.summumnetwork.skyblockmod.client.gameplay.GameplayManager;
 import fr.summumnetwork.skyblockmod.client.gameplay.keybindings.KeybindingRegistry;
 import fr.summumnetwork.skyblockmod.client.ui.font.FontManager;
 import fr.summumnetwork.skyblockmod.client.ui.screen.ConvertScreen;
+import fr.summumnetwork.skyblockmod.core.registries.ArgumentsRegistry;
 import fr.summumnetwork.skyblockmod.core.registries.ContainersRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScreenManager;
@@ -43,6 +44,7 @@ public class ClientManager {
     private void clientSetup(FMLClientSetupEvent e) {
         ScreenManager.register(ContainersRegistry.CONVERT.get(), ConvertScreen::new);
         KeybindingRegistry.registerKeybindings();
+        ArgumentsRegistry.register();
     }
 
     public ClientLoader getClientLoader() {

@@ -1,6 +1,9 @@
 package fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.crate;
 
 import com.mojang.brigadier.context.CommandContext;
+import fr.summumnetwork.skyblockmod.common.arguments.BlockPosArgumentType;
+import fr.summumnetwork.skyblockmod.common.arguments.OptionalIntegerArgumentType;
+import fr.summumnetwork.skyblockmod.common.arguments.StringArgumentType;
 import fr.summumnetwork.skyblockmod.common.items.CrateKeyItem;
 import fr.summumnetwork.skyblockmod.common.tiles.CrateTile;
 import fr.summumnetwork.skyblockmod.core.enums.CrateType;
@@ -9,7 +12,6 @@ import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandExecutor;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandHandler;
-import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandParameters;
 import net.minecraft.command.CommandSource;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.item.ItemStack;
@@ -31,7 +33,7 @@ public class CrateCommand extends CommandExecutor {
         super("crate");
     }
 
-    @CommandHandler(value = "info", parameters = {CommandParameters.BLOCKPOS})
+    @CommandHandler(value = "info", parameters = {BlockPosArgumentType.class})
     public int handleInfo(CommandContext<CommandSource> context, BlockPos blockPos) {
         ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
         if (!(Objects.requireNonNull(player).getLevel().getBlockEntity(blockPos) instanceof CrateTile)) {
@@ -51,7 +53,7 @@ public class CrateCommand extends CommandExecutor {
         return 0;
     }
 
-    @CommandHandler(value = "set", parameters = { CommandParameters.BLOCKPOS, CommandParameters.STRING })
+    @CommandHandler(value = "set", parameters = { BlockPosArgumentType.class, StringArgumentType.class})
     public int handleSet(CommandContext<CommandSource> context, BlockPos blockPos, String pType) {
         ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
         if (!(Objects.requireNonNull(player).getLevel().getBlockEntity(blockPos) instanceof CrateTile)) {PlayerUtils.showInformationInChat(player, ServerResponses.INCORRECT_BLOCK.getMessage()); return 1;}
@@ -64,7 +66,7 @@ public class CrateCommand extends CommandExecutor {
         return 0;
     }
 
-    @CommandHandler(value = "key", parameters = { CommandParameters.STRING, CommandParameters.OPTIONAL_INT })
+    @CommandHandler(value = "key", parameters = { StringArgumentType.class, OptionalIntegerArgumentType.class })
     public int handleKey(CommandContext<CommandSource> context, String pType, @Nullable Integer pAmount) {
         ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
 

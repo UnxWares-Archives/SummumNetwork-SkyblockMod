@@ -1,6 +1,8 @@
 package fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.radio;
 
 import com.mojang.brigadier.context.CommandContext;
+import fr.summumnetwork.skyblockmod.common.arguments.IntegerArgumentType;
+import fr.summumnetwork.skyblockmod.common.arguments.StringArgumentType;
 import fr.summumnetwork.skyblockmod.core.network.NetworkRegistry;
 import fr.summumnetwork.skyblockmod.core.network.server.radio.SRadioVotePacket;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
@@ -8,7 +10,6 @@ import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import fr.summumnetwork.skyblockmod.server.database.radio.RadioDatabase;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandExecutor;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandHandler;
-import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandParameters;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.radio.timer.VoteTimer;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.radio.values.RadioValues;
 import net.minecraft.command.CommandSource;
@@ -37,7 +38,7 @@ public class RadioCommand extends CommandExecutor {
         return 0;
     }
 
-    @CommandHandler(value = "vote", parameters = {CommandParameters.YES_OR_NO})
+    @CommandHandler(value = "vote", parameters = {StringArgumentType.class})
     public int handleVote(CommandContext<CommandSource> context, String arg){
         ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
         if(player == null) return 1;
@@ -67,7 +68,7 @@ public class RadioCommand extends CommandExecutor {
         return 0;
     }
 
-    @CommandHandler(value = "setvote", parameters = {CommandParameters.INT})
+    @CommandHandler(value = "setvote", parameters = {IntegerArgumentType.class})
     public int handleSetVote(CommandContext<CommandSource> context, Integer id){
         ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
         if(player == null) return 1;

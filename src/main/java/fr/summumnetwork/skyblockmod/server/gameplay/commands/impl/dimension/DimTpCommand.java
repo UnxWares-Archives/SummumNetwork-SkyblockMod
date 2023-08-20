@@ -9,11 +9,11 @@ package fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.dimension;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.common.arguments.StringArgumentType;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.server.ServerManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandExecutor;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandHandler;
-import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandParameters;
 import fr.summumnetwork.skyblockmod.server.gameplay.dimensions.DimensionManager;
 import net.minecraft.command.CommandSource;
 import net.minecraft.entity.player.ServerPlayerEntity;
@@ -27,7 +27,7 @@ public class DimTpCommand extends CommandExecutor {
         super("dimTp");
     }
 
-    @CommandHandler(parameters = {CommandParameters.STRING})
+    @CommandHandler(parameters = {StringArgumentType.class})
     public int handle(CommandContext<CommandSource> context, String dimensionId) throws CommandSyntaxException {
         ServerPlayerEntity player = context.getSource().getPlayerOrException();
         ServerWorld destWorld = dimensionId.equalsIgnoreCase("spawn") ? ServerManager.getServer().overworld() : this.dimensionManager.getWorldByName(dimensionId);
