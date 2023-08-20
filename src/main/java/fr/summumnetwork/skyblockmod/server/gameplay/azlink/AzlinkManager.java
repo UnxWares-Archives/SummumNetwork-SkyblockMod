@@ -86,7 +86,6 @@ public class AzlinkManager {
     }
 
     public void fetch() {
-        SkyblockMod.LOGGER.info("Fetching AZ");
         final Instant now = Instant.now();
 
         if (this.lastFetch.isAfter(now.minusSeconds(5))) {
@@ -123,7 +122,6 @@ public class AzlinkManager {
             final ServerPlayerEntity player = ServerManager.getServer().getPlayerList().getPlayerByName(playerName);
 
             for (String command : entry.getValue()) {
-                SkyblockMod.LOGGER.info("Dispatching command " + command);
                 ServerManager.getServer().getCommands().performCommand(ServerManager.getServer().createCommandSourceStack(),
                         command.replace("{player}", playerName)
                         .replace("{uuid}", player != null ? player.getUUID().toString() : "?"));
@@ -131,8 +129,8 @@ public class AzlinkManager {
         }
     }
 
-    public CompletableFuture<AzlinkResponse.AzlinkUserInfo> editUserInfo(AzlinkResponse.AzlinkUserInfo user,
-                                                                         AzlinkEditMoneyResult.MoneyAction action, double amount) {
+    public CompletableFuture<AzlinkResponse.AzlinkUserInfo> editUserMoney(AzlinkResponse.AzlinkUserInfo user,
+                                                                          AzlinkEditMoneyResult.MoneyAction action, double amount) {
         return this.azlinkClient.editMoney(user, action, amount)
                 .thenApply(result -> {
                     user.setMoney(result.getNewBalance());

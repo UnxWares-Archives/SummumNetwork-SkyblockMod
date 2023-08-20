@@ -57,11 +57,8 @@ public abstract class ClientHttpService {
 
                 if (this.accessToken != null) connection.setRequestProperty("Authorization", "Bearer " + this.accessToken);
 
-                SkyblockMod.LOGGER.error(this.userAgent);
-
                 if (customHeaders != null) {
                     for (Map.Entry<String, String> entry : customHeaders.entrySet()) {
-                        SkyblockMod.LOGGER.info(entry.getKey() + " " + entry.getValue());
                         connection.setRequestProperty(entry.getKey(), entry.getValue());
                     }
                 }

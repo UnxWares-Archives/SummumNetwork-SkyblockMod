@@ -36,22 +36,14 @@ public class AzlinkClient extends ClientHttpService {
     public CompletableFuture<AzlinkResponse> postData(AzlinkServerData data) {
         final CompletableFuture<String> asyncResult = this.performPostRequest(this.getUrl("api/azlink"), this.gson.toJson(data), this.getCustomHeaders());
 
-        return asyncResult.thenApply(jsonResult -> this.gson.fromJson(jsonResult, AzlinkResponse.class))
-                .exceptionally(ex -> {
-                    SkyblockMod.LOGGER.warn("[AzlinkManager] Unable to post data ", ex);
-                    return null;
-                });
+        return asyncResult.thenApply(jsonResult -> this.gson.fromJson(jsonResult, AzlinkResponse.class));
     }
 
     public CompletableFuture<AzlinkEditMoneyResult> editMoney(AzlinkResponse.AzlinkUserInfo user, AzlinkEditMoneyResult.MoneyAction action, double amount) {
-        final CompletableFuture<String> asyncResult = this.performPostRequest(this.getUrl("api/azlink/user" + user.getId() + "/money/" + action.getValue()),
+        final CompletableFuture<String> asyncResult = this.performPostRequest(this.getUrl("api/azlink/user/" + user.getId() + "/money/" + action.getValue()),
                 "{ \"amount\": \"" + amount + "\" }", this.getCustomHeaders());
 
-        return asyncResult.thenApply(jsonResult -> this.gson.fromJson(jsonResult, AzlinkEditMoneyResult.class))
-                .exceptionally(ex -> {
-                    SkyblockMod.LOGGER.warn("[AzlinkManager] Unable to edit money ", ex);
-                    return null;
-                });
+        return asyncResult.thenApply(jsonResult -> this.gson.fromJson(jsonResult, AzlinkEditMoneyResult.class));
     }
 
     private Map<String, String> getCustomHeaders() {
