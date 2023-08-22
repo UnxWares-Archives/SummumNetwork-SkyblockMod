@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.client.ui;
+package fr.summumnetwork.skyblockmod.client.ui.containers;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -8,12 +8,22 @@ package fr.summumnetwork.skyblockmod.client.ui;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.systems.RenderSystem;
+import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
+import fr.summumnetwork.skyblockmod.client.ui.UIContainer;
+import fr.summumnetwork.skyblockmod.client.ui.components.TestUIComponent;
+import fr.summumnetwork.skyblockmod.client.ui.components.WhiteUIComponent;
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.WorldVertexBufferUploader;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.util.text.TranslationTextComponent;
 import org.lwjgl.opengl.GL11;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
 
 public class TestUiContainer extends UIContainer {
 
@@ -26,13 +36,13 @@ public class TestUiContainer extends UIContainer {
     @Override
     protected void initContainer() {
         UIComponent component = new TestUIComponent(this.getNode(), 0, 0, 80, 80).centerX().centerY();
-        UIComponent component1 = new WhiteUIComponent(component, 0, 0, 20, 20).centerX().centerY();
+        UIComponent component1 = new WhiteUIComponent(component, 0, 0, 20, 20).centerY();
 
         UIComponent component2 = new TestUIComponent(this.getNode(), 10, 0, 80, 80).centerY();
         UIComponent component3 = new WhiteUIComponent(component2, 0, 0, 20, 20).centerX().centerY();
 
         UIComponent component4 = new TestUIComponent(this.getNode(), -10, 0, 80, 80).endX().centerY();
-        UIComponent component5 = new WhiteUIComponent(component4, 0, 0, 20, 20).centerX().centerY();
+        UIComponent component5 = new WhiteUIComponent(component4, 0, 0, 20, 20).endX().centerY();
 
         component.addChildren(component1);
         component2.addChildren(component3);

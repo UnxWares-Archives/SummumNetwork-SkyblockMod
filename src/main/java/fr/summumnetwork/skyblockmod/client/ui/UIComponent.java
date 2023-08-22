@@ -54,21 +54,21 @@ public abstract class UIComponent extends UINode {
 
     }
 
-    protected void addChildren(UIComponent ...components) {
+    public void addChildren(UIComponent... components) {
         this.children.addAll(Arrays.asList(components));
     }
 
-    protected UIComponent centerX() {
+    public UIComponent centerX() {
         this.x = this.getCenteredX(this.parentNode);
         return this;
     }
 
-    protected UIComponent centerY() {
+    public UIComponent centerY() {
         this.y = this.getCenteredY(this.parentNode);
         return this;
     }
 
-    protected UIComponent endX() {
+    public UIComponent endX() {
         this.x = this.getEndX(this.parentNode);
         return this;
     }
@@ -78,7 +78,15 @@ public abstract class UIComponent extends UINode {
         return this;
     }
 
-    public abstract void mouseClicked(double mouseX, double mouseY, int button);
+    protected void mouseClicked(double mouseX, double mouseY, int button) {
+        this.mouseClickedComponent(mouseX, mouseY, button);
+
+        for (UIComponent component : this.children) {
+            component.mouseClickedComponent(mouseX, mouseY, button);
+        }
+    }
+
+    public abstract void mouseClickedComponent(double mouseX, double mouseY, int button);
 
     public boolean isMouseOver(double mouseX, double mouseY) {
         return mouseX >= x && mouseX <= x + width && mouseY >= y && mouseY <= y + height;

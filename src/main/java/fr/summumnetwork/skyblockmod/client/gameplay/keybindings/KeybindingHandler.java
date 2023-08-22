@@ -1,7 +1,7 @@
 package fr.summumnetwork.skyblockmod.client.gameplay.keybindings;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.client.ui.TestUiContainer;
+import fr.summumnetwork.skyblockmod.client.ui.containers.TestUiContainer;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.client.event.InputEvent;
 

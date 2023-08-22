@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.client.ui;
+package fr.summumnetwork.skyblockmod.client.ui.components;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -8,11 +8,19 @@ package fr.summumnetwork.skyblockmod.client.ui;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.systems.RenderSystem;
+import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
+import fr.summumnetwork.skyblockmod.client.ui.UINode;
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.WorldVertexBufferUploader;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import org.lwjgl.opengl.GL11;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
 
 public  class WhiteUIComponent extends UIComponent {
 
@@ -52,7 +60,7 @@ public  class WhiteUIComponent extends UIComponent {
     }
 
     @Override
-    public void mouseClicked(double mouseX, double mouseY, int button) {
+    public void mouseClickedComponent(double mouseX, double mouseY, int button) {
 
     }
 }
