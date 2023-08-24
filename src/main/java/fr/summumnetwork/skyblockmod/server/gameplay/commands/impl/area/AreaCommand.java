@@ -1,0 +1,45 @@
+package fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.area;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.common.arguments.IntegerArgumentType;
+import fr.summumnetwork.skyblockmod.common.arguments.StringArgumentType;
+import fr.summumnetwork.skyblockmod.common.arguments.Vec3ArgumentType;
+import fr.summumnetwork.skyblockmod.server.gameplay.areas.AreaManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandExecutor;
+import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandHandler;
+import net.minecraft.command.CommandSource;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.util.math.vector.Vector3d;
+
+public class AreaCommand extends CommandExecutor {
+
+    private final AreaManager areaManager;
+
+    public AreaCommand() {
+        super("area");
+        this.areaManager = SkyblockMod.getServerManager().getGameplayManager().getAreaManager();
+    }
+
+    @CommandHandler(value = "create", parameters = {StringArgumentType.class, Vec3ArgumentType.class, Vec3ArgumentType.class, IntegerArgumentType.class})
+    public int handle(CommandContext<CommandSource> context, String name, Vector3d aPosition, Vector3d bPosition, int priority) throws CommandSyntaxException {
+        final ServerPlayerEntity player = context.getSource().getPlayerOrException();
+
+        this.areaManager.createArea(name, aPosition, bPosition, priority, player.getLevel().dimension().location());
+        return 0;
+    }
+
+    @CommandHandler(value = "print")
+    public int print(CommandContext<CommandSource> context) {
+        this.areaManager.printLog();
+
+        return 0;
+    }
+}

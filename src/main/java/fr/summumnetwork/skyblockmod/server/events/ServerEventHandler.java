@@ -11,6 +11,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -27,6 +28,11 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = SkyblockMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.DEDICATED_SERVER)
 public class ServerEventHandler {
+
+    @SubscribeEvent
+    public static void onLivingUpdate(final LivingEvent.LivingUpdateEvent e) {
+        if (e.getEntity() instanceof PlayerEntity) PlayerEntityUpdateHandler.onUpdate(e);
+    }
 
     @SubscribeEvent
     public static void onServerTick(final TickEvent.ServerTickEvent e) {

@@ -8,16 +8,26 @@ package fr.summumnetwork.skyblockmod.server.gameplay;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.GameApiManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.azlink.AzlinkManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.dimensions.DimensionManager;
 
 public class GameplayManager {
 
-    private final GameApiManager gameApiManager = new GameApiManager();
-    private final AzlinkManager azlinkManager = new AzlinkManager();
-    private final CommandManager commandManager = new CommandManager();
-    private final DimensionManager dimensionManager = new DimensionManager();
+    private final GameApiManager gameApiManager;
+    private final AzlinkManager azlinkManager;
+    private final CommandManager commandManager;
+    private final DimensionManager dimensionManager;
+    private final AreaManager areaManager;
+
+    public GameplayManager() {
+        this.gameApiManager = new GameApiManager();
+        this.azlinkManager = new AzlinkManager();
+        this.commandManager = new CommandManager();
+        this.dimensionManager = new DimensionManager();
+        this.areaManager = new AreaManager(this);
+    }
 
     public void init() {
         SkyblockMod.LOGGER.info("[GameplayManager] Initializing Gameplay Modules !");
@@ -26,6 +36,7 @@ public class GameplayManager {
         this.azlinkManager.init();
         this.commandManager.init();
         this.dimensionManager.init();
+        this.areaManager.init();
     }
 
     public void shutdown() {
@@ -46,5 +57,9 @@ public class GameplayManager {
 
     public DimensionManager getDimensionManager() {
         return dimensionManager;
+    }
+
+    public AreaManager getAreaManager() {
+        return areaManager;
     }
 }

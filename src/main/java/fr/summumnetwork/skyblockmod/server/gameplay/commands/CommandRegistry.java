@@ -6,6 +6,7 @@ package fr.summumnetwork.skyblockmod.server.gameplay.commands;
  * SummumNetwork All right Reserved
  */
 
+import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.area.AreaCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.crate.CrateCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.dimension.DimTpCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.home.HomeCommand;
@@ -35,6 +36,7 @@ public enum CommandRegistry {
     DEL_WARP(DelwarpCommand.class),
     DIM_TP(DimTpCommand.class),
     TPS(TpsCommand.class),
+    AREA(AreaCommand.class),
     ;
 
     private final CommandExecutor command;
