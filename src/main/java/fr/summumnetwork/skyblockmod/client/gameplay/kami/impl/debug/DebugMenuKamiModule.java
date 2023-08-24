@@ -4,7 +4,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.debug.ClientDebugManager;
 import fr.summumnetwork.skyblockmod.client.gameplay.kami.*;
-import fr.summumnetwork.skyblockmod.client.ui.RenderUtils;
+import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.font.FontRenderer;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
@@ -32,22 +32,22 @@ public class DebugMenuKamiModule extends KamiModule {
 
     @Override
     public void renderOverlay(RenderGameOverlayEvent.Pre e) {
-        RenderUtils.renderTexturedRect(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/debug/debug_menu.png"), this.x, this.y ,this.width, this.height, 0f, 0f, 1f, 1f);
+        UIUtils.renderTexturedRect(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/debug/debug_menu.png"), this.x, this.y ,this.width, this.height, 0f, 0f, 1f, 1f);
 
         if (this.clientDebugManager.getSelectedCategory() == null) this.renderCategories(e.getMatrixStack());
         else this.renderCategoryEntries(e.getMatrixStack());
     }
 
     private void renderCategories(MatrixStack matrixStack) {
-        RenderUtils.renderColoredRect(this.x, this.y + this.height, this.width, this.clientDebugManager.getCategoriesHeight(), Color.DARK_GRAY, 0.6f);
-        RenderUtils.renderColoredRect(this.x, this.y + this.height + this.clientDebugManager.getSelectedCategoryIndex() * this.clientDebugManager.getEntryHeight(), this.width, this.clientDebugManager.getEntryHeight(), new Color(235, 64, 52), 0.4f);
+        UIUtils.renderColoredRect(this.x, this.y + this.height, this.width, this.clientDebugManager.getCategoriesHeight(), Color.DARK_GRAY, 0.6f);
+        UIUtils.renderColoredRect(this.x, this.y + this.height + this.clientDebugManager.getSelectedCategoryIndex() * this.clientDebugManager.getEntryHeight(), this.width, this.clientDebugManager.getEntryHeight(), new Color(235, 64, 52), 0.4f);
 
         this.clientDebugManager.getDebugCategories().forEach((entry) -> {
             matrixStack.pushPose();
             matrixStack.translate(this.x, this.y + this.height +
                     this.clientDebugManager.getEntryHeight() * this.clientDebugManager.getDebugCategories().indexOf(entry), 0);
 
-            FontRenderer.drawString(matrixStack, RenderUtils.fontManager, " > " + entry.getName(), 0, 0, 0.06f, Color.WHITE);
+            FontRenderer.drawString(matrixStack, UIUtils.fontManager, " > " + entry.getName(), 0, 0, 0.06f, Color.WHITE);
 
             matrixStack.translate(0, 0, 0);
             matrixStack.popPose();
@@ -55,15 +55,15 @@ public class DebugMenuKamiModule extends KamiModule {
     }
 
     private void renderCategoryEntries(MatrixStack matrixStack) {
-        RenderUtils.renderColoredRect(this.x, this.y + this.height, this.width, this.clientDebugManager.getSelectedEntriesHeight(), Color.DARK_GRAY, 0.6f);
-        RenderUtils.renderColoredRect(this.x ,this.y + this.height + this.clientDebugManager.getSelectedEntryIndex() * this.clientDebugManager.getEntryHeight(), this.width, this.clientDebugManager.getEntryHeight(), new Color(235, 64, 52), 0.4f);
+        UIUtils.renderColoredRect(this.x, this.y + this.height, this.width, this.clientDebugManager.getSelectedEntriesHeight(), Color.DARK_GRAY, 0.6f);
+        UIUtils.renderColoredRect(this.x ,this.y + this.height + this.clientDebugManager.getSelectedEntryIndex() * this.clientDebugManager.getEntryHeight(), this.width, this.clientDebugManager.getEntryHeight(), new Color(235, 64, 52), 0.4f);
 
         this.clientDebugManager.getSelectedCategory().getEntries().forEach((entry) -> {
             matrixStack.pushPose();
             matrixStack.translate(this.x, this.y + this.height +
                     this.clientDebugManager.getEntryHeight() * this.clientDebugManager.getSelectedCategory().getEntries().indexOf(entry), 0);
 
-            FontRenderer.drawString(matrixStack, RenderUtils.fontManager, "> " + entry.getName(), 0, 0, 0.06f, Color.LIGHT_GRAY);
+            FontRenderer.drawString(matrixStack, UIUtils.fontManager, "> " + entry.getName(), 0, 0, 0.06f, Color.LIGHT_GRAY);
 
             matrixStack.translate(0, 0, 0);
             matrixStack.popPose();

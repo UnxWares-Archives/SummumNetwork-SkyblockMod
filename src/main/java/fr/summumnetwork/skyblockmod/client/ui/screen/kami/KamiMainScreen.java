@@ -5,7 +5,7 @@ import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.gameplay.kami.KamiModule;
 import fr.summumnetwork.skyblockmod.client.gameplay.kami.KamiModuleSettings;
 import fr.summumnetwork.skyblockmod.client.gameplay.kami.KamiModulesManager;
-import fr.summumnetwork.skyblockmod.client.ui.RenderUtils;
+import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.button.TexturedButton;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.util.ResourceLocation;
@@ -51,7 +51,7 @@ public class KamiMainScreen extends Screen {
         int xPoint = this.scaledWidth / 2 - imageWidth / 2;
         int yPoint = this.scaledHeight / 2 - imageHeight / 2 - this.entryAnimationTick;
 
-        RenderUtils.renderTexturedRect(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/kami/kami_main.png"),
+        UIUtils.renderTexturedRect(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/kami/kami_main.png"),
                 xPoint, yPoint, imageWidth, imageHeight, 0f, 0f, 1f, 0.85f);
 
         this.modulesMenuButton.updateBounds(xPoint + (imageWidth / 2) - (48 / 2), yPoint + imageHeight - 8);

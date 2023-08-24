@@ -1,18 +1,14 @@
 {
   "item.summumskyblockmod.coin": "Coin",
-  "item.summumskyblockmod.crate_key": "Clé de caisse",
-  "block.summumskyblockmod.crate_block": "Block de caisse",
-
-  "screen.summumskyblockmod.crate": "Ecran de caisse",
-
-  "tooltip.summumskyblockmod.crate_key": "Clé de type: ",
-  "tooltip.summumskyblockmod.crate_key.daily": "journalière",
-  "tooltip.summumskyblockmod.crate_key.legend": "légendaire",
-
+  "item.summumskyblockmod.crate_key": "Crate key",
+  "block.summumskyblockmod.crate_block": "Crate block",
+  "screen.summumskyblockmod.crate": "Crate screen",
+  "screen.skyblockmod.test": "Test container",
+  "tooltip.summumskyblockmod.crate_key": "Crate type: ",
+  "tooltip.summumskyblockmod.crate_key.daily": "daily",
+  "tooltip.summumskyblockmod.crate_key.legend": "legend",
   "itemGroup.summum_items_tab": "Summum Items",
   "itemGroup.summum_blocks_tab": "Summum Blocks",
-
   "key.category.summumskyblockmod.kami": "KAMI",
-
-  "key.summumskyblockmod.kami-main-screen": "Affichage du menu KAMI"
+  "key.summumskyblockmod.kami-main-screen": "Show KAMI main screen"
 }

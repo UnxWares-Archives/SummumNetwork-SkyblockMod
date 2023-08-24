@@ -13,7 +13,7 @@ import org.lwjgl.opengl.GL11;
 
 import java.awt.*;
 
-public class RenderUtils {
+public class UIUtils {
 
     private static final Minecraft minecraft = Minecraft.getInstance();
     public static final FontManager fontManager = SkyblockMod.getClientManager().getFontManager();
