@@ -73,7 +73,7 @@ public class AreaManager {
         for (Area area : this.areas) {
             SkyblockMod.LOGGER.info("Checking " + area.getId());
 
-            if (!this.isInAreaBounds(playerPosition, area) && !area.getDimension().equals(player.getLevel().dimension().location())) continue;
+            if (!this.isInAreaBounds(playerPosition, area) || !area.getDimension().equals(player.getLevel().dimension().location())) continue;
 
             if (highestPriorityArea == null || area.getPriority() < highestPriorityArea.getPriority()) {
                 highestPriorityArea = area;
@@ -85,6 +85,7 @@ public class AreaManager {
             SkyblockMod.LOGGER.info("Player changed Area. Now is in " + highestPriorityArea.getName() + String.format("(id: %s)", highestPriorityArea.getId()));
             return;
         }
+        this.playerArea.remove(player);
         SkyblockMod.LOGGER.info("Player is in Wilderness");
     }
 
