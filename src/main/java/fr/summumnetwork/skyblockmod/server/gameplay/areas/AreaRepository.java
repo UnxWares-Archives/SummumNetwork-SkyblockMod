@@ -1,4 +1,6 @@
-package fr.summumnetwork.skyblockmod.server.gameplay.areas;/*
+package fr.summumnetwork.skyblockmod.server.gameplay.areas;
+
+/*
  * (c) SummumNetwork 2022-2023.
  *
  * SummumNetwork All right Reserved

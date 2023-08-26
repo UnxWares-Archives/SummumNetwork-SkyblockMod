@@ -25,13 +25,13 @@ public class AreaManager {
     private final GameplayManager gameplayManager;
     private final AreaRepository repository;
     private final Set<Area> areas;
-    private final Map<ServerPlayerEntity, Area> playerArea;
+    private final Map<ServerPlayerEntity, Area> currentPlayerArea;
 
     public AreaManager(GameplayManager gameplayManager) {
         this.gameplayManager = gameplayManager;
         this.repository = new AreaRepository();
         this.areas = Sets.newHashSet();
-        this.playerArea = Maps.newConcurrentMap();
+        this.currentPlayerArea = Maps.newConcurrentMap();
     }
 
     public void init() {
@@ -61,7 +61,7 @@ public class AreaManager {
     }
 
     public void checkPlayerArea(ServerPlayerEntity player) {
-        final Optional<Area> playerArea = Optional.ofNullable(this.playerArea.get(player));
+        final Optional<Area> playerArea = Optional.ofNullable(this.currentPlayerArea.get(player));
         final Vector3d playerPosition = player.position();
         Area highestPriorityArea = null;
 
@@ -81,11 +81,11 @@ public class AreaManager {
         }
 
         if (highestPriorityArea != null) {
-            this.playerArea.put(player, highestPriorityArea);
+            this.currentPlayerArea.put(player, highestPriorityArea);
             SkyblockMod.LOGGER.info("Player changed Area. Now is in " + highestPriorityArea.getName() + String.format("(id: %s)", highestPriorityArea.getId()));
             return;
         }
-        this.playerArea.remove(player);
+        this.currentPlayerArea.remove(player);
         SkyblockMod.LOGGER.info("Player is in Wilderness");
     }
 
