@@ -37,6 +37,7 @@ public class AreaManager {
     public void init() {
         SkyblockMod.LOGGER.info("[AreaManager] Initializing AreaManager !");
 
+        this.areas.add(this.repository.getDefaultArea());
         this.areas.addAll(this.repository.loadAll());
     }
 
@@ -54,6 +55,8 @@ public class AreaManager {
 
     public void printLog() {
         Gson gson = new Gson();
+
+        SkyblockMod.LOGGER.info(gson.toJson(this.getDefaultArea()));
 
         for (Area area : this.areas) {
             SkyblockMod.LOGGER.info(gson.toJson(area));
@@ -84,8 +87,7 @@ public class AreaManager {
             return;
         }
 
-        this.currentPlayerArea.remove(player);
-        SkyblockMod.LOGGER.info("Player is in Wilderness");
+        this.changePlayerArea(player, this.getDefaultArea());
     }
 
     private void changePlayerArea(ServerPlayerEntity player, Area area) {
@@ -116,5 +118,12 @@ public class AreaManager {
         return vec.x() >= minX && vec.x() <= maxX &&
                 vec.y() >= minY && vec.y() <= maxY &&
                 vec.z() >= minZ && vec.z() <= maxZ;
+    }
+
+    private Area getDefaultArea() {
+        for (Area area : this.areas) {
+            if (area.getId() == 0) return area;
+        }
+        return null;
     }
 }

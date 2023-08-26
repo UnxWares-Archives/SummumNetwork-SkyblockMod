@@ -8,6 +8,7 @@ import java.util.Collection;
 
 public interface IRepository<T> {
     Collection<T> loadAll();
+    T load();
     void save(T t);
     void delete(T t);
 }
