@@ -56,8 +56,6 @@ public class AreaManager {
     public void printLog() {
         Gson gson = new Gson();
 
-        SkyblockMod.LOGGER.info(gson.toJson(this.getDefaultArea()));
-
         for (Area area : this.areas) {
             SkyblockMod.LOGGER.info(gson.toJson(area));
         }
