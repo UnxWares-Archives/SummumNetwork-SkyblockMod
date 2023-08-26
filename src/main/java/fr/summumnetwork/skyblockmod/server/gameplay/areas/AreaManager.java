@@ -65,14 +65,13 @@ public class AreaManager {
         final Vector3d playerPosition = player.position();
         Area highestPriorityArea = null;
 
+        /* Verify current player area*/
         if (playerArea.isPresent()) {
             final Area area = playerArea.get();
-            if (this.isInAreaBounds(playerPosition, area) && area.getDimension().equals(player.getLevel().dimension().location())) return;
+            if (this.isInAreaBounds(playerPosition, area) && area.getDimension().equals(player.getLevel().dimension().location())) highestPriorityArea = area;
         }
 
         for (Area area : this.areas) {
-            SkyblockMod.LOGGER.info("Checking " + area.getId());
-
             if (!this.isInAreaBounds(playerPosition, area) || !area.getDimension().equals(player.getLevel().dimension().location())) continue;
 
             if (highestPriorityArea == null || area.getPriority() < highestPriorityArea.getPriority()) {
@@ -81,12 +80,25 @@ public class AreaManager {
         }
 
         if (highestPriorityArea != null) {
-            this.currentPlayerArea.put(player, highestPriorityArea);
-            SkyblockMod.LOGGER.info("Player changed Area. Now is in " + highestPriorityArea.getName() + String.format("(id: %s)", highestPriorityArea.getId()));
+            this.changePlayerArea(player, highestPriorityArea);
             return;
         }
+
         this.currentPlayerArea.remove(player);
         SkyblockMod.LOGGER.info("Player is in Wilderness");
+    }
+
+    private void changePlayerArea(ServerPlayerEntity player, Area area) {
+        if (this.currentPlayerArea.containsKey(player) && this.currentPlayerArea.get(player) != null) {
+            final Area currentArea = this.currentPlayerArea.get(player);
+            if (currentArea.equals(area)) return;
+
+            this.currentPlayerArea.replace(player, area);
+            SkyblockMod.LOGGER.info("Changed area to " + area.getName());
+            return;
+        }
+        this.currentPlayerArea.put(player, area);
+        SkyblockMod.LOGGER.info("Changed area to " + area.getName());
     }
 
     private boolean isInAreaBounds(Vector3d vec, Area area) {
