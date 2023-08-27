@@ -1,10 +1,22 @@
-package fr.summumnetwork.skyblockmod.server.gameplay.areas.objects;
+package fr.summumnetwork.skyblockmod.common.objects.areas;
 
 import fr.summumnetwork.skyblockmod.core.enums.WeatherType;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.vector.Vector3d;
 
 import java.util.List;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -41,6 +53,21 @@ public class Area {
         this.dimension = dimension;
         this.aPosition = aPosition;
         this.bPosition = bPosition;
+    }
+
+    public boolean isInAreaBounds(Vector3d vec) {
+        final Vector3d minVec = new Vector3d(
+                Math.min(this.getaPosition().x(), this.getbPosition().x()),
+                Math.min(this.getaPosition().y(), this.getbPosition().y()),
+                Math.min(this.getaPosition().z(), this.getbPosition().z()));
+        final Vector3d maxVec = new Vector3d(
+                Math.max(this.getaPosition().x(), this.getbPosition().x()),
+                Math.max(this.getaPosition().y(), this.getbPosition().y()),
+                Math.max(this.getaPosition().z(), this.getbPosition().z()));
+
+        return vec.x() >= minVec.x() && vec.x() <= maxVec.x() &&
+                vec.y() >= minVec.y() && vec.y() <= maxVec.y() &&
+                vec.z() >= minVec.z() && vec.z() <= maxVec.z();
     }
 
     public int getId() {

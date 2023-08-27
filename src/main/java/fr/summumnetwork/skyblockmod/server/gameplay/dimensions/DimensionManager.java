@@ -69,6 +69,7 @@ public class DimensionManager {
         final DimensionInfo dimInfo = this.getDimensionInfoByWorld(destinationWorld);
 
         player.changeDimension(destinationWorld, new ITeleporter() {
+
             @Override
             public Entity placeEntity(Entity entity, ServerWorld currentWorld, ServerWorld destWorld, float yaw, Function<Boolean, Entity> repositionEntity) {
                 entity.setLevel(destinationWorld);
@@ -76,6 +77,11 @@ public class DimensionManager {
                 entity.moveTo(dimInfo.getSpawnX(), dimInfo.getSpawnY(), dimInfo.getSpawnZ(), dimInfo.getSpawnYaw(), dimInfo.getSpawnPitch());
                 entity.teleportTo(dimInfo.getSpawnX(), dimInfo.getSpawnY(), dimInfo.getSpawnZ());
                 return entity;
+            }
+
+            @Override
+            public boolean playTeleportSound(ServerPlayerEntity player, ServerWorld sourceWorld, ServerWorld destWorld) {
+                return false;
             }
         });
 

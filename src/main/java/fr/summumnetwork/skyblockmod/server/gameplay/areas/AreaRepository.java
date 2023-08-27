@@ -7,8 +7,8 @@ package fr.summumnetwork.skyblockmod.server.gameplay.areas;
  */
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.core.enums.WeatherType;
-import fr.summumnetwork.skyblockmod.server.gameplay.areas.objects.Area;
 import fr.summumnetwork.skyblockmod.server.utils.IRepository;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.vector.Vector3d;
