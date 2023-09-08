@@ -17,5 +17,7 @@ public class PlayerEntityUpdateHandler {
 
     public static void onUpdate(LivingEvent.LivingUpdateEvent e) {
         ServerPlayerEntity player = (ServerPlayerEntity) e.getEntity();
+
+        gameplayManager.getAreaManager().checkPlayerArea(player);
     }
 }

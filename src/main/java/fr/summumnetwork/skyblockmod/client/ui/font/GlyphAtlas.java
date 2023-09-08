@@ -18,8 +18,10 @@ import static org.lwjgl.opengl.GL12.GL_CLAMP_TO_EDGE;
 
 public class GlyphAtlas {
 
-	private Map<Character, Glyph> glyphs = new HashMap<>();
-	private int italicSpacing, texId, imgSize;
+	private final Map<Character, Glyph> glyphs = new HashMap<>();
+	private final int italicSpacing;
+    private final int texId;
+    private final int imgSize;
 
 	public GlyphAtlas(Font font, char[] chars, boolean fractionalMetrics) {
 		FontRenderContext fontRenderContext = new FontRenderContext(font.getTransform(), true, fractionalMetrics);
@@ -136,11 +138,23 @@ public class GlyphAtlas {
 		return glyph == null ? 0 : glyph.width - italicSpacing;
 	}
 
-	private static class Glyph {
+	public Glyph getGlyph(char c) {
+		return this.glyphs.get(c);
+	}
+
+	public static class Glyph {
 		private int x;
 		private int y;
 		private int width;
 		private int height;
+
+		public int getWidth() {
+			return width;
+		}
+
+		public int getHeight() {
+			return height;
+		}
 	}
 
 }

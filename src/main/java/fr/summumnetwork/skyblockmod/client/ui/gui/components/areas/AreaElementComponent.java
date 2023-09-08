@@ -1,0 +1,60 @@
+package fr.summumnetwork.skyblockmod.client.ui.gui.components.areas;/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
+import com.mojang.blaze3d.matrix.MatrixStack;
+import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
+import fr.summumnetwork.skyblockmod.client.ui.UINode;
+import fr.summumnetwork.skyblockmod.client.ui.UITexture;
+import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextComponent;
+import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedButtonComponent;
+import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
+import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
+import net.minecraft.util.ResourceLocation;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
+public class AreaElementComponent extends UIComponent {
+
+    private final UITexture texture;
+    private final Area area;
+
+    public AreaElementComponent(UINode parentNode, double x, double y, Area area) {
+        super(parentNode,
+                x,
+                y,
+                1002,
+                83);
+        this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/areas/element.png"), 1002, 125);
+        this.area = area;
+    }
+
+    @Override
+    protected void initComponent() {
+        final TexturedButtonComponent modifyButton = new TexturedButtonComponent(this, -106, 0, 167, 38, this.texture, 0, 87, 167, 38);
+        final TexturedButtonComponent showButton = new TexturedButtonComponent(this, -41, 0, 38, 38, this.texture, 191, 87, 38, 38);
+
+        modifyButton.addMouseClickListeners((mouseX, mouseY, id) -> System.out.println("CLICK MODIFY"));
+
+        this.addChildren(
+                new TextComponent(this, 25, 0, String.format("%s (id: %s)", this.area.getName(), this.area.getId()), 0.07f, ColorUtils.LIGHT_GRAY.getColor()).centerY(),
+                modifyButton.centerY().endX(), showButton.centerY().endX());
+    }
+
+    public void refresh() {
+        this.init();
+    }
+
+    @Override
+    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks) {
+        UIUtils.renderTexturedRect(this.texture, x, y, width, height, 0, 0, 1002, 83);
+    }
+}

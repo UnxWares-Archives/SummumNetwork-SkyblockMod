@@ -17,6 +17,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.vector.Vector3d;
 import net.minecraftforge.fml.network.NetworkEvent;
 
+import java.util.Objects;
 import java.util.function.Supplier;
 
 public class S2CAreaPacketData extends S2CPacketData {
@@ -26,6 +27,10 @@ public class S2CAreaPacketData extends S2CPacketData {
 
     public S2CAreaPacketData() {}
 
+    public S2CAreaPacketData(PacketType packetType) {
+        this.packetType = packetType;
+    }
+
     public S2CAreaPacketData(PacketType packetType, Area area) {
         this.packetType = packetType;
         this.area = area;
@@ -34,6 +39,8 @@ public class S2CAreaPacketData extends S2CPacketData {
     @Override
     public void read(PacketBuffer input) {
         this.packetType = PacketType.getById(input.readInt());
+
+        if (Objects.equals(this.packetType, PacketType.SHOW_MENU)) return;
 
         final int id = input.readInt();
         final String name = input.readUtf();
@@ -62,6 +69,8 @@ public class S2CAreaPacketData extends S2CPacketData {
     public void write(PacketBuffer output) {
         output.writeInt(this.packetType.getId());
 
+        if (this.packetType.equals(PacketType.SHOW_MENU)) return;
+
         output.writeInt(this.area.getId());
         output.writeUtf(this.area.getName());
         output.writeInt(this.area.getPriority());
@@ -86,6 +95,9 @@ public class S2CAreaPacketData extends S2CPacketData {
         if (this.packetType.equals(PacketType.REGISTER)) {
             areaManager.registerArea(this.area);
         }
+        if (this.packetType.equals(PacketType.SHOW_MENU)) {
+            areaManager.showMenu();
+        }
     }
 
     @Override
@@ -95,7 +107,8 @@ public class S2CAreaPacketData extends S2CPacketData {
 
     public enum PacketType {
         REGISTER(0),
-        DELETE(1),
+        SHOW_MENU(1),
+        DELETE(2),
         ;
 
         private final int id;

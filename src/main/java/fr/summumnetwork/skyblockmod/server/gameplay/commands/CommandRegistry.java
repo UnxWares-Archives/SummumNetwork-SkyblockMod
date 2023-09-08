@@ -6,7 +6,7 @@ package fr.summumnetwork.skyblockmod.server.gameplay.commands;
  * SummumNetwork All right Reserved
  */
 
-import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.area.AreaCommand;
+import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.areas.AreaCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.crate.CrateCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.dimension.DimTpCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.home.HomeCommand;

@@ -30,7 +30,7 @@ public class ClientLoader {
     public void prepareClientInitialisation() {
         this.setClientInitialized(true);
         this.setCurrentInitialisationStage(ClientInitialisationStage.PREPARE_CLIENT);
-        this.clientManager.setFontManager(new FontManager("Segoe UI.ttf", 128, FontManager.Lang.FR, true, 0.0f, 10.0f, 0.0f));
+        this.clientManager.setFontManager(new FontManager("Inter.ttf", 128, FontManager.Lang.FR, true, 0.0f, 10.0f, 0.0f));
 
         this.initializeClient();
     }

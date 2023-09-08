@@ -8,23 +8,49 @@ package fr.summumnetwork.skyblockmod.client.ui;
 
 import com.google.common.collect.Lists;
 import com.mojang.blaze3d.matrix.MatrixStack;
+import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.ui.font.FontManager;
+import org.apache.logging.log4j.util.TriConsumer;
 
 import java.util.Arrays;
 import java.util.List;
 
 public abstract class UIComponent extends UINode {
 
+    public final FontManager fontManager;
+
     protected final List<UIComponent> children;
     protected final UINode parentNode;
+    protected final List<TriConsumer<Double, Double, Integer>> mouseClickListeners;
 
-    public UIComponent(UINode parentNode, int x, int y, int width, int height) {
+    public UIComponent(UINode parentNode, double x, double y, double width, double height) {
         super(x, y, width, height);
+        this.fontManager = SkyblockMod.getClientManager().getFontManager();
         this.children = Lists.newArrayList();
         this.parentNode = parentNode;
-        this.x = x;
-        this.y = y;
-        this.width = width;
-        this.height = height;
+        this.scaleFactor = parentNode.getScaleFactor();
+        this.x = x / this.scaleFactor;
+        this.y = y / this.scaleFactor;
+        this.renderX = this.x;
+        this.renderY = this.y;
+        this.width = width / this.scaleFactor;
+        this.height = height / this.scaleFactor;
+        this.mouseClickListeners = Lists.newArrayList();
+    }
+
+    public UIComponent(UINode parentNode, double x, double y, double width, double height, int customScaleFactor) {
+        super(x, y, width, height);
+        this.fontManager = SkyblockMod.getClientManager().getFontManager();
+        this.children = Lists.newArrayList();
+        this.parentNode = parentNode;
+        this.scaleFactor = parentNode.getScaleFactor();
+        this.x = x / customScaleFactor;
+        this.y = y / customScaleFactor;
+        this.renderX = this.x;
+        this.renderY = this.y;
+        this.width = width / customScaleFactor;
+        this.height = height / customScaleFactor;
+        this.mouseClickListeners = Lists.newArrayList();
     }
 
     protected void init() {
@@ -37,58 +63,72 @@ public abstract class UIComponent extends UINode {
 
     protected abstract void initComponent();
 
-    protected void render(MatrixStack matrixStack, int x, int y, int mouseX, int mouseY, float partialTicks) {
+    protected void render(MatrixStack matrixStack, double x, double y, int mouseX, int mouseY, float partialTicks) {
         this.renderComponent(matrixStack,
-                x + this.x,
-                y + this.y,
+                x + this.renderX,
+                y + this.renderY,
+                this.width, this.height,
                 mouseX, mouseY, partialTicks);
 
         for (UIComponent component : this.children) {
-            component.render(matrixStack, x + this.x, y + this.y, mouseX, mouseY, partialTicks);
+            component.render(matrixStack, x + this.renderX, y + this.renderY, mouseX, mouseY, partialTicks);
         }
     }
 
-    protected abstract void renderComponent(MatrixStack matrixStack, int x, int y, int mouseX, int mouseY, float partialTicks);
+    protected abstract void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks);
 
     protected void update() {
-
+        for (UIComponent component : this.children) {
+            component.update();
+        }
     }
 
     public void addChildren(UIComponent... components) {
         this.children.addAll(Arrays.asList(components));
     }
 
+    @SafeVarargs
+    public final void addMouseClickListeners(TriConsumer<Double, Double, Integer>... listeners) {
+        this.mouseClickListeners.addAll(Arrays.asList(listeners));
+    }
+
     public UIComponent centerX() {
-        this.x = this.getCenteredX(this.parentNode);
+        this.renderX = this.getCenteredX(this.parentNode);
         return this;
     }
 
     public UIComponent centerY() {
-        this.y = this.getCenteredY(this.parentNode);
+        this.renderY = this.getCenteredY(this.parentNode);
         return this;
     }
 
     public UIComponent endX() {
-        this.x = this.getEndX(this.parentNode);
+        this.renderX = this.getEndX(this.parentNode);
         return this;
     }
 
-    protected UIComponent endY() {
-        this.y = this.getEndY(this.parentNode);
+    public UIComponent endY() {
+        this.renderY = this.getEndY(this.parentNode);
         return this;
     }
 
-    protected void mouseClicked(double mouseX, double mouseY, int button) {
+    protected void mouseClicked(double x, double y, double mouseX, double mouseY, int button) {
         this.mouseClickedComponent(mouseX, mouseY, button);
 
         for (UIComponent component : this.children) {
-            component.mouseClickedComponent(mouseX, mouseY, button);
+            if (!component.isMouseOver(x + this.renderX, y + this.renderY, mouseX, mouseY)) continue;
+            component.mouseClicked(x + this.renderX, y + this.renderY, mouseX, mouseY, button);
         }
     }
 
-    public abstract void mouseClickedComponent(double mouseX, double mouseY, int button);
+    public void mouseClickedComponent(double mouseX, double mouseY, int button) {
+        for (TriConsumer<Double, Double, Integer> listeners : this.mouseClickListeners) {
+            listeners.accept(mouseX, mouseY, button);
+        }
+    }
 
-    public boolean isMouseOver(double mouseX, double mouseY) {
-        return mouseX >= x && mouseX <= x + width && mouseY >= y && mouseY <= y + height;
+    public boolean isMouseOver(double x, double y, double mouseX, double mouseY) {
+        return mouseX >= x + this.renderX && mouseX <= x + this.renderX + this.width
+                && mouseY >= y + this.renderY && mouseY <= y + this.renderY + this.height;
     }
 }
