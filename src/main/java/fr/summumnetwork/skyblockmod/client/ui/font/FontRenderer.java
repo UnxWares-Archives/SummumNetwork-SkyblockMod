@@ -131,7 +131,10 @@ public class FontRenderer {
 				}
 
 				i++;
-			} else {
+			} else if (c0 == ' ') {
+				posX += font.getSpaceWidth();
+			}
+			else {
 				float f = font.renderChar(matrix, c0, posX, posY, boldStyle, italicStyle, red, green, blue, alpha);
 
 				if(strikethroughStyle) {

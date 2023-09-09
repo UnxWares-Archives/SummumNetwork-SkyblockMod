@@ -17,14 +17,45 @@ public class UIUtils {
     private static final Minecraft minecraft = Minecraft.getInstance();
     public static final FontManager fontManager = SkyblockMod.getClientManager().getFontManager();
 
+    /**
+     * Renders a textured rectangle on the screen.
+     *
+     * @param texture the texture to be rendered
+     * @param x the x-coordinate of the top-left corner of the rectangle
+     * @param y the y-coordinate of the top-left corner of the rectangle
+     * @param width the width of the rectangle
+     * @param height the height of the rectangle
+     */
     public static void renderTexturedRect(UITexture texture, int x, int y, int width, int height) {
         drawTexturedRect(texture, x, y, width, height, 0, 0, 1, 1);
     }
 
+    /**
+     * Renders a textured rectangle on the screen.
+     *
+     * @param texture the texture to be rendered
+     * @param x the x-coordinate of the top-left corner of the rectangle
+     * @param y the y-coordinate of the top-left corner of the rectangle
+     * @param width the width of the rectangle
+     * @param height the height of the rectangle
+     */
     public static void renderTexturedRect(UITexture texture, double x, double y, double width, double height) {
         drawTexturedRect(texture, x, y, width, height, 0, 0, 1, 1);
     }
 
+    /**
+     * Renders a textured rectangle on the screen using the given texture and parameters.
+     *
+     * @param  texture   the texture to be used for rendering
+     * @param  x         the x-coordinate of the top-left corner of the rectangle
+     * @param  y         the y-coordinate of the top-left corner of the rectangle
+     * @param  width     the width of the rectangle
+     * @param  height    the height of the rectangle
+     * @param  u         the starting u-coordinate of the texture to be rendered
+     * @param  v         the starting v-coordinate of the texture to be rendered
+     * @param  uWidth    the width of the texture segment to be rendered
+     * @param  vHeight   the height of the texture segment to be rendered
+     */
     public static void renderTexturedRect(UITexture texture, int x, int y, int width, int height, float u, float v, float uWidth, float vHeight) {
         final float uMin = (float) (u / texture.getWidth());
         final float vMin = (float) (v / texture.getHeight());
@@ -34,6 +65,19 @@ public class UIUtils {
         drawTexturedRect(texture, x, y, width, height, uMin, vMin, uMax, vMax);
     }
 
+    /**
+     * Renders a textured rectangle on the screen using the given texture and parameters.
+     *
+     * @param  texture   the texture to be used for rendering
+     * @param  x         the x-coordinate of the top-left corner of the rectangle
+     * @param  y         the y-coordinate of the top-left corner of the rectangle
+     * @param  width     the width of the rectangle
+     * @param  height    the height of the rectangle
+     * @param  u         the starting u-coordinate of the texture to be rendered
+     * @param  v         the starting v-coordinate of the texture to be rendered
+     * @param  uWidth    the width of the texture segment to be rendered
+     * @param  vHeight   the height of the texture segment to be rendered
+     */
     public static void renderTexturedRect(UITexture texture, double x, double y, double width, double height, float u, float v, float uWidth, float vHeight) {
         final float uMin = (float) (u / texture.getWidth());
         final float vMin = (float) (v / texture.getHeight());
@@ -43,6 +87,19 @@ public class UIUtils {
         drawTexturedRect(texture, x, y, width, height, uMin, vMin, uMax, vMax);
     }
 
+    /**
+     * Draws a textured rectangle on the screen.
+     *
+     * @param  texture  the texture to be drawn
+     * @param  x       the x-coordinate of the top-left corner of the rectangle
+     * @param  y       the y-coordinate of the top-left corner of the rectangle
+     * @param  width   the width of the rectangle
+     * @param  height  the height of the rectangle
+     * @param  uMin    the minimum U texture coordinate
+     * @param  vMin    the minimum V texture coordinate
+     * @param  uMax    the maximum U texture coordinate
+     * @param  vMax    the maximum V texture coordinate
+     */
     private static void drawTexturedRect(UITexture texture, double x, double y, double width, double height, float uMin, float vMin, float uMax, float vMax) {
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder bufferBuilder = tessellator.getBuilder();
@@ -66,14 +123,41 @@ public class UIUtils {
         RenderSystem.disableBlend();
     }
 
+    /**
+     * Renders a colored rectangle on the screen.
+     *
+     * @param  x       the x-coordinate of the top-left corner of the rectangle
+     * @param  y       the y-coordinate of the top-left corner of the rectangle
+     * @param  width   the width of the rectangle
+     * @param  height  the height of the rectangle
+     * @param  color   the color of the rectangle
+     */
     public static void renderColoredRect(int x, int y, int width, int height, Color color) {
         drawColoredRect(x, y, width, height, color);
     }
 
+    /**
+     * Renders a colored rectangle on the screen.
+     *
+     * @param  x       the x-coordinate of the top-left corner of the rectangle
+     * @param  y       the y-coordinate of the top-left corner of the rectangle
+     * @param  width   the width of the rectangle
+     * @param  height  the height of the rectangle
+     * @param  color   the color of the rectangle
+     */
     public static void renderColoredRect(double x, double y, double width, double height, Color color) {
         drawColoredRect(x, y, width, height, color);
     }
 
+    /**
+     * Draws a colored rectangle on the screen.
+     *
+     * @param  x       the x-coordinate of the top-left corner of the rectangle
+     * @param  y       the y-coordinate of the top-left corner of the rectangle
+     * @param  width   the width of the rectangle
+     * @param  height  the height of the rectangle
+     * @param  color   the color of the rectangle
+     */
     private static void drawColoredRect(double x, double y, double width, double height, Color color) {
         float r = color.getRed() / 255.0F;
         float g = color.getGreen() / 255.0F;
@@ -98,14 +182,44 @@ public class UIUtils {
         RenderSystem.disableBlend();
     }
 
+    /**
+     * Renders a colored rectangle on the screen at the specified position and dimensions.
+     *
+     * @param  x       the x-coordinate of the top-left corner of the rectangle
+     * @param  y       the y-coordinate of the top-left corner of the rectangle
+     * @param  width   the width of the rectangle
+     * @param  height  the height of the rectangle
+     * @param  color   the color of the rectangle
+     * @param  alpha   the transparency level of the rectangle (0.0 - fully transparent, 1.0 - fully opaque)
+     */
     public static void renderColoredRect(int x, int y, int width, int height, Color color, float alpha) {
         drawColoredRectWithAlpha(x, y, width, height, color, alpha);
     }
 
+    /**
+     * Renders a colored rectangle on the screen at the specified position and dimensions.
+     *
+     * @param  x       the x-coordinate of the top-left corner of the rectangle
+     * @param  y       the y-coordinate of the top-left corner of the rectangle
+     * @param  width   the width of the rectangle
+     * @param  height  the height of the rectangle
+     * @param  color   the color of the rectangle
+     * @param  alpha   the transparency level of the rectangle (0.0 - fully transparent, 1.0 - fully opaque)
+     */
     public static void renderColoredRect(double x, double y, double width, double height, Color color, float alpha) {
         drawColoredRectWithAlpha(x, y, width, height, color, alpha);
     }
 
+    /**
+     * Draws a colored rectangle with transparency.
+     *
+     * @param  x       the x-coordinate of the top-left corner of the rectangle
+     * @param  y       the y-coordinate of the top-left corner of the rectangle
+     * @param  width   the width of the rectangle
+     * @param  height  the height of the rectangle
+     * @param  color   the color of the rectangle
+     * @param  alpha   the transparency value of the rectangle (0.0 - 1.0)
+     */
     private static void drawColoredRectWithAlpha(double x, double y, double width, double height, Color color, float alpha) {
         float r = color.getRed() / 255.0F;
         float g = color.getGreen() / 255.0F;
@@ -128,9 +242,5 @@ public class UIUtils {
 
         RenderSystem.enableTexture();
         RenderSystem.disableBlend();
-    }
-
-    public static float calculateUV(float pos, float size) {
-        return pos / size;
     }
 }

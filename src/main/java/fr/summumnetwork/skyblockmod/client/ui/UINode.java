@@ -59,6 +59,11 @@ public class UINode {
         this.setRenderY(this.getY());
     }
 
+    public boolean isMouseOver(double x, double y, double mouseX, double mouseY) {
+        return mouseX >= x + this.renderX && mouseX <= x + this.renderX + this.width
+                && mouseY >= y + this.renderY && mouseY <= y + this.renderY + this.height;
+    }
+
     public double getCenteredX() {
         return (this.getScaledWidth() - this.getWidth()) / 2;
     }
@@ -105,6 +110,14 @@ public class UINode {
 
     public double getY() {
         return y;
+    }
+
+    public double getRenderX() {
+        return renderX;
+    }
+
+    public double getRenderY() {
+        return renderY;
     }
 
     public double getWidth() {

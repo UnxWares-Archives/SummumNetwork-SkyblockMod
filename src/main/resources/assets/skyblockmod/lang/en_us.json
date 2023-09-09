@@ -1,3 +1,8 @@
 {
-  "area.skyblockmod.entering": "Entering in %s"
+  "area.skyblockmod.entering": "Entering in %s",
+
+  "gui.skyblockmod.area.available": "Available Areas",
+  "component.skyblockmod.area.element.tooltip.show": "Show borders of selected area",
+
+  "misc.skyblockmod.status.show": "Status: §ashow"
 }

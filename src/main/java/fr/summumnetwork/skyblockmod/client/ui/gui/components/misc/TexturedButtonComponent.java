@@ -32,5 +32,6 @@ public class TexturedButtonComponent extends UIComponent {
     @Override
     protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks) {
         UIUtils.renderTexturedRect(this.texture, x, y, width, height, this.uMin, this.vMin, this.uWidth, this.vHeight);
+
     }
 }

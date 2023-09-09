@@ -18,6 +18,7 @@ public class FontManager {
     private final float stretching;
     private final float spacing;
     private final float lifting;
+	private final float spaceWidth;
 	private final String fontName;
 
 	public enum Lang {
@@ -35,7 +36,7 @@ public class FontManager {
 		}
 	}
 
-	public FontManager(String fileName, int size, Lang lang, boolean fractionalMetrics, float stretching, float spacing, float lifting) {
+	public FontManager(String fileName, int size, Lang lang, boolean fractionalMetrics, float stretching, float spacing, float lifting, float spaceWidth) {
 		String path = "/fonts/".concat(fileName);
 		Font regularFont = null;
 		Font boldFont = null;
@@ -58,6 +59,7 @@ public class FontManager {
 		this.stretching = stretching;
 		this.spacing = spacing;
 		this.lifting = lifting;
+		this.spaceWidth = spaceWidth;
 		fontHeight = regularFont.getSize2D() / 2;
 		fontName = regularFont.getFontName(Locale.ENGLISH);
 
@@ -97,6 +99,11 @@ public class FontManager {
 
 		for (int i = 0; i < text.length(); i++) {
 			final char c = text.charAt(i);
+
+			if (c == ' ') {
+				width += (int) this.getSpaceWidth();
+				continue;
+			}
 
 			final GlyphAtlas.Glyph glyph = atlas.getGlyph(c);
 			width += glyph != null ? glyph.getWidth() : (int) this.spacing;
@@ -179,6 +186,10 @@ public class FontManager {
 
 	public float getSpacing() {
 		return spacing;
+	}
+
+	public float getSpaceWidth() {
+		return spaceWidth;
 	}
 
 	public String getFontName() {

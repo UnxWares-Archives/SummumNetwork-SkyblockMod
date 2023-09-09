@@ -10,6 +10,7 @@ import com.google.common.collect.Lists;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.ui.font.FontManager;
+import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TooltipComponent;
 import org.apache.logging.log4j.util.TriConsumer;
 
 import java.util.Arrays;
@@ -73,6 +74,9 @@ public abstract class UIComponent extends UINode {
         for (UIComponent component : this.children) {
             component.render(matrixStack, x + this.renderX, y + this.renderY, mouseX, mouseY, partialTicks);
         }
+
+        this.children.stream().filter(c -> c instanceof TooltipComponent && this.isMouseOver(x, y, mouseX, mouseY))
+                .forEach(t -> ((TooltipComponent) t).renderTooltip(matrixStack, mouseX, mouseY));
     }
 
     protected abstract void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks);
@@ -125,10 +129,5 @@ public abstract class UIComponent extends UINode {
         for (TriConsumer<Double, Double, Integer> listeners : this.mouseClickListeners) {
             listeners.accept(mouseX, mouseY, button);
         }
-    }
-
-    public boolean isMouseOver(double x, double y, double mouseX, double mouseY) {
-        return mouseX >= x + this.renderX && mouseX <= x + this.renderX + this.width
-                && mouseY >= y + this.renderY && mouseY <= y + this.renderY + this.height;
     }
 }
