@@ -72,7 +72,8 @@ jobs:
           release_description="Version $build_id"$'\n\n'"[CHANGELOG](https://github.com/SummumNetwork/SkyblockMod/blob/${branch_name}/CHANGELOG.md):\n\n$changelog_content"
           echo "::set-output name=release_description::${release_description}"
   
-      - name: Create Release infos
+      - name: Create Release info
+        id: info_release
         run: |
           build_id=$(cat build-info.properties | grep buildId | cut -d'=' -f2)
           release_name="Release $build_id"
@@ -86,8 +87,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tag_name: v1
-          release_name: Release of SkyblockMod (${{ build_id }})
-          body: ${{ release_description }} 
+          release_name: Release of SkyblockMod (${{ steps.info_release.outputs.build_id }})
+          body: ${{ steps.info_release.outputs.release_description }} 
           
       - name: Upload Release Asset (client)
         uses: actions/upload-release-asset@v1
