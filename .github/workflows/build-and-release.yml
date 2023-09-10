@@ -26,9 +26,11 @@ jobs:
           if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
             echo "Build Type: Prod"
             echo "build_type=prod" > src/main/resources/build.properties
+            echo "build_type=prod" > build-info.properties
           else
             echo "Build Type: Dev"
             echo "build_type=dev" > src/main/resources/build.properties
+            echo "build_type=dev" > build-info.properties
           fi
 
       - name: Generate Build ID
@@ -36,6 +38,7 @@ jobs:
           build_id="prod-$(date +'%Y-%m-%d')-client$(date +'%H%M%S')"
           echo "Generated Build ID: $build_id"
           echo "buildId=$build_id" > src/main/resources/build.properties
+          echo "buildId=$build_id" > build-info.properties
 
       - name: Setup Gradle
         uses: gradle/gradle-build-action@v2
@@ -45,17 +48,19 @@ jobs:
       - name: Build JAR with Gradle
         run: gradle build
 
-      - name: Upload JARs Artifacts
+      - name: Upload Artifacts
         uses: actions/upload-artifact@v2
         with:
           name: jars
-          path: build/libs
+          path: |
+            build/libs
+            build-info.properties
   release:
     needs: build
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download JARs Artifacts
+      - name: Download Artifacts
         uses: actions/download-artifact@v2
         with:
           name: jars
@@ -71,7 +76,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          build_id=$(cat src/main/resources/build.properties | grep buildId | cut -d'=' -f2)
+          build_id=$(cat build-info.properties | grep buildId | cut -d'=' -f2)
           release_name="Release $build_id"
           echo "Creating release $release_name"
           echo "::set-output name=release_name::${release_name}"
