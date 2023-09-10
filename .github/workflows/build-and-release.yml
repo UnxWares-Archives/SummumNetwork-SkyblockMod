@@ -84,7 +84,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tag_name: "v${{ ENV.BUILD_ID }}"
+          tag_name: "v${{ env.BUILD_ID }}"
           release_name: "${{ env.RELEASE_NAME }}"
           body: "${{ env.RELEASE_DESCRIPTION }}"
 
