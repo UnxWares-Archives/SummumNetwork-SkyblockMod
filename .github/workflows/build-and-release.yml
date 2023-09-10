@@ -69,7 +69,7 @@ jobs:
         run: |
           branch_name="${GITHUB_REF#refs/heads/}"
           changelog_content=$(curl -s "https://raw.githubusercontent.com/SummumNetwork/SkyblockMod/${branch_name}/CHANGELOG.md")
-          release_description="Release automatically created by GITHUB ACTIONS \n\n'"[CHANGELOG](https://github.com/SummumNetwork/SkyblockMod/blob/${branch_name}/CHANGELOG.md):\n\n$changelog_content"
+          release_description="Release automatically created by GITHUB ACTIONS \n\n[CHANGELOG](https://github.com/SummumNetwork/SkyblockMod/blob/${branch_name}/CHANGELOG.md):\n\n$changelog_content"
           echo "RELEASE_DESCRIPTION=$release_description" >> $GITHUB_ENV
 
       - name: Create Release info
