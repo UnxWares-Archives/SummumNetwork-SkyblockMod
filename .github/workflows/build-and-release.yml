@@ -86,8 +86,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tag_name: v1
-          release_name: Release of SkyblockMod (${{ build_id} })
-          body: ${{release_description}} 
+          release_name: Release of SkyblockMod (${{ build_id }})
+          body: ${{ release_description }} 
           
       - name: Upload Release Asset (client)
         uses: actions/upload-release-asset@v1
