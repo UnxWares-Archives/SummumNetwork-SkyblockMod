@@ -37,4 +37,6 @@ jobs:
           echo "buildId=$build_id" > src/main/resources/build.properties
 
       - name: Build JAR with Gradle
-        run: gradle build
+        run: |
+          gradle wrapper --gradle-version=7.1.1
+          gradle build
