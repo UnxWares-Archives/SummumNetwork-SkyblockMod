@@ -36,7 +36,8 @@ jobs:
           echo "Generated Build ID: $build_id"
           echo "buildId=$build_id" > src/main/resources/build.properties
 
+      - name: Setup Gradle
+        uses: gradle/gradle-build-action@v2
+      
       - name: Build JAR with Gradle
-        run: |
-          gradle wrapper --gradle-version=7.1.1
-          gradle build
+        run: gradle build
