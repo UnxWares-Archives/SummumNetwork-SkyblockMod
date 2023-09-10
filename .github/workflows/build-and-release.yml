@@ -43,3 +43,25 @@ jobs:
       
       - name: Build JAR with Gradle
         run: gradle build
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Include CHANGELOG.md in release
+        run: |
+          branch_name="${GITHUB_REF#refs/heads/}"
+          changelog_content=$(curl -s "https://raw.githubusercontent.com/SummumNetwork/SkyblockMod/${branch_name}/CHANGELOG.md")
+          release_description="Version $build_id"$'\n\n'"[CHANGELOG](https://github.com/SummumNetwork/SkyblockMod/blob/${branch_name}/CHANGELOG.md):\n\n$changelog_content"
+          echo "::set-output name=release_description::${release_description}"
+
+      - name: Create Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          build_id=$(cat src/main/resources/build.properties | grep buildId | cut -d'=' -f2)
+          release_name="Release $build_id"
+          echo "Creating release $release_name"
+          echo "::set-output name=release_name::${release_name}"
+          curl -X POST -H "Authorization: token $GITHUB_TOKEN" -H "Content-Type: application/octet-stream" --data-binary "@build/libs/skyblockmod-1.0-client.jar" "https://uploads.github.com/repos/SummumNetwork/SkyblockMod/releases/${{ github.event.release.id }}/assets?name=skyblockmod-1.0-client.jar"
+          curl -X POST -H "Authorization: token $GITHUB_TOKEN" -H "Content-Type: application/octet-stream" --data-binary "@build/libs/skyblockmod-1.0-server.jar" "https://uploads.github.com/repos/SummumNetwork/SkyblockMod/releases/${{ github.event.release.id }}/assets?name=skyblockmod-1.0-server.jar"
