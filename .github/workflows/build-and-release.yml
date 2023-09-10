@@ -43,8 +43,8 @@ jobs:
       - name: Setup Gradle
         uses: gradle/gradle-build-action@v2
         with:
-         gradle-version: 7.1.1
-      
+          gradle-version: 7.1.1
+
       - name: Build JAR with Gradle
         run: gradle build
 
@@ -69,16 +69,15 @@ jobs:
         run: |
           branch_name="${GITHUB_REF#refs/heads/}"
           changelog_content=$(curl -s "https://raw.githubusercontent.com/SummumNetwork/SkyblockMod/${branch_name}/CHANGELOG.md")
-          release_description="Version $build_id"$'\n\n'"[CHANGELOG](https://github.com/SummumNetwork/SkyblockMod/blob/${branch_name}/CHANGELOG.md):\n\n$changelog_content"
-          echo "::set-output name=release_description::${release_description}"
-  
+          release_description="Version ${{ env.BUILD_TYPE }}-$build_id"$'\n\n'"[CHANGELOG](https://github.com/SummumNetwork/SkyblockMod/blob/${branch_name}/CHANGELOG.md):\n\n$changelog_content"
+          echo "RELEASE_DESCRIPTION=$release_description" >> $GITHUB_ENV
+
       - name: Create Release info
         id: info_release
         run: |
           build_id=$(cat build-info.properties | grep buildId | cut -d'=' -f2)
           release_name="Release $build_id"
-          echo "Creating release $release_name"
-          echo "::set-output name=release_name::${release_name}"
+          echo "RELEASE_NAME=$release_name" >> $GITHUB_ENV
     
       - name: Create Release
         id: create_release
@@ -86,10 +85,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tag_name: v${{steps.info_release.outputs.build_id}} 
-          release_name: ${{ steps.info_release.outputs.release_name}} 
-          body: ${{ steps.info_release.outputs.release_description }} 
-          
+          tag_name: "v${{ env.BUILD_TYPE }}-$build_id"
+          release_name: "${{ env.RELEASE_NAME }}"
+          body: "${{ env.RELEASE_DESCRIPTION }}"
+
       - name: Upload Release Asset (client)
         uses: actions/upload-release-asset@v1
         env:
@@ -105,10 +104,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          upload_url: ${{ steps.create_release.outputs.upload_url }} 
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
           asset_path: build/libs/skyblockmod-1.0-server.jar
           asset_name: skyblockmod-1.0-server.jar
           asset_content_type: application/jar
-
-        
- 
