@@ -45,9 +45,9 @@ jobs:
       - name: Build JAR with Gradle
         run: gradle build
 
-      -name: Upload JARs Artifacts
-       uses: actions/upload-artifact@v2
-       with:
+      - name: Upload JARs Artifacts
+        uses: actions/upload-artifact@v2
+        with:
           name: jars
           path: build/libs
   release:
