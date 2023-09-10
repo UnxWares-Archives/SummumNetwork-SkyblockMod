@@ -44,11 +44,22 @@ jobs:
       
       - name: Build JAR with Gradle
         run: gradle build
+
+      -name: Upload JARs Artifacts
+       uses: actions/upload-artifact@v2
+       with:
+          name: jars
+          path: build/libs
   release:
     needs: build
     runs-on: ubuntu-latest
 
     steps:
+      - name: Download JARs Artifacts
+        uses: actions/download-artifact@v2
+        with:
+          name: jars
+
       - name: Include CHANGELOG.md in release
         run: |
           branch_name="${GITHUB_REF#refs/heads/}"
