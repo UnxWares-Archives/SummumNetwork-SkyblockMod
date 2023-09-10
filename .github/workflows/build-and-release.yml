@@ -28,3 +28,4 @@ jobs:
           else
             echo "Build Type: Dev"
             echo "build_type=dev" > src/main/resources/build.properties
+          fi
