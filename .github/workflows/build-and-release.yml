@@ -30,7 +30,7 @@ jobs:
           else
             echo "Build Type: Dev"
             echo "build_type=dev" > src/main/resources/build.properties
-            echo "BUILD_TYPE=dev" >> $GITHUV_ENV
+            echo "BUILD_TYPE=dev" >> $GITHUB_ENV
           fi
 
       - name: Generate Build ID
