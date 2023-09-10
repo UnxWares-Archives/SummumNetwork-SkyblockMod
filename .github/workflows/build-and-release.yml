@@ -85,9 +85,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tag_name: v{$build_id}
-          release_name: Release of SkyblockMod ($build_id)
-          body: "{$release_description}"
+          tag_name: v${ build_id }
+          release_name: Release of SkyblockMod (${ build_id })
+          body: ${release_description}
           
       - name: Upload Release Asset (client)
         uses: actions/upload-release-asset@v1
@@ -97,6 +97,7 @@ jobs:
           upload_url: ${{ steps.create_release.outputs.upload_url }}
           asset_path: build/libs/skyblockmod-1.0-client.jar
           asset_name: skyblockmod-1.0-client.jar
+          asset_content_type: application/jar
 
       - name: Upload Release Asset (server)
         uses: actions/upload-release-asset@v1
@@ -106,5 +107,6 @@ jobs:
           upload_url: ${{ steps.create_release.outputs.upload_url }} 
           asset_path: build/libs/skyblockmod-1.0-server.jar
           asset_name: skyblockmod-1.0-server.jar
+          asset_content_type: application/jar
 
         
