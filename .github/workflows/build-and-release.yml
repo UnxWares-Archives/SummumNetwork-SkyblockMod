@@ -30,5 +30,11 @@ jobs:
             echo "build_type=dev" > src/main/resources/build.properties
           fi
 
-      - name: Build JAR
-        run: ./gradlew build
+      - name: Generate Build ID
+        run: |
+          build_id="prod-$(date +'%Y-%m-%d')-client$(date +'%H%M%S')"
+          echo "Generated Build ID: $build_id"
+          echo "buildId=$build_id" > src/main/resources/build.properties
+
+      - name: Build JAR with Gradle
+        run: gradlew build
