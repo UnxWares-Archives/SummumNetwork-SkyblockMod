@@ -37,4 +37,4 @@ jobs:
           echo "buildId=$build_id" > src/main/resources/build.properties
 
       - name: Build JAR with Gradle
-        run: gradlew build
+        run: gradle build
