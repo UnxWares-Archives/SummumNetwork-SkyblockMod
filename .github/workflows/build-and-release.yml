@@ -88,7 +88,6 @@ jobs:
           tag_name: v$build_id
           release_name: Release of SkyblockMod ($build_id)
           body: $release
-          files: "@build/libs/skyblockmod-1.0-client.jar"
           
       - name: Upload Release Asset (client)
         uses: actions/upload-release-asset@v1
