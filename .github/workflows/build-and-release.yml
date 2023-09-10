@@ -86,7 +86,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tag_name: v1
+          tag_name: v${{steps.info_release.outputs.build_id}} 
           release_name: Release of SkyblockMod (${{ steps.info_release.outputs.build_id }})
           body: ${{ steps.info_release.outputs.release_description }} 
           
