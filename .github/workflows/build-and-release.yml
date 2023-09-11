@@ -67,7 +67,7 @@ jobs:
       - name: Create Release info
         id: info_release
         run: |
-          echo "RELEASE_TAG="${{ needs.build.outputs.VERSION_TAG }}$(date +'%Y-%m-%d|%H%M%S')" >> $GITHUB_OUTPUT
+          echo "RELEASE_TAG=$(date +'%Y-%m-%d|%H%M%S') >> $GITHUB_OUTPUT
           echo "RELEASE_NAME="Release ${{ needs.build.outputs.BUILD_ID }}" >> $GITHUB_OUTPUT
     
       - name: Create Release
