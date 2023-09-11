@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       BUILD_ID: ${{ steps.build_id.outputs.BUILD_ID }}
+      VERSION: ${{ steps.version.outputs.VERSION }}
+      VERSION_TAG: ${{ steps.version.outputs.VERSION_TAG }}
 
     steps:
       - name: Checkout repository
@@ -22,23 +24,18 @@ jobs:
           java-version: '8'
           distribution: 'zulu'
 
-      - name: Determine Build Type
-        id: build_type
+      - name: Extract version and versionTag
+        id: version
         run: |
-          if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
-            echo "Build Type: Prod"
-            echo "build_type=prod" > src/main/resources/build.properties
-            echo "BUILD_TYPE=prod" >> $GITHUB_OUTPUT
-          else
-            echo "Build Type: Dev"
-            echo "build_type=dev" > src/main/resources/build.properties
-            echo "BUILD_TYPE=dev" >> $GITHUB_OUTPUT
-          fi
+          version=$(grep -oP 'version\s*=\s*"\K[^"]+' build.gradle)
+          versionTag=$(grep -oP 'versionTag\s*=\s*"\K[^"]+' build.gradle)
+          echo "VERSION=$version" >> $GITHUB_OUTPUT
+          echo "VERSION_TAG=$versionTag" >> $GITHUB_OUTPUT
 
       - name: Generate Build ID
         id: build_id
         run: |
-          build_id="prod-$(date +'%Y-%m-%d')-client$(date +'%H%M%S')"
+          build_id="${{ steps.version.outputs.VERSION }}-$(date +'%Y-%m-%d')-${{ steps.version.outputs.VERSION }}#$(date +'%H%M%S')"
           echo "Generated Build ID: $build_id"
           echo "buildId=$build_id" > src/main/resources/build.properties
           echo "BUILD_ID=$build_id" >> $GITHUB_OUTPUT
@@ -67,18 +64,10 @@ jobs:
         with:
           name: artifacts
 
-      - name: Include CHANGELOG.md in release
-        id: description_release
-        run: |
-          branch_name="${GITHUB_REF#refs/heads/}"
-          changelog_content=$(curl -s "https://raw.githubusercontent.com/SummumNetwork/SkyblockMod/${branch_name}/CHANGELOG.md")
-          release_description="Release automatically created by GITHUB ACTIONS [CHANGELOG](https://github.com/SummumNetwork/SkyblockMod/blob/${branch_name}/CHANGELOG.md):\n\n$changelog_content"
-          echo "RELEASE_DESCRIPTION=$release_description" >> $GITHUB_OUTPUT
-
       - name: Create Release info
         id: info_release
         run: |
-          echo "RELEASE_TAG=a$(date +'%Y-%m-%d|%H%M%S')" >> $GITHUB_OUTPUT
+          echo "RELEASE_TAG=${{ needs.build.outputs.VERSION }}$(date +'%Y-%m-%d|%H%M%S')" >> $GITHUB_OUTPUT
           echo "RELEASE_NAME=Release ${{ needs.build.outputs.BUILD_ID }}" >> $GITHUB_OUTPUT
     
       - name: Create Release
@@ -89,7 +78,12 @@ jobs:
         with:
           tag_name: ${{ steps.info_release.outputs.RELEASE_TAG }}
           release_name: "${{ steps.info_release.outputs.RELEASE_NAME }}"
-          body: "${{ steps.description_release.outputs.RELEASE_DESCRIPTION }}"
+          body: |
+            "## New Release ! (${{ needs.build.outputs.VERSION_TAG }}${{ needs.build.outputs.VERSION }})"
+            "### *This release was automatically uploaded by [GITHUB ACTION](https://github.com/SummumNetwork/SkyblockMod/actions/workflows/build-and-release.yml)*"
+            "-> SkyblockMod build id: ${{ needs.build.outputs.BUILD_ID }}"
+            ""
+            "You can read the latest [CHANGELOG](https://github.com/SummumNetwork/SkyblockMod/blob/${branch_name}/CHANGELOG.md) !"
 
       - name: Upload Release Asset (client)
         uses: actions/upload-release-asset@v1
