@@ -28,7 +28,7 @@ jobs:
         id: version
         run: |
           version=$(grep "version = '" build.gradle | sed -e 's/version = //' | tr -d '"' | tr -d ' ' | sed "s/'//g")
-          versionTag=$(grep "versionTag = '" build.gradle | sed -e 's/version = //' | tr -d '"' | tr -d ' ' | sed "s/'//g")
+          versionTag=$(grep "versionTag = '" build.gradle | sed -e 's/versionTag = //' | tr -d '"' | tr -d ' ' | sed "s/'//g")
           echo "VERSION=$version" >> $GITHUB_OUTPUT
           echo "VERSION_TAG=$versionTag" >> $GITHUB_OUTPUT
 
