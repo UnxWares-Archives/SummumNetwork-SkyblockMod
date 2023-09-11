@@ -97,7 +97,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: "@build/libs/skyblockmod-1.0-client.jar"
+          asset_path: "@skyblockmod-1.0-client.jar"
           asset_name: skyblockmod-1.0-client.jar
           asset_content_type: application/jar
 
@@ -107,6 +107,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: "@build/libs/skyblockmod-1.0-server.jar"
+          asset_path: "@skyblockmod-1.0-server.jar"
           asset_name: skyblockmod-1.0-server.jar
           asset_content_type: application/jar
