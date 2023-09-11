@@ -27,8 +27,8 @@ jobs:
       - name: Extract version and versionTag
         id: version
         run: |
-          version=$(grep -oP 'version\s*=\s*"\K[^"]+' build.gradle)
-          versionTag=$(grep -oP 'versionTag\s*=\s*"\K[^"]+' build.gradle)
+          version=$(grep "version = '" build.gradle | sed -e 's/version = //' | tr -d '"' | tr -d ' ')
+          versionTag=$(grep "versionType = '" build.gradle | sed -e 's/version = //' | tr -d '"' | tr -d ' ')
           echo "VERSION=$version" >> $GITHUB_OUTPUT
           echo "VERSION_TAG=$versionTag" >> $GITHUB_OUTPUT
 
