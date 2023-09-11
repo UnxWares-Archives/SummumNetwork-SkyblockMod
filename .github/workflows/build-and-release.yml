@@ -78,7 +78,7 @@ jobs:
       - name: Create Release info
         id: info_release
         run: |
-          echo "RELEASE_TAG=a$(date +'%Y-%m-%d:%H-%M%S')" >> $GITHUB_OUTPUT
+          echo "RELEASE_TAG=a$(date +'%Y-%m-%d|%H%M%S')" >> $GITHUB_OUTPUT
           echo "RELEASE_NAME=Release ${{ needs.build.outputs.BUILD_ID }}" >> $GITHUB_OUTPUT
     
       - name: Create Release
@@ -88,7 +88,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tag_name: ${{ steps.info_release.outputs.RELEASE_TAG }}
-          release_name: "${{ steps.info_release.outputs.RELEASE_TAG }}"
+          release_name: "${{ steps.info_release.outputs.RELEASE_NAME }}"
           body: "${{ steps.description_release.outputs.RELEASE_DESCRIPTION }}"
 
       - name: Upload Release Asset (client)
