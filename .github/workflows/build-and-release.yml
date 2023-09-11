@@ -51,9 +51,8 @@ jobs:
       - name: Upload Artifacts
         uses: actions/upload-artifact@v2
         with:
-          name: jars
-          path: |
-            build/libs
+          name: artifacts
+          path: build/libs
 
   release:
     needs: build
@@ -63,19 +62,19 @@ jobs:
       - name: Download Artifacts
         uses: actions/download-artifact@v2
         with:
-          name: jars
+          name: artifacts
 
       - name: Include CHANGELOG.md in release
         run: |
           branch_name="${GITHUB_REF#refs/heads/}"
           changelog_content=$(curl -s "https://raw.githubusercontent.com/SummumNetwork/SkyblockMod/${branch_name}/CHANGELOG.md")
-          release_description="Release automatically created by GITHUB ACTIONS \n\n[CHANGELOG](https://github.com/SummumNetwork/SkyblockMod/blob/${branch_name}/CHANGELOG.md):\n\n$changelog_content"
+          release_description="Release automatically created by GITHUB ACTIONS [CHANGELOG](https://github.com/SummumNetwork/SkyblockMod/blob/${branch_name}/CHANGELOG.md):\n\n$changelog_content"
           echo "RELEASE_DESCRIPTION=$release_description" >> $GITHUB_ENV
 
       - name: Create Release info
         id: info_release
         run: 
-          release_name="Release ${{ ENV.BUILD_ID}}"
+          release_name="Release ${{ ENV.BUILD_ID }}"
           echo "RELEASE_NAME=$release_name" >> $GITHUB_ENV
     
       - name: Create Release
@@ -84,7 +83,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tag_name: "%Y-%m-%d-%H%M%S"
+          tag_name: "$(date + '%Y-%m-%d-%H%M%S')"
           release_name: "${{ env.RELEASE_NAME }}"
           body: "${{ env.RELEASE_DESCRIPTION }}"
 
