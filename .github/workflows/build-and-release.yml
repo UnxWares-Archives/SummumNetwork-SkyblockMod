@@ -27,15 +27,15 @@ jobs:
       - name: Extract version and versionTag
         id: version
         run: |
-          version=$(grep "version = '" build.gradle | sed -e 's/version = //' | tr -d '"' | tr -d ' ')
-          versionTag=$(grep "versionTag = '" build.gradle | sed -e 's/version = //' | tr -d '"' | tr -d ' ')
+          version=$(grep "version = '" build.gradle | sed -e 's/version = //' | tr -d '"' | tr -d ' ' | sed "s/'//g")
+          versionTag=$(grep "versionTag = '" build.gradle | sed -e 's/version = //' | tr -d '"' | tr -d ' ' | sed "s/'//g")
           echo "VERSION=$version" >> $GITHUB_OUTPUT
           echo "VERSION_TAG=$versionTag" >> $GITHUB_OUTPUT
 
       - name: Generate Build ID
         id: build_id
         run: |
-          build_id="${{ steps.version.outputs.VERSION }}-$(date +'%Y-%m-%d')-${{ steps.version.outputs.VERSION }}#$(date +'%H%M%S')"
+          build_id="${{ steps.version.outputs.VERSION_TAG }}-$(date +'%Y-%m-%d')-${{ steps.version.outputs.VERSION }}#$(date +'%H%M%S')"
           echo "Generated Build ID: $build_id"
           echo "buildId=$build_id" > src/main/resources/build.properties
           echo "BUILD_ID=$build_id" >> $GITHUB_OUTPUT
@@ -67,7 +67,7 @@ jobs:
       - name: Create Release info
         id: info_release
         run: |
-          echo "RELEASE_TAG=${{ needs.build.outputs.VERSION }}$(date +'%Y-%m-%d|%H%M%S')" >> $GITHUB_OUTPUT
+          echo "RELEASE_TAG=${{ needs.build.outputs.VERSION_TAG }}$(date +'%Y-%m-%d|%H%M%S')" >> $GITHUB_OUTPUT
           echo "RELEASE_NAME=Release ${{ needs.build.outputs.BUILD_ID }}" >> $GITHUB_OUTPUT
     
       - name: Create Release
