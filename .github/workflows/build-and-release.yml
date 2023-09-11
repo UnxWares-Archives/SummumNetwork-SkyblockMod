@@ -9,6 +9,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      BUILD_ID: ${{ steps.build_id.outputs.BUILD_ID }}
 
     steps:
       - name: Checkout repository
@@ -26,19 +28,20 @@ jobs:
           if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
             echo "Build Type: Prod"
             echo "build_type=prod" > src/main/resources/build.properties
-            echo "BUILD_TYPE=prod" >> $GITHUB_ENV
+            echo "BUILD_TYPE=prod" >> $GITHUB_OUTPUT
           else
             echo "Build Type: Dev"
             echo "build_type=dev" > src/main/resources/build.properties
-            echo "BUILD_TYPE=dev" >> $GITHUB_ENV
+            echo "BUILD_TYPE=dev" >> $GITHUB_OUTPUT
           fi
 
       - name: Generate Build ID
+        id: build_id
         run: |
           build_id="prod-$(date +'%Y-%m-%d')-client$(date +'%H%M%S')"
           echo "Generated Build ID: $build_id"
           echo "buildId=$build_id" > src/main/resources/build.properties
-          echo "BUILD_ID=$build_id" >> $GITHUB_ENV 
+          echo "BUILD_ID=$build_id" >> $GITHUB_OUTPUT
 
       - name: Setup Gradle
         uses: gradle/gradle-build-action@v2
@@ -65,17 +68,18 @@ jobs:
           name: artifacts
 
       - name: Include CHANGELOG.md in release
+        id: description_release
         run: |
           branch_name="${GITHUB_REF#refs/heads/}"
           changelog_content=$(curl -s "https://raw.githubusercontent.com/SummumNetwork/SkyblockMod/${branch_name}/CHANGELOG.md")
           release_description="Release automatically created by GITHUB ACTIONS [CHANGELOG](https://github.com/SummumNetwork/SkyblockMod/blob/${branch_name}/CHANGELOG.md):\n\n$changelog_content"
-          echo "RELEASE_DESCRIPTION=$release_description" >> $GITHUB_ENV
+          echo "RELEASE_DESCRIPTION=$release_description" >> $GITHUB_OUTPUT
 
       - name: Create Release info
         id: info_release
-        run: 
-          release_name="Release ${{ ENV.BUILD_ID }}"
-          echo "RELEASE_NAME=$release_name" >> $GITHUB_ENV
+        run: |
+          echo "RELEASE_TAG=a$(date +'%Y-%m-%d:%H-%M%S')" >> $GITHUB_OUTPUT
+          echo "RELEASE_NAME=Release ${{ needs.build.outputs.BUILD_ID }}" >> $GITHUB_OUTPUT
     
       - name: Create Release
         id: create_release
@@ -83,9 +87,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tag_name: "$(date + '%Y-%m-%d-%H%M%S')"
-          release_name: "${{ env.RELEASE_NAME }}"
-          body: "${{ env.RELEASE_DESCRIPTION }}"
+          tag_name: ${{ steps.info_release.outputs.RELEASE_TAG }}
+          release_name: "${{ steps.info_release.outputs.RELEASE_TAG }}"
+          body: "${{ steps.description_release.outputs.RELEASE_DESCRIPTION }}"
 
       - name: Upload Release Asset (client)
         uses: actions/upload-release-asset@v1
