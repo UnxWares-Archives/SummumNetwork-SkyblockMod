@@ -27,8 +27,8 @@ jobs:
       - name: Extract version and versionTag
         id: version
         run: |
-          version=$(grep "version = '" build.gradle | sed -e 's/version = //' | tr -d '"' | tr -d ' ' | sed "s/'//g")
-          versionTag=$(grep "versionTag = '" build.gradle | sed -e 's/versionTag = //' | tr -d '"' | tr -d ' ' | sed "s/'//g")
+          version=$(grep "version = '" build.gradle | sed -e 's/version = //' | tr -d '"' | tr -d ' ' | sed "s/'//g" | tr -d ' ')
+          versionTag=$(grep "versionTag = '" build.gradle | sed -e 's/versionTag = //' | tr -d '"' | tr -d ' ' | sed "s/'//g" | tr -d ' ')
           echo "VERSION=$version" >> $GITHUB_OUTPUT
           echo "VERSION_TAG=$versionTag" >> $GITHUB_OUTPUT
 
@@ -79,7 +79,7 @@ jobs:
           tag_name: ${{ steps.info_release.outputs.RELEASE_TAG }}
           release_name: "${{ steps.info_release.outputs.RELEASE_NAME }}"
           body: |
-            "## New Release ! (${{ needs.build.outputs.VERSION_TAG }}${{ needs.build.outputs.VERSION }})"
+            "## New Release ! (${{ needs.build.outputs.VERSION_TAG }}#${{ needs.build.outputs.VERSION }})"
             "### *This release was automatically uploaded by [GITHUB ACTION](https://github.com/SummumNetwork/SkyblockMod/actions/workflows/build-and-release.yml)*"
             "-> SkyblockMod build id: ${{ needs.build.outputs.BUILD_ID }}"
             ""
