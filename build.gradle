@@ -25,9 +25,12 @@ apply plugin: 'maven-publish'
 apply plugin: 'org.spongepowered.mixin'
 
 version = '1.0'
-versionTag = 'release'
 group = 'fr.summumnetwork.skyblockmod'
 archivesBaseName = 'skyblockmod'
+
+ext {
+    versionTag = 'release'
+}
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(8)
 
