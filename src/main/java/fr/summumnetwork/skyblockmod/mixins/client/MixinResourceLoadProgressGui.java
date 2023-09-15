@@ -69,7 +69,7 @@ public abstract class MixinResourceLoadProgressGui extends LoadingGui {
     private int scaledHeight;
     private boolean isClientInitialisation = false;
 
-    @Inject(at = @At(value = "HEAD"), method = "Lnet/minecraft/client/gui/ResourceLoadProgressGui;render(Lcom/mojang/blaze3d/matrix/MatrixStack;IIF)V", cancellable = true)
+    @Inject(at = @At(value = "HEAD"), method = "render(Lcom/mojang/blaze3d/matrix/MatrixStack;IIF)V", cancellable = true)
     public void render(MatrixStack pMatrixStack, int pMouseX, int pMouseY, float pPartialTicks, CallbackInfo ci) {
         if (!this.clientManager.getClientLoader().isClientInitialized()) {
             clientManager.getClientLoader().prepareClientInitialisation();
@@ -114,14 +114,16 @@ public abstract class MixinResourceLoadProgressGui extends LoadingGui {
         }
 
         /*Show Text With Initialisation Stage*/
-        FontRenderer.drawString(pMatrixStack, this.clientManager.getFontManager(), this.clientManager.getClientLoader().getCurrentInitialisationStage().getMessage(),
+        FontRenderer.drawString(pMatrixStack, this.clientManager.getFontManager(),
+                !this.clientManager.getClientLoader().getCustomStageMessage().isEmpty() ? this.clientManager.getClientLoader().getCustomStageMessage() :
+                this.clientManager.getClientLoader().getCurrentInitialisationStage().getMessage(),
                 scaledWidth * 3 / 0.955f - (this.clientManager.getFontManager().getWidth(this.clientManager.getClientLoader().getCurrentInitialisationStage().getMessage()) / 2),
                 (scaledHeight / 0.08f) / 5 / 0.72f, 0.08f, Color.WHITE);
 
         /* Finish minecraft Initialisation */
         if (this.clientManager.getClientLoader().getCurrentInitialisationStage() == ClientLoader.ClientInitialisationStage.LOAD_ASSETS) {
             if (f >= 2.0F) {
-                this.minecraft.setOverlay((LoadingGui)null);
+                this.minecraft.setOverlay(null);
             }
 
             if (this.fadeOutStart == -1L && this.reload.isDone() && (!this.fadeIn || f1 >= 2.0F)) {

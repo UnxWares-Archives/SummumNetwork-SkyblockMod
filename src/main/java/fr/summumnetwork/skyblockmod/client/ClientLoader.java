@@ -20,6 +20,7 @@ public class ClientLoader {
     private final HashMap<ClientInitialisationStage, ClientInitialisationCallback> clientInitialisationStages = Maps.newLinkedHashMap();
     private Iterator<Map.Entry<ClientInitialisationStage, ClientInitialisationCallback>> stageIterator;
     private ClientInitialisationStage currentInitialisationStage;
+    private String customStageMessage;
     private int completedStage;
     private int currentInitialisationProgress;
 
@@ -41,22 +42,25 @@ public class ClientLoader {
 
     private void initializeClient() {
         this.stageIterator = clientInitialisationStages.entrySet().iterator();
+        this.setCustomStageMessage("");
 
         Map.Entry<ClientInitialisationStage, ClientInitialisationCallback> entry = this.stageIterator.next();
         setCurrentInitialisationStage(entry.getKey());
         entry.getValue().execute();
         int currentProgress = ++this.completedStage * 100 / clientInitialisationStages.size();
-        setCurrentInitialisationProgress(currentProgress);
+
+        this.setCurrentInitialisationProgress(currentProgress);
     }
 
     public void nextStage() {
         if (!this.stageIterator.hasNext()) return;
+        this.setCustomStageMessage("");
 
         Map.Entry<ClientInitialisationStage, ClientInitialisationCallback> entry = this.stageIterator.next();
         setCurrentInitialisationStage(entry.getKey());
         entry.getValue().execute();
         int currentProgress = ++this.completedStage * 100 / clientInitialisationStages.size();
-        setCurrentInitialisationProgress(currentProgress);
+        this.setCurrentInitialisationProgress(currentProgress);
     }
 
     public boolean isClientInitialized() {
@@ -83,13 +87,22 @@ public class ClientLoader {
         return currentInitialisationProgress;
     }
 
+    public String getCustomStageMessage() {
+        return customStageMessage;
+    }
+
+    public void setCustomStageMessage(String customStageMessage) {
+        this.customStageMessage = customStageMessage;
+    }
+
     public enum ClientInitialisationStage {
 
-        PREPARE_CLIENT("Preparation  du  Client"),
-        LOAD_DISCORD_INTEGRATION("Chargement  de  l'intégration  Discord"),
-        LOAD_DEBUG_FEATURES("Chargement  des  fonctionalités  DEBUG"),
-        LOAD_GAMEPLAY_MODULES("Chargement  des  modules"),
-        LOAD_ASSETS("Chargement  des  resources"),
+        PREPARE_CLIENT("Preparation du Client"),
+        LOAD_DISCORD_INTEGRATION("Chargement de l'intégration Discord"),
+        COMPILE_SHADERS("Compilation des shaders"),
+        LOAD_DEBUG_FEATURES("Chargement des fonctionalités DEBUG"),
+        LOAD_GAMEPLAY_MODULES("Chargement des modules"),
+        LOAD_ASSETS("Chargement des resources"),
         ;
 
         final String message;

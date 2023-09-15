@@ -3,19 +3,30 @@ package fr.summumnetwork.skyblockmod.client.ui;
 import com.mojang.blaze3d.systems.RenderSystem;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.ui.font.FontManager;
+import fr.summumnetwork.skyblockmod.client.ui.shaders.ShaderEffect;
+import fr.summumnetwork.skyblockmod.client.ui.shaders.ShadersEffects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.WorldVertexBufferUploader;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL20;
 
 import java.awt.*;
 
 public class UIUtils {
 
-    private static final Minecraft minecraft = Minecraft.getInstance();
-    public static final FontManager fontManager = SkyblockMod.getClientManager().getFontManager();
+    private static final Minecraft minecraft;
+    public static final FontManager fontManager;
+
+    private static final ShaderEffect roundedRectShader;
+
+    static {
+        minecraft = Minecraft.getInstance();
+        fontManager = SkyblockMod.getClientManager().getFontManager();
+        roundedRectShader = ShadersEffects.ROUNDED_RECT.getShaderEffect();
+    }
 
     /**
      * Renders a textured rectangle on the screen.
@@ -88,6 +99,116 @@ public class UIUtils {
     }
 
     /**
+     * Renders a textured rectangle with rounded corners on the screen.
+     *
+     * @param  texture    the texture to be rendered on the rectangle
+     * @param  x          the x-coordinate of the top-left corner of the rectangle
+     * @param  y          the y-coordinate of the top-left corner of the rectangle
+     * @param  width      the width of the rectangle
+     * @param  height     the height of the rectangle
+     * @param  radius     the radius of the rounded corners
+     */
+    public static void renderTexturedRoundedCornersRect(UITexture texture, int x, int y, int width, int height, float radius) {
+        roundedRectShader.use();
+        roundedRectShader.setUniform2f("rectPosition", x, y);
+        roundedRectShader.setUniform2f("rectSize", width, height);
+        roundedRectShader.setUniform1f("cornerRadius", radius);
+        roundedRectShader.setUniform1i("useTex", 1);
+        roundedRectShader.setUniform1i("texture", 0); //DEFAULT OPENGL RENDERING
+
+        drawTexturedRect(texture, x, y, width, height, 0, 0, 1, 1);
+
+        roundedRectShader.release();
+    }
+
+    /**
+     * Renders a textured rectangle with rounded corners on the screen.
+     *
+     * @param  texture    the texture to be applied to the rectangle
+     * @param  x          the x-coordinate of the top-left corner of the rectangle
+     * @param  y          the y-coordinate of the top-left corner of the rectangle
+     * @param  width      the width of the rectangle
+     * @param  height     the height of the rectangle
+     * @param  radius     the radius of the rounded corners
+     */
+    public static void renderTexturedRoundedCornersRect(UITexture texture, double x, double y, double width, double height, float radius) {
+        roundedRectShader.use();
+        roundedRectShader.setUniform2f("rectPosition", (float) x, (float) y);
+        roundedRectShader.setUniform2f("rectSize", (float) width, (float) height);
+        roundedRectShader.setUniform1f("cornerRadius", radius);
+        roundedRectShader.setUniform1i("useTex", 1);
+        roundedRectShader.setUniform1i("texture", 0); //DEFAULT OPENGL RENDERING
+
+        drawTexturedRect(texture, x, y, width, height, 0, 0, 1, 1);
+
+        roundedRectShader.release();
+    }
+
+    /**
+     * Renders a textured rounded corners rectangle on the screen.
+     *
+     * @param  texture    the texture to be rendered
+     * @param  x          the x-coordinate of the rectangle's position
+     * @param  y          the y-coordinate of the rectangle's position
+     * @param  width      the width of the rectangle
+     * @param  height     the height of the rectangle
+     * @param  u          the u-coordinate of the texture's starting position
+     * @param  v          the v-coordinate of the texture's starting position
+     * @param  uWidth     the width of the texture region to be rendered
+     * @param  vHeight    the height of the texture region to be rendered
+     * @param  radius     the radius of the rounded corners
+     */
+    public static void renderTexturedRoundedCornersRect(UITexture texture, int x, int y, int width, int height, float u, float v, float uWidth, float vHeight, float radius) {
+        roundedRectShader.use();
+        roundedRectShader.setUniform2f("rectPosition", x, y);
+        roundedRectShader.setUniform2f("rectSize", width, height);
+        roundedRectShader.setUniform1f("cornerRadius", radius);
+        roundedRectShader.setUniform1i("useTex", 1);
+        roundedRectShader.setUniform1i("texture", 0); //DEFAULT OPENGL RENDERING
+
+        final float uMin = (float) (u / texture.getWidth());
+        final float vMin = (float) (v / texture.getHeight());
+        final float uMax = (float) ((u + uWidth) / texture.getWidth());
+        final float vMax = (float) ((v + vHeight) / texture.getHeight());
+
+        drawTexturedRect(texture, x, y, width, height, uMin, vMin, uMax, vMax);
+
+        roundedRectShader.release();
+    }
+
+    /**
+     * Render a textured rectangle with rounded corners.
+     *
+     * @param  texture   the texture to be rendered
+     * @param  x         the x-coordinate of the top-left corner of the rectangle
+     * @param  y         the y-coordinate of the top-left corner of the rectangle
+     * @param  width     the width of the rectangle
+     * @param  height    the height of the rectangle
+     * @param  u         the u-coordinate of the top-left corner of the texture region
+     * @param  v         the v-coordinate of the top-left corner of the texture region
+     * @param  uWidth    the width of the texture region
+     * @param  vHeight   the height of the texture region
+     * @param  radius    the radius of the rounded corners
+     */
+    public static void renderTexturedRoundedCornersRect(UITexture texture, double x, double y, double width, double height, float u, float v, float uWidth, float vHeight, float radius) {
+        roundedRectShader.use();
+        roundedRectShader.setUniform2f("rectPosition", (float) x, (float) y);
+        roundedRectShader.setUniform2f("rectSize", (float) width, (float) height);
+        roundedRectShader.setUniform1f("cornerRadius", radius);
+        roundedRectShader.setUniform1i("useTex", 1);
+        roundedRectShader.setUniform1i("texture", 0); //DEFAULT OPENGL RENDERING
+
+        final float uMin = (float) (u / texture.getWidth());
+        final float vMin = (float) (v / texture.getHeight());
+        final float uMax = (float) ((u + uWidth) / texture.getWidth());
+        final float vMax = (float) ((v + vHeight) / texture.getHeight());
+
+        drawTexturedRect(texture, x, y, width, height, uMin, vMin, uMax, vMax);
+
+        roundedRectShader.release();
+    }
+
+    /**
      * Draws a textured rectangle on the screen.
      *
      * @param  texture  the texture to be drawn
@@ -109,6 +230,7 @@ public class UIUtils {
         RenderSystem.defaultBlendFunc();
 
         RenderSystem.enableTexture();
+        RenderSystem.activeTexture(GL20.GL_TEXTURE0);
         minecraft.getTextureManager().bind(texture.getTexture());
 
         bufferBuilder.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_TEX);
@@ -147,6 +269,52 @@ public class UIUtils {
      */
     public static void renderColoredRect(double x, double y, double width, double height, Color color) {
         drawColoredRect(x, y, width, height, color);
+    }
+
+    /**
+     * Renders a colored rounded corners rectangle at the specified position with the specified dimensions.
+     *
+     * @param  x       the x-coordinate of the rectangle's position
+     * @param  y       the y-coordinate of the rectangle's position
+     * @param  width   the width of the rectangle
+     * @param  height  the height of the rectangle
+     * @param  color   the color of the rectangle
+     * @param  radius  the radius of the rounded corners
+     */
+    public static void renderColoredRoundedCornersRect(int x, int y, int width, int height, Color color, float radius) {
+        roundedRectShader.use();
+        roundedRectShader.setUniform2f("rectPosition", x, y);
+        roundedRectShader.setUniform2f("rectSize", width, height);
+        roundedRectShader.setUniform1f("cornerRadius", radius);
+        roundedRectShader.setUniform1i("useTex", 0);
+        roundedRectShader.setUniform4f("color", color.getRed() / 255.0f, color.getGreen() / 255.0f, color.getBlue() / 255.0f, 1.0f);
+
+        drawColoredRect(x, y, width, height, color);
+
+        roundedRectShader.release();
+    }
+
+    /**
+     * Renders a colored rounded corners rectangle on the screen.
+     *
+     * @param  x      the x coordinate of the top-left corner of the rectangle
+     * @param  y      the y coordinate of the top-left corner of the rectangle
+     * @param  width  the width of the rectangle
+     * @param  height the height of the rectangle
+     * @param  color  the color of the rectangle
+     * @param  radius the radius of the rounded corners
+     */
+    public static void renderColoredRoundedCornersRect(double x, double y, double width, double height, Color color, float radius) {
+        roundedRectShader.use();
+        roundedRectShader.setUniform2f("rectPosition", (float) x, (float) y);
+        roundedRectShader.setUniform2f("rectSize", (float) width, (float) height);
+        roundedRectShader.setUniform1f("cornerRadius", radius);
+        roundedRectShader.setUniform1i("useTex", 0);
+        roundedRectShader.setUniform4f("color", color.getRed() / 255.0f, color.getGreen() / 255.0f, color.getBlue() / 255.0f, 1.0f);
+
+        drawColoredRect(x, y, width, height, color);
+
+        roundedRectShader.release();
     }
 
     /**
@@ -208,6 +376,54 @@ public class UIUtils {
      */
     public static void renderColoredRect(double x, double y, double width, double height, Color color, float alpha) {
         drawColoredRectWithAlpha(x, y, width, height, color, alpha);
+    }
+
+    /**
+     * Renders a colored rounded corners rectangle on the screen.
+     *
+     * @param  x         the x-coordinate of the top-left corner of the rectangle
+     * @param  y         the y-coordinate of the top-left corner of the rectangle
+     * @param  width     the width of the rectangle
+     * @param  height    the height of the rectangle
+     * @param  color     the color of the rectangle
+     * @param  alpha     the alpha value of the rectangle (transparency)
+     * @param  radius    the radius of the rounded corners of the rectangle
+     */
+    public static void renderColoredRoundedCornersRect(int x, int y, int width, int height, Color color, float alpha, float radius) {
+        roundedRectShader.use();
+        roundedRectShader.setUniform2f("rectPosition", x, y);
+        roundedRectShader.setUniform2f("rectSize", width, height);
+        roundedRectShader.setUniform1f("cornerRadius", radius);
+        roundedRectShader.setUniform1i("useTex", 0);
+        roundedRectShader.setUniform4f("color", color.getRed() / 255.0f, color.getGreen() / 255.0f, color.getBlue() / 255.0f, alpha);
+
+        drawColoredRectWithAlpha(x, y, width, height, color, alpha);
+
+        roundedRectShader.release();
+    }
+
+    /**
+     * Render a colored rounded corners rectangle at the specified position and size.
+     *
+     * @param  x      the x-coordinate of the top-left corner of the rectangle
+     * @param  y      the y-coordinate of the top-left corner of the rectangle
+     * @param  width  the width of the rectangle
+     * @param  height the height of the rectangle
+     * @param  color  the color of the rectangle
+     * @param  alpha  the transparency of the rectangle
+     * @param  radius the radius of the rounded corners
+     */
+    public static void renderColoredRoundedCornersRect(double x, double y, double width, double height, Color color, float alpha, float radius) {
+        roundedRectShader.use();
+        roundedRectShader.setUniform2f("rectPosition", (float) x, (float) y);
+        roundedRectShader.setUniform2f("rectSize", (float) width, (float) height);
+        roundedRectShader.setUniform1f("cornerRadius", radius);
+        roundedRectShader.setUniform1i("useTex", 0);
+        roundedRectShader.setUniform4f("color", color.getRed() / 255.0f, color.getGreen() / 255.0f, color.getBlue() / 255.0f, alpha);
+
+        drawColoredRectWithAlpha(x, y, width, height, color, alpha);
+
+        roundedRectShader.release();
     }
 
     /**
