@@ -20,6 +20,12 @@ import net.minecraftforge.fml.network.NetworkEvent;
 import java.util.Objects;
 import java.util.function.Supplier;
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class S2CAreaPacketData extends S2CPacketData {
 
     private PacketType packetType;
@@ -96,7 +102,7 @@ public class S2CAreaPacketData extends S2CPacketData {
             areaManager.registerArea(this.area);
         }
         if (this.packetType.equals(PacketType.SHOW_MENU)) {
-            areaManager.showMenu();
+            areaManager.showAvailableMenu();
         }
     }
 

@@ -4,9 +4,16 @@ package fr.summumnetwork.skyblockmod.client.ui.shaders;/*
  * SummumNetwork All right Reserved
  */
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public enum ShadersEffects {
 
-    ROUNDED_RECT(ShadersRegistry.V_DEFAULT.getShader(), ShadersRegistry.F_ROUNDED_RECT.getShader());
+    ROUNDED_RECT(ShadersRegistry.V_DEFAULT.getShader(), ShadersRegistry.F_ROUNDED_RECT.getShader()),
+    ;
 
     private final Shader[] shaders;
 

@@ -7,9 +7,15 @@ package fr.summumnetwork.skyblockmod.client.ui.gui.components.misc;/*
 import com.mojang.blaze3d.matrix.MatrixStack;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.icons.ArrowIconComponent;
+import fr.summumnetwork.skyblockmod.client.ui.gui.components.icons.IconComponent;
 import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
 
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -54,9 +60,11 @@ public class HorizontalPageSelectorComponent extends UIComponent {
             this.goToNextPage();
         });
 
-        arrowLeftFrame.addChildren(new ArrowIconComponent(arrowLeftFrame, 0, 0, 16, 16, ArrowIconComponent.Direction.LEFT).centerX().centerY());
+        arrowLeftFrame.addChildren(
+                new IconComponent(arrowLeftFrame, 0, 0, 16, 16, IconComponent.Icons.ARROW_LEFT).withColor(ColorUtils.LIGHT_GRAY.getColor()).centerX().centerY());
         pageTitleFrame.addChildren(this.pageTitleComponent.centerX().centerY());
-        arrowRightFrame.addChildren(new ArrowIconComponent(arrowLeftFrame, 0, 0, 16, 16, ArrowIconComponent.Direction.RIGHT).centerX().centerY());
+        arrowRightFrame.addChildren(
+                new IconComponent(arrowLeftFrame, 0, 0, 16, 16, IconComponent.Icons.ARROW_RIGHT).withColor(ColorUtils.LIGHT_GRAY.getColor()).centerX().centerY());
         this.addChildren(arrowLeftFrame, pageTitleFrame, arrowRightFrame);
     }
 

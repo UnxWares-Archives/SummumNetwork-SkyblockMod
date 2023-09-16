@@ -2,6 +2,7 @@ package fr.summumnetwork.skyblockmod.client.ui.gui.components.areas;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
@@ -20,18 +21,26 @@ import net.minecraft.util.text.TranslationTextComponent;
  * SummumNetwork All right Reserved
  */
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class AreaElementComponent extends UIComponent {
 
     private final UITexture texture;
+    private final AreaManager areaManager;
     private final Area area;
 
-    public AreaElementComponent(UINode parentNode, double x, double y, Area area) {
+    public AreaElementComponent(UINode parentNode, double x, double y, AreaManager areaManager, Area area) {
         super(parentNode,
                 x,
                 y,
                 1002,
                 83);
         this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/areas/element.png"), 1002, 125);
+        this.areaManager = areaManager;
         this.area = area;
     }
 
@@ -40,7 +49,7 @@ public class AreaElementComponent extends UIComponent {
         final TexturedButtonComponent modifyButton = new TexturedButtonComponent(this, -106, 0, 167, 38, this.texture, 0, 87, 167, 38);
         final TexturedButtonComponent showButton = new TexturedButtonComponent(this, -41, 0, 38, 38, this.texture, 191, 87, 38, 38);
 
-        modifyButton.addMouseClickListeners((mouseX, mouseY, id) -> System.out.println("CLICK MODIFY"));
+        modifyButton.addMouseClickListeners((mouseX, mouseY, id) -> this.areaManager.showEditMenu(this.area));
         showButton.addChildren(new TooltipComponent(showButton, 0.05f, new TranslationTextComponent("component.skyblockmod.area.element.tooltip.show"),
                 new TranslationTextComponent("misc.skyblockmod.status.show")));
 

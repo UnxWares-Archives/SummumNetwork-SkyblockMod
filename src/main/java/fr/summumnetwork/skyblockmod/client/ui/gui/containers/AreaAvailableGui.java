@@ -22,6 +22,12 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class AreaAvailableGui extends UIContainer {
 
     private final UITexture texture;
@@ -73,7 +79,7 @@ public class AreaAvailableGui extends UIContainer {
 
         for (int i = startIndex; i < endIndex; i++) {
             final Area area = this.areas.stream().skip(i).findFirst().orElse(null);
-            final AreaElementComponent component = new AreaElementComponent(this.getNode(), 0, yOffset, area);
+            final AreaElementComponent component = new AreaElementComponent(this.getNode(), 0, yOffset, this.areaManager,  area);
             component.refresh();
 
             this.addComponents(component.centerX());

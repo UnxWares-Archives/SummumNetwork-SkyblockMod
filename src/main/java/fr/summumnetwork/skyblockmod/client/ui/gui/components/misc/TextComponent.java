@@ -19,13 +19,19 @@ import java.awt.*;
  * SummumNetwork All right Reserved
  */
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class TextComponent extends UIComponent {
 
     private final FontManager fontManager;
-    private final float scale;
     private final Color color;
     private final boolean centerText;
 
+    private float scale;
     private String text;
 
     public TextComponent(UINode parentNode, int x, int y, String text, float scale, Color color) {
@@ -72,6 +78,11 @@ public class TextComponent extends UIComponent {
 
         this.centerX();
         this.centerY();
+    }
+
+    public TextComponent setScale(float scale) {
+        this.scale = scale;
+        return this;
     }
 
     public void setText(String text) {

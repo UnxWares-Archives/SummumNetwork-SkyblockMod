@@ -8,10 +8,17 @@ import fr.summumnetwork.skyblockmod.SkyblockMod;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL20;
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public enum ShadersRegistry {
 
     V_DEFAULT(GL20.GL_VERTEX_SHADER, new ResourceLocation(SkyblockMod.MOD_ID, "shaders/default.vsh")),
-    F_ROUNDED_RECT(GL20.GL_FRAGMENT_SHADER, new ResourceLocation(SkyblockMod.MOD_ID, "shaders/rounded_rect.fsh"));
+    F_ROUNDED_RECT(GL20.GL_FRAGMENT_SHADER, new ResourceLocation(SkyblockMod.MOD_ID, "shaders/rounded_rect.fsh")),
+    ;
 
     private final int type;
     private final ResourceLocation resource;

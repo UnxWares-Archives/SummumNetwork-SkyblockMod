@@ -8,14 +8,21 @@ package fr.summumnetwork.skyblockmod.core.utils;
 
 import java.awt.*;
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public enum ColorUtils {
 
     BLACK(Color.BLACK),
     WHITE(Color.WHITE),
     LIGHT_GRAY(new Color(85, 85, 85)),
     LIGHT_GREEN(Color.GREEN),
-    SPECIAL_ORANGE(new Color(184, 65, 45)),
-    SPECIAL_ORANGE_1(new Color(130, 36, 21)),
+    SPECIAL_ORANGE(new Color(184, 65, 45)), //SUMMUMNETWORK COLOR
+    SPECIAL_ORANGE_1(new Color(130, 36, 21)), //SUMMUMNETWORK COLOR VARIANT
+    PORCELAIN_PINK(new Color(220, 199, 199)),
     RAINBOW(Color.getHSBColor((System.currentTimeMillis() % 4000L) / 4000.0f, 0.8f, 0.8f))
     ;
 
