@@ -15,6 +15,12 @@ import org.lwjgl.opengl.GL20;
 
 import java.awt.*;
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class UIUtils {
 
     private static final Minecraft minecraft;
@@ -453,6 +459,64 @@ public class UIUtils {
         bufferBuilder.vertex(x, y + height, 0).color(r, g, b, alpha).endVertex();
         bufferBuilder.vertex(x + width, y + height, 0).color(r, g, b, alpha).endVertex();
         bufferBuilder.vertex(x + width, y, 0).color(r, g, b, alpha).endVertex();
+        bufferBuilder.end();
+        WorldVertexBufferUploader.end(bufferBuilder);
+
+        RenderSystem.enableTexture();
+        RenderSystem.disableBlend();
+    }
+
+    /**
+     * Renders a colored vertical line on the screen.
+     *
+     * @param  x      the x-coordinate of the starting point of the line
+     * @param  y      the y-coordinate of the starting point of the line
+     * @param  width  the width of the line
+     * @param  height the height of the line
+     * @param  color  the color of the line
+     */
+    public static void renderColoredVerticalLine(int x, int y, int width, int height, Color color) {
+        drawColoredVerticalLine(x, y, width, height, color);
+    }
+
+    /**
+     * Renders a colored vertical line on the screen.
+     *
+     * @param  x      the x-coordinate of the starting point of the line
+     * @param  y      the y-coordinate of the starting point of the line
+     * @param  width  the width of the line
+     * @param  height the height of the line
+     * @param  color  the color of the line
+     */
+    public static void renderColoredVerticalLine(double x, double y, double width, double height, Color color) {
+        drawColoredVerticalLine(x, y, width, height, color);
+    }
+
+    /**
+     * Draws a colored vertical line on the screen.
+     *
+     * @param  x       the x-coordinate of the starting point
+     * @param  y       the y-coordinate of the starting point
+     * @param  width   the width of the line
+     * @param  height  the height of the line
+     * @param  color   the color of the line
+     */
+    private static void drawColoredVerticalLine(double x, double y, double width, double height, Color color) {
+        float r = color.getRed() / 255.0F;
+        float g = color.getGreen() / 255.0F;
+        float b = color.getBlue() / 255.0F;
+
+        Tessellator tessellator = Tessellator.getInstance();
+        BufferBuilder bufferBuilder = tessellator.getBuilder();
+
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.disableTexture();
+        RenderSystem.lineWidth((float) width);
+
+        bufferBuilder.begin(GL11.GL_LINES, DefaultVertexFormats.POSITION_COLOR);
+        bufferBuilder.vertex(x, y, 0).color(r, g, b, 1.0f).endVertex();
+        bufferBuilder.vertex(x, y + height, 0).color(r, g, b, 1.0f).endVertex();
         bufferBuilder.end();
         WorldVertexBufferUploader.end(bufferBuilder);
 

@@ -16,6 +16,12 @@ import org.apache.logging.log4j.util.TriConsumer;
 import java.util.Arrays;
 import java.util.List;
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public abstract class UIComponent extends UINode {
 
     public final FontManager fontManager;
@@ -81,9 +87,18 @@ public abstract class UIComponent extends UINode {
 
     protected abstract void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks);
 
-    protected void update() {
+    @Override
+    public void updateNode(UINode parent) {
+        super.updateNode(parent);
+
         for (UIComponent component : this.children) {
-            component.update();
+            component.updateNode(this);
+        }
+    }
+
+    public void tick() {
+        for (UIComponent component : this.children) {
+            component.tick();
         }
     }
 
@@ -94,26 +109,6 @@ public abstract class UIComponent extends UINode {
     @SafeVarargs
     public final void addMouseClickListeners(TriConsumer<Double, Double, Integer>... listeners) {
         this.mouseClickListeners.addAll(Arrays.asList(listeners));
-    }
-
-    public UIComponent centerX() {
-        this.renderX = this.getCenteredX(this.parentNode);
-        return this;
-    }
-
-    public UIComponent centerY() {
-        this.renderY = this.getCenteredY(this.parentNode);
-        return this;
-    }
-
-    public UIComponent endX() {
-        this.renderX = this.getEndX(this.parentNode);
-        return this;
-    }
-
-    public UIComponent endY() {
-        this.renderY = this.getEndY(this.parentNode);
-        return this;
     }
 
     protected void mouseClicked(double x, double y, double mouseX, double mouseY, int button) {
@@ -130,4 +125,40 @@ public abstract class UIComponent extends UINode {
             listeners.accept(mouseX, mouseY, button);
         }
     }
+
+    protected void keyPressed(int keyCode, int scanCode, int modifiers) {
+        this.keyPressedComponent(keyCode, scanCode, modifiers);
+
+        for (UIComponent component : this.children) {
+            component.keyPressed(keyCode, scanCode, modifiers);
+        }
+    }
+
+    public void keyPressedComponent(int keyCode, int scanCode, int modifiers) {
+
+    }
+
+    public UIComponent centerX() {
+        this.renderX = this.getCenteredX(this.parentNode);
+        this.centerX = true;
+        return this;
+    }
+
+    public UIComponent centerY() {
+        this.renderY = this.getCenteredY(this.parentNode);
+        this.centerY = true;
+        return this;
+    }
+
+    public UIComponent endX() {
+        this.renderX = this.getEndX(this.parentNode);
+        return this;
+    }
+
+    public UIComponent endY() {
+        this.renderY = this.getEndY(this.parentNode);
+        return this;
+    }
+
+
 }

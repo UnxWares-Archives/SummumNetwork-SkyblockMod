@@ -12,10 +12,16 @@ import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
 import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextComponent;
+import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextInputComponent;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
 import net.minecraft.util.ResourceLocation;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -46,7 +52,7 @@ public class AreaEditNameComponent extends UIComponent {
 
     @Override
     protected void initComponent() {
-        this.addChildren(new TextComponent(this, 0, 2.5, area.getName(), 0.05f, ColorUtils.WHITE.getColor(), true).centerX().centerY());
+        this.addChildren(new TextInputComponent(this, 0, 2.5, 50, 20, 0.06f, ColorUtils.WHITE.getColor(), this.area.getName(), 16).centerX().centerY());
     }
 
     @Override

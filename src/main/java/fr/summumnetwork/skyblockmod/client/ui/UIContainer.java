@@ -15,19 +15,25 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Arrays;
 import java.util.List;
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public abstract class UIContainer extends Screen {
 
     protected final List<UIComponent> components;
 
     protected UINode node;
-    protected boolean isCentered;
 
     /* Default Constructor */
     public UIContainer(ITextComponent title, double x, double y, double width, double height) {
         super(title);
         this.components = Lists.newArrayList();
         this.node = new UINode(x, y, width, height, this.getScaleFactor());
-        this.isCentered = false;
+        this.node.setCenterX(false);
+        this.node.setCenterY(false);
     }
 
 
@@ -36,7 +42,8 @@ public abstract class UIContainer extends Screen {
         super(title);
         this.components = Lists.newArrayList();
         this.node = new UINode(width, height, this.getScaleFactor());
-        this.isCentered = true;
+        this.node.setCenterX(true);
+        this.node.setCenterY(true);
     }
 
     @Override
@@ -70,11 +77,20 @@ public abstract class UIContainer extends Screen {
     @Override
     public void tick() {
         super.tick();
-        this.getNode().update(this.isCentered);
+        this.getNode().updateNode();
 
         for (UIComponent component : this.components) {
-            component.update();
+            component.updateNode(this.getNode());
+            component.tick();
         }
+    }
+
+    @Override
+    public boolean keyPressed(int pKeyCode, int pScanCode, int pModifiers) {
+        for (UIComponent component : this.components) {
+            component.keyPressed(pKeyCode, pScanCode, pModifiers);
+        }
+        return super.keyPressed(pKeyCode, pScanCode, pModifiers);
     }
 
     @Override

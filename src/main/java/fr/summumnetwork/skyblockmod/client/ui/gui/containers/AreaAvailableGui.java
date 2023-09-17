@@ -20,7 +20,14 @@ import net.minecraft.util.text.TranslationTextComponent;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -49,7 +56,9 @@ public class AreaAvailableGui extends UIContainer {
 
     @Override
     protected void initContainer() {
-        this.areas = this.areaManager.getAreas().stream().sorted(Comparator.comparingInt(Area::getId)).collect(Collectors.toList());
+        this.areas = this.areaManager.getAreas().stream().sorted(Comparator.comparingInt(Area::getId))
+                .filter(area -> area.getDimension().equals(
+                        Objects.requireNonNull(this.areaManager.getGameplayManager().getMinecraft().player).level.dimension().location())).collect(Collectors.toList());
 
         this.pageSelectorComponent = new HorizontalPageSelectorComponent(this.getNode(), 0, -20);
         this.pageSelectorComponent.setCurrentPage(this.currentPage);

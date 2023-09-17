@@ -14,6 +14,12 @@ import java.awt.*;
  * SummumNetwork All right Reserved
  */
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public enum ColorUtils {
 
     BLACK(Color.BLACK),
@@ -23,7 +29,6 @@ public enum ColorUtils {
     SPECIAL_ORANGE(new Color(184, 65, 45)), //SUMMUMNETWORK COLOR
     SPECIAL_ORANGE_1(new Color(130, 36, 21)), //SUMMUMNETWORK COLOR VARIANT
     PORCELAIN_PINK(new Color(220, 199, 199)),
-    RAINBOW(Color.getHSBColor((System.currentTimeMillis() % 4000L) / 4000.0f, 0.8f, 0.8f))
     ;
 
     private final Color color;
@@ -34,5 +39,9 @@ public enum ColorUtils {
 
     public Color getColor() {
         return color;
+    }
+
+    public static Color getRainbowColor() {
+        return Color.getHSBColor((System.currentTimeMillis() % 4000L) / 4000.0f, 0.8f, 0.8f);
     }
 }

@@ -8,10 +8,18 @@ package fr.summumnetwork.skyblockmod.client.ui;
 
 import net.minecraft.client.Minecraft;
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class UINode {
 
     protected double renderX, renderY, x, y, width, height;
     protected int scaleFactor;
+    protected boolean centerX;
+    protected boolean centerY;
 
     public UINode(double x, double y, double width, double height) {
         this.x = x;
@@ -39,6 +47,8 @@ public class UINode {
         this.y = this.getCenteredY();
         this.renderX = this.x;
         this.renderY = this.y;
+        this.centerX = true;
+        this.centerY = true;
     }
 
     public UINode(double width, double height, int scaleFactor) {
@@ -49,14 +59,20 @@ public class UINode {
         this.renderX = this.x;
         this.renderY = this.y;
         this.scaleFactor = scaleFactor;
+        this.centerX = true;
+        this.centerY = true;
     }
 
-    public void update(boolean isCentered) {
-        if (!isCentered) return;
-        this.setX(this.getCenteredX());
-        this.setY(this.getCenteredY());
+    public void updateNode() {
+        if (this.centerX) this.setX(this.getCenteredX());
+        if (this.centerY) this.setY(this.getCenteredY());
         this.setRenderX(this.getX());
         this.setRenderY(this.getY());
+    }
+
+    public void updateNode(UINode parent) {
+        if (this.centerX) this.setRenderX(this.getCenteredX(parent));
+        if (this.centerY) this.setRenderY(this.getCenteredY(parent));
     }
 
     public boolean isMouseOver(double x, double y, double mouseX, double mouseY) {
@@ -142,6 +158,14 @@ public class UINode {
 
     public void setRenderY(double renderY) {
         this.renderY = renderY;
+    }
+
+    public void setCenterX(boolean centerX) {
+        this.centerX = centerX;
+    }
+
+    public void setCenterY(boolean centerY) {
+        this.centerY = centerY;
     }
 
     public void setWidth(double width) {

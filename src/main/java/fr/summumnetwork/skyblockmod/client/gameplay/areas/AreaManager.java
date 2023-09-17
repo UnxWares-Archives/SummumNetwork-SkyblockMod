@@ -22,6 +22,12 @@ import java.util.Set;
  * SummumNetwork All right Reserved
  */
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class AreaManager {
 
     private final GameplayManager gameplayManager;
@@ -67,5 +73,9 @@ public class AreaManager {
 
     public Set<Area> getAreas() {
         return areas;
+    }
+
+    public GameplayManager getGameplayManager() {
+        return gameplayManager;
     }
 }
