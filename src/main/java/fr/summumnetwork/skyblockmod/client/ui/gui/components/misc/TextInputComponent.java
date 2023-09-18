@@ -20,12 +20,20 @@ import java.awt.*;
  * SummumNetwork All right Reserved
  */
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class TextInputComponent extends UIComponent {
 
     private final StringBuilder textBuilder;
     private final float scale;
     private final Color color;
     private final int maxChars;
+    private final double defaultWidth;
+    private final double defaultHeight;
 
     private TextComponent textComponent;
     private boolean isFocused;
@@ -42,24 +50,28 @@ public class TextInputComponent extends UIComponent {
         this.scale = scale;
         this.color = color;
         this.maxChars = maxChars;
+        this.defaultWidth = width;
+        this.defaultHeight = height;
     }
 
     public TextInputComponent(UINode parentNode, double x, double y, double width, double height, float scale, Color color, String defaultText, int maxChars) {
         super(parentNode,
                 x,
                 y,
-                width,
-                height,
+                SkyblockMod.getClientManager().getFontManager().getTextWidth(defaultText) * scale,
+                SkyblockMod.getClientManager().getFontManager().getTextHeight(defaultText) * scale,
                 1);
         this.textBuilder = new StringBuilder(defaultText);
         this.scale = scale;
         this.color = color;
         this.maxChars = maxChars;
+        this.defaultWidth = width;
+        this.defaultHeight = height;
     }
 
     @Override
     protected void initComponent() {
-        this.textComponent = new TextComponent(this, 0, 0, this.textBuilder.toString(), scale, this.color, true);
+        this.textComponent = new TextComponent(this, 0, 0, this.textBuilder.toString(), scale, this.color);
         if (this.textBuilder.length() > 0) this.updateText(this.textBuilder.toString());
 
         this.addChildren(this.textComponent.centerY());
@@ -115,8 +127,8 @@ public class TextInputComponent extends UIComponent {
         this.height = SkyblockMod.getClientManager().getFontManager().getTextHeight(text) * scale;
 
         if (this.textBuilder.toString().isEmpty()) {
-            this.width = 20;
-            this.height = 20;
+            this.width = this.defaultWidth;
+            this.height = this.defaultHeight;
         }
 
         this.textComponent.setText(text);

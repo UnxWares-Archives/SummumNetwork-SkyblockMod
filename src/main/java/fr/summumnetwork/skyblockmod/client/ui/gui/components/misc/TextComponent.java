@@ -25,11 +25,16 @@ import java.awt.*;
  * SummumNetwork All right Reserved
  */
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class TextComponent extends UIComponent {
 
     private final FontManager fontManager;
     private final Color color;
-    private final boolean centerText;
 
     private float scale;
     private String text;
@@ -44,11 +49,10 @@ public class TextComponent extends UIComponent {
         this.fontManager = SkyblockMod.getClientManager().getFontManager();
         this.scale = scale;
         this.color = color;
-        this.centerText = false;
         this.text = text;
     }
 
-    public TextComponent(UINode parentNode, double x, double y, String text, float scale, Color color, boolean centerText) {
+    public TextComponent(UINode parentNode, double x, double y, String text, float scale, Color color) {
         super(parentNode,
                 x,
                 y,
@@ -58,7 +62,6 @@ public class TextComponent extends UIComponent {
         this.fontManager = SkyblockMod.getClientManager().getFontManager();
         this.scale = scale;
         this.color = color;
-        this.centerText = centerText;
         this.text = text;
     }
 
@@ -75,9 +78,6 @@ public class TextComponent extends UIComponent {
     private void updateBounds() {
         this.width = this.fontManager.getTextWidth(this.text) * this.scale;
         this.height = this.fontManager.getTextHeight(this.text) * this.scale;
-
-        this.centerX();
-        this.centerY();
     }
 
     public TextComponent setScale(float scale) {
@@ -87,6 +87,5 @@ public class TextComponent extends UIComponent {
 
     public void setText(String text) {
         this.text = text;
-        if (this.centerText) this.updateBounds();
     }
 }

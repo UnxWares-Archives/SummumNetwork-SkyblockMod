@@ -23,6 +23,12 @@ import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
  * SummumNetwork All right Reserved
  */
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class HorizontalPageSelectorComponent extends UIComponent {
 
     private TextComponent pageTitleComponent;
@@ -51,7 +57,7 @@ public class HorizontalPageSelectorComponent extends UIComponent {
         final UIComponent pageTitleFrame = new FrameComponent(this, 0, 0, 52, 52).centerX();
         final UIComponent arrowRightFrame = new FrameComponent(this, 0, 0, 32, 32).endX().centerY();
 
-        this.pageTitleComponent = new TextComponent(pageTitleFrame, 0, 0, String.valueOf(this.currentPage + 1), 0.066f, ColorUtils.LIGHT_GRAY.getColor(), true);
+        this.pageTitleComponent = new TextComponent(pageTitleFrame, 0, 0, String.valueOf(this.currentPage + 1), 0.066f, ColorUtils.LIGHT_GRAY.getColor());
 
         arrowLeftFrame.addMouseClickListeners((mouseX, mouseY, id) -> {
             this.goToPreviousPage();
