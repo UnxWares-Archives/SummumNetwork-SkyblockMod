@@ -24,6 +24,12 @@ import java.awt.*;
  * SummumNetwork All right Reserved
  */
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class IconComponent extends UIComponent {
 
     private final UITexture texture;
@@ -34,7 +40,7 @@ public class IconComponent extends UIComponent {
 
     public IconComponent(UINode parentNode, double x, double y, double width, double height, Icons icon) {
         super(parentNode, x, y, width, height);
-        this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/icons/icons_atlas.png"), 128, 128);
+        this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/icons/icons_atlas.png"), 256, 128);
         this.icon = icon;
         this.color = ColorUtils.WHITE.getColor();
         this.alpha = 1.0f;
@@ -67,7 +73,10 @@ public class IconComponent extends UIComponent {
         ARROW_RIGHT(0,0, 64, 64),
         ARROW_UP(64, 0, 64, 64),
         ARROW_LEFT(0, 64, 64, 64),
-        ARROW_DOWN(64, 64, 64, 64);
+        ARROW_DOWN(64, 64, 64, 64),
+        WEATHER_SUN(128, 0, 64, 64),
+        WEATHER_RAIN(128, 64, 64, 64),
+        WEATHER_THUNDER(192, 0, 64, 64);
 
         private final int uMin;
         private final int vMin;

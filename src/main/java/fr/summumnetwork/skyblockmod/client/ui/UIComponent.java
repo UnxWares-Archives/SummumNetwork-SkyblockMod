@@ -22,6 +22,12 @@ import java.util.List;
  * SummumNetwork All right Reserved
  */
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public abstract class UIComponent extends UINode {
 
     public final FontManager fontManager;
@@ -152,13 +158,13 @@ public abstract class UIComponent extends UINode {
 
     public UIComponent endX() {
         this.renderX = this.getEndX(this.parentNode);
+        this.endX = true;
         return this;
     }
 
     public UIComponent endY() {
         this.renderY = this.getEndY(this.parentNode);
+        this.endY = true;
         return this;
     }
-
-
 }

@@ -10,8 +10,16 @@ import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
 import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.gui.components.flex.HorizontalFlexComponent;
+import fr.summumnetwork.skyblockmod.client.ui.gui.components.icons.IconComponent;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import net.minecraft.util.ResourceLocation;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -42,7 +50,14 @@ public class AreaEditWeatherComponent extends UIComponent {
 
     @Override
     protected void initComponent() {
+        final HorizontalFlexComponent middleFlex = new HorizontalFlexComponent(this, 0, 0);
 
+        middleFlex.addChildren(new IconComponent(middleFlex, 0, 0, 24, 24, IconComponent.Icons.WEATHER_SUN),
+                new IconComponent(middleFlex, 0, 0, 24, 24, IconComponent.Icons.WEATHER_RAIN),
+                new IconComponent(middleFlex, 0, 0, 24, 24, IconComponent.Icons.WEATHER_THUNDER));
+        middleFlex.setSpaceBetween(10f);
+
+        this.addChildren(middleFlex.centerX().centerY());
     }
 
     @Override

@@ -14,12 +14,20 @@ import net.minecraft.client.Minecraft;
  * SummumNetwork All right Reserved
  */
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class UINode {
 
     protected double renderX, renderY, x, y, width, height;
     protected int scaleFactor;
     protected boolean centerX;
     protected boolean centerY;
+    protected boolean endX;
+    protected boolean endY;
 
     public UINode(double x, double y, double width, double height) {
         this.x = x;
@@ -66,6 +74,8 @@ public class UINode {
     public void updateNode() {
         if (this.centerX) this.setX(this.getCenteredX());
         if (this.centerY) this.setY(this.getCenteredY());
+        if (this.endX) this.setX(this.getEndX());
+        if (this.endY) this.setY(this.getEndY());
         this.setRenderX(this.getX());
         this.setRenderY(this.getY());
     }
@@ -73,6 +83,8 @@ public class UINode {
     public void updateNode(UINode parent) {
         if (this.centerX) this.setRenderX(this.getCenteredX(parent));
         if (this.centerY) this.setRenderY(this.getCenteredY(parent));
+        if (this.endX) this.setRenderX(this.getEndX(parent));
+        if (this.endY) this.setRenderY(this.getEndY(parent));
     }
 
     public boolean isMouseOver(double x, double y, double mouseX, double mouseY) {

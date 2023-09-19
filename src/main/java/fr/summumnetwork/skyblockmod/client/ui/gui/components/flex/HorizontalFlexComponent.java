@@ -7,8 +7,12 @@ package fr.summumnetwork.skyblockmod.client.ui.gui.components.flex;/*
 import com.mojang.blaze3d.matrix.MatrixStack;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
-import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
-import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -49,13 +53,13 @@ public class HorizontalFlexComponent extends UIComponent {
             xOffset += (int) ((int) child.getWidth() + this.spaceBetween);
         }
 
-        this.width = width + this.spaceBetween;
+        this.width = width + ((this.children.size() - 1) * this.spaceBetween);
         this.height = height;
     }
 
     @Override
     protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks) {
-        UIUtils.renderColoredRect(x, y, width, height, ColorUtils.SPECIAL_ORANGE.getColor());
+        //UIUtils.renderColoredRect(x, y, width, height, ColorUtils.SPECIAL_ORANGE.getColor());
     }
 
     public void setSpaceBetween(double spaceBetween) {

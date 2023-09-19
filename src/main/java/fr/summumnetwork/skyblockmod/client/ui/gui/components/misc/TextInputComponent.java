@@ -26,6 +26,12 @@ import java.awt.*;
  * SummumNetwork All right Reserved
  */
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class TextInputComponent extends UIComponent {
 
     private final StringBuilder textBuilder;
@@ -38,6 +44,7 @@ public class TextInputComponent extends UIComponent {
     private TextComponent textComponent;
     private boolean isFocused;
     private int animationTicks;
+    private String defaultValue;
 
     public TextInputComponent(UINode parentNode, double x, double y, double width, double height, float scale, Color color, int maxChars) {
         super(parentNode,
@@ -105,6 +112,7 @@ public class TextInputComponent extends UIComponent {
                         this.textBuilder.deleteCharAt(this.textBuilder.length() - 1);
                     break;
                 case GLFW.GLFW_KEY_ENTER:
+                    if (this.textBuilder.toString().isEmpty()) this.textBuilder.append(this.defaultValue);
                     this.isFocused = false;
                 default:
             }
@@ -132,5 +140,9 @@ public class TextInputComponent extends UIComponent {
         }
 
         this.textComponent.setText(text);
+    }
+
+    public void setDefaultValue(String defaultValue) {
+        this.defaultValue = defaultValue;
     }
 }
