@@ -6,12 +6,18 @@ import net.minecraftforge.fml.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class C2SGenericPacket {
 
-    private IPacketData packetData;
+    private IPacket packetData;
 
-    public C2SGenericPacket(IPacketData packetData) {
-        if (packetData.getClass().getSuperclass().equals(C2SPacketData.class)) {
+    public C2SGenericPacket(IPacket packetData) {
+        if (packetData.getClass().getSuperclass().equals(C2SPacket.class)) {
             this.packetData = packetData;
         } else {
             SkyblockMod.LOGGER.error("[C2SGenericPacket] : Invalid call of PacketData (id: " + packetData.getId() + ") | PacketData is S2C and not C2S !");
@@ -26,7 +32,7 @@ public class C2SGenericPacket {
 
     public static C2SGenericPacket decode(PacketBuffer packetBuffer) {
         int packetDataId = packetBuffer.readInt();
-        IPacketData packetData = NetworkPacketDataRegistry.getById(packetDataId);
+        IPacket packetData = NetworkPacketDataRegistry.getById(packetDataId);
 
         if (packetData != null) {
             packetData.read(packetBuffer);

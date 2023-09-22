@@ -2,13 +2,20 @@ package fr.summumnetwork.skyblockmod.server.events;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
-import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaPacketData;
+import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
+import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaPacket;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.server.ServerManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.areas.AreaManager;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
 
 public class PlayerConnectionHandler {
 
@@ -22,7 +29,9 @@ public class PlayerConnectionHandler {
         }
 
         for (Area area : areaManager.getAreas()) {
-            new S2CAreaPacketData(S2CAreaPacketData.PacketType.REGISTER, area).sendToClient(player);
+            final AreaPacketData data = new AreaPacketData(area);
+
+            new S2CAreaPacket(S2CAreaPacket.PacketType.REGISTER, data).sendToClient(player);
         }
     }
 

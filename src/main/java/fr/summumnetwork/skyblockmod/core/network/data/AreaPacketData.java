@@ -1,0 +1,165 @@
+package fr.summumnetwork.skyblockmod.core.network.data;/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
+import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
+import fr.summumnetwork.skyblockmod.core.enums.WeatherType;
+import fr.summumnetwork.skyblockmod.core.network.IPacketData;
+import net.minecraft.network.PacketBuffer;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.vector.Vector3d;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
+public class AreaPacketData implements IPacketData {
+
+    private int id;
+    private String name;
+    private int priority;
+    private long time;
+    private boolean overrideTime;
+    private WeatherType weather;
+    private boolean overrideWeather;
+    //TODO FLAGS
+    private ResourceLocation dimension;
+    private Vector3d aPosition, bPosition;
+
+    public AreaPacketData() {}
+
+    public AreaPacketData(Area area) {
+        this.id = area.getId();
+        this.name = area.getName();
+        this.priority = area.getPriority();
+        this.time = area.getTime();
+        this.overrideTime = area.isOverrideTime();
+        this.weather = area.getWeather();
+        this.overrideWeather = area.isOverrideWeather();
+        this.dimension = area.getDimension();
+        this.aPosition = area.getaPosition();
+        this.bPosition = area.getbPosition();
+    }
+
+    @Override
+    public void read(PacketBuffer input) {
+        this.id = input.readInt();
+        this.name = input.readUtf();
+        this.priority = input.readInt();
+        this.time = input.readLong();
+        this.overrideTime = input.readBoolean();
+        this.weather = WeatherType.getById(input.readInt());
+        this.overrideWeather = input.readBoolean();
+        this.dimension = input.readResourceLocation();
+        this.aPosition = new Vector3d(input.readDouble(), input.readDouble(), input.readDouble());
+        this.bPosition = new Vector3d(input.readDouble(), input.readDouble(), input.readDouble());
+    }
+
+    @Override
+    public void write(PacketBuffer output) {
+        output.writeInt(this.id);
+        output.writeUtf(this.name);
+        output.writeInt(this.priority);
+        output.writeLong(this.time);
+        output.writeBoolean(this.overrideTime);
+        output.writeInt(this.weather.getId());
+        output.writeBoolean(this.overrideWeather);
+        output.writeResourceLocation(this.dimension);
+        output.writeDouble(this.aPosition.x());
+        output.writeDouble(this.aPosition.y());
+        output.writeDouble(this.aPosition.z());
+        output.writeDouble(this.bPosition.x());
+        output.writeDouble(this.bPosition.y());
+        output.writeDouble(this.bPosition.z());
+    }
+
+    public Area getArea() {
+        return new Area(this.getId(), this.getName(), this.getPriority(),
+                this.getTime(), this.isOverrideTime(), this.getWeather(), this.isOverrideWeather(),
+                null, this.getDimension(), this.getaPosition(), this.getbPosition());
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getPriority() {
+        return priority;
+    }
+
+    public void setPriority(int priority) {
+        this.priority = priority;
+    }
+
+    public long getTime() {
+        return time;
+    }
+
+    public void setTime(long time) {
+        this.time = time;
+    }
+
+    public boolean isOverrideTime() {
+        return overrideTime;
+    }
+
+    public void setOverrideTime(boolean overrideTime) {
+        this.overrideTime = overrideTime;
+    }
+
+    public WeatherType getWeather() {
+        return weather;
+    }
+
+    public void setWeather(WeatherType weather) {
+        this.weather = weather;
+    }
+
+    public boolean isOverrideWeather() {
+        return overrideWeather;
+    }
+
+    public void setOverrideWeather(boolean overrideWeather) {
+        this.overrideWeather = overrideWeather;
+    }
+
+    public ResourceLocation getDimension() {
+        return dimension;
+    }
+
+    public void setDimension(ResourceLocation dimension) {
+        this.dimension = dimension;
+    }
+
+    public Vector3d getaPosition() {
+        return aPosition;
+    }
+
+    public void setaPosition(Vector3d aPosition) {
+        this.aPosition = aPosition;
+    }
+
+    public Vector3d getbPosition() {
+        return bPosition;
+    }
+
+    public void setbPosition(Vector3d bPosition) {
+        this.bPosition = bPosition;
+    }
+}

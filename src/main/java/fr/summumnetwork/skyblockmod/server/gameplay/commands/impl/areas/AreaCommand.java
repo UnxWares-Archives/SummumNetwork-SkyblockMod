@@ -12,13 +12,19 @@ import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.arguments.IntegerArgumentType;
 import fr.summumnetwork.skyblockmod.common.arguments.StringArgumentType;
 import fr.summumnetwork.skyblockmod.common.arguments.Vec3ArgumentType;
-import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaPacketData;
+import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaPacket;
 import fr.summumnetwork.skyblockmod.server.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandExecutor;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandHandler;
 import net.minecraft.command.CommandSource;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.math.vector.Vector3d;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
 
 public class AreaCommand extends CommandExecutor {
 
@@ -33,7 +39,7 @@ public class AreaCommand extends CommandExecutor {
     public int menu(CommandContext<CommandSource> context) throws CommandSyntaxException {
         final ServerPlayerEntity player = context.getSource().getPlayerOrException();
 
-        new S2CAreaPacketData(S2CAreaPacketData.PacketType.SHOW_MENU).sendToClient(player);
+        new S2CAreaPacket(S2CAreaPacket.PacketType.SHOW_MENU).sendToClient(player);
 
         return 0;
     }

@@ -12,7 +12,8 @@ import com.google.gson.Gson;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.core.enums.WeatherType;
-import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaPacketData;
+import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
+import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaPacket;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.ResourceLocation;
@@ -20,6 +21,12 @@ import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.util.text.TranslationTextComponent;
 
 import java.util.*;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
 
 public class AreaManager {
 
@@ -51,7 +58,9 @@ public class AreaManager {
                 new Vector3d(Math.round(bPosition.x()), Math.round(bPosition.y()), Math.round(bPosition.z())));
         this.repository.save(testArea);
         this.areas.add(testArea);
-        new S2CAreaPacketData(S2CAreaPacketData.PacketType.REGISTER, testArea).sendToAllClients();
+
+        final AreaPacketData data = new AreaPacketData(testArea);
+        new S2CAreaPacket(S2CAreaPacket.PacketType.REGISTER, data).sendToAllClients();
         SkyblockMod.LOGGER.info("[AreaManager] Successfully created " + name + String.format("(id: %s)", testArea.getId()));
     }
 
