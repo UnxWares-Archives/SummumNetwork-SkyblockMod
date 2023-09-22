@@ -13,10 +13,15 @@ import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.flex.HorizontalFlexComponent;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextComponent;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextInputComponent;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedButtonComponent;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
 import net.minecraft.util.ResourceLocation;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -60,7 +65,8 @@ public class AreaEditTimeComponent extends UIComponent {
     @Override
     protected void initComponent() {
         final HorizontalFlexComponent middleFlex = new HorizontalFlexComponent(this, 0, -4);
-        final HorizontalFlexComponent bottomFlex = new HorizontalFlexComponent(this, 0, -15);
+        System.out.println(this.area.isOverrideTime());
+        final AreaEditToggleComponent toggleComponent = new AreaEditToggleComponent(middleFlex, 0, -15, this.area.isOverrideTime());
         final TextInputComponent input =
                 new TextInputComponent(middleFlex, 0, 0, 5, 9, 0.06f, ColorUtils.WHITE.getColor(), String.valueOf(this.area.getTime()), 5);
         input.setDefaultValue("6000");
@@ -68,11 +74,7 @@ public class AreaEditTimeComponent extends UIComponent {
         middleFlex.addChildren(input, new TextComponent(middleFlex, 0, 0, "TICKS", 0.06f, ColorUtils.WHITE.getColor()));
         middleFlex.setSpaceBetween(2f);
 
-        bottomFlex.addChildren(new TexturedButtonComponent(bottomFlex, 0, 0, 101, 22, this.texture, 708, 385, 101, 22),
-                new TexturedButtonComponent(bottomFlex, 0, 0, 101, 22, this.texture, 823, 385, 101, 22));
-        bottomFlex.setSpaceBetween(3f);
-
-        this.addChildren(middleFlex.centerX().centerY(), bottomFlex.centerX().endY());
+        this.addChildren(middleFlex.centerX().centerY(), toggleComponent.centerX().endY());
     }
 
     @Override

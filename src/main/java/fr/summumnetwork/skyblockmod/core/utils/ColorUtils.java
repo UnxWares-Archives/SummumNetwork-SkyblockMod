@@ -20,6 +20,12 @@ import java.awt.*;
  * SummumNetwork All right Reserved
  */
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public enum ColorUtils {
 
     BLACK(Color.BLACK),
@@ -29,6 +35,9 @@ public enum ColorUtils {
     SPECIAL_ORANGE(new Color(184, 65, 45)), //SUMMUMNETWORK COLOR
     SPECIAL_ORANGE_1(new Color(130, 36, 21)), //SUMMUMNETWORK COLOR VARIANT
     PORCELAIN_PINK(new Color(220, 199, 199)),
+    YELLOW(Color.YELLOW),
+    LIGHT_BLUE(new Color(39, 180, 198)),
+    DARK_BLUE(new Color(17, 17, 202)),
     ;
 
     private final Color color;

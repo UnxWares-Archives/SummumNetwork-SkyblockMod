@@ -20,6 +20,12 @@ import fr.summumnetwork.skyblockmod.client.ui.UINode;
  * SummumNetwork All right Reserved
  */
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class HorizontalFlexComponent extends UIComponent {
 
     private double spaceBetween;

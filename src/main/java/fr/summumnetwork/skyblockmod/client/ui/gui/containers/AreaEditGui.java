@@ -6,6 +6,7 @@ package fr.summumnetwork.skyblockmod.client.ui.gui.containers;/*
 
 import com.mojang.blaze3d.matrix.MatrixStack;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.client.ui.UIContainer;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
 import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
@@ -22,23 +23,35 @@ import net.minecraft.util.text.TranslationTextComponent;
  * SummumNetwork All right Reserved
  */
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class AreaEditGui extends UIContainer {
 
     private final UITexture texture;
     private final UITexture componentsTexture;
+    private final AreaManager areaManager;
     private final Area area;
 
-    public AreaEditGui(Area area) {
+    public AreaEditGui(AreaManager areaManager, Area area) {
         super(new TranslationTextComponent("gui.skyblockmod.area.modify"),
                 1521,
                 796);
         this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/containers/areas/edit.png"), 1521, 796);
         this.componentsTexture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/areas/edit.png"), 1043, 494);
+        this.areaManager = areaManager;
         this.area = area;
     }
 
     @Override
     protected void initContainer() {
+        this.areaManager.setEditingArea(this.area);
+
+        final TexturedButtonComponent cancelButton = new TexturedButtonComponent(this.getNode(), -243, -29, 150, 47, this.componentsTexture, 210, 447, 150, 47);
+
         final int horizontalPadding = 168;
         final int verticalPadding= 166;
 
@@ -51,9 +64,20 @@ public class AreaEditGui extends UIContainer {
                 new AreaEditPositionsComponent(this.getNode(), -horizontalPadding, verticalPadding, this.area).endX(),
                 new AreaDeleteComponent(this.getNode(), -horizontalPadding, -verticalPadding, this.area).endX().endY());
 
+        cancelButton.addMouseClickListeners((mouseX, mouseY, id) -> {
+            this.onClose();
+            this.areaManager.setEditingArea(null);
+            this.areaManager.showAvailableMenu();
+        });
+
         this.addComponents(
-                new TexturedButtonComponent(this.getNode(), -243, -29, 150, 47, this.componentsTexture, 210, 447, 150, 47).endX().endY(), //CANCEL BUTTON
+                cancelButton.endX().endY(), //CANCEL BUTTON
                 new TexturedButtonComponent(this.getNode(), -32, -29, 199, 47, this.componentsTexture, 0, 447, 199, 47).endX().endY()); //SAVE BUTTON
+    }
+
+    @Override
+    public void onClose() {
+        super.onClose();
     }
 
     @Override

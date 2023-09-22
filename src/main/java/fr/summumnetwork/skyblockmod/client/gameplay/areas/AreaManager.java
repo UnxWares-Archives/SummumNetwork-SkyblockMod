@@ -28,12 +28,19 @@ import java.util.Set;
  * SummumNetwork All right Reserved
  */
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class AreaManager {
 
     private final GameplayManager gameplayManager;
     private final Set<Area> areas;
 
     private Area currentArea;
+    private Area editingArea;
 
     public AreaManager(GameplayManager gameplayManager) {
         this.gameplayManager = gameplayManager;
@@ -64,7 +71,7 @@ public class AreaManager {
     }
 
     public void showEditMenu(Area area) {
-        this.gameplayManager.getMinecraft().setScreen(new AreaEditGui(area));
+        this.gameplayManager.getMinecraft().setScreen(new AreaEditGui(this, area));
     }
 
     private boolean isAreaRegistered(int areaId) {
@@ -77,5 +84,9 @@ public class AreaManager {
 
     public GameplayManager getGameplayManager() {
         return gameplayManager;
+    }
+
+    public void setEditingArea(Area editingArea) {
+        this.editingArea = editingArea;
     }
 }
