@@ -3,7 +3,7 @@ package fr.summumnetwork.skyblockmod.server.events;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
-import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaPacket;
+import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaRegisterPacket;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.server.ServerManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.areas.AreaManager;
@@ -31,7 +31,7 @@ public class PlayerConnectionHandler {
         for (Area area : areaManager.getAreas()) {
             final AreaPacketData data = new AreaPacketData(area);
 
-            new S2CAreaPacket(S2CAreaPacket.PacketType.REGISTER, data).sendToClient(player);
+            new S2CAreaRegisterPacket(data).sendToClient(player);
         }
     }
 

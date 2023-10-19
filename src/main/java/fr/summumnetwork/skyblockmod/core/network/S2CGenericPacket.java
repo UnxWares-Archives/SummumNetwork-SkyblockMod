@@ -32,7 +32,7 @@ public class S2CGenericPacket {
 
     public static S2CGenericPacket decode(PacketBuffer packetBuffer) {
         int packetDataId = packetBuffer.readInt();
-        IPacket packetData = NetworkPacketDataRegistry.getById(packetDataId);
+        IPacket packetData = NetworkPacketRegistry.getById(packetDataId);
 
         if (packetData != null) {
             packetData.read(packetBuffer);

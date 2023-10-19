@@ -1,19 +1,13 @@
 package fr.summumnetwork.skyblockmod.server.gameplay.areas;
 
-/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
-
 import com.google.common.collect.Maps;
-import com.google.common.collect.Sets;
 import com.google.gson.Gson;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.core.enums.WeatherType;
 import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
-import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaPacket;
+import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaDeletePacket;
+import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaRegisterPacket;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.ResourceLocation;
@@ -21,6 +15,7 @@ import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.util.text.TranslationTextComponent;
 
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -32,36 +27,72 @@ public class AreaManager {
 
     private final GameplayManager gameplayManager;
     private final AreaRepository repository;
-    private final Set<Area> areas;
     private final Map<ServerPlayerEntity, Area> currentPlayerArea;
 
     public AreaManager(GameplayManager gameplayManager) {
         this.gameplayManager = gameplayManager;
-        this.repository = new AreaRepository();
-        this.areas = Sets.newHashSet();
+        this.repository = new AreaRepository(gameplayManager);
         this.currentPlayerArea = Maps.newConcurrentMap();
     }
 
     public void init() {
         SkyblockMod.LOGGER.info("[AreaManager] Initializing AreaManager !");
 
-        this.areas.add(this.repository.getDefaultArea());
-        this.areas.addAll(this.repository.loadAll());
+        this.gameplayManager.getGameSyncManager().addRepository(this.repository);
     }
 
-    public void createArea(String name, Vector3d aPosition, Vector3d bPosition, int priority, ResourceLocation dimension) {
-        final Area testArea = new Area(this.areas.size() + 1, name, priority,
-                100L, false,
-                WeatherType.CLEAR, false,
-                null, dimension,
-                new Vector3d(Math.round(aPosition.x()), Math.round(aPosition.y()), Math.round(aPosition.z())),
-                new Vector3d(Math.round(bPosition.x()), Math.round(bPosition.y()), Math.round(bPosition.z())));
-        this.repository.save(testArea);
-        this.areas.add(testArea);
+    public void registerArea(Area area) {
+        if (this.repository.getAreas().stream().noneMatch(a -> a.getId() == area.getId())) {
+            SkyblockMod.LOGGER.info("[AreaManager] REGISTERING NEW AREA " + new Gson().toJson(area));
+            final CompletableFuture<Area> createdAreaFuture = this.repository.create(area);
 
-        final AreaPacketData data = new AreaPacketData(testArea);
-        new S2CAreaPacket(S2CAreaPacket.PacketType.REGISTER, data).sendToAllClients();
-        SkyblockMod.LOGGER.info("[AreaManager] Successfully created " + name + String.format("(id: %s)", testArea.getId()));
+            createdAreaFuture.thenAccept(createdArea -> {
+                SkyblockMod.LOGGER.info("[AreaManager] Successfully created area with id " + createdArea.getId());
+                new S2CAreaRegisterPacket(new AreaPacketData(createdArea)).sendToAllClients();
+            }).exceptionally(exception -> {
+                SkyblockMod.LOGGER.info("[AreaManager] Failed to create area " + area.getName());
+                return null;
+            });
+            return;
+        }
+        SkyblockMod.LOGGER.info("[AreaManager] UPDATING AREA " + new Gson().toJson(area));
+        final CompletableFuture<Area> updatedAreaFuture = this.repository.update(area);
+
+        updatedAreaFuture.thenAccept(updatedArea -> {
+            SkyblockMod.LOGGER.info("[AreaManager] Successfully updated area with id " + updatedArea.getId());
+            new S2CAreaRegisterPacket(new AreaPacketData(updatedArea)).sendToAllClients();
+        }).exceptionally(exception -> {
+            SkyblockMod.LOGGER.info("[AreaManager] Failed to update area " + area.getName());
+            return null;
+        });
+    }
+
+    public void createArea(Area area) {
+        area.setTime(6000L);
+        area.setOverrideTime(false);
+        area.setWeather(WeatherType.CLEAR);
+        area.setOverrideWeather(false);
+        this.registerArea(area);
+    }
+
+    public void deleteArea(int id) {
+        final Optional<Area> optionalArea = this.repository.getAreaById(id);
+
+        if (!optionalArea.isPresent()) {
+            SkyblockMod.LOGGER.warn("[AreaManager] Failed to delete area id " + id);
+            return;
+        }
+
+        final Area area = optionalArea.get();
+        final CompletableFuture<Area> deletedAreaFuture = this.repository.delete(area);
+
+        deletedAreaFuture.thenAccept(deletedArea -> {
+            SkyblockMod.LOGGER.info("[AreaManager] Successfully deleted area with id " + deletedArea.getId());
+            new S2CAreaDeletePacket(new AreaPacketData(deletedArea)).sendToAllClients();
+        }).exceptionally(exception -> {
+            SkyblockMod.LOGGER.info("[AreaManager] Failed to delete area with id " + id);
+            return null;
+        });
     }
 
     public void checkPlayerArea(ServerPlayerEntity player) {
@@ -85,7 +116,7 @@ public class AreaManager {
     }
 
     private Optional<Area> getAreaInRange(Vector3d position, ResourceLocation dimension) {
-        return this.areas.stream()
+        return this.repository.getAreas().stream()
                 .filter(area -> area.getDimension().equals(dimension))
                 .filter(area -> area.isInAreaBounds(position))
                 .min(Comparator.comparingInt(Area::getPriority));
@@ -94,16 +125,16 @@ public class AreaManager {
     public void printLog() {
         Gson gson = new Gson();
 
-        for (Area area : this.areas) {
+        for (Area area : this.repository.getAreas()) {
             SkyblockMod.LOGGER.info(gson.toJson(area));
         }
     }
 
     public Optional<Area> getDefaultArea() {
-        return this.areas.stream().filter(area -> area.getId() == 0).findFirst();
+        return this.repository.getAreas().stream().filter(area -> area.getId() == 1).findFirst();
     }
 
     public Set<Area> getAreas() {
-        return areas;
+        return this.repository.getAreas();
     }
 }

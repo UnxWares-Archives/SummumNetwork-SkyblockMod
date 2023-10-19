@@ -4,11 +4,14 @@ package fr.summumnetwork.skyblockmod.server.utils;/*
  * SummumNetwork All right Reserved
  */
 
-import java.util.Collection;
+import java.util.concurrent.CompletableFuture;
 
 public interface IRepository<T> {
-    Collection<T> loadAll();
-    T load();
-    void save(T t);
-    void delete(T t);
+
+    CompletableFuture<Void> loadAll();
+    CompletableFuture<T> create(T t);
+    CompletableFuture<T> update(T t);
+    CompletableFuture<T> delete(T t);
+
+    String getEndpoint();
 }

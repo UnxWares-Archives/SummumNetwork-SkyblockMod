@@ -12,9 +12,10 @@ import fr.summumnetwork.skyblockmod.client.ui.UITexture;
 import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.flex.HorizontalFlexComponent;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextInputComponent;
-import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
+import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
 import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.vector.Vector3d;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -37,16 +38,16 @@ import net.minecraft.util.ResourceLocation;
 public class AreaEditPositionsComponent extends UIComponent {
 
     private final UITexture texture;
-    private final Area area;
+    private final AreaPacketData data;
 
-    public AreaEditPositionsComponent(UINode parentNode, double x, double y, Area area) {
+    public AreaEditPositionsComponent(UINode parentNode, double x, double y, AreaPacketData data) {
         super(parentNode,
                 x,
                 y,
                 343,
                 288);
         this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/areas/edit.png"), 1043, 494);
-        this.area = area;
+        this.data = data;
     }
 
     @Override
@@ -56,28 +57,34 @@ public class AreaEditPositionsComponent extends UIComponent {
 
         /* A Position Component */
         final TextInputComponent aPosXInput =
-                new TextInputComponent(aPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.area.getaPosition().x()), 13);
+                new TextInputComponent(aPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getaPosition().x()), 13);
         aPosXInput.setDefaultValue("0");
+        aPosXInput.addTextChangeListener((text) -> this.data.setaPosition(new Vector3d(Double.parseDouble(text), this.data.getaPosition().y(), this.data.getaPosition().z())));
         final TextInputComponent aPosYInput =
-                new TextInputComponent(aPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.area.getaPosition().y()), 13);
+                new TextInputComponent(aPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getaPosition().y()), 13);
         aPosYInput.setDefaultValue("0");
+        aPosYInput.addTextChangeListener((text) -> this.data.setaPosition(new Vector3d(this.data.getaPosition().x(), Double.parseDouble(text), this.data.getaPosition().z())));
         final TextInputComponent aPosZInput =
-                new TextInputComponent(aPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.area.getaPosition().z()), 13);
+                new TextInputComponent(aPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getaPosition().z()), 13);
         aPosZInput.setDefaultValue("0");
+        aPosZInput.addTextChangeListener((text) -> this.data.setaPosition(new Vector3d(this.data.getaPosition().x(), this.data.getaPosition().y(), Double.parseDouble(text))));
 
         aPositionFlex.addChildren(aPosXInput, aPosYInput, aPosZInput);
         aPositionFlex.setSpaceBetween(5f);
 
         /* B Position Component */
         final TextInputComponent bPosXInput =
-                new TextInputComponent(bPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.area.getbPosition().x()), 13);
+                new TextInputComponent(bPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getbPosition().x()), 13);
         bPosXInput.setDefaultValue("0");
+        bPosXInput.addTextChangeListener((text) -> this.data.setbPosition(new Vector3d(Double.parseDouble(text), this.data.getbPosition().y(), this.data.getbPosition().z())));
         final TextInputComponent bPosYInput =
-                new TextInputComponent(bPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.area.getbPosition().y()), 13);
+                new TextInputComponent(bPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getbPosition().y()), 13);
         bPosYInput.setDefaultValue("0");
+        bPosYInput.addTextChangeListener((text) -> this.data.setbPosition(new Vector3d(this.data.getbPosition().x(), Double.parseDouble(text), this.data.getbPosition().z())));
         final TextInputComponent bPosZInput =
-                new TextInputComponent(bPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.area.getbPosition().z()), 13);
+                new TextInputComponent(bPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getbPosition().z()), 13);
         bPosZInput.setDefaultValue("0");
+        bPosZInput.addTextChangeListener((text) -> this.data.setbPosition(new Vector3d(this.data.getbPosition().x(), this.data.getbPosition().y(), Double.parseDouble(text))));
 
         bPositionFlex.addChildren(bPosXInput, bPosYInput, bPosZInput);
         bPositionFlex.setSpaceBetween(5f);

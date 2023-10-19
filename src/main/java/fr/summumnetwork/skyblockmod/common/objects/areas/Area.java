@@ -26,20 +26,37 @@ import java.util.List;
 
 public class Area {
 
-    private final int id;
-    private final String name;
-    private final int priority;
+    private int id;
+    private String name;
+    private int priority;
 
-    private final long time;
-    private final boolean overrideTime;
+    private long time;
+    private boolean overrideTime;
 
-    private final WeatherType weather;
-    private final boolean overrideWeather;
+    private WeatherType weather;
+    private boolean overrideWeather;
 
-    private final List<AreaFlags> flags;
+    private List<AreaFlags> flags;
 
-    private final ResourceLocation dimension;
-    private final Vector3d aPosition, bPosition;
+    private ResourceLocation dimension;
+    private Vector3d aPosition, bPosition;
+
+    public Area() {
+
+    }
+
+    public Area(String name, int priority, long time, boolean overrideTime, WeatherType weather, boolean overrideWeather, List<AreaFlags> flags, ResourceLocation dimension, Vector3d aPosition, Vector3d bPosition) {
+        this.name = name;
+        this.priority = priority;
+        this.time = time;
+        this.overrideTime = overrideTime;
+        this.weather = weather;
+        this.overrideWeather = overrideWeather;
+        this.flags = flags;
+        this.dimension = dimension;
+        this.aPosition = aPosition;
+        this.bPosition = bPosition;
+    }
 
     public Area(int id, String name, int priority, long time, boolean overrideTime, WeatherType weather, boolean overrideWeather, List<AreaFlags> flags, ResourceLocation dimension, Vector3d aPosition, Vector3d bPosition) {
         this.id = id;
@@ -74,43 +91,87 @@ public class Area {
         return id;
     }
 
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public String getName() {
         return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public int getPriority() {
         return priority;
     }
 
+    public void setPriority(int priority) {
+        this.priority = priority;
+    }
+
     public long getTime() {
         return time;
+    }
+
+    public void setTime(long time) {
+        this.time = time;
     }
 
     public boolean isOverrideTime() {
         return overrideTime;
     }
 
+    public void setOverrideTime(boolean overrideTime) {
+        this.overrideTime = overrideTime;
+    }
+
     public WeatherType getWeather() {
         return weather;
+    }
+
+    public void setWeather(WeatherType weather) {
+        this.weather = weather;
     }
 
     public boolean isOverrideWeather() {
         return overrideWeather;
     }
 
+    public void setOverrideWeather(boolean overrideWeather) {
+        this.overrideWeather = overrideWeather;
+    }
+
     public List<AreaFlags> getFlags() {
         return flags;
+    }
+
+    public void setFlags(List<AreaFlags> flags) {
+        this.flags = flags;
     }
 
     public ResourceLocation getDimension() {
         return dimension;
     }
 
+    public void setDimension(ResourceLocation dimension) {
+        this.dimension = dimension;
+    }
+
     public Vector3d getaPosition() {
         return aPosition;
     }
 
+    public void setaPosition(Vector3d aPosition) {
+        this.aPosition = aPosition;
+    }
+
     public Vector3d getbPosition() {
         return bPosition;
+    }
+
+    public void setbPosition(Vector3d bPosition) {
+        this.bPosition = bPosition;
     }
 }

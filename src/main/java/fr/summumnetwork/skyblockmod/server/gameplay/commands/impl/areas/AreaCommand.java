@@ -12,7 +12,8 @@ import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.arguments.IntegerArgumentType;
 import fr.summumnetwork.skyblockmod.common.arguments.StringArgumentType;
 import fr.summumnetwork.skyblockmod.common.arguments.Vec3ArgumentType;
-import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaPacket;
+import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
+import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaMenuPacket;
 import fr.summumnetwork.skyblockmod.server.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandExecutor;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandHandler;
@@ -39,7 +40,7 @@ public class AreaCommand extends CommandExecutor {
     public int menu(CommandContext<CommandSource> context) throws CommandSyntaxException {
         final ServerPlayerEntity player = context.getSource().getPlayerOrException();
 
-        new S2CAreaPacket(S2CAreaPacket.PacketType.SHOW_MENU).sendToClient(player);
+        new S2CAreaMenuPacket().sendToClient(player);
 
         return 0;
     }
@@ -48,7 +49,20 @@ public class AreaCommand extends CommandExecutor {
     public int create(CommandContext<CommandSource> context, String name, Vector3d aPosition, Vector3d bPosition, int priority) throws CommandSyntaxException {
         final ServerPlayerEntity player = context.getSource().getPlayerOrException();
 
-        this.areaManager.createArea(name, aPosition, bPosition, priority, player.getLevel().dimension().location());
+        final Area area = new Area();
+        area.setName(name);
+        area.setPriority(priority);
+        area.setDimension(player.getLevel().dimension().location());
+        area.setaPosition(aPosition);
+        area.setbPosition(bPosition);
+        this.areaManager.createArea(area);
+
+        return 0;
+    }
+
+    @CommandHandler(value = "delete", parameters = {IntegerArgumentType.class})
+    public int delete(CommandContext<CommandSource> context, int id) throws CommandSyntaxException {
+        this.areaManager.deleteArea(id);
         return 0;
     }
 

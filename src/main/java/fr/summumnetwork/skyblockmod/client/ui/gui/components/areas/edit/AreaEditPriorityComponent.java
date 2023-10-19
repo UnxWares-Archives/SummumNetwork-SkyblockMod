@@ -13,7 +13,7 @@ import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.flex.HorizontalFlexComponent;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextComponent;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextInputComponent;
-import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
+import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
 import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
 import net.minecraft.util.ResourceLocation;
 
@@ -38,26 +38,41 @@ import net.minecraft.util.ResourceLocation;
 public class AreaEditPriorityComponent extends UIComponent {
 
     private final UITexture texture;
-    private final Area area;
+    private final AreaPacketData data;
 
-    public AreaEditPriorityComponent(UINode parentNode, double x, double y, Area area) {
+    public AreaEditPriorityComponent(UINode parentNode, double x, double y, AreaPacketData data) {
         super(parentNode,
                 x,
                 y,
                 343,
                 120);
         this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/areas/edit.png"), 1043, 494);
-        this.area = area;
+        this.data = data;
     }
 
     @Override
     protected void initComponent() {
         final HorizontalFlexComponent middleFlex = new HorizontalFlexComponent(this, 0, 9.25);
+        final TextComponent minus = new TextComponent(middleFlex, 0, 0, "-", 0.06f, ColorUtils.WHITE.getColor());
+        final TextComponent plus = new TextComponent(middleFlex, 0, 0, "+", 0.06f, ColorUtils.WHITE.getColor());
         final TextInputComponent input =
-                new TextInputComponent(middleFlex, 0, 0, 5, 9, 0.06f, ColorUtils.WHITE.getColor(), String.valueOf(this.area.getPriority()), 4);
+                new TextInputComponent(middleFlex, 0, 0, 5, 9, 0.06f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getPriority()), 4);
+        minus.addMouseClickListeners((mouseX, mouseY, id) -> {
+            int value = Integer.parseInt(input.getValue());
+            if (value <= 0) return;
 
-        middleFlex.addChildren(new TextComponent(middleFlex, 0, 0, "-", 0.06f, ColorUtils.WHITE.getColor()), input,
-                new TextComponent(middleFlex, 0, 0, "+", 0.06f, ColorUtils.WHITE.getColor()));
+            input.setValue(String.valueOf(value - 1));
+        });
+        plus.addMouseClickListeners((mouseX, mouseY, id) -> {
+            int value = Integer.parseInt(input.getValue());
+            input.setValue(String.valueOf(value + 1));
+        });
+        input.addTextChangeListener((text) -> {
+            System.out.println(text);
+            this.data.setPriority(Integer.parseInt(text));
+        });
+
+        middleFlex.addChildren(minus, input, plus);
         middleFlex.setSpaceBetween(3f);
 
         this.addChildren(middleFlex.centerX().centerY());

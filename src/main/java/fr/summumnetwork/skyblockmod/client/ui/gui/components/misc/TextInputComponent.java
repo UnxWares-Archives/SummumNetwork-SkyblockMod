@@ -4,6 +4,7 @@ package fr.summumnetwork.skyblockmod.client.ui.gui.components.misc;/*
  * SummumNetwork All right Reserved
  */
 
+import com.google.common.collect.Lists;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
@@ -13,6 +14,9 @@ import net.minecraft.client.gui.screen.Screen;
 import org.lwjgl.glfw.GLFW;
 
 import java.awt.*;
+import java.util.Arrays;
+import java.util.List;
+import java.util.function.Consumer;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -40,6 +44,7 @@ public class TextInputComponent extends UIComponent {
     private final int maxChars;
     private final double defaultWidth;
     private final double defaultHeight;
+    private final List<Consumer<String>> textChangeListeners;
 
     private TextComponent textComponent;
     private boolean isFocused;
@@ -59,6 +64,7 @@ public class TextInputComponent extends UIComponent {
         this.maxChars = maxChars;
         this.defaultWidth = width;
         this.defaultHeight = height;
+        this.textChangeListeners = Lists.newArrayList();
     }
 
     public TextInputComponent(UINode parentNode, double x, double y, double width, double height, float scale, Color color, String defaultText, int maxChars) {
@@ -74,6 +80,7 @@ public class TextInputComponent extends UIComponent {
         this.maxChars = maxChars;
         this.defaultWidth = width;
         this.defaultHeight = height;
+        this.textChangeListeners = Lists.newArrayList();
     }
 
     @Override
@@ -105,7 +112,7 @@ public class TextInputComponent extends UIComponent {
         if (keyString == null) {
             switch (keyCode) {
                 case GLFW.GLFW_KEY_SPACE:
-                    this.textBuilder.append("  ");
+                    this.textBuilder.append(" ");
                     break;
                 case GLFW.GLFW_KEY_BACKSPACE:
                     if (this.textBuilder.length() >= 1)
@@ -113,7 +120,7 @@ public class TextInputComponent extends UIComponent {
                     break;
                 case GLFW.GLFW_KEY_ENTER:
                     if (this.textBuilder.toString().isEmpty()) this.textBuilder.append(this.defaultValue);
-                    this.isFocused = false;
+                    this.unFocus();
                 default:
             }
         } else if (Screen.hasShiftDown()) {
@@ -130,6 +137,14 @@ public class TextInputComponent extends UIComponent {
         this.animationTicks++;
     }
 
+    private void unFocus() {
+        this.isFocused = false;
+
+        for (Consumer<String> textChangeListener : this.textChangeListeners) {
+            textChangeListener.accept(this.textBuilder.toString());
+        }
+    }
+
     private void updateText(String text) {
         this.width = SkyblockMod.getClientManager().getFontManager().getTextWidth(text) * scale;
         this.height = SkyblockMod.getClientManager().getFontManager().getTextHeight(text) * scale;
@@ -142,7 +157,25 @@ public class TextInputComponent extends UIComponent {
         this.textComponent.setText(text);
     }
 
+    @SafeVarargs
+    public final void addTextChangeListener(Consumer<String>... textChangeListener) {
+        this.textChangeListeners.addAll(Arrays.asList(textChangeListener));
+    }
+
     public void setDefaultValue(String defaultValue) {
         this.defaultValue = defaultValue;
+    }
+
+    public void setValue(String value) {
+        if (value.length() > this.maxChars) return;
+
+        this.textBuilder.delete(0, this.textBuilder.length());
+        this.textBuilder.append(value);
+        this.updateText(value);
+        this.unFocus();
+    }
+
+    public String getValue(){
+        return this.textBuilder.toString();
     }
 }

@@ -49,6 +49,8 @@ public class AzlinkManager {
     public void init() {
         SkyblockMod.LOGGER.info("[AzlinkManager] Initializing Azuriom Link !");
 
+        if (this.DISABLE_BRIDGE) return;
+
         final ServerConfig serverConfig = SkyblockMod.getServerManager().getConfigManager().getServerConfig();
         try {
             this.azUrl = new URL(serverConfig.getAzUrl());

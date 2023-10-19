@@ -14,6 +14,7 @@ import fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.AreaDeleteCom
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.edit.*;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedButtonComponent;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
+import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.TranslationTextComponent;
 
@@ -48,20 +49,22 @@ public class AreaEditGui extends UIContainer {
 
     @Override
     protected void initContainer() {
-        this.areaManager.setEditingArea(this.area);
+        final AreaPacketData data = new AreaPacketData(this.area);
+        this.areaManager.setEditingArea(data);
 
         final TexturedButtonComponent cancelButton = new TexturedButtonComponent(this.getNode(), -243, -29, 150, 47, this.componentsTexture, 210, 447, 150, 47);
+        final TexturedButtonComponent saveButton = new TexturedButtonComponent(this.getNode(), -32, -29, 199, 47, this.componentsTexture, 0, 447, 199, 47);
 
         final int horizontalPadding = 168;
         final int verticalPadding= 166;
 
-        this.addComponents(new AreaEditTimeComponent(this.getNode(), horizontalPadding, verticalPadding, this.area),
-                new AreaEditWeatherComponent(this.getNode(), horizontalPadding, 0, this.area).centerY(),
-                new AreaEditPriorityComponent(this.getNode(), horizontalPadding, -verticalPadding, this.area).endY(),
-                new AreaEditNameComponent(this.getNode(), 0, verticalPadding, this.area).centerX(),
+        this.addComponents(new AreaEditTimeComponent(this.getNode(), horizontalPadding, verticalPadding, data),
+                new AreaEditWeatherComponent(this.getNode(), horizontalPadding, 0, data).centerY(),
+                new AreaEditPriorityComponent(this.getNode(), horizontalPadding, -verticalPadding, data).endY(),
+                new AreaEditNameComponent(this.getNode(), 0, verticalPadding, data).centerX(),
                 new AreaEditFlagsComponent(this.getNode(), 0, 0, this.area).centerX().centerY(),
                 new AreaEditTriggersComponent(this.getNode(), 0, -verticalPadding, this.area).centerX().endY(),
-                new AreaEditPositionsComponent(this.getNode(), -horizontalPadding, verticalPadding, this.area).endX(),
+                new AreaEditPositionsComponent(this.getNode(), -horizontalPadding, verticalPadding, data).endX(),
                 new AreaDeleteComponent(this.getNode(), -horizontalPadding, -verticalPadding, this.area).endX().endY());
 
         cancelButton.addMouseClickListeners((mouseX, mouseY, id) -> {
@@ -70,9 +73,21 @@ public class AreaEditGui extends UIContainer {
             this.areaManager.showAvailableMenu();
         });
 
-        this.addComponents(
-                cancelButton.endX().endY(), //CANCEL BUTTON
-                new TexturedButtonComponent(this.getNode(), -32, -29, 199, 47, this.componentsTexture, 0, 447, 199, 47).endX().endY()); //SAVE BUTTON
+        saveButton.addMouseClickListeners((mouseX, mouseY, id) -> {
+            System.out.println("[Save] ID : " + this.areaManager.getEditingArea().getId());
+            System.out.println("[Save] Name : " + this.areaManager.getEditingArea().getName());
+            System.out.println("[Save] Priority : " + this.areaManager.getEditingArea().getPriority());
+            System.out.println("[Save] Time : " + this.areaManager.getEditingArea().getTime());
+            System.out.println("[Save] TimeOverride : " + this.areaManager.getEditingArea().isOverrideTime());
+            System.out.println("[Save] Weather : " + this.areaManager.getEditingArea().getWeather());
+            System.out.println("[Save] Weather Override : " + this.areaManager.getEditingArea().isOverrideWeather());
+            System.out.println("[Save] Dimension : " + this.areaManager.getEditingArea().getDimension());
+            System.out.println("[Save] aPositions : " + this.areaManager.getEditingArea().getaPosition());
+            System.out.println("[Save] bPositions : " + this.areaManager.getEditingArea().getbPosition());
+            this.areaManager.applyEditedAreaChanges();
+        });
+
+        this.addComponents(cancelButton.endX().endY(), saveButton.endX().endY());
     }
 
     @Override

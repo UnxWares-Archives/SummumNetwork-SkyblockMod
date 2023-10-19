@@ -32,7 +32,7 @@ public class C2SGenericPacket {
 
     public static C2SGenericPacket decode(PacketBuffer packetBuffer) {
         int packetDataId = packetBuffer.readInt();
-        IPacket packetData = NetworkPacketDataRegistry.getById(packetDataId);
+        IPacket packetData = NetworkPacketRegistry.getById(packetDataId);
 
         if (packetData != null) {
             packetData.read(packetBuffer);

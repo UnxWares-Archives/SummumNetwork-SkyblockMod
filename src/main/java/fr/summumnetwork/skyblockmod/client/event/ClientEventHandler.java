@@ -6,7 +6,6 @@ import fr.summumnetwork.skyblockmod.client.gameplay.keybindings.KeybindingHandle
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
-import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -29,11 +28,6 @@ public class ClientEventHandler {
     @SubscribeEvent
     public static void onRenderOverlay(final RenderGameOverlayEvent.Pre e) {
         gameplayManager.getKamiModulesManager().renderGameOverlay(e);
-    }
-
-    @SubscribeEvent
-    public static void onClientTick(final TickEvent.ClientTickEvent e) {
-
     }
 }
 

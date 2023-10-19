@@ -31,7 +31,7 @@ public class ServerEventHandler {
 
     @SubscribeEvent
     public static void onLivingUpdate(final LivingEvent.LivingUpdateEvent e) {
-        if (e.getEntity() instanceof PlayerEntity) PlayerEntityUpdateHandler.onUpdate(e);
+        if (e.getEntity() instanceof PlayerEntity) PlayerEntityEventHandler.onUpdate(e);
     }
 
     @SubscribeEvent

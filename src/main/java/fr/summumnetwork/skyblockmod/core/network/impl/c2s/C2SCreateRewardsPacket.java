@@ -1,7 +1,7 @@
 package fr.summumnetwork.skyblockmod.core.network.impl.c2s;
 
 import fr.summumnetwork.skyblockmod.core.network.C2SPacket;
-import fr.summumnetwork.skyblockmod.core.network.NetworkPacketDataRegistry;
+import fr.summumnetwork.skyblockmod.core.network.NetworkPacketRegistry;
 import net.minecraft.network.PacketBuffer;
 
 import java.util.function.Supplier;
@@ -42,6 +42,6 @@ public class C2SCreateRewardsPacket extends C2SPacket {
 
     @Override
     public int getId() {
-        return NetworkPacketDataRegistry.C2S_CRATE.getId();
+        return NetworkPacketRegistry.C2S_CRATE.getId();
     }
 }

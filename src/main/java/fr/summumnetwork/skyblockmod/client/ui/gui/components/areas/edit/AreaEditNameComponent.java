@@ -13,7 +13,7 @@ import fr.summumnetwork.skyblockmod.client.ui.UINode;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
 import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextInputComponent;
-import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
+import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
 import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
 import net.minecraft.util.ResourceLocation;
 
@@ -38,21 +38,24 @@ import net.minecraft.util.ResourceLocation;
 public class AreaEditNameComponent extends UIComponent {
 
     private final UITexture texture;
-    private final Area area;
+    private final AreaPacketData data;
 
-    public AreaEditNameComponent(UINode parentNode, double x, double y, Area area) {
+    public AreaEditNameComponent(UINode parentNode, double x, double y, AreaPacketData data) {
         super(parentNode,
                 x,
                 y,
                 343,
                 120);
         this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/areas/edit.png"), 1043, 494);
-        this.area = area;
+        this.data = data;
     }
 
     @Override
     protected void initComponent() {
-        this.addChildren(new TextInputComponent(this, 0, 2.5, 50, 20, 0.06f, ColorUtils.WHITE.getColor(), this.area.getName(), 16).centerX().centerY());
+        final TextInputComponent input = new TextInputComponent(this, 0, 2.5, 50, 20, 0.06f, ColorUtils.WHITE.getColor(), this.data.getName(), 16);
+        input.addTextChangeListener(this.data::setName);
+
+        this.addChildren(input.centerX().centerY());
     }
 
     @Override

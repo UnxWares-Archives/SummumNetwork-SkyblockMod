@@ -10,8 +10,8 @@ import net.minecraft.util.text.TranslationTextComponent;
 public enum WeatherType {
 
     CLEAR(0, new TranslationTextComponent("weather.skyblockmod.clear")),
-    RAINY(1, new TranslationTextComponent("weather.skyblockmod.rainy")),
-    THUNDERING(2, new TranslationTextComponent("weather.skyblockmod.thundering")),
+    RAIN(1, new TranslationTextComponent("weather.skyblockmod.rain")),
+    THUNDER(2, new TranslationTextComponent("weather.skyblockmod.thunder")),
     ;
 
     private final int id;

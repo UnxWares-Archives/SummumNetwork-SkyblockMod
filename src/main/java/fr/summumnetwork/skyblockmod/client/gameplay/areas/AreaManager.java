@@ -1,11 +1,5 @@
 package fr.summumnetwork.skyblockmod.client.gameplay.areas;
 
-/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
-
 import com.google.common.collect.Sets;
 import com.google.gson.Gson;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
@@ -13,20 +7,10 @@ import fr.summumnetwork.skyblockmod.client.gameplay.GameplayManager;
 import fr.summumnetwork.skyblockmod.client.ui.gui.containers.AreaAvailableGui;
 import fr.summumnetwork.skyblockmod.client.ui.gui.containers.AreaEditGui;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
+import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
+import fr.summumnetwork.skyblockmod.core.network.impl.c2s.C2SAreaUpdatePacket;
 
 import java.util.Set;
-
-/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
-
-/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -40,7 +24,7 @@ public class AreaManager {
     private final Set<Area> areas;
 
     private Area currentArea;
-    private Area editingArea;
+    private AreaPacketData editingArea;
 
     public AreaManager(GameplayManager gameplayManager) {
         this.gameplayManager = gameplayManager;
@@ -66,12 +50,24 @@ public class AreaManager {
         this.areas.add(area);
     }
 
+    public void deleteArea(Area area) {
+        SkyblockMod.LOGGER.info("[AreaManager] DELETING AREA " + new Gson().toJson(area));
+        this.areas.stream().filter(area1 ->  area1.getId() == area.getId()).findFirst().ifPresent(this.areas::remove);
+    }
+
     public void showAvailableMenu() {
         this.gameplayManager.getMinecraft().setScreen(new AreaAvailableGui(this));
     }
 
     public void showEditMenu(Area area) {
         this.gameplayManager.getMinecraft().setScreen(new AreaEditGui(this, area));
+    }
+
+    public void applyEditedAreaChanges() {
+        new C2SAreaUpdatePacket(this.editingArea).sendToServer();
+        this.editingArea = null;
+
+        this.showAvailableMenu();
     }
 
     private boolean isAreaRegistered(int areaId) {
@@ -86,7 +82,11 @@ public class AreaManager {
         return gameplayManager;
     }
 
-    public void setEditingArea(Area editingArea) {
+    public AreaPacketData getEditingArea() {
+        return editingArea;
+    }
+
+    public void setEditingArea(AreaPacketData editingArea) {
         this.editingArea = editingArea;
     }
 }

@@ -13,7 +13,7 @@ import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.flex.HorizontalFlexComponent;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextComponent;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextInputComponent;
-import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
+import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
 import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
 import net.minecraft.util.ResourceLocation;
 
@@ -50,26 +50,27 @@ import net.minecraft.util.ResourceLocation;
 public class AreaEditTimeComponent extends UIComponent {
 
     private final UITexture texture;
-    private final Area area;
+    private final AreaPacketData data;
 
-    public AreaEditTimeComponent(UINode parentNode, double x, double y, Area area) {
+    public AreaEditTimeComponent(UINode parentNode, double x, double y, AreaPacketData data) {
         super(parentNode,
                 x,
                 y,
                 343,
                 144);
         this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/areas/edit.png"), 1043, 494);
-        this.area = area;
+        this.data = data;
     }
 
     @Override
     protected void initComponent() {
         final HorizontalFlexComponent middleFlex = new HorizontalFlexComponent(this, 0, -4);
-        System.out.println(this.area.isOverrideTime());
-        final AreaEditToggleComponent toggleComponent = new AreaEditToggleComponent(middleFlex, 0, -15, this.area.isOverrideTime());
+        final AreaEditToggleComponent toggleComponent = new AreaEditToggleComponent(middleFlex, 0, -15, this.data.isOverrideTime());
         final TextInputComponent input =
-                new TextInputComponent(middleFlex, 0, 0, 5, 9, 0.06f, ColorUtils.WHITE.getColor(), String.valueOf(this.area.getTime()), 5);
+                new TextInputComponent(middleFlex, 0, 0, 5, 9, 0.06f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getTime()), 5);
+        toggleComponent.addToggleListener(this.data::setOverrideTime);
         input.setDefaultValue("6000");
+        input.addTextChangeListener((text) -> this.data.setTime(Integer.parseInt(text)));
 
         middleFlex.addChildren(input, new TextComponent(middleFlex, 0, 0, "TICKS", 0.06f, ColorUtils.WHITE.getColor()));
         middleFlex.setSpaceBetween(2f);
