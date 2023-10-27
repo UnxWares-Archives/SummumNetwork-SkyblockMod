@@ -3,20 +3,10 @@ package fr.summumnetwork.skyblockmod.common.objects.areas;
 import fr.summumnetwork.skyblockmod.core.enums.WeatherType;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.vector.Vector3d;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.List;
-
-/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
-
-/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -40,6 +30,9 @@ public class Area {
 
     private ResourceLocation dimension;
     private Vector3d aPosition, bPosition;
+
+    @OnlyIn(Dist.CLIENT)
+    private boolean isHighlighted;
 
     public Area() {
 
@@ -173,5 +166,15 @@ public class Area {
 
     public void setbPosition(Vector3d bPosition) {
         this.bPosition = bPosition;
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    public boolean isHighlighted() {
+        return isHighlighted;
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    public void setHighlighted(boolean highlighted) {
+        isHighlighted = highlighted;
     }
 }

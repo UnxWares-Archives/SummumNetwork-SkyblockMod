@@ -64,7 +64,7 @@ public class AreaAvailableGui extends UIContainer {
         this.pageSelectorComponent.setCurrentPage(this.currentPage);
         this.pageSelectorComponent.setTotalPages((int) Math.ceil((double) this.areas.size() / this.pageSize));
 
-        this.refreshAreaElements();
+        this.refreshAreaElements(true);
 
         this.addComponents(this.pageSelectorComponent.centerX().endY());
     }
@@ -75,11 +75,11 @@ public class AreaAvailableGui extends UIContainer {
 
         if (this.currentPage != this.pageSelectorComponent.getCurrentPage()) {
             this.currentPage = this.pageSelectorComponent.getCurrentPage();
-            this.refreshAreaElements();
+            this.refreshAreaElements(false);
         }
     }
 
-    private void refreshAreaElements() {
+    private void refreshAreaElements(boolean initContainer) {
         this.components.removeAll(this.components.stream().filter(c -> c instanceof AreaElementComponent).collect(Collectors.toSet()));
 
         final int startIndex = this.pageSelectorComponent.getCurrentPage() * this.pageSize;
@@ -89,7 +89,7 @@ public class AreaAvailableGui extends UIContainer {
         for (int i = startIndex; i < endIndex; i++) {
             final Area area = this.areas.stream().skip(i).findFirst().orElse(null);
             final AreaElementComponent component = new AreaElementComponent(this.getNode(), 0, yOffset, this.areaManager,  area);
-            component.refresh();
+            if (!initContainer) component.refresh();
 
             this.addComponents(component.centerX());
 

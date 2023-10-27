@@ -7,6 +7,7 @@ import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.core.enums.WeatherType;
 import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
 import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaDeletePacket;
+import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaEnteringPacket;
 import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaRegisterPacket;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import net.minecraft.entity.player.ServerPlayerEntity;
@@ -113,6 +114,7 @@ public class AreaManager {
         else this.currentPlayerArea.put(player, area);
 
         Objects.requireNonNull(player).displayClientMessage(new TranslationTextComponent("area.skyblockmod.entering", area.getName()), true);
+        new S2CAreaEnteringPacket(new AreaPacketData(area)).sendToClient(player);
     }
 
     private Optional<Area> getAreaInRange(Vector3d position, ResourceLocation dimension) {

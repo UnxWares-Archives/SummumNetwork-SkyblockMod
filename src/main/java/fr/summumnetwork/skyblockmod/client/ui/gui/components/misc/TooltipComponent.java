@@ -20,7 +20,7 @@ import java.util.List;
 
 public class TooltipComponent extends UIComponent {
 
-    private final List<ITextComponent> tooltips;
+    private List<ITextComponent> tooltips;
     private float scale = 0.1f;
 
     public TooltipComponent(UINode parentNode, ITextComponent... tooltips) {
@@ -36,17 +36,7 @@ public class TooltipComponent extends UIComponent {
 
     @Override
     protected void initComponent() {
-        int width = 0;
-        int totalHeight = 0;
-
-        for (ITextComponent text : tooltips) {
-            int textWidth = (int) (fontManager.getTextWidth(text.getString()) * scale);
-            width = Math.max(textWidth, width);
-            totalHeight += (int) (fontManager.getTextHeight(text.getString()) * scale);
-        }
-
-        this.width = width + 1;
-        this.height = totalHeight;
+        this.updateTooltipsBounds();
     }
 
     public void renderTooltip(MatrixStack matrixStack, double x, double y) {
@@ -64,6 +54,25 @@ public class TooltipComponent extends UIComponent {
             FontRenderer.drawString(matrixStack, fontManager, text.getString(), (tooltipX + xPadding) / scale,(tooltipY / scale) + yOffset, scale, Color.WHITE);
             yOffset += fontManager.getTextHeight(text.getString());
         }
+    }
+
+    public void updateTooltipsBounds() {
+        int width = 0;
+        int totalHeight = 0;
+
+        for (ITextComponent text : tooltips) {
+            int textWidth = (int) (fontManager.getTextWidth(text.getString()) * scale);
+            width = Math.max(textWidth, width);
+            totalHeight += (int) (fontManager.getTextHeight(text.getString()) * scale);
+        }
+
+        this.width = width + 1;
+        this.height = totalHeight;
+    }
+
+    public void changeTooltips(ITextComponent... tooltips) {
+        this.tooltips = Lists.newArrayList(tooltips);
+        this.updateTooltipsBounds();
     }
 
     @Override

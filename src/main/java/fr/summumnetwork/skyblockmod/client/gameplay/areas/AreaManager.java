@@ -9,6 +9,8 @@ import fr.summumnetwork.skyblockmod.client.ui.gui.containers.AreaEditGui;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
 import fr.summumnetwork.skyblockmod.core.network.impl.c2s.C2SAreaUpdatePacket;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.text.StringTextComponent;
 
 import java.util.Set;
 
@@ -67,7 +69,13 @@ public class AreaManager {
         new C2SAreaUpdatePacket(this.editingArea).sendToServer();
         this.editingArea = null;
 
-        this.showAvailableMenu();
+        SkyblockMod.getClientManager().getGameplayManager().getMinecraft().setScreen(null);
+    }
+
+    public void enterArea(Area area) {
+        this.setCurrentArea(area);
+
+        Minecraft.getInstance().gui.getChat().addMessage(new StringTextComponent("[ClientMessage] You entered area " + area.getName()));
     }
 
     private boolean isAreaRegistered(int areaId) {
@@ -84,6 +92,14 @@ public class AreaManager {
 
     public AreaPacketData getEditingArea() {
         return editingArea;
+    }
+
+    public Area getCurrentArea() {
+        return currentArea;
+    }
+
+    public void setCurrentArea(Area currentArea) {
+        this.currentArea = currentArea;
     }
 
     public void setEditingArea(AreaPacketData editingArea) {

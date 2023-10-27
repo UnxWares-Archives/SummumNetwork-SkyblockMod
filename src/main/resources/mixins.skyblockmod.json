@@ -4,6 +4,8 @@
   "minVersion": "JAVA_8",
   "compatibilityLevel": "JAVA_8",
   "client": [
+    "client.MixinClientWorld",
+    "client.MixinClientWorld$MixinClientWorldInfo",
     "client.MixinContainerScreen",
     "client.MixinEarlyLoaderGUI",
     "client.MixinMainMenuScreen",
