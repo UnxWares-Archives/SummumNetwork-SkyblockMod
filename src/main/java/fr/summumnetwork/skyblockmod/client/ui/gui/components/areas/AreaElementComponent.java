@@ -58,7 +58,6 @@ public class AreaElementComponent extends UIComponent {
         highlightButton.addMouseClickListeners((mouseX, mouseY, id) -> {
             this.area.setHighlighted(!this.area.isHighlighted());
 
-            System.out.println("Is highlighted: " + this.area.isHighlighted());
             highlightTooltip.changeTooltips(this.getHighlightTooltips());
         });
         highlightButton.addChildren(highlightTooltip);
