@@ -5,14 +5,15 @@ package fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.edit;/*
  */
 
 import com.mojang.blaze3d.matrix.MatrixStack;
-import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
 import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedButtonComponent;
-import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
-import net.minecraft.util.ResourceLocation;
+import fr.summumnetwork.skyblockmod.client.ui.gui.containers.AreaEditFlagGui;
+import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
+import net.minecraft.client.Minecraft;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -29,21 +30,29 @@ import net.minecraft.util.ResourceLocation;
 public class AreaEditFlagsComponent extends UIComponent {
 
     private final UITexture texture;
-    private final Area area;
+    private final AreaManager areaManager;
+    private final AreaPacketData data;
 
-    public AreaEditFlagsComponent(UINode parentNode, double x, double y, Area area) {
+    public AreaEditFlagsComponent(UINode parentNode, double x, double y, UITexture texture, AreaManager areaManager, AreaPacketData data) {
         super(parentNode,
                 x,
                 y,
                 343,
                 120);
-        this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/areas/edit.png"), 1043, 494);
-        this.area = area;
+        this.texture = texture;
+        this.areaManager = areaManager;
+        this.data = data;
     }
 
     @Override
     protected void initComponent() {
-        this.addChildren(new TexturedButtonComponent(this, 0, 14, 140.5, 32, this.texture, 350, 409, 140.5f, 32f).centerX().centerY());
+        final TexturedButtonComponent buttonComponent = new TexturedButtonComponent(this, 0, 14, 140.5, 32, this.texture, 350, 409, 140.5f, 32f);
+
+        buttonComponent.addMouseClickListeners((mouseX, mouseY, id) -> {
+            Minecraft.getInstance().setScreen(new AreaEditFlagGui(this.areaManager, this.data));
+        });
+
+        this.addChildren(buttonComponent.centerX().centerY());
     }
 
     @Override

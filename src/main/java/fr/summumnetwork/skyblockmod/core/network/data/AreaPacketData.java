@@ -4,12 +4,16 @@ package fr.summumnetwork.skyblockmod.core.network.data;/*
  * SummumNetwork All right Reserved
  */
 
+import com.google.common.collect.Maps;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
+import fr.summumnetwork.skyblockmod.common.objects.areas.AreaFlag;
 import fr.summumnetwork.skyblockmod.core.enums.WeatherType;
 import fr.summumnetwork.skyblockmod.core.network.IPacketData;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.vector.Vector3d;
+
+import java.util.Map;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -26,7 +30,7 @@ public class AreaPacketData implements IPacketData {
     private boolean overrideTime;
     private WeatherType weather;
     private boolean overrideWeather;
-    //TODO FLAGS
+    private Map<AreaFlag, Boolean> flags;
     private ResourceLocation dimension;
     private Vector3d aPosition, bPosition;
 
@@ -40,6 +44,7 @@ public class AreaPacketData implements IPacketData {
         this.overrideTime = area.isOverrideTime();
         this.weather = area.getWeather();
         this.overrideWeather = area.isOverrideWeather();
+        this.flags = area.getFlags();
         this.dimension = area.getDimension();
         this.aPosition = area.getaPosition();
         this.bPosition = area.getbPosition();
@@ -54,6 +59,14 @@ public class AreaPacketData implements IPacketData {
         this.overrideTime = input.readBoolean();
         this.weather = WeatherType.getById(input.readInt());
         this.overrideWeather = input.readBoolean();
+
+        final int flagsSize = input.readInt();
+        this.flags = Maps.newHashMap();
+        for (int i = 0; i < flagsSize; i++) {
+            AreaFlag flag = input.readEnum(AreaFlag.class);
+            this.flags.put(flag, input.readBoolean());
+        }
+
         this.dimension = input.readResourceLocation();
         this.aPosition = new Vector3d(input.readDouble(), input.readDouble(), input.readDouble());
         this.bPosition = new Vector3d(input.readDouble(), input.readDouble(), input.readDouble());
@@ -68,6 +81,13 @@ public class AreaPacketData implements IPacketData {
         output.writeBoolean(this.overrideTime);
         output.writeInt(this.weather.getId());
         output.writeBoolean(this.overrideWeather);
+
+        output.writeInt(this.flags.size());
+        for (Map.Entry<AreaFlag, Boolean> entry : this.flags.entrySet()) {
+            output.writeEnum(entry.getKey());
+            output.writeBoolean(entry.getValue());
+        }
+
         output.writeResourceLocation(this.dimension);
         output.writeDouble(this.aPosition.x());
         output.writeDouble(this.aPosition.y());
@@ -80,7 +100,7 @@ public class AreaPacketData implements IPacketData {
     public Area getArea() {
         return new Area(this.getId(), this.getName(), this.getPriority(),
                 this.getTime(), this.isOverrideTime(), this.getWeather(), this.isOverrideWeather(),
-                null, this.getDimension(), this.getaPosition(), this.getbPosition());
+                this.getFlags(), this.getDimension(), this.getaPosition(), this.getbPosition());
     }
 
     public int getId() {
@@ -137,6 +157,14 @@ public class AreaPacketData implements IPacketData {
 
     public void setOverrideWeather(boolean overrideWeather) {
         this.overrideWeather = overrideWeather;
+    }
+
+    public Map<AreaFlag, Boolean> getFlags() {
+        return flags;
+    }
+
+    public void setFlags(Map<AreaFlag, Boolean> flags) {
+        this.flags = flags;
     }
 
     public ResourceLocation getDimension() {

@@ -9,6 +9,7 @@ import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.exceptions.GameApiException;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.GameApiResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.game.SyncProfileResponse;
 import fr.summumnetwork.skyblockmod.server.utils.IRepository;
 import org.apache.commons.lang3.concurrent.BasicThreadFactory;
 
@@ -46,6 +47,16 @@ public class GameSyncManager {
     }
 
     public void sync() {
+        if (this.syncCompleted) return;
+
+        SkyblockMod.LOGGER.info("[GameSyncManager] Syncing data of repositories");
+        SyncProfileResponse response = this.gameplayManager.getGameApiManager().makeRequest("/game/sync", null, SyncProfileResponse.class);
+
+        if (response == null || response.getError() != null || response.getUuid() == null) {
+            this.gameplayManager.throwCriticalError("[GameSyncManager] Failed to sync data of repositories");
+            return;
+        }
+
         CompletableFuture.allOf(this.repositories.stream().map(IRepository::loadAll).toArray(CompletableFuture[]::new)).whenComplete((a, throwable) -> {
             if (throwable != null) this.gameplayManager.throwCriticalError("[GameSyncManager] Failed to sync data of repositories");
 
@@ -130,5 +141,9 @@ public class GameSyncManager {
                 throw new CompletionException(e);
             }
         }, this.executorService);
+    }
+
+    public boolean isSyncCompleted() {
+        return syncCompleted;
     }
 }

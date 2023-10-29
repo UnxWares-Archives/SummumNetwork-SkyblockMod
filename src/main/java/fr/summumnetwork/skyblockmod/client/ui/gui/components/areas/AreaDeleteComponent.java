@@ -6,6 +6,7 @@ package fr.summumnetwork.skyblockmod.client.ui.gui.components.areas;/*
 
 import com.mojang.blaze3d.matrix.MatrixStack;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
@@ -14,7 +15,8 @@ import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedButton
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
 import fr.summumnetwork.skyblockmod.core.network.impl.c2s.C2SAreaDeletePacket;
-import net.minecraft.util.ResourceLocation;
+
+import java.util.Comparator;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -25,15 +27,17 @@ import net.minecraft.util.ResourceLocation;
 public class AreaDeleteComponent extends UIComponent {
 
     private final UITexture texture;
+    private final AreaManager areaManager;
     private final Area area;
 
-    public AreaDeleteComponent(UINode parentNode, double x, double y, Area area) {
+    public AreaDeleteComponent(UINode parentNode, double x, double y, UITexture texture, AreaManager areaManager, Area area) {
         super(parentNode,
                 x,
                 y,
                 343,
                 120);
-        this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/areas/edit.png"), 1043, 494);
+        this.texture = texture;
+        this.areaManager = areaManager;
         this.area = area;
     }
 
@@ -42,6 +46,8 @@ public class AreaDeleteComponent extends UIComponent {
         final TexturedButtonComponent deleteButton = new TexturedButtonComponent(this, 0, 14, 140.5, 32, this.texture, 637, 409, 140.5f, 32f);
 
         deleteButton.addMouseClickListeners((mouseX, mouseY, id) -> {
+            if (area.equals(this.areaManager.getAreas().stream().min(Comparator.comparingInt(Area::getId)).orElse(null))) return;
+
             new C2SAreaDeletePacket(new AreaPacketData(area)).sendToServer();
             SkyblockMod.getClientManager().getGameplayManager().getMinecraft().setScreen(null);
         });

@@ -5,7 +5,6 @@ package fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.edit;/*
  */
 
 import com.mojang.blaze3d.matrix.MatrixStack;
-import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
@@ -14,7 +13,6 @@ import fr.summumnetwork.skyblockmod.client.ui.gui.components.flex.HorizontalFlex
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextInputComponent;
 import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
 import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
-import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.vector.Vector3d;
 
 /*
@@ -40,13 +38,13 @@ public class AreaEditPositionsComponent extends UIComponent {
     private final UITexture texture;
     private final AreaPacketData data;
 
-    public AreaEditPositionsComponent(UINode parentNode, double x, double y, AreaPacketData data) {
+    public AreaEditPositionsComponent(UINode parentNode, double x, double y, UITexture texture, AreaPacketData data) {
         super(parentNode,
                 x,
                 y,
                 343,
                 288);
-        this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/areas/edit.png"), 1043, 494);
+        this.texture = texture;
         this.data = data;
     }
 

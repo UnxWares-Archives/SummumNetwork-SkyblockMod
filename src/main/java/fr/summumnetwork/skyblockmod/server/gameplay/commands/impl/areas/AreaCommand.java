@@ -55,14 +55,16 @@ public class AreaCommand extends CommandExecutor {
         area.setDimension(player.getLevel().dimension().location());
         area.setaPosition(aPosition);
         area.setbPosition(bPosition);
-        this.areaManager.createArea(area);
+        this.areaManager.createArea(player, area);
 
         return 0;
     }
 
     @CommandHandler(value = "delete", parameters = {IntegerArgumentType.class})
     public int delete(CommandContext<CommandSource> context, int id) throws CommandSyntaxException {
-        this.areaManager.deleteArea(id);
+        final ServerPlayerEntity player = context.getSource().getPlayerOrException();
+
+        this.areaManager.deleteArea(player, id);
         return 0;
     }
 
@@ -70,6 +72,14 @@ public class AreaCommand extends CommandExecutor {
     public int print(CommandContext<CommandSource> context) {
         this.areaManager.printLog();
 
+        return 0;
+    }
+
+    @CommandHandler(value = "migrateFlags", parameters = {IntegerArgumentType.class})
+    public int migrateFlags(CommandContext<CommandSource> context, int id) throws CommandSyntaxException {
+        final ServerPlayerEntity player = context.getSource().getPlayerOrException();
+
+        this.areaManager.migrateFlags(player, id);
         return 0;
     }
 }

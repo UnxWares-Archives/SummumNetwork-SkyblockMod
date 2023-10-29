@@ -5,7 +5,6 @@ package fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.edit;/*
  */
 
 import com.mojang.blaze3d.matrix.MatrixStack;
-import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
@@ -15,7 +14,6 @@ import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextComponent;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextInputComponent;
 import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
 import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
-import net.minecraft.util.ResourceLocation;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -52,20 +50,20 @@ public class AreaEditTimeComponent extends UIComponent {
     private final UITexture texture;
     private final AreaPacketData data;
 
-    public AreaEditTimeComponent(UINode parentNode, double x, double y, AreaPacketData data) {
+    public AreaEditTimeComponent(UINode parentNode, double x, double y, UITexture texture, AreaPacketData data) {
         super(parentNode,
                 x,
                 y,
                 343,
                 144);
-        this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/areas/edit.png"), 1043, 494);
+        this.texture = texture;
         this.data = data;
     }
 
     @Override
     protected void initComponent() {
         final HorizontalFlexComponent middleFlex = new HorizontalFlexComponent(this, 0, -4);
-        final AreaEditToggleComponent toggleComponent = new AreaEditToggleComponent(middleFlex, 0, -15, this.data.isOverrideTime());
+        final AreaEditToggleComponent toggleComponent = new AreaEditToggleComponent(middleFlex, 0, -15, this.texture, this.data.isOverrideTime());
         final TextInputComponent input =
                 new TextInputComponent(middleFlex, 0, 0, 5, 9, 0.06f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getTime()), 5);
         toggleComponent.addToggleListener(this.data::setOverrideTime);

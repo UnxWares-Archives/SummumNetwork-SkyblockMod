@@ -90,7 +90,6 @@ public class HorizontalPageSelectorComponent extends UIComponent {
     private void changePage(int page) {
         this.currentPage = page;
         this.pageTitleComponent.setText(String.valueOf(page + 1));
-        System.out.println("Page changed !");
     }
 
     public int getCurrentPage() {

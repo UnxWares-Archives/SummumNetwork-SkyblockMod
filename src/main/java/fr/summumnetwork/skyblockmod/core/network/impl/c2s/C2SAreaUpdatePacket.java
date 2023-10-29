@@ -6,7 +6,6 @@ package fr.summumnetwork.skyblockmod.core.network.impl.c2s;/*
 
 import com.google.gson.Gson;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.core.network.C2SPacket;
 import fr.summumnetwork.skyblockmod.core.network.NetworkPacketRegistry;
 import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
@@ -32,11 +31,7 @@ public class C2SAreaUpdatePacket extends C2SPacket<AreaPacketData> {
         System.out.println("New Area updated by : " + Objects.requireNonNull(context.get().getSender()).getName().getString());
         System.out.println("Data of packet : " + new Gson().toJson(this.getData()));
 
-        final Area area = new Area(this.getData().getId(), this.getData().getName(), this.getData().getPriority(),
-                this.getData().getTime(), this.getData().isOverrideTime(), this.getData().getWeather(), this.getData().isOverrideWeather(),
-                null, this.getData().getDimension(), this.getData().getaPosition(), this.getData().getbPosition());
-
-        areaManager.registerArea(area);
+        areaManager.registerArea(context.get().getSender(), this.getData().getArea());
     }
 
     @Override

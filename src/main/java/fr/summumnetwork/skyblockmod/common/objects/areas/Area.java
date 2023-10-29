@@ -6,7 +6,7 @@ import net.minecraft.util.math.vector.Vector3d;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import java.util.List;
+import java.util.Map;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -26,7 +26,7 @@ public class Area {
     private WeatherType weather;
     private boolean overrideWeather;
 
-    private List<AreaFlags> flags;
+    private Map<AreaFlag, Boolean> flags;
 
     private ResourceLocation dimension;
     private Vector3d aPosition, bPosition;
@@ -38,7 +38,7 @@ public class Area {
 
     }
 
-    public Area(String name, int priority, long time, boolean overrideTime, WeatherType weather, boolean overrideWeather, List<AreaFlags> flags, ResourceLocation dimension, Vector3d aPosition, Vector3d bPosition) {
+    public Area(String name, int priority, long time, boolean overrideTime, WeatherType weather, boolean overrideWeather, Map<AreaFlag, Boolean> flags, ResourceLocation dimension, Vector3d aPosition, Vector3d bPosition) {
         this.name = name;
         this.priority = priority;
         this.time = time;
@@ -51,7 +51,7 @@ public class Area {
         this.bPosition = bPosition;
     }
 
-    public Area(int id, String name, int priority, long time, boolean overrideTime, WeatherType weather, boolean overrideWeather, List<AreaFlags> flags, ResourceLocation dimension, Vector3d aPosition, Vector3d bPosition) {
+    public Area(int id, String name, int priority, long time, boolean overrideTime, WeatherType weather, boolean overrideWeather, Map<AreaFlag, Boolean> flags, ResourceLocation dimension, Vector3d aPosition, Vector3d bPosition) {
         this.id = id;
         this.name = name;
         this.priority = priority;
@@ -136,12 +136,20 @@ public class Area {
         this.overrideWeather = overrideWeather;
     }
 
-    public List<AreaFlags> getFlags() {
+    public Map<AreaFlag, Boolean> getFlags() {
         return flags;
     }
 
-    public void setFlags(List<AreaFlags> flags) {
+    public void setFlags(Map<AreaFlag, Boolean> flags) {
         this.flags = flags;
+    }
+
+    public void setFlag(AreaFlag flag, boolean value) {
+        if (this.flags.get(flag) == null) {
+            this.flags.put(flag, value);
+            return;
+        }
+        this.flags.replace(flag, value);
     }
 
     public ResourceLocation getDimension() {

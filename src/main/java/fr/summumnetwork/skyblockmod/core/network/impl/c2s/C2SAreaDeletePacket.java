@@ -31,7 +31,7 @@ public class C2SAreaDeletePacket extends C2SPacket<AreaPacketData> {
         System.out.println("New Area deleted by : " + Objects.requireNonNull(context.get().getSender()).getName().getString());
         System.out.println("Data of packet : " + new Gson().toJson(this.getData()));
 
-        areaManager.deleteArea(this.getData().getId());
+        areaManager.deleteArea(context.get().getSender(), this.getData().getId());
     }
 
     @Override

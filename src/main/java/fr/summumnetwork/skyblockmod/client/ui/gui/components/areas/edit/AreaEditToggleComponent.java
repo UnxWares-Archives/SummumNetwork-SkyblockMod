@@ -6,12 +6,10 @@ package fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.edit;/*
 
 import com.google.common.collect.Lists;
 import com.mojang.blaze3d.matrix.MatrixStack;
-import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedButtonComponent;
-import net.minecraft.util.ResourceLocation;
 
 import java.util.Arrays;
 import java.util.List;
@@ -30,13 +28,13 @@ public class AreaEditToggleComponent extends UIComponent {
 
     private boolean isActive;
 
-    public AreaEditToggleComponent(UINode parentNode, double x, double y, boolean isActive) {
+    public AreaEditToggleComponent(UINode parentNode, double x, double y, UITexture texture, boolean isActive) {
         super(parentNode,
                 x,
                 y,
                 205,
                 22);
-        this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/areas/edit.png"), 1043, 494);
+        this.texture = texture;
         this.toggleListeners = Lists.newArrayList();
         this.isActive = isActive;
     }

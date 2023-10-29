@@ -6,9 +6,12 @@ package fr.summumnetwork.skyblockmod.server.gameplay;
  * SummumNetwork All right Reserved
  */
 
+import com.google.gson.ExclusionStrategy;
+import com.google.gson.FieldAttributes;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.server.ServerManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.GameApiManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreaResponse;
@@ -18,6 +21,8 @@ import fr.summumnetwork.skyblockmod.server.gameplay.azlink.AzlinkManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.dimensions.DimensionManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.sync.game.GameSyncManager;
+import fr.summumnetwork.skyblockmod.server.utils.gson.GsonExclude;
+import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.AreaGsonAdapter;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -65,6 +70,19 @@ public class GameplayManager {
 
         builder.registerTypeAdapter(AreasArrayResponse.class, new AreasArrayResponse.TypeAdapter());
         builder.registerTypeAdapter(AreaResponse.class, new AreaResponse.TypeAdapter());
+        builder.registerTypeAdapter(Area.class, new AreaGsonAdapter());
+
+        builder.addSerializationExclusionStrategy(new ExclusionStrategy() {
+            @Override
+            public boolean shouldSkipField(FieldAttributes f) {
+                return f.getAnnotation(GsonExclude.class) != null;
+            }
+
+            @Override
+            public boolean shouldSkipClass(Class<?> clazz) {
+                return false;
+            }
+        });
 
         this.gson = builder.create();
         SkyblockMod.LOGGER.info(String.format("[GameplayManager] Gson configured in %sms !", Duration.between(startTime, Instant.now()).toMillis()));
