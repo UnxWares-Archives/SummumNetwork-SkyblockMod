@@ -6,6 +6,7 @@ import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.util.math.vector.Matrix4f;
+import net.minecraft.util.math.vector.Vector2f;
 import org.lwjgl.opengl.GL30;
 
 import java.awt.*;
@@ -71,10 +72,10 @@ public class FontRenderer {
 
 	private static void renderString(MatrixStack matrices, FontManager font, String text, double x, double y, float scale, boolean shadow, Color color) {
 		y -= font.getLifting();
-		x -= 1;
+		x -= 0.25;
 		
-		float posX = (float)x * 2.0f;
-		float posY = (float)y * 2.0f;
+		float posX = (float)x;
+		float posY = (float) (y + 0.5);
 		float red = color.getRed() / 255.0f;
 		float green = color.getGreen() / 255.0f;
 		float blue = color.getBlue() / 255.0f;
@@ -130,9 +131,12 @@ public class FontRenderer {
 				}
 
 				i++;
-			} else {
+			} else if (c0 == ' ') {
+				posX += font.getSpaceWidth();
+			}
+			else {
 				float f = font.renderChar(matrix, c0, posX, posY, boldStyle, italicStyle, red, green, blue, alpha);
-				
+
 				if(strikethroughStyle) {
 					float h = font.getFontHeight() + 2;
 					GlStateManager._disableTexture();
@@ -162,6 +166,30 @@ public class FontRenderer {
 		
 		matrices.popPose();
 		GlStateManager._disableBlend();
+	}
+
+	public static Vector2f measureText(FontManager font, String text, float scale) {
+		float posX = 0;
+		float lineHeight = font.getFontHeight() * scale;
+
+		boolean boldStyle = false;
+		boolean italicStyle = false;
+		boolean strikethroughStyle = false;
+		boolean underlineStyle = false;
+
+		for (int i = 0; i < text.length(); i++) {
+			char c0 = text.charAt(i);
+
+			if (c0 == 167 && i + 1 < text.length() && styleCodes.indexOf(text.toLowerCase(Locale.ENGLISH).charAt(i + 1)) != -1) {
+				i++;
+			} else {
+				GlyphAtlas current = font.getCurrentGP(boldStyle, italicStyle);
+				float charWidth = current.getWidth(c0) * scale;
+				posX += charWidth;
+			}
+		}
+
+		return new Vector2f(posX, lineHeight);
 	}
 	
 	public static Color getShadowColor(Color color) {

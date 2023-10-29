@@ -10,7 +10,10 @@ import com.google.gson.Gson;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.server.config.ServerConfig;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.exceptions.*;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.exceptions.GameApiException;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.exceptions.GameApiForbiddenException;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.exceptions.GameApiMalformedUrlException;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.exceptions.GameApiUnauthorizedException;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.requests.AuthenticationRequest;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.AuthenticationResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.GameApiResponse;
@@ -24,37 +27,31 @@ import java.util.concurrent.CompletionException;
 
 public class GameApiManager extends ClientHttpService {
 
-    private final boolean DISABLE_BRIDGE = true;
-    private final Gson gson;
+    private final GameplayManager gameplayManager;
 
-    private ServerConfig serverConfig;
-
+    private Gson gson;
     private URL baseUrl;
 
-    public GameApiManager() {
-        this.gson = new Gson();
+    public GameApiManager(GameplayManager gameplayManager) {
+        this.gameplayManager = gameplayManager;
     }
 
-    public void init(GameplayManager gameplayManager) {
+    public void init() {
         SkyblockMod.LOGGER.info("[GameApiManager] Initializing GameApi bridge");
-        this.serverConfig = SkyblockMod.getServerManager().getConfigManager().getServerConfig();
-        this.setUserAgent(this.serverConfig.getGameApiUserAgent());
+        this.gson = this.gameplayManager.getGson();
+        final ServerConfig serverConfig = SkyblockMod.getServerManager().getConfigManager().getServerConfig();
+        this.setUserAgent(serverConfig.getGameApiUserAgent());
 
         SkyblockMod.LOGGER.info("[GameApiManager] Defining base url");
         try {
-            this.baseUrl = new URL(this.serverConfig.getGameApiUrl());
+            this.baseUrl = new URL(serverConfig.getGameApiUrl());
         } catch (MalformedURLException e) {
             SkyblockMod.LOGGER.error("[GameApiManager] Failed to fetch baseUrl from server configuration !");
             throw new RuntimeException(e);
         }
 
-        if (this.DISABLE_BRIDGE) {
-            SkyblockMod.LOGGER.warn("[GameApiManager] The GameAPI Bridge was disabled !");
-            return;
-        }
-
         SkyblockMod.LOGGER.info("[GameApiManager] Authenticating server with the GameApi");
-        final AuthenticationRequest authRequest = new AuthenticationRequest(this.serverConfig.getApplicationId(), this.serverConfig.getApplicationSecret());
+        final AuthenticationRequest authRequest = new AuthenticationRequest(serverConfig.getApplicationId(), serverConfig.getApplicationSecret());
         AuthenticationResponse authResponse = this.makeRequest("/auth/login", authRequest, AuthenticationResponse.class);
 
         if (authResponse.getError() != null)
@@ -62,33 +59,53 @@ public class GameApiManager extends ClientHttpService {
 
         this.setAccessToken(authResponse.getAccessToken());
 
-        SkyblockMod.LOGGER.info("Server was authenticated !");
+        SkyblockMod.LOGGER.info("[GameApiManager] Server was authenticated !");
+    }
+
+    private void checkHealth() {
+        SkyblockMod.LOGGER.info("[GameApiManager] Checking game api health");
+
+        final CompletableFuture<String> asyncResult = this.performGetRequest(this.baseUrl);
+
+        asyncResult.thenAccept(jsonResult -> {
+            if (StringUtils.isBlank(jsonResult))
+               this.gameplayManager.throwCriticalError("Failed to retrieve server manifest from GameApi");
+        }).exceptionally(ex -> {
+            SkyblockMod.LOGGER.error("[GameApiManager] A critical error was occurred !");
+            SkyblockMod.LOGGER.error("[GameApiManager] Please make sure to verify GameApi status before restart server");
+            this.gameplayManager.throwCriticalError("Failed to retrieve server manifest from GameApi");
+            throw new RuntimeException(ex);
+        });
     }
 
     public <T extends GameApiResponse> T makeRequest(final String endpoint, final Object request, final Class<T> responseT) {
-        if (this.DISABLE_BRIDGE) {
-            SkyblockMod.LOGGER.warn("[GameApiManager] The GameAPI was been DISABLED !");
-            SkyblockMod.LOGGER.warn("[GameApiManager] No more requests will be processed !");
-            return null;
-        }
-
         try {
-            return this.performRequest(endpoint, request, responseT);
+            return this.performRequest(endpoint, request, responseT, "POST");
         } catch (GameApiException e) {
-            SkyblockMod.LOGGER.error("[GameApiManager] The connection to the GameApi was lost !");
+            SkyblockMod.LOGGER.error("[GameApiManager] A critical error was occurred !");
             SkyblockMod.LOGGER.error("[GameApiManager] Please make sure to verify GameApi status before restart server");
             throw new RuntimeException(e);
         }
     }
 
-    private <T extends GameApiResponse> T performRequest(final String endpoint, final Object request, final Class<T> responseT) throws GameApiException {
+    public <T extends GameApiResponse> T makeRequest(final String endpoint, final Object request, final Class<T> responseT, String method) {
+        try {
+            return this.performRequest(endpoint, request, responseT, method);
+        } catch (GameApiException e) {
+            SkyblockMod.LOGGER.error("[GameApiManager] A critical error was occurred !");
+            SkyblockMod.LOGGER.error("[GameApiManager] Please make sure to verify GameApi status before restart server");
+            throw new RuntimeException(e);
+        }
+    }
+
+    private <T extends GameApiResponse> T performRequest(final String endpoint, final Object request, final Class<T> responseT, String method) throws GameApiException {
         try {
             final URL url = new URL(this.baseUrl, endpoint);
 
             final CompletableFuture<String> asyncResult = request == null ? this.performGetRequest(url) :
-                    this.performPostRequest(url, this.gson.toJson(request));
+                    this.performBodyRequest(url, this.gson.toJson(request), method);
 
-            T response = asyncResult.thenApply(jsonResult -> {
+            return asyncResult.thenApply(jsonResult -> {
                         final T result = this.gson.fromJson(jsonResult, responseT);
 
                         if (result == null) return null;
@@ -100,18 +117,20 @@ public class GameApiManager extends ClientHttpService {
                                 case "Forbidden":
                                     throw new CompletionException(new GameApiForbiddenException(String.valueOf(result.getStatusCode())));
                                 default:
+                                    this.checkHealth();
                                     return result;
                             }
                         }
-
                         return result;
                     })
                     .exceptionally(ex -> {
-                        throw new CompletionException(new GameApiUnavailableException("Failed to contact GameApi Server at " + endpoint));
+                        SkyblockMod.LOGGER.error("[GameApiManager] An error was occurred when trying to request " + endpoint);
+                        SkyblockMod.LOGGER.error(ex.getMessage());
+
+                        this.checkHealth();
+                        return null;
                     })
                     .join();
-
-            return response;
         } catch (MalformedURLException e) {
             throw new GameApiMalformedUrlException("Malformed GameApi Server url " + this.baseUrl + "/" + endpoint);
         }

@@ -1,15 +1,15 @@
 package fr.summumnetwork.skyblockmod.client.ui.button;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
+import fr.summumnetwork.skyblockmod.client.ui.UITexture;
 import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
 import net.minecraft.client.gui.widget.button.AbstractButton;
-import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.StringTextComponent;
 import org.jetbrains.annotations.NotNull;
 
 public class TexturedButton extends AbstractButton {
 
-    private final ResourceLocation resource;
+    private final UITexture resource;
     public int x;
     public int y;
     private final int width;
@@ -20,7 +20,7 @@ public class TexturedButton extends AbstractButton {
     private final float vMax;
     private final IPressable iPressable;
 
-    public TexturedButton(ResourceLocation resource, int x, int y, int width, int height, float uMin, float vMin, float uMax, float vMax, IPressable iPressable) {
+    public TexturedButton(UITexture resource, int x, int y, int width, int height, float uMin, float vMin, float uMax, float vMax, IPressable iPressable) {
         super(x, y, width, height, new StringTextComponent(""));
         this.resource = resource;
         this.x = x;
@@ -36,7 +36,7 @@ public class TexturedButton extends AbstractButton {
 
     @Override
     public void render(@NotNull MatrixStack pMatrixStack, int pMouseX, int pMouseY, float pPartialTicks) {
-        UIUtils.renderTexturedRect(this.resource, this.x, this.y, this.width, this.height, this.uMin, this.vMin, this.uMax, this.vMax);
+        UIUtils.renderTexturedRect(this.resource, this.x, this.y, this.width, this.height, this.uMin, this.vMin, this.width, this.height);
     }
 
     public void updateBounds(int x, int y) {

@@ -10,17 +10,24 @@ import java.util.Objects;
 
 public class FontManager {
 
-	private GlyphAtlas regular, bold, italic, boldItalic;
-	private float fontHeight, stretching, spacing, lifting;
-	private String fontName;
+	private final GlyphAtlas regular;
+    private final GlyphAtlas bold;
+    private final GlyphAtlas italic;
+    private final GlyphAtlas boldItalic;
+	private final float fontHeight;
+    private final float stretching;
+    private final float spacing;
+    private final float lifting;
+	private final float spaceWidth;
+	private final String fontName;
 
 	public enum Lang {
 		ENG(new int[] {31, 126, 0, 0}),
 		FR(new int[] { 32, 127, 192, 255 });
 
-		private int[] charCodes;
+		private final int[] charCodes;
 
-		private Lang(int[] charCodes) {
+		Lang(int[] charCodes) {
 			this.charCodes = charCodes;
 		}
 
@@ -29,7 +36,7 @@ public class FontManager {
 		}
 	}
 
-	public FontManager(String fileName, int size, Lang lang, boolean fractionalMetrics, float stretching, float spacing, float lifting) {
+	public FontManager(String fileName, int size, Lang lang, boolean fractionalMetrics, float stretching, float spacing, float lifting, float spaceWidth) {
 		String path = "/fonts/".concat(fileName);
 		Font regularFont = null;
 		Font boldFont = null;
@@ -52,6 +59,7 @@ public class FontManager {
 		this.stretching = stretching;
 		this.spacing = spacing;
 		this.lifting = lifting;
+		this.spaceWidth = spaceWidth;
 		fontHeight = regularFont.getSize2D() / 2;
 		fontName = regularFont.getFontName(Locale.ENGLISH);
 
@@ -76,8 +84,54 @@ public class FontManager {
 
 	public float renderChar(Matrix4f matrix, char c, float x, float y, boolean boldStyle, boolean italicStyle, float red, float green, float blue, float alpha) {
 		GlyphAtlas current = getCurrentGP(boldStyle, italicStyle);
-		float w = current.renderChar(matrix, c, x, y, red, green, blue, alpha, stretching) + spacing;
-		return w;
+		return current.renderChar(matrix, c, x, y, red, green, blue, alpha, stretching) + this.spacing;
+	}
+
+	public int getTextWidth(String text) {
+		final GlyphAtlas atlas = getCurrentGP(false, false);
+
+		if (text.length() == 1) {
+			final GlyphAtlas.Glyph glyph = atlas.getGlyph(text.charAt(0));
+			return glyph != null ? glyph.getWidth() : 0;
+		}
+
+		int width = 0;
+
+		for (int i = 0; i < text.length(); i++) {
+			final char c = text.charAt(i);
+
+			if (c == ' ') {
+				width += (int) this.getSpaceWidth();
+				continue;
+			}
+
+			final GlyphAtlas.Glyph glyph = atlas.getGlyph(c);
+			width += glyph != null ? glyph.getWidth() : (int) this.spacing;
+
+			if (i < text.length() - 1) width += (int) this.spacing;
+		}
+
+		return width;
+	}
+
+	public int getTextHeight(String text) {
+		final GlyphAtlas atlas = getCurrentGP(false, false);
+
+		if (text.length() == 1) {
+			final GlyphAtlas.Glyph glyph = atlas.getGlyph(text.charAt(0));
+			return glyph != null ? glyph.getHeight() : 0;
+		}
+
+		int height = 0;
+
+		for (int i = 0; i < text.length(); i++) {
+			final char c = text.charAt(i);
+			final GlyphAtlas.Glyph glyph = atlas.getGlyph(c);
+
+			height = (int) Math.max(glyph != null ? glyph.getHeight() : this.spacing, height);
+		}
+
+		return height;
 	}
 
 	public float getWidth(String text) {
@@ -132,6 +186,10 @@ public class FontManager {
 
 	public float getSpacing() {
 		return spacing;
+	}
+
+	public float getSpaceWidth() {
+		return spaceWidth;
 	}
 
 	public String getFontName() {

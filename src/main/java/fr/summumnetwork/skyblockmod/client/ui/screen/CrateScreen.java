@@ -6,7 +6,7 @@ import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.tiles.CrateTile;
-import fr.summumnetwork.skyblockmod.core.network.impl.c2s.C2SCreateRewardsPacketData;
+import fr.summumnetwork.skyblockmod.core.network.impl.c2s.C2SCreateRewardsPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.renderer.IRenderTypeBuffer;
@@ -23,6 +23,12 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.Iterator;
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public class CrateScreen extends Screen {
 
     private final ResourceLocation GUI_TEXTURE_LOCATION = new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/crate.png");
@@ -32,15 +38,15 @@ public class CrateScreen extends Screen {
     private ItemStack secondSlot;
     private ItemStack thirdSlot;
 
-    private ItemStack winingItem;
+    private final ItemStack winingItem;
 
     private int animationDelay = 10;
     private int currentAnimationTick;
     private int animationBeenProcess;
     private boolean isAnimationEnded;
 
-    private int xSize = 256;
-    private int ySize = 138;
+    private final int xSize = 256;
+    private final int ySize = 138;
     private int guiLeft;
     private int guiTop;
 
@@ -175,6 +181,6 @@ public class CrateScreen extends Screen {
     @Override
     public void onClose() {
         super.onClose();
-        new C2SCreateRewardsPacketData(Minecraft.getInstance().getUser().getName()).sendToServer();
+        new C2SCreateRewardsPacket(Minecraft.getInstance().getUser().getName()).sendToServer();
     }
 }

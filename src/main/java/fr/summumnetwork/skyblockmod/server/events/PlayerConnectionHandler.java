@@ -1,38 +1,51 @@
 package fr.summumnetwork.skyblockmod.server.events;
 
+import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
+import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
+import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaRegisterPacket;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
-import net.minecraft.entity.player.PlayerEntity;
+import fr.summumnetwork.skyblockmod.server.ServerManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import net.minecraft.entity.player.ServerPlayerEntity;
-import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.management.PlayerList;
 import net.minecraft.util.text.TextFormatting;
+import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
 
 public class PlayerConnectionHandler {
 
+    //private static final AreaManager areaManager = SkyblockMod.getServerManager().getGameplayManager().getAreaManager();
+    private static final GameplayManager gameplayManager = SkyblockMod.getServerManager().getGameplayManager();
+
     public static void handlePlayerConnection(PlayerEvent.PlayerLoggedInEvent e) {
-        ServerPlayerEntity player = (ServerPlayerEntity) e.getPlayer();
-        MinecraftServer server = player.getServer();
-        if (server == null) return;
-        /*if (!IpDatabase.selectFromTable("pseudo", "ips").contains(player.getName().getString())){
-            //Message de bienvenue
-            //Création du truc dans autorisations
+        final ServerPlayerEntity player = (ServerPlayerEntity) e.getPlayer();
+
+        if (!gameplayManager.getGameSyncManager().isSyncCompleted()) {
+            player.connection.disconnect(new TranslationTextComponent("disconnect.sync.incomplete"));
+            return;
         }
-        if (!IpDatabase.selectFromTablePerPlayer("ip","ips", player.getName().getString()).contains(player.getIpAddress())){
-            IpDatabase.insert2ObjectInTable("ips", "pseudo", "ip", player.getName().getString(), player.getIpAddress());
-        }*/
-        PlayerList playerList = server.getPlayerList();
-        for (PlayerEntity playerEntity : playerList.getPlayers()) {
+
+        for (ServerPlayerEntity playerEntity : ServerManager.getServer().getPlayerList().getPlayers()) {
             PlayerUtils.showInformationInChat(playerEntity, TextFormatting.WHITE + "[" + TextFormatting.GREEN + "+" + TextFormatting.WHITE + "] " + TextFormatting.GOLD + "[Créateur] " +/*Grades*/ player.getName().getString() + TextFormatting.WHITE + " vient de rentrer dans le jeu !");
+        }
+
+        for (Area area : gameplayManager.getAreaManager().getAreas()) {
+            final AreaPacketData data = new AreaPacketData(area);
+
+            new S2CAreaRegisterPacket(data).sendToClient(player);
         }
     }
 
     public static void handlePlayerDisconnection(PlayerEvent.PlayerLoggedOutEvent e) {
         ServerPlayerEntity player = (ServerPlayerEntity) e.getPlayer();
-        MinecraftServer server = player.getServer();
-        if (server == null) return;
-        PlayerList playerList = server.getPlayerList();
-        for (PlayerEntity playerEntity : playerList.getPlayers()) {
+
+        for (ServerPlayerEntity playerEntity : ServerManager.getServer().getPlayerList().getPlayers()) {
             PlayerUtils.showInformationInChat(playerEntity, TextFormatting.WHITE + "[" + TextFormatting.RED + "-" + TextFormatting.WHITE + "] " + TextFormatting.GOLD + "[Créateur] " +/*Grades*/ player.getName().getString() + TextFormatting.WHITE + " vient de partir en voyage !");
         }
     }

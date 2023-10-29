@@ -1,19 +1,13 @@
 {
-  "item.summumskyblockmod.coin": "Coin",
-  "item.summumskyblockmod.crate_key": "Crate key",
+  "area.skyblockmod.entering": "Entering in %s",
 
-  "block.summumskyblockmod.crate_block": "Crate block",
+  "gui.skyblockmod.area.available": "Available Areas",
+  "component.skyblockmod.area.element.tooltip.highlight": "Show borders of selected area",
 
-  "screen.summumskyblockmod.crate": "Crate screen",
+  "misc.skyblockmod.status.show": "Status: §ashow",
+  "misc.skyblockmod.status.hide": "Status: §4hide",
 
-  "tooltip.summumskyblockmod.crate_key": "Crate type: ",
-  "tooltip.summumskyblockmod.crate_key.daily": "daily",
-  "tooltip.summumskyblockmod.crate_key.legend": "legend",
-
-  "itemGroup.summum_items_tab": "Summum Items",
-  "itemGroup.summum_blocks_tab": "Summum Blocks",
-
-  "key.category.summumskyblockmod.kami": "KAMI",
-
-  "key.summumskyblockmod.kami-main-screen": "Show KAMI main screen"
+  "multiplayer.player.joined": "",
+  "multiplayer.player.joined.renamed": "",
+  "multiplayer.player.left": ""
 }

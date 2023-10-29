@@ -15,39 +15,46 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Arrays;
 import java.util.List;
 
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
 public abstract class UIContainer extends Screen {
 
     protected final List<UIComponent> components;
 
     protected UINode node;
-    protected boolean isCentered;
 
     /* Default Constructor */
-    protected UIContainer(ITextComponent title, int x, int y, int width, int height) {
+    public UIContainer(ITextComponent title, double x, double y, double width, double height) {
         super(title);
         this.components = Lists.newArrayList();
-        this.node = new UINode(x, y, width, height);
-        this.isCentered = false;
+        this.node = new UINode(x, y, width, height, this.getScaleFactor());
+        this.node.setCenterX(false);
+        this.node.setCenterY(false);
     }
 
 
     /* Centered Constructor */
-    protected UIContainer(ITextComponent title, int width, int height) {
+    public UIContainer(ITextComponent title, double width, double height) {
         super(title);
         this.components = Lists.newArrayList();
-        this.node = new UINode(width, height);
-        this.isCentered = true;
+        this.node = new UINode(width, height, this.getScaleFactor());
+        this.node.setCenterX(true);
+        this.node.setCenterY(true);
     }
 
     @Override
     protected void init() {
         super.init();
+        this.components.clear();
+        this.initContainer();
 
         for (UIComponent component : this.components) {
             component.init();
         }
-
-        this.initContainer();
     }
 
     @Override
@@ -60,12 +67,30 @@ public abstract class UIContainer extends Screen {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        for (UIComponent component : components) {
-            if (!component.isMouseOver(mouseX, mouseY)) continue;
-            component.mouseClicked(mouseX, mouseY, button);
-            return true;
+        for (UIComponent component : this.components) {
+            if (!component.isMouseOver(this.getNode().getX(), this.getNode().getY(), mouseX, mouseY)) continue;
+            component.mouseClicked(this.getNode().getX(), this.getNode().getY(), mouseX, mouseY, button);
         }
-        return false;
+        return true;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        this.getNode().updateNode();
+
+        for (UIComponent component : this.components) {
+            component.updateNode(this.getNode());
+            component.tick();
+        }
+    }
+
+    @Override
+    public boolean keyPressed(int pKeyCode, int pScanCode, int pModifiers) {
+        for (UIComponent component : this.components) {
+            component.keyPressed(pKeyCode, pScanCode, pModifiers);
+        }
+        return super.keyPressed(pKeyCode, pScanCode, pModifiers);
     }
 
     @Override
@@ -79,17 +104,11 @@ public abstract class UIContainer extends Screen {
 
     protected abstract void initContainer();
 
-    protected abstract void renderContainerBackground(MatrixStack matrixStack, int x, int y, int width, int height);
-
-    public void update() {
-        this.getNode().update(this.isCentered);
-
-        for (UIComponent component : this.components) {
-            component.update();
-        }
-    }
+    protected abstract void renderContainerBackground(MatrixStack matrixStack, double x, double y, double width, double height);
 
     public UINode getNode() {
         return node;
     }
+
+    public abstract int getScaleFactor();
 }

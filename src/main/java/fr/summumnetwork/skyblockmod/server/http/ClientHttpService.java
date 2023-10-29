@@ -70,17 +70,19 @@ public abstract class ClientHttpService {
         });
     }
 
-    public CompletableFuture<String> performPostRequest(final URL url, final String postJson) {
+    public CompletableFuture<String> performBodyRequest(final URL url, final String bodyJson, String method) {
         return CompletableFuture.supplyAsync(() -> {
             try {
                 Validate.notNull(url);
-                Validate.notNull(postJson);
+                Validate.notNull(bodyJson);
                 final HttpURLConnection connection = this.createHttpConnection(url);
-                final byte[] postJsonBytes = postJson.getBytes(StandardCharsets.UTF_8);
+
+                final byte[] postJsonBytes = bodyJson.getBytes(StandardCharsets.UTF_8);
 
                 if (this.accessToken != null) connection.setRequestProperty("Authorization", "Bearer " + this.accessToken);
                 connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
                 connection.setRequestProperty("Content-Length", String.valueOf(postJsonBytes.length));
+                connection.setRequestMethod(method);
                 connection.setDoOutput(true);
 
                 OutputStream outputStream = connection.getOutputStream();
@@ -94,7 +96,7 @@ public abstract class ClientHttpService {
         });
     }
 
-    public CompletableFuture<String> performPostRequest(final URL url, final String postJson, Map<String, String> customHeaders) {
+    public CompletableFuture<String> performBodyRequest(final URL url, final String postJson, Map<String, String> customHeaders) {
         return CompletableFuture.supplyAsync(() -> {
             try {
                 Validate.notNull(url);
@@ -135,7 +137,7 @@ public abstract class ClientHttpService {
             InputStream inputStream = connection.getErrorStream();
 
             if (inputStream == null) {
-                SkyblockMod.LOGGER.error("Request failed", e);
+                SkyblockMod.LOGGER.error("Failed to process request", e);
                 throw e;
             }
 

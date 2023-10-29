@@ -6,34 +6,108 @@ package fr.summumnetwork.skyblockmod.server.gameplay;
  * SummumNetwork All right Reserved
  */
 
+import com.google.gson.ExclusionStrategy;
+import com.google.gson.FieldAttributes;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
+import fr.summumnetwork.skyblockmod.server.ServerManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.GameApiManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreaResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreasArrayResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.azlink.AzlinkManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.dimensions.DimensionManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.sync.game.GameSyncManager;
+import fr.summumnetwork.skyblockmod.server.utils.gson.GsonExclude;
+import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.AreaGsonAdapter;
+
+import java.time.Duration;
+import java.time.Instant;
 
 public class GameplayManager {
 
-    private final GameApiManager gameApiManager = new GameApiManager();
-    private final AzlinkManager azlinkManager = new AzlinkManager();
-    private final CommandManager commandManager = new CommandManager();
-    private final DimensionManager dimensionManager = new DimensionManager();
+    private final GameApiManager gameApiManager;
+    private final GameSyncManager gameSyncManager;
+    private final AzlinkManager azlinkManager;
+    private final CommandManager commandManager;
+    private final DimensionManager dimensionManager;
+    private final AreaManager areaManager;
+
+    private Gson gson;
+
+    public GameplayManager() {
+        this.gameApiManager = new GameApiManager(this);
+        this.gameSyncManager = new GameSyncManager(this);
+        this.azlinkManager = new AzlinkManager();
+        this.commandManager = new CommandManager();
+        this.dimensionManager = new DimensionManager();
+        this.areaManager = new AreaManager(this);
+    }
 
     public void init() {
-        SkyblockMod.LOGGER.info("[GameplayManager] Initializing Gameplay Modules !");
+        SkyblockMod.LOGGER.info("[GameplayManager] Initializing Gameplay Manager !");
+        this.configureGson();
 
-        this.gameApiManager.init(this);
+        SkyblockMod.LOGGER.info("[GameplayManager] Initializing Gameplay Modules !");
+        this.gameApiManager.init();
+        this.gameSyncManager.init();
         this.azlinkManager.init();
         this.commandManager.init();
         this.dimensionManager.init();
+        this.areaManager.init();
+
+        /* Sync Steps */
+        this.gameSyncManager.sync();
+    }
+
+    private void configureGson() {
+        SkyblockMod.LOGGER.info("[GameplayManager] Configuring Gson !");
+        final Instant startTime = Instant.now();
+        final GsonBuilder builder = new GsonBuilder();
+
+        builder.registerTypeAdapter(AreasArrayResponse.class, new AreasArrayResponse.TypeAdapter());
+        builder.registerTypeAdapter(AreaResponse.class, new AreaResponse.TypeAdapter());
+        builder.registerTypeAdapter(Area.class, new AreaGsonAdapter());
+
+        builder.addSerializationExclusionStrategy(new ExclusionStrategy() {
+            @Override
+            public boolean shouldSkipField(FieldAttributes f) {
+                return f.getAnnotation(GsonExclude.class) != null;
+            }
+
+            @Override
+            public boolean shouldSkipClass(Class<?> clazz) {
+                return false;
+            }
+        });
+
+        this.gson = builder.create();
+        SkyblockMod.LOGGER.info(String.format("[GameplayManager] Gson configured in %sms !", Duration.between(startTime, Instant.now()).toMillis()));
     }
 
     public void shutdown() {
+        this.gameSyncManager.shutdown();
         this.azlinkManager.shutdown();
+    }
+
+    public void throwCriticalError(String message) {
+        ServerManager.getServer().close();
+        throw new RuntimeException(message);
+    }
+
+    public Gson getGson() {
+        return gson;
     }
 
     public GameApiManager getGameApiManager() {
         return gameApiManager;
+    }
+
+    public GameSyncManager getGameSyncManager() {
+        return gameSyncManager;
     }
 
     public AzlinkManager getAzlinkManager() {
@@ -46,5 +120,9 @@ public class GameplayManager {
 
     public DimensionManager getDimensionManager() {
         return dimensionManager;
+    }
+
+    public AreaManager getAreaManager() {
+        return areaManager;
     }
 }

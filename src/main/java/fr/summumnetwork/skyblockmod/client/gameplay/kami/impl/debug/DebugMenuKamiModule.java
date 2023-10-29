@@ -4,6 +4,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.debug.ClientDebugManager;
 import fr.summumnetwork.skyblockmod.client.gameplay.kami.*;
+import fr.summumnetwork.skyblockmod.client.ui.UITexture;
 import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.font.FontRenderer;
 import net.minecraft.util.ResourceLocation;
@@ -32,7 +33,7 @@ public class DebugMenuKamiModule extends KamiModule {
 
     @Override
     public void renderOverlay(RenderGameOverlayEvent.Pre e) {
-        UIUtils.renderTexturedRect(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/debug/debug_menu.png"), this.x, this.y ,this.width, this.height, 0f, 0f, 1f, 1f);
+        UIUtils.renderTexturedRect(new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/debug/debug_menu.png"), 300, 100), this.x, this.y ,this.width, this.height);
 
         if (this.clientDebugManager.getSelectedCategory() == null) this.renderCategories(e.getMatrixStack());
         else this.renderCategoryEntries(e.getMatrixStack());

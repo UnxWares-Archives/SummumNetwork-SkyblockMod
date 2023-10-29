@@ -122,6 +122,7 @@ dependencies {
 
     clientShade 'com.github.MinnDevelopment:java-discord-rpc:v2.0.2'
     clientShade 'javazoom:jlayer:1.0.1'
+    clientShade 'com.dorkbox:TweenEngine:9.1'
     serverShade 'mysql:mysql-connector-java:8.0.30'
     shade 'org.json:json:20220320'
 }
