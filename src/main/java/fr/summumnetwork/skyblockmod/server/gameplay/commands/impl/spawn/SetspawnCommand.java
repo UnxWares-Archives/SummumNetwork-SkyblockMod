@@ -1,13 +1,16 @@
 package fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.spawn;
 
 import com.mojang.brigadier.context.CommandContext;
-import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
-import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
-import fr.summumnetwork.skyblockmod.server.database.positions.PositionsDatabase;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandExecutor;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandHandler;
+import fr.summumnetwork.skyblockmod.server.gameplay.spawn.SpawnManager;
+import fr.summumnetwork.skyblockmod.server.objects.Spawn;
 import net.minecraft.command.CommandSource;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.util.math.vector.Vector2f;
+import net.minecraft.util.math.vector.Vector3d;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -16,20 +19,24 @@ import net.minecraft.entity.player.ServerPlayerEntity;
  */
 
 public class SetspawnCommand extends CommandExecutor {
+
+    private final SpawnManager spawnManager;
     public SetspawnCommand() {
         super("setspawn");
+        this.spawnManager = SkyblockMod.getServerManager().getGameplayManager().getSpawnManager();
     }
 
     @CommandHandler
-    public int handle(CommandContext<CommandSource> context) {
-        ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
-        try {
-            PositionsDatabase.deleteLinesInSpawnTable("spawn");
-            PositionsDatabase.insertInSpawnTable("spawn", Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0, player.yRot, player.xRot, player.getLevel().getServer().getWorldData().getLevelName());
-            PlayerUtils.showInformationInChat(player, ServerResponses.SPAWN_SET.getMessage());
-        } catch (Exception e){
-            PlayerUtils.showInformationInChat(player, ServerResponses.DATABASE_INACCESSIBLE.getMessage());
-        }
+    public int handle(CommandContext<CommandSource> context) throws CommandSyntaxException {
+        final ServerPlayerEntity player = context.getSource().getPlayerOrException();
+
+        final Vector3d position = new Vector3d(Math.round(player.position().x*100.0)/100.0, Math.round(player.position().y*100.0)/100.0, Math.round(player.position().z*100.0)/100.0);
+        final Vector2f rotation = new Vector2f(Math.round(player.getRotationVector().x*100f)/100f, Math.round(player.getRotationVector().y*100f)/100f);
+
+        final Spawn spawn = new Spawn(0, player.getLevel().dimension().location(), position, rotation);
+
+        spawnManager.setSpawn(player, spawn);
+
         return 0;
     }
 }

@@ -46,7 +46,6 @@ public class AreasArrayResponse extends GameApiResponse {
 
         @Override
         public AreasArrayResponse deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
-            final Gson gson = SkyblockMod.getServerManager().getGameplayManager().getGson();
 
             if (json.isJsonNull()) return null;
 

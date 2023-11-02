@@ -8,7 +8,6 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
-import fr.summumnetwork.skyblockmod.server.database.positions.PositionsDatabase;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;
@@ -53,7 +52,7 @@ public class OldDelhomeCommand implements Command<CommandSource> {
                 return 0;
             }
             try {
-                PositionsDatabase.deleteLinesInHomeTable("homes", player.getName().getString(), args.get(0));
+
                 PlayerUtils.showInformationInChat(player, ServerResponses.NO_HOME_EXIST.getMessage() + args.get(0) + TextFormatting.WHITE + " a bien été supprimé !");
             } catch (Exception e){
                 PlayerUtils.showInformationInChat(player, ServerResponses.NO_HOME_EXIST.getMessage() + " " + args.get(0) + TextFormatting.WHITE + " n'existe pas !");

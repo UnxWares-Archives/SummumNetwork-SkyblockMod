@@ -16,13 +16,18 @@ import fr.summumnetwork.skyblockmod.server.ServerManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.GameApiManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreaResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreasArrayResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.spawn.SpawnArrayResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.spawn.SpawnResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.azlink.AzlinkManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.dimensions.DimensionManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.spawn.SpawnManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.sync.game.GameSyncManager;
+import fr.summumnetwork.skyblockmod.server.objects.Spawn;
 import fr.summumnetwork.skyblockmod.server.utils.gson.GsonExclude;
 import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.AreaGsonAdapter;
+import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.SpawnGsonAdapter;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -35,6 +40,7 @@ public class GameplayManager {
     private final CommandManager commandManager;
     private final DimensionManager dimensionManager;
     private final AreaManager areaManager;
+    private final SpawnManager spawnManager;
 
     private Gson gson;
 
@@ -45,6 +51,7 @@ public class GameplayManager {
         this.commandManager = new CommandManager();
         this.dimensionManager = new DimensionManager();
         this.areaManager = new AreaManager(this);
+        this.spawnManager = new SpawnManager(this);
     }
 
     public void init() {
@@ -58,6 +65,7 @@ public class GameplayManager {
         this.commandManager.init();
         this.dimensionManager.init();
         this.areaManager.init();
+        this.spawnManager.init();
 
         /* Sync Steps */
         this.gameSyncManager.sync();
@@ -71,6 +79,9 @@ public class GameplayManager {
         builder.registerTypeAdapter(AreasArrayResponse.class, new AreasArrayResponse.TypeAdapter());
         builder.registerTypeAdapter(AreaResponse.class, new AreaResponse.TypeAdapter());
         builder.registerTypeAdapter(Area.class, new AreaGsonAdapter());
+        builder.registerTypeAdapter(SpawnArrayResponse.class, new SpawnArrayResponse.TypeAdapter());
+        builder.registerTypeAdapter(SpawnResponse.class, new SpawnResponse.TypeAdapter());
+        builder.registerTypeAdapter(Spawn.class, new SpawnGsonAdapter());
 
         builder.addSerializationExclusionStrategy(new ExclusionStrategy() {
             @Override
@@ -125,4 +136,6 @@ public class GameplayManager {
     public AreaManager getAreaManager() {
         return areaManager;
     }
+
+    public SpawnManager getSpawnManager() { return spawnManager; }
 }

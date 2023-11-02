@@ -4,7 +4,6 @@ import com.mojang.brigadier.context.CommandContext;
 import fr.summumnetwork.skyblockmod.common.arguments.StringArgumentType;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
-import fr.summumnetwork.skyblockmod.server.database.positions.PositionsDatabase;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandExecutor;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandHandler;
 import net.minecraft.command.CommandSource;
@@ -26,7 +25,6 @@ public class DelwarpCommand extends CommandExecutor {
     public int handle(CommandContext<CommandSource> context, String warp) {
         ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
         try {
-            PositionsDatabase.deleteLinesInWarpTable("warps", warp);
             PlayerUtils.showInformationInChat(player, ServerResponses.NO_WARP_EXIST.getMessage() + " " + warp + TextFormatting.WHITE + " a bien été supprimé !");
         } catch (Exception e) {
             PlayerUtils.showInformationInChat(player, ServerResponses.NO_WARP_EXIST.getMessage() + " " + warp + TextFormatting.WHITE + " n'existe pas !");
