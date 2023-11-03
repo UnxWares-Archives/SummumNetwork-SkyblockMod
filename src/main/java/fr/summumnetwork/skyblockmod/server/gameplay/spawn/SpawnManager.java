@@ -41,7 +41,7 @@ public class SpawnManager {
             return;
         }
         final CompletableFuture<Spawn> createdSpawnFuture = this.repository.create(spawn);
-        createdSpawnFuture.thenAccept(updatedSpawn -> {
+        createdSpawnFuture.thenAccept(createdSpawn -> {
             PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.spawn.created.success"));
         }).exceptionally(exception -> {
             PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.spawn.created.failed"));
@@ -62,5 +62,7 @@ public class SpawnManager {
         if (!player.getLevel().dimension().location().equals(spawn.getDimension())) gameplayManager.getDimensionManager().changeDimension(player, gameplayManager.getDimensionManager().getWorldByResourceLocation(spawn.getDimension()));
         player.moveTo(spawn.getPosition().x, spawn.getPosition().y, spawn.getPosition().z, spawn.getRotation().y, spawn.getRotation().x);
         player.teleportTo(spawn.getPosition().x, spawn.getPosition().y, spawn.getPosition().z);
+
+        PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.spawn.teleport.success"));
     }
 }

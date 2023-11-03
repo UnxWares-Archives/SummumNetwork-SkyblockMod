@@ -31,7 +31,6 @@ public class SpawnCommand extends CommandExecutor {
 
         spawnManager.teleportAtSpawn(player);
 
-        PlayerUtils.showInformationInChat(player, ServerResponses.SPAWN_TELEPORT.getMessage());
         return 0;
     }
 }

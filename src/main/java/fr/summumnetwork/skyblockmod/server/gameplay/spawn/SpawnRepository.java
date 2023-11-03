@@ -2,10 +2,7 @@ package fr.summumnetwork.skyblockmod.server.gameplay.spawn;
 
 import com.google.common.collect.Sets;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreaResponse;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreasArrayResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.spawn.SpawnArrayResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.spawn.SpawnResponse;
 import fr.summumnetwork.skyblockmod.server.objects.Spawn;
@@ -51,7 +48,7 @@ public class SpawnRepository implements IRepository<Spawn> {
 
         return createdSpawnResponse.handle((createdSpawn, throwable) -> {
             if (throwable != null) {
-                SkyblockMod.LOGGER.info("[AreaRepository] Failed to create area " + spawn.getId());
+                SkyblockMod.LOGGER.info("[SpawnRepository] Failed to create spawn " + spawn.getId());
                 return null;
             }
 
@@ -66,7 +63,7 @@ public class SpawnRepository implements IRepository<Spawn> {
         final Optional<Spawn> optionalLocalSpawn = this.spawns.stream().filter(a -> a.getId() == spawn.getId()).findFirst();
 
         if (!optionalLocalSpawn.isPresent()) {
-            SkyblockMod.LOGGER.warn("[AreaRepository] Failed to update area id " + spawn.getId());
+            SkyblockMod.LOGGER.warn("[SpawnRepository] Failed to update spawn id " + spawn.getId());
             return null;
         }
         final Spawn localSpawn = optionalLocalSpawn.get();
@@ -75,7 +72,7 @@ public class SpawnRepository implements IRepository<Spawn> {
 
         return updatedSpawnResponse.handle((updatedSpawn, throwable) -> {
             if (throwable != null) {
-                SkyblockMod.LOGGER.info("[SpawnRepository] Failed to update area id " + spawn.getId());
+                SkyblockMod.LOGGER.info("[SpawnRepository] Failed to update spawn id " + spawn.getId());
                 return null;
             }
 
@@ -91,7 +88,7 @@ public class SpawnRepository implements IRepository<Spawn> {
         final Optional<Spawn> optionalLocalSpawn = this.spawns.stream().filter(a -> a.getId() == spawn.getId()).findFirst();
 
         if (!optionalLocalSpawn.isPresent()) {
-            SkyblockMod.LOGGER.warn("[AreaRepository] Failed to update area id " + spawn.getId());
+            SkyblockMod.LOGGER.warn("[SpawnRepository] Failed to update spawn id " + spawn.getId());
             return null;
         }
         final Spawn localSpawn = optionalLocalSpawn.get();
@@ -100,7 +97,7 @@ public class SpawnRepository implements IRepository<Spawn> {
 
         return deletedSpawnResponse.handle((deletedSpawn, throwable) -> {
             if (throwable != null) {
-                SkyblockMod.LOGGER.info("[SpawnRepository] Failed to delete area id " + spawn.getId());
+                SkyblockMod.LOGGER.info("[SpawnRepository] Failed to delete spawn id " + spawn.getId());
                 return null;
             }
 
