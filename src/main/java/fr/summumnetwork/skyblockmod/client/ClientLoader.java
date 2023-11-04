@@ -102,6 +102,7 @@ public class ClientLoader {
         COMPILE_SHADERS("Compilation des shaders"),
         LOAD_DEBUG_FEATURES("Chargement des fonctionalités DEBUG"),
         LOAD_GAMEPLAY_MODULES("Chargement des modules"),
+        LOAD_VLC("Chargement de VLC"),
         LOAD_ASSETS("Chargement des resources"),
         ;
 
