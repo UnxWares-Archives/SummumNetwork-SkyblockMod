@@ -1,5 +1,6 @@
 package fr.summumnetwork.skyblockmod.server.events;
 
+import com.google.common.collect.Maps;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
@@ -8,6 +9,10 @@ import fr.summumnetwork.skyblockmod.server.enums.BlockedItems;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.farm.FarmManager;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.util.math.vector.Vector3d;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
@@ -17,8 +22,11 @@ import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+
+import java.util.Map;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -56,11 +64,6 @@ public class ServerEventHandler {
     }
 
     @SubscribeEvent
-    public static void onPlayerTick(final TickEvent.PlayerTickEvent e) {
-        BlockedItems.BlockedItemsHandler.handlePlayerTick(e);
-    }
-
-    @SubscribeEvent
     public static void onAttackEntity(final AttackEntityEvent e) {
         //TODO MOVE LATER
         if (!(e.getTarget() instanceof PlayerEntity)) return;
@@ -91,5 +94,23 @@ public class ServerEventHandler {
     @SubscribeEvent
     public static void onCommandRegister(RegisterCommandsEvent e) {
         CommandManager.registerCommands(e.getDispatcher());
+    }
+
+    private static Map<ServerPlayerEntity, Integer> time = Maps.newHashMap();
+    @SubscribeEvent
+    public static void playerMove(PlayerMoveEvent event) {
+        if (!time.containsKey(event.getPlayer())) {
+            time.put(event.getPlayer(), 0);
+            return;
+        }
+        if (time.get(event.getPlayer()) != 0) {
+            time.replace(event.getPlayer(), 0);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase == TickEvent.Phase.START) return;
+
     }
 }
