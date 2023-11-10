@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.client.ui.video;/*
+package fr.summumnetwork.skyblockmod.client.ui.media;/*
  * (c) SummumNetwork 2022-2023.
  *
  * SummumNetwork All right Reserved

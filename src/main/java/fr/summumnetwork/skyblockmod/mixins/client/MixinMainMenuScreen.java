@@ -16,7 +16,7 @@ import java.util.ArrayList;
  */
 
 @Mixin(MainMenuScreen.class)
-public class MixinMainMenuScreen extends Screen {
+public abstract class MixinMainMenuScreen extends Screen {
 
     private static final int[] K_CODE_SEQUENCE = {
             265, 265, 264, 264,

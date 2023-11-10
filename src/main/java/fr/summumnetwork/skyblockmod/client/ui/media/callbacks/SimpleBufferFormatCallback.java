@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.client.ui.video.callbacks;/*
+package fr.summumnetwork.skyblockmod.client.ui.media.callbacks;/*
  * (c) SummumNetwork 2022-2023.
  *
  * SummumNetwork All right Reserved

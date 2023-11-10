@@ -45,7 +45,7 @@ public class FontRenderer {
 	}
 	
 	public static void drawCenteredXString(MatrixStack matrices, FontManager font, String text, double x, double y, float scale, Color color) {
-		renderString(matrices, font, text, x - font.getWidth(text) / 2, y, scale, false, color);
+		renderString(matrices, font, text, x - (double) (font.getTextWidth(text) / 2), y, scale, false, color);
 	}
 
 	public static void drawShadowedString(MatrixStack matrices, FontManager font, String text, double x, double y, float scale, Color color) {

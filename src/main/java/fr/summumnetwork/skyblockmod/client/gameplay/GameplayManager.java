@@ -6,10 +6,9 @@ package fr.summumnetwork.skyblockmod.client.gameplay;
  * SummumNetwork All right Reserved
  */
 
-import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.client.gameplay.kami.KamiModulesManager;
-import fr.summumnetwork.skyblockmod.client.ui.video.VideoManager;
+import fr.summumnetwork.skyblockmod.client.ui.media.VideoManager;
 import net.minecraft.client.Minecraft;
 
 public class GameplayManager {
@@ -29,9 +28,6 @@ public class GameplayManager {
     public void init() {
         this.areaManager.init();
         this.kamiModulesManager.loadModules();
-        this.videoManager.init();
-
-        SkyblockMod.getClientManager().getClientLoader().nextStage();
     }
 
     public Minecraft getMinecraft() {

@@ -1,12 +1,17 @@
-package fr.summumnetwork.skyblockmod.client.ui.video;/*
+package fr.summumnetwork.skyblockmod.client.ui.media;
+
+/*
  * (c) SummumNetwork 2022-2023.
  *
  * SummumNetwork All right Reserved
  */
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.ui.media.discovery.provider.CustomDirectoryProvider;
 import uk.co.caprica.vlcj.factory.MediaPlayerFactory;
 import uk.co.caprica.vlcj.factory.discovery.NativeDiscovery;
+
+import java.nio.file.Paths;
 
 public class VideoManager {
 
@@ -15,12 +20,12 @@ public class VideoManager {
     private MediaPlayerFactory factory;
 
     public VideoManager() {
-        // TODO CustomDirectoryProvider
+        CustomDirectoryProvider.init(Paths.get("medianatives"));
         this.discovery = new NativeDiscovery();
     }
 
     public void init() {
-        SkyblockMod.LOGGER.info("Initializing video manager");
+        SkyblockMod.LOGGER.info("[VideoManager] Initializing video manager");
 
         try {
             this.factory = this.createFactory(new String[]{"--no-metadata-network-access", "--file-logging", "--logfile", "logs/vlc.log", "--logmode", "text", "--verbose", "2", "--no-quiet"});
@@ -33,7 +38,9 @@ public class VideoManager {
         if (this.discovery.discover()) {
             MediaPlayerFactory factory = new MediaPlayerFactory(this.discovery, vlcArgs);
             SkyblockMod.LOGGER.info("[VideoManager] Successfully loaded VLC instance from '{}' with args '{}'", this.discovery.discoveredPath(), vlcArgs);
-            //TODO ADD SHUTDOWN HOOK
+
+            Runtime.getRuntime().addShutdownHook(new Thread(factory::release));
+
             return factory;
         }
 

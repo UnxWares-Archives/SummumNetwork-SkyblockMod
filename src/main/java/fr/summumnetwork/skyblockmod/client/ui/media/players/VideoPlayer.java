@@ -1,11 +1,11 @@
-package fr.summumnetwork.skyblockmod.client.ui.video.players;/*
+package fr.summumnetwork.skyblockmod.client.ui.media.players;/*
  * (c) SummumNetwork 2022-2023.
  *
  * SummumNetwork All right Reserved
  */
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.client.ui.video.VideoRenderer;
+import fr.summumnetwork.skyblockmod.client.ui.media.VideoRenderer;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.system.MemoryUtil;
 import uk.co.caprica.vlcj.factory.MediaPlayerFactory;

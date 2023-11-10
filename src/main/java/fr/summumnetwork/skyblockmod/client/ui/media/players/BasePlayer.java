@@ -1,12 +1,12 @@
-package fr.summumnetwork.skyblockmod.client.ui.video.players;/*
+package fr.summumnetwork.skyblockmod.client.ui.media.players;/*
  * (c) SummumNetwork 2022-2023.
  *
  * SummumNetwork All right Reserved
  */
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.client.ui.video.VideoManager;
-import fr.summumnetwork.skyblockmod.client.ui.video.callbacks.SimpleBufferFormatCallback;
+import fr.summumnetwork.skyblockmod.client.ui.media.VideoManager;
+import fr.summumnetwork.skyblockmod.client.ui.media.callbacks.SimpleBufferFormatCallback;
 import uk.co.caprica.vlcj.binding.RuntimeUtil;
 import uk.co.caprica.vlcj.factory.MediaPlayerFactory;
 import uk.co.caprica.vlcj.media.InfoApi;
@@ -24,7 +24,7 @@ import java.nio.ByteBuffer;
 
 public abstract class BasePlayer {
 
-    private final VideoManager videoManager =  SkyblockMod.getClientManager().getGameplayManager().getVideoManager();
+    private final VideoManager videoManager =  SkyblockMod.getClientManager().getVideoManager();
     protected static final EventListener LISTENER = new EventListener();
 
     protected String url;
@@ -43,7 +43,7 @@ public abstract class BasePlayer {
     protected BasePlayer() {}
 
     protected void init(MediaPlayerFactory factory, RenderCallback renderCallback, SimpleBufferFormatCallback bufferFormatCallback) {
-        if (this.videoManager.isReady() && player == null) {
+        if (this.videoManager.isReady() && this.player == null) {
             if (factory == null) factory = this.videoManager.getFactory();
             this.player = new CallbackMediaPlayerComponent(factory, null, null, false, null, renderCallback, bufferFormatCallback == null ? null : new BufferFormatCallback() {
                 @Override
@@ -169,7 +169,7 @@ public abstract class BasePlayer {
         player.mediaPlayer().controls().setTime(ticks);
     }
 
-    public void foward() {
+    public void forward() {
         if (player == null) return;
         player.mediaPlayer().controls().skipTime(5000L);
     }
