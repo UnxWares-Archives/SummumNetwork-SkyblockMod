@@ -112,4 +112,23 @@ public class DimensionManager {
         }
         return null;
     }
+
+    public ServerWorld getWorldByResourceLocation(ResourceLocation location) {
+        if (location.getNamespace().equals(SkyblockMod.MOD_ID)) {
+            for (Map.Entry<DimensionInfo, RegistryKey<World>> entry : this.dimRegistry.entrySet()) {
+                if (!entry.getValue().getRegistryName().equals(location)) continue;
+                return ServerManager.getServer().getLevel(entry.getValue());
+            }
+            return null;
+        }
+
+        if (location.getNamespace().equals("minecraft")) {
+            for (ServerWorld world : ServerManager.getServer().getAllLevels()) {
+                if (location.getPath().equals(world.dimension().location().getPath())) return world;
+            }
+            return null;
+        }
+
+        return null;
+    }
 }

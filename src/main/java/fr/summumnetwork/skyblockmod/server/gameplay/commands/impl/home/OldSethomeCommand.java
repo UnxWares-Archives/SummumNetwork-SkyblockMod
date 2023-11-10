@@ -9,7 +9,6 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
-import fr.summumnetwork.skyblockmod.server.database.positions.PositionsDatabase;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.entity.player.PlayerEntity;
@@ -53,13 +52,10 @@ public class OldSethomeCommand implements Command<CommandSource> {
                 return 0;
             }
             try {
-                PositionsDatabase.insertInHomeTable("homes", player.getName().getString(), String.valueOf(args.get(0)), Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0);
-                PlayerUtils.showInformationInChat(player, ServerResponses.SET_HOME.getMessage() + args.get(0));
+               PlayerUtils.showInformationInChat(player, ServerResponses.SET_HOME.getMessage() + args.get(0));
             } catch (Exception e){
                 try {
-                    PositionsDatabase.deleteLinesInHomeTable("homes", player.getName().getString(), args.get(0));
-                    PositionsDatabase.insertInHomeTable("homes", player.getName().getString(), String.valueOf(args.get(0)), Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0);
-                    PlayerUtils.showInformationInChat(player, ServerResponses.SET_HOME.getMessage() + args.get(0));
+                   PlayerUtils.showInformationInChat(player, ServerResponses.SET_HOME.getMessage() + args.get(0));
                 } catch (Exception exception){
                     SkyblockMod.LOGGER.error("La database n'est pas accessible");
                 }

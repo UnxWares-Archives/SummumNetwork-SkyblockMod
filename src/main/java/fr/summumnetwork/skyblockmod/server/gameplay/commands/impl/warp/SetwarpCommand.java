@@ -1,14 +1,18 @@
 package fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.warp;
 
 import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.arguments.StringArgumentType;
-import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
-import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
-import fr.summumnetwork.skyblockmod.server.database.positions.PositionsDatabase;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandExecutor;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandHandler;
+import fr.summumnetwork.skyblockmod.server.gameplay.warps.WarpsManager;
+import fr.summumnetwork.skyblockmod.server.objects.Spawn;
+import fr.summumnetwork.skyblockmod.server.objects.Warp;
 import net.minecraft.command.CommandSource;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.util.math.vector.Vector2f;
+import net.minecraft.util.math.vector.Vector3d;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -17,25 +21,26 @@ import net.minecraft.entity.player.ServerPlayerEntity;
  */
 
 public class SetwarpCommand extends CommandExecutor {
+
+    private final WarpsManager warpsManager;
     public SetwarpCommand() {
         super("setwarp");
+        this.warpsManager = SkyblockMod.getServerManager().getGameplayManager().getWarpsManager();
     }
 
     @CommandHandler(parameters = {StringArgumentType.class})
-    public int handle(CommandContext<CommandSource> context, String newWarp) {
-        ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
-        try {
-            PositionsDatabase.insertInWarpTable("warps", newWarp, Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0, player.yRot, player.xRot, player.getLevel().getServer().getWorldData().getLevelName());
-            PlayerUtils.showInformationInChat(player, ServerResponses.SET_WARP.getMessage() + newWarp);
-        } catch (Exception e) {
-            try {
-                PositionsDatabase.deleteLinesInWarpTable("warps", newWarp);
-                PositionsDatabase.insertInWarpTable("warps", newWarp, Math.round(player.getX() * 100.0) / 100.0, Math.round(player.getY() * 100.0) / 100.0, Math.round(player.getZ() * 100.0) / 100.0, player.yRot, player.xRot, player.getLevel().getServer().getWorldData().getLevelName());
-                PlayerUtils.showInformationInChat(player, ServerResponses.SET_WARP.getMessage() + newWarp);
-            } catch (Exception exception){
-                PlayerUtils.showInformationInChat(player, ServerResponses.DATABASE_INACCESSIBLE.getMessage());
-            }
-        }
+    public int handle(CommandContext<CommandSource> context, String newWarp) throws CommandSyntaxException {
+        final ServerPlayerEntity player = context.getSource().getPlayerOrException();
+
+        final String name = newWarp;
+
+        final Vector3d position = new Vector3d(Math.round(player.position().x*100.0)/100.0, Math.round(player.position().y*100.0)/100.0, Math.round(player.position().z*100.0)/100.0);
+        final Vector2f rotation = new Vector2f(Math.round(player.getRotationVector().x*100f)/100f, Math.round(player.getRotationVector().y*100f)/100f);
+
+        final Warp warp = new Warp(0, name, player.getLevel().dimension().location(), position, rotation);
+
+        warpsManager.setWarp(player, warp);
+
         return 0;
     }
 }

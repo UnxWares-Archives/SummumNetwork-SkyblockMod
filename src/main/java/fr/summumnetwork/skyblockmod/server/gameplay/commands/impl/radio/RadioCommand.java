@@ -7,10 +7,8 @@ import fr.summumnetwork.skyblockmod.core.network.NetworkRegistry;
 import fr.summumnetwork.skyblockmod.core.network.server.radio.SRadioVotePacket;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
-import fr.summumnetwork.skyblockmod.server.database.radio.RadioDatabase;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandExecutor;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandHandler;
-import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.radio.timer.VoteTimer;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.radio.values.RadioValues;
 import net.minecraft.command.CommandSource;
 import net.minecraft.entity.player.ServerPlayerEntity;
@@ -71,29 +69,6 @@ public class RadioCommand extends CommandExecutor {
     @CommandHandler(value = "setvote", parameters = {IntegerArgumentType.class})
     public int handleSetVote(CommandContext<CommandSource> context, Integer id){
         ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
-        if(player == null) return 1;
-        if(RadioValues.votesAreOpen){
-            PlayerUtils.showInformationInChat(player, ServerResponses.VOTE_ON.getMessage());
-            return 0;
-        }
-        try {
-            RadioValues.numberOfGoodVotes = 0;
-            RadioValues.numberOfBadVotes = 0;
-            RadioDatabase.deleteLinesInTable("on-vote");
-            String title = String.valueOf(RadioDatabase.selectFromTablePerID("title", "list", id).get(0));
-            String author = String.valueOf(RadioDatabase.selectFromTablePerID("author", "list", id).get(0));
-            String path = String.valueOf(RadioDatabase.selectFromTablePerID("path", "list", id).get(0));
-            RadioDatabase.insert3ObjectInTable("on-vote", "title", "author", "path", title, author, path);
-            RadioValues.musicTitle = title + " - " + author;
-            RadioValues.votesAreOpen = true;
-            for (ServerPlayerEntity players : Objects.requireNonNull(player.getServer()).getPlayerList().getPlayers()){
-                PlayerUtils.showInformationInChat(players, ServerResponses.START_VOTE.getMessage() + RadioValues.musicTitle);
-                System.out.println(RadioValues.musicTitle);
-            }
-            VoteTimer.init(player, id, title, author, path);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
         return 0;
     }
 }
