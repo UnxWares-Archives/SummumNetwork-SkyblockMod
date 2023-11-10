@@ -1,15 +1,13 @@
 package fr.summumnetwork.skyblockmod.client.gameplay.kami;
 
 import fr.summumnetwork.skyblockmod.client.gameplay.kami.impl.TestKamiModule;
-import fr.summumnetwork.skyblockmod.client.gameplay.kami.impl.debug.DebugMenuKamiModule;
 
 import java.util.stream.Stream;
 
 public enum KamiModulesRegistry {
 
     TEST("test_module", TestKamiModule.class),
-    DEBUG_MENU("debug_menu", DebugMenuKamiModule.class, true);
-
+    ;
     private final String id;
     private final KamiModule kamiModule;
     private final boolean isDebugModule;
