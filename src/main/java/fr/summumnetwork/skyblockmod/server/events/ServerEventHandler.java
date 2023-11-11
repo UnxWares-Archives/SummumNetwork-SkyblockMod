@@ -73,44 +73,38 @@ public class ServerEventHandler {
     }
 
     @SubscribeEvent
-    public static void onLivingFall(final LivingFallEvent e) {
+    public static void onLivingFall(final LivingFallEvent event) {
         //TODO MOVE LATER
-        if (!(e.getEntity() instanceof PlayerEntity)) return;
-        if (e.getEntity().level.toString().equals("ServerLevel[arena]")) return;
+        if (!(event.getEntity() instanceof PlayerEntity)) return;
+        if (event.getEntity().level.toString().equals("ServerLevel[arena]")) return;
 
-        e.setCanceled(true);
+        event.setCanceled(true);
     }
 
     @SubscribeEvent
-    public static void onPlayerJoin(final PlayerEvent.PlayerLoggedInEvent e) {
-        PlayerConnectionHandler.handlePlayerConnection(e);
+    public static void onPlayerJoin(final PlayerEvent.PlayerLoggedInEvent event) {
+        PlayerConnectionHandler.handlePlayerConnection(event);
+        AFKEventHandler.handlePlayerAFKConnection(event);
     }
 
     @SubscribeEvent
-    public static void onPlayerQuit(final PlayerEvent.PlayerLoggedOutEvent e) {
-        PlayerConnectionHandler.handlePlayerDisconnection(e);
+    public static void onPlayerQuit(final PlayerEvent.PlayerLoggedOutEvent event) {
+        PlayerConnectionHandler.handlePlayerDisconnection(event);
+        AFKEventHandler.handlePlayerAFKDisconnection(event);
     }
 
     @SubscribeEvent
-    public static void onCommandRegister(RegisterCommandsEvent e) {
-        CommandManager.registerCommands(e.getDispatcher());
+    public static void onCommandRegister(RegisterCommandsEvent event) {
+        CommandManager.registerCommands(event.getDispatcher());
     }
 
-    private static Map<ServerPlayerEntity, Integer> time = Maps.newHashMap();
     @SubscribeEvent
     public static void playerMove(PlayerMoveEvent event) {
-        if (!time.containsKey(event.getPlayer())) {
-            time.put(event.getPlayer(), 0);
-            return;
-        }
-        if (time.get(event.getPlayer()) != 0) {
-            time.replace(event.getPlayer(), 0);
-        }
+        AFKEventHandler.handlePlayerAFKMove(event);
     }
 
     @SubscribeEvent
-    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase == TickEvent.Phase.START) return;
-
+    public static void playerStay(PlayerStayEvent event) {
+        AFKEventHandler.handlePlayerAFKStay(event);
     }
 }

@@ -37,6 +37,8 @@ public class PlayerMoveEvent extends Event {
         if (playerPositionList.get(player) != player.position()) {
             playerPositionList.replace(player, player.position());
             MinecraftForge.EVENT_BUS.post(new PlayerMoveEvent(player));
+        } else {
+            MinecraftForge.EVENT_BUS.post(new PlayerStayEvent(player));
         }
     }
 }
