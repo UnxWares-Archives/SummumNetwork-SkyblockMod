@@ -1,5 +1,6 @@
 package fr.summumnetwork.skyblockmod.server.events;
 
+import com.google.common.collect.Maps;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
@@ -8,6 +9,10 @@ import fr.summumnetwork.skyblockmod.server.enums.BlockedItems;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.farm.FarmManager;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.util.math.vector.Vector3d;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
@@ -17,8 +22,11 @@ import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+
+import java.util.Map;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -56,11 +64,6 @@ public class ServerEventHandler {
     }
 
     @SubscribeEvent
-    public static void onPlayerTick(final TickEvent.PlayerTickEvent e) {
-        BlockedItems.BlockedItemsHandler.handlePlayerTick(e);
-    }
-
-    @SubscribeEvent
     public static void onAttackEntity(final AttackEntityEvent e) {
         //TODO MOVE LATER
         if (!(e.getTarget() instanceof PlayerEntity)) return;
@@ -70,26 +73,38 @@ public class ServerEventHandler {
     }
 
     @SubscribeEvent
-    public static void onLivingFall(final LivingFallEvent e) {
+    public static void onLivingFall(final LivingFallEvent event) {
         //TODO MOVE LATER
-        if (!(e.getEntity() instanceof PlayerEntity)) return;
-        if (e.getEntity().level.toString().equals("ServerLevel[arena]")) return;
+        if (!(event.getEntity() instanceof PlayerEntity)) return;
+        if (event.getEntity().level.toString().equals("ServerLevel[arena]")) return;
 
-        e.setCanceled(true);
+        event.setCanceled(true);
     }
 
     @SubscribeEvent
-    public static void onPlayerJoin(final PlayerEvent.PlayerLoggedInEvent e) {
-        PlayerConnectionHandler.handlePlayerConnection(e);
+    public static void onPlayerJoin(final PlayerEvent.PlayerLoggedInEvent event) {
+        PlayerConnectionHandler.handlePlayerConnection(event);
+        AFKEventHandler.handlePlayerAFKConnection(event);
     }
 
     @SubscribeEvent
-    public static void onPlayerQuit(final PlayerEvent.PlayerLoggedOutEvent e) {
-        PlayerConnectionHandler.handlePlayerDisconnection(e);
+    public static void onPlayerQuit(final PlayerEvent.PlayerLoggedOutEvent event) {
+        PlayerConnectionHandler.handlePlayerDisconnection(event);
+        AFKEventHandler.handlePlayerAFKDisconnection(event);
     }
 
     @SubscribeEvent
-    public static void onCommandRegister(RegisterCommandsEvent e) {
-        CommandManager.registerCommands(e.getDispatcher());
+    public static void onCommandRegister(RegisterCommandsEvent event) {
+        CommandManager.registerCommands(event.getDispatcher());
+    }
+
+    @SubscribeEvent
+    public static void playerMove(PlayerMoveEvent event) {
+        AFKEventHandler.handlePlayerAFKMove(event);
+    }
+
+    @SubscribeEvent
+    public static void playerStay(PlayerStayEvent event) {
+        AFKEventHandler.handlePlayerAFKStay(event);
     }
 }
