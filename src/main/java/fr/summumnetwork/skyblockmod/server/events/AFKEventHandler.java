@@ -1,0 +1,43 @@
+package fr.summumnetwork.skyblockmod.server.events;
+
+import com.google.common.collect.Maps;
+import fr.summumnetwork.skyblockmod.SkyblockMod;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.util.text.TranslationTextComponent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import java.util.Map;
+
+@Mod.EventBusSubscriber(modid = SkyblockMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.DEDICATED_SERVER)
+public class AFKEventHandler {
+
+    private static Map<ServerPlayerEntity, Integer> time = Maps.newHashMap();
+
+    public static void handlePlayerAFKConnection(PlayerEvent.PlayerLoggedInEvent event) {
+        time.put((ServerPlayerEntity) event.getPlayer(), 0);
+    }
+
+    public static void handlePlayerAFKDisconnection(PlayerEvent.PlayerLoggedOutEvent event) {
+        time.remove((ServerPlayerEntity) event.getPlayer());
+    }
+
+    public static void handlePlayerAFKMove(PlayerMoveEvent event) {
+        if (!time.containsKey(event.getPlayer())) {
+            time.put(event.getPlayer(), 0);
+            return;
+        }
+        if (time.get(event.getPlayer()) != 0) {
+            time.replace(event.getPlayer(), 0);
+        }
+    }
+
+    public static void handlePlayerAFKStay(PlayerStayEvent event){
+        if(time.get(event.getPlayer()) >= 1200) {
+            event.getPlayer().connection.disconnect(new TranslationTextComponent("fuck.you"));
+            return;
+        }
+        time.replace(event.getPlayer(), time.get(event.getPlayer()) + 1);
+    }
+}
