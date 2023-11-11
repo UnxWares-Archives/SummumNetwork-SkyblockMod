@@ -1,47 +1,51 @@
-package fr.summumnetwork.skyblockmod.server.gameplay.api.responses.warps;
+package fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.spawn;
 
 import com.google.gson.*;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.GameApiResponse;
-import fr.summumnetwork.skyblockmod.server.objects.Warp;
+import fr.summumnetwork.skyblockmod.server.objects.Spawn;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.vector.Vector2f;
 import net.minecraft.util.math.vector.Vector3d;
 
 import java.lang.reflect.Type;
 
-public class WarpResponse extends GameApiResponse {
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
 
-    private Warp warp;
+public class SpawnResponse extends GameApiResponse {
 
-    public WarpResponse(String error, int statusCode) {
+    private Spawn spawn;
+
+    public SpawnResponse(String error, int statusCode) {
         super(error, statusCode);
     }
 
-    public WarpResponse(Warp warp) {
-        this.warp = warp;
+    public SpawnResponse(Spawn spawn) {
+        this.spawn = spawn;
     }
 
-    public Warp getWarp() {
-        return warp;
+    public Spawn getSpawn() {
+        return spawn;
     }
 
-    public static class TypeAdapter implements JsonDeserializer<WarpResponse> {
+    public static class TypeAdapter implements JsonDeserializer<SpawnResponse> {
 
         @Override
-        public WarpResponse deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
+        public SpawnResponse deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
             if (json.isJsonNull() || !json.isJsonObject()) return null;
 
             final JsonObject object = json.getAsJsonObject();
 
             if (object.has("error")) {
-                return new WarpResponse(object.get("error").getAsString(), object.get("statusCode").getAsInt());
+                return new SpawnResponse(object.get("error").getAsString(), object.get("statusCode").getAsInt());
             }
 
             try{
                 final int id = object.get("id").getAsInt();
-
-                final String name = object.get("name").getAsString();
 
                 final JsonObject dimensionObject = object.get("dimension").getAsJsonObject();
                 final ResourceLocation dimension = new ResourceLocation(dimensionObject.get("namespace").getAsString(), dimensionObject.get("path").getAsString());
@@ -52,9 +56,9 @@ public class WarpResponse extends GameApiResponse {
                 final JsonObject rotationObject = object.get("rotation").getAsJsonObject();
                 final Vector2f rotation = new Vector2f(rotationObject.get("yaw").getAsFloat(), rotationObject.get("pitch").getAsFloat());
 
-                return new WarpResponse(new Warp(id, name, dimension, position, rotation));
+                return new SpawnResponse(new Spawn(id, dimension, position, rotation));
             } catch (Exception e){
-                SkyblockMod.LOGGER.error("[WarpResponse] Error while deserializing WarpResponse", e);
+                SkyblockMod.LOGGER.error("[SpawnResponse] Error while deserializing SpawnResponse", e);
                 return null;
             }
         }

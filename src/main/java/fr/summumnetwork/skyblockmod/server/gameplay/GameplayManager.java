@@ -14,23 +14,28 @@ import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.server.ServerManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.GameApiManager;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreaResponse;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreasArrayResponse;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.spawn.SpawnArrayResponse;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.spawn.SpawnResponse;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.warps.WarpResponse;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.warps.WarpsArrayResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.areas.AreaResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.areas.AreasArrayResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.players.PlayerDataResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.players.PlayerDatasArrayResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.spawn.SpawnArrayResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.spawn.SpawnResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.warps.WarpResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.warps.WarpsArrayResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.azlink.AzlinkManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.dimensions.DimensionManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.spawn.SpawnManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.sync.game.GameSyncManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.sync.players.PlayerSyncManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.warps.WarpsManager;
+import fr.summumnetwork.skyblockmod.server.objects.PlayerData;
 import fr.summumnetwork.skyblockmod.server.objects.Spawn;
 import fr.summumnetwork.skyblockmod.server.objects.Warp;
 import fr.summumnetwork.skyblockmod.server.utils.gson.GsonExclude;
 import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.AreaGsonAdapter;
+import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.PlayerDataGsonAdapter;
 import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.SpawnGsonAdapter;
 import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.WarpGsonAdapter;
 
@@ -41,6 +46,7 @@ public class GameplayManager {
 
     private final GameApiManager gameApiManager;
     private final GameSyncManager gameSyncManager;
+    private final PlayerSyncManager playerSyncManager;
     private final AzlinkManager azlinkManager;
     private final CommandManager commandManager;
     private final DimensionManager dimensionManager;
@@ -53,6 +59,7 @@ public class GameplayManager {
     public GameplayManager() {
         this.gameApiManager = new GameApiManager(this);
         this.gameSyncManager = new GameSyncManager(this);
+        this.playerSyncManager = new PlayerSyncManager(this);
         this.azlinkManager = new AzlinkManager();
         this.commandManager = new CommandManager();
         this.dimensionManager = new DimensionManager();
@@ -68,6 +75,7 @@ public class GameplayManager {
         SkyblockMod.LOGGER.info("[GameplayManager] Initializing Gameplay Modules !");
         this.gameApiManager.init();
         this.gameSyncManager.init();
+        this.playerSyncManager.init();
         this.azlinkManager.init();
         this.commandManager.init();
         this.dimensionManager.init();
@@ -93,6 +101,9 @@ public class GameplayManager {
         builder.registerTypeAdapter(WarpsArrayResponse.class, new WarpsArrayResponse.TypeAdapter());
         builder.registerTypeAdapter(WarpResponse.class, new WarpResponse.TypeAdapter());
         builder.registerTypeAdapter(Warp.class, new WarpGsonAdapter());
+        builder.registerTypeAdapter(PlayerDatasArrayResponse.class, new PlayerDatasArrayResponse.TypeAdapter());
+        builder.registerTypeAdapter(PlayerDataResponse.class, new PlayerDataResponse.TypeAdapter());
+        builder.registerTypeAdapter(PlayerData.class, new PlayerDataGsonAdapter());
 
         builder.addSerializationExclusionStrategy(new ExclusionStrategy() {
             @Override
@@ -130,6 +141,10 @@ public class GameplayManager {
 
     public GameSyncManager getGameSyncManager() {
         return gameSyncManager;
+    }
+
+    public PlayerSyncManager getPlayerSyncManager() {
+        return playerSyncManager;
     }
 
     public AzlinkManager getAzlinkManager() {

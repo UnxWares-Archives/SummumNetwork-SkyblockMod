@@ -3,8 +3,8 @@ package fr.summumnetwork.skyblockmod.server.gameplay.spawn;
 import com.google.common.collect.Sets;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.spawn.SpawnArrayResponse;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.spawn.SpawnResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.spawn.SpawnArrayResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.spawn.SpawnResponse;
 import fr.summumnetwork.skyblockmod.server.objects.Spawn;
 import fr.summumnetwork.skyblockmod.server.utils.IRepository;
 

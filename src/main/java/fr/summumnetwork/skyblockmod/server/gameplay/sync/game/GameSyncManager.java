@@ -38,7 +38,7 @@ public class GameSyncManager {
         SkyblockMod.LOGGER.info("[GameSyncManager] Initializing GameSyncManager !");
 
         final BasicThreadFactory factory = new BasicThreadFactory.Builder()
-                .namingPattern("SummumNetwork-SyncService-%d")
+                .namingPattern("SummumNetwork-GameSyncService-%d")
                 .priority(Thread.MAX_PRIORITY)
                 .build();
 

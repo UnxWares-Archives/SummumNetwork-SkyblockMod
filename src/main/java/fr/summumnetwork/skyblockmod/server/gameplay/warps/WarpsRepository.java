@@ -2,14 +2,12 @@ package fr.summumnetwork.skyblockmod.server.gameplay.warps;
 
 import com.google.common.collect.Sets;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.warps.WarpResponse;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.warps.WarpsArrayResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.warps.WarpResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.warps.WarpsArrayResponse;
 import fr.summumnetwork.skyblockmod.server.objects.Warp;
 import fr.summumnetwork.skyblockmod.server.utils.IRepository;
 
-import java.util.Comparator;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;

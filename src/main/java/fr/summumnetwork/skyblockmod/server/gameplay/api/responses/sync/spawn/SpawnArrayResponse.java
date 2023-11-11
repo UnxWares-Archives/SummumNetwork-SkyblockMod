@@ -1,9 +1,9 @@
-package fr.summumnetwork.skyblockmod.server.gameplay.api.responses.warps;
+package fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.spawn;
 
 import com.google.common.collect.Lists;
 import com.google.gson.*;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.GameApiResponse;
-import fr.summumnetwork.skyblockmod.server.objects.Warp;
+import fr.summumnetwork.skyblockmod.server.objects.Spawn;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.vector.Vector2f;
 import net.minecraft.util.math.vector.Vector3d;
@@ -12,24 +12,30 @@ import java.lang.reflect.Type;
 import java.util.Collections;
 import java.util.List;
 
-public class WarpsArrayResponse extends GameApiResponse {
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
 
-    private List<Warp> warps;
+public class SpawnArrayResponse extends GameApiResponse {
 
-    public WarpsArrayResponse(String error, int statusCode) { super(error, statusCode); }
+    private List<Spawn> spawns;
 
-    public WarpsArrayResponse(List<Warp> warps) {
-        this.warps = warps;
+    public SpawnArrayResponse(String error, int statusCode) { super(error, statusCode); }
+
+    public SpawnArrayResponse(List<Spawn> spawns) {
+        this.spawns = spawns;
     }
 
-    public List<Warp> getWarps() {
-        return warps;
+    public List<Spawn> getSpawns() {
+        return spawns;
     }
 
-    public static class TypeAdapter implements JsonDeserializer<WarpsArrayResponse>{
+    public static class TypeAdapter implements JsonDeserializer<SpawnArrayResponse>{
 
         @Override
-        public WarpsArrayResponse deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
+        public SpawnArrayResponse deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
 
             if (json.isJsonNull()) return null;
 
@@ -37,13 +43,13 @@ public class WarpsArrayResponse extends GameApiResponse {
                 final JsonObject object = json.getAsJsonObject();
 
                 if (object.has("error")){
-                    return new WarpsArrayResponse(object.get("error").getAsString(), object.get("statusCode").getAsInt());
+                    return new SpawnArrayResponse(object.get("error").getAsString(), object.get("statusCode").getAsInt());
                 }
             }
 
-            final List<Warp> warps = Lists.newArrayList();
+            final List<Spawn> spawns = Lists.newArrayList();
 
-            if (!json.isJsonArray()) return new WarpsArrayResponse(Collections.emptyList());
+            if (!json.isJsonArray()) return new SpawnArrayResponse(Collections.emptyList());
 
             JsonArray array = json.getAsJsonArray();
 
@@ -51,8 +57,6 @@ public class WarpsArrayResponse extends GameApiResponse {
                 JsonObject object = array.get(i).getAsJsonObject();
 
                 final int id = object.get("id").getAsInt();
-
-                final String name = object.get("name").getAsString();
 
                 final JsonObject dimensionObject = object.get("dimension").getAsJsonObject();
                 final ResourceLocation dimension = new ResourceLocation(dimensionObject.get("namespace").getAsString(), dimensionObject.get("path").getAsString());
@@ -63,10 +67,10 @@ public class WarpsArrayResponse extends GameApiResponse {
                 final JsonObject rotationObject = object.get("rotation").getAsJsonObject();
                 final Vector2f rotation = new Vector2f(rotationObject.get("yaw").getAsFloat(), rotationObject.get("pitch").getAsFloat());
 
-                warps.add(new Warp(id, name, dimension, position, rotation));
+                spawns.add(new Spawn(id, dimension, position, rotation));
             }
 
-            return new WarpsArrayResponse(warps);
+            return new SpawnArrayResponse(spawns);
         }
     }
 }

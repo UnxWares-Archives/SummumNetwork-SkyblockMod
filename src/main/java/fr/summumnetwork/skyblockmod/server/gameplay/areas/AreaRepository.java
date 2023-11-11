@@ -10,8 +10,8 @@ import com.google.common.collect.Sets;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreaResponse;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreasArrayResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.areas.AreaResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.areas.AreasArrayResponse;
 import fr.summumnetwork.skyblockmod.server.utils.IRepository;
 
 import java.util.Objects;
