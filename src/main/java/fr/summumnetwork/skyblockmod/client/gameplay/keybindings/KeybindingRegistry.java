@@ -8,7 +8,6 @@ public class KeybindingRegistry {
 
     public static KeyBinding KAMI_MAIN_SCREEN;
     public static KeyBinding DEBUG_MENU;
-    public static KeyBinding SHADER_GUI;
 
     public static void registerKeybindings() {
         KAMI_MAIN_SCREEN = register("key.summumskyblockmod.kami-main-screen", GLFW.GLFW_KEY_LEFT_ALT, "key.category.summumskyblockmod.kami");

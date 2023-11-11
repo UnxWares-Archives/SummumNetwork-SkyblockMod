@@ -46,6 +46,15 @@ public abstract class UIContainer extends Screen {
         this.node.setCenterY(true);
     }
 
+    /* Full screen Constructor */
+    public UIContainer(ITextComponent title) {
+        super(title);
+        this.components = Lists.newArrayList();
+        this.node = new UINode(this.width, this.height, this.getScaleFactor());
+        this.node.setCenterX(true);
+        this.node.setCenterY(true);
+    }
+
     @Override
     protected void init() {
         super.init();

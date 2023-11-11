@@ -1,0 +1,192 @@
+package fr.summumnetwork.skyblockmod.client.ui.media;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
+import com.mojang.blaze3d.matrix.MatrixStack;
+import com.mojang.blaze3d.systems.RenderSystem;
+import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.ui.UIContainer;
+import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.font.FontManager;
+import fr.summumnetwork.skyblockmod.client.ui.font.FontRenderer;
+import fr.summumnetwork.skyblockmod.client.ui.media.players.VideoPlayer;
+import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.AbstractGui;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.util.text.ITextComponent;
+import org.lwjgl.glfw.GLFW;
+import org.lwjgl.opengl.GL11;
+import uk.co.caprica.vlcj.player.base.State;
+
+import java.awt.*;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+public abstract class UIVideoContainer extends UIContainer {
+
+    private final String mrl;
+    private final boolean controlBlocked;
+
+    private VideoPlayer player;
+    private boolean started;
+    private boolean paused;
+    private boolean isLoaded;
+    private int videoTexture = -1;
+
+    public UIVideoContainer(ITextComponent title, double x, double y, double width, double height, String mrl, boolean controlBlocked) {
+        super(title, x, y, width, height);
+
+        this.mrl = mrl;
+        this.controlBlocked = controlBlocked;
+
+        this.initPlayer();
+    }
+
+    public UIVideoContainer(ITextComponent title, double width, double height, String mrl, boolean controlBlocked) {
+        super(title, width, height);
+
+        this.mrl = mrl;
+        this.controlBlocked = controlBlocked;
+
+        this.initPlayer();
+    }
+
+    public UIVideoContainer(ITextComponent title, String mrl, boolean controlBlocked) {
+        super(title);
+
+        this.mrl = mrl;
+        this.controlBlocked = controlBlocked;
+
+        this.initPlayer();
+    }
+
+    private void initPlayer() {
+        final Minecraft minecraft = Minecraft.getInstance();
+        minecraft.getSoundManager().pause();
+
+        this.player = new VideoPlayer(null, minecraft, VideoPlayer.Memory::create);
+        SkyblockMod.LOGGER.info("Playing video (" + (!controlBlocked ? "not" : "") + "blocked) (" + mrl + ")");
+
+        player.setVolume((int) (Minecraft.getInstance().options.getSoundSourceVolume(SoundCategory.MASTER)));
+        player.start(this.mrl);
+        this.started = true;
+    }
+
+    @Override
+    protected void renderContainerBackground(MatrixStack matrixStack, double x, double y, double width, double height) {
+        if (!this.started) return;
+
+        this.videoTexture = this.player.getGlTexture();
+
+        if ((this.player.isEnded() || this.player.isStopped() || this.player.getRawPlayerState().equals(State.ERROR))
+                && this.isLoaded || this.player.getRawPlayerState().equals(State.ERROR)) {
+            this.onClose();
+        }
+
+        if (!this.player.isStopped() || !this.player.isEnded())
+            this.renderVideo(matrixStack);
+
+        if (this.paused)
+            this.renderBlackBackground(matrixStack);
+
+        if (SkyblockMod.DEBUG_MODE)
+            this.renderDebug(matrixStack);
+    }
+
+    private void renderDebug(MatrixStack stack) {
+        final FontManager font = SkyblockMod.getClientManager().getFontManager();
+        final DateFormat dateFormat = new SimpleDateFormat("HH:mm:ss");
+
+        final float scale = 0.05f;
+        final double textHeight = font.getTextHeight("AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz");
+
+        stack.pushPose();
+        stack.translate(0, this.height, 0);
+
+        FontRenderer.drawString(stack, font, String.format("State: %s", player.getRawPlayerState().name()), 0, -textHeight, scale, ColorUtils.WHITE.getColor());
+        FontRenderer.drawString(stack, font, String.format("Time: %s (%s) / %s (%s)", dateFormat.format(new Date(player.getTime())), player.getTime(), dateFormat.format(new Date(player.getDuration())), player.getDuration()), 0, -textHeight * 2, scale, ColorUtils.WHITE.getColor());
+        FontRenderer.drawString(stack, font, String.format("Media Duration: %s (%s)", dateFormat.format(new Date(player.getMediaInfoDuration())), player.getMediaInfoDuration()), 0, -textHeight * 3, scale, ColorUtils.WHITE.getColor());
+
+        stack.popPose();
+    }
+
+    private void renderBlackBackground(MatrixStack stack) {
+        RenderSystem.enableBlend();
+        UIUtils.renderColoredRect(0, 0, this.width, this.height, Color.BLACK);
+        RenderSystem.disableBlend();
+    }
+
+    private void renderVideo(MatrixStack stack) {
+        if (this.player.getDimensions() == null) return;
+
+        this.renderBlackBackground(stack);
+
+        RenderSystem.bindTexture(this.videoTexture);
+
+        // Get video dimensions
+        Dimension videoDimensions = player.getDimensions();
+        double videoWidth = videoDimensions.getWidth();
+        double videoHeight = videoDimensions.getHeight();
+
+        // Calculate aspect ratios for both the screen and the video
+        float screenAspectRatio = (float) width / height;
+        float videoAspectRatio = (float) ((float) videoWidth / videoHeight);
+
+        // New dimensions for rendering video texture
+        int renderWidth, renderHeight;
+
+        // If video's aspect ratio is greater than screen's, it means video's width needs to be scaled down to screen's width
+        if(videoAspectRatio > screenAspectRatio) {
+            renderWidth = (int) (height * videoAspectRatio);
+            renderHeight = height;
+
+        } else {
+            renderWidth = width;
+            renderHeight = (int) (width / videoAspectRatio);
+        }
+
+        int xOffset = (width - renderWidth) / 2; // xOffset for centering the video
+        int yOffset = (height - renderHeight) / 2; // yOffset for centering the video
+
+        RenderSystem.enableBlend();
+        RenderSystem.clearColor(1.0F, 1.0F, 1.0F, 1.0F);
+        GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_LINEAR);
+        GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_LINEAR);
+        AbstractGui.blit(stack, xOffset, yOffset, 0.0F, 0.0F, renderWidth, renderHeight, renderWidth, renderHeight);
+        RenderSystem.disableBlend();
+
+        if (!this.isLoaded && this.player.isReady()) this.isLoaded = true;
+    }
+
+    @Override
+    public void onClose() {
+        this.started = false;
+        this.player.stop();
+        this.minecraft.getSoundManager().resume();
+        this.player.release();
+
+        super.onClose();
+    }
+
+    @Override
+    public boolean shouldCloseOnEsc() {
+        return false;
+    }
+
+    @Override
+    public boolean keyPressed(int pKeyCode, int pScanCode, int pModifiers) {
+        if (this.controlBlocked) return super.keyPressed(pKeyCode, pScanCode, pModifiers);
+
+        /* SHIFT + ESC */
+        if (Screen.hasShiftDown() && pKeyCode == GLFW.GLFW_KEY_ESCAPE) this.onClose();
+
+        return super.keyPressed(pKeyCode, pScanCode, pModifiers);
+    }
+}
