@@ -6,6 +6,7 @@ package fr.summumnetwork.skyblockmod.server.gameplay.commands;
  * SummumNetwork All right Reserved
  */
 
+import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.afklocations.SetafkCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.areas.AreaCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.crate.CrateCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.dimension.DimTpCommand;
@@ -37,6 +38,7 @@ public enum CommandRegistry {
     DIM_TP(DimTpCommand.class),
     TPS(TpsCommand.class),
     AREA(AreaCommand.class),
+    SET_AFK(SetafkCommand.class),
     ;
 
     private final CommandExecutor command;

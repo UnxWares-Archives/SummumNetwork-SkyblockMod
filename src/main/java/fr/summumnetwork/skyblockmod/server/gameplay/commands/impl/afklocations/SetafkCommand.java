@@ -1,0 +1,48 @@
+package fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.afklocations;
+
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.common.arguments.IntegerArgumentType;
+import fr.summumnetwork.skyblockmod.common.arguments.StringArgumentType;
+import fr.summumnetwork.skyblockmod.server.gameplay.afklocations.AFKLocationsManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandExecutor;
+import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandHandler;
+import fr.summumnetwork.skyblockmod.server.gameplay.warps.WarpsManager;
+import fr.summumnetwork.skyblockmod.server.objects.AFKLocation;
+import fr.summumnetwork.skyblockmod.server.objects.Warp;
+import net.minecraft.command.CommandSource;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.util.math.vector.Vector2f;
+import net.minecraft.util.math.vector.Vector3d;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
+
+public class SetafkCommand extends CommandExecutor {
+
+    private final AFKLocationsManager afkLocationsManager;
+    public SetafkCommand() {
+        super("setafk");
+        this.afkLocationsManager = SkyblockMod.getServerManager().getGameplayManager().getAfkLocationsManager();
+    }
+
+    @CommandHandler(parameters = {IntegerArgumentType.class})
+    public int handle(CommandContext<CommandSource> context, Integer newAFKLocation) throws CommandSyntaxException {
+        final ServerPlayerEntity player = context.getSource().getPlayerOrException();
+
+        final Integer id = newAFKLocation;
+
+        final Vector3d position = new Vector3d(Math.round(player.position().x*100.0)/100.0, Math.round(player.position().y*100.0)/100.0, Math.round(player.position().z*100.0)/100.0);
+        final Vector2f rotation = new Vector2f(Math.round(player.getRotationVector().x*100f)/100f, Math.round(player.getRotationVector().y*100f)/100f);
+
+        final AFKLocation afkLocation = new AFKLocation(id, player.getLevel().dimension().location(), position, rotation);
+
+        afkLocationsManager.setAFKLocation(player, afkLocation);
+
+        return 0;
+    }
+}

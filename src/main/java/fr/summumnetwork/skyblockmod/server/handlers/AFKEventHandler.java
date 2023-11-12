@@ -1,7 +1,10 @@
-package fr.summumnetwork.skyblockmod.server.events;
+package fr.summumnetwork.skyblockmod.server.handlers;
 
 import com.google.common.collect.Maps;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.server.gameplay.afklocations.AFKLocationsManager;
+import fr.summumnetwork.skyblockmod.server.handlers.events.PlayerMoveEvent;
+import fr.summumnetwork.skyblockmod.server.handlers.events.PlayerStayEvent;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraftforge.api.distmarker.Dist;
@@ -35,7 +38,7 @@ public class AFKEventHandler {
 
     public static void handlePlayerAFKStay(PlayerStayEvent event){
         if(time.get(event.getPlayer()) >= 1200) {
-            event.getPlayer().connection.disconnect(new TranslationTextComponent("fuck.you"));
+            SkyblockMod.getServerManager().getGameplayManager().getAfkLocationsManager().teleportAtAFK(event.getPlayer());
             return;
         }
         time.replace(event.getPlayer(), time.get(event.getPlayer()) + 1);
