@@ -1,59 +1,40 @@
 package fr.summumnetwork.skyblockmod.client.event;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.client.ClientManager;
-import fr.summumnetwork.skyblockmod.client.kami.KamiManager;
-import fr.summumnetwork.skyblockmod.client.render.font.FontManager;
-import fr.summumnetwork.skyblockmod.client.render.font.FontRenderer;
-import fr.summumnetwork.skyblockmod.client.render.gui.island.ChooseIslandScreen;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screen.MainMenuScreen;
+import fr.summumnetwork.skyblockmod.client.gameplay.GameplayManager;
+import fr.summumnetwork.skyblockmod.client.gameplay.keybindings.KeybindingHandler;
+import fr.summumnetwork.skyblockmod.client.render.AreaHighlightRenderer;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.GuiOpenEvent;
+import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
+import net.minecraftforge.client.event.RenderWorldLastEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import org.lwjgl.glfw.GLFW;
 
-import java.awt.*;
-
-/**
+/*
+ * (c) SummumNetwork 2022-2023.
  *
- * SummumSkyblock Mod
- *
- * @author SummumNetwork Team
- * @version 1.0
- * @since 02-03-2022
- * @link https://www.summum-network.net
- *
- * SummumNetwork© All right Reserved
- *
- **/
+ * SummumNetwork All right Reserved
+ */
 
 @Mod.EventBusSubscriber(modid = SkyblockMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class ClientEventHandler {
 
-    private static boolean isFontInit = false;
+    private static final GameplayManager gameplayManager = SkyblockMod.getClientManager().getGameplayManager();
 
     @SubscribeEvent
-    public static void onGuiOpen(final GuiOpenEvent e) {
-        if (e.getGui() != null && e.getGui().getNarrationMessage().contains("{SummumSkyblockMod}->GuiChooseIsland|^vyR3LvFyW@3uozM")) {
-            SkyblockMod.LOGGER.info("Gui bentobox open");
-            e.setCanceled(true);
-            Minecraft.getInstance().setScreen(new ChooseIslandScreen());
-        }
+    public static void onKeybindingHandle(final InputEvent.KeyInputEvent e) {
+        KeybindingHandler.handleKeybinding(e);
     }
 
     @SubscribeEvent
-    public static void renderGameOverlay(final RenderGameOverlayEvent.Post e) {
-        KamiManager.renderOverlay(e);
+    public static void onRenderOverlay(final RenderGameOverlayEvent.Pre e) {
+        gameplayManager.getKamiModulesManager().renderGameOverlay(e);
+    }
 
-        if (!isFontInit) {
-            isFontInit = true;
-            ClientManager.setFontManager(new FontManager("Segoe UI.ttf", 128, FontManager.Lang.FR, true, 0.0f, 10.0f, 0.0f));
-        }
-
-        FontRenderer.drawString(e.getMatrixStack(), ClientManager.getFontManager(), "Hey !", 20, 100, 0.4f, Color.WHITE);
+    @SubscribeEvent
+    public static void onWorldRender(final RenderWorldLastEvent e) {
+        AreaHighlightRenderer.onWorldRender(e);
     }
 }
 

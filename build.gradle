@@ -24,17 +24,17 @@ apply plugin: 'idea'
 apply plugin: 'maven-publish'
 apply plugin: 'org.spongepowered.mixin'
 
-version = '1.0'
+version = '0.1.0'
 group = 'fr.summumnetwork.skyblockmod'
-archivesBaseName = 'summumskyblockmod'
+archivesBaseName = 'skyblockmod'
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(8)
 
 println('Java: ' + System.getProperty('java.version') + ' JVM: ' + System.getProperty('java.vm.version') + '(' + System.getProperty('java.vendor') + ') Arch: ' + System.getProperty('os.arch'))
 
 mixin {
-    add sourceSets.main, 'mixins.summumskyblockmod.refmap.json'
-    config 'mixins.summumskyblockmod.json'
+    add sourceSets.main, 'mixins.skyblockmod.refmap.json'
+    config 'mixins.skyblockmod.json'
 
     debug.verbose = true
     debug.export = true
@@ -55,11 +55,11 @@ minecraft {
 
             property 'fml.earlyprogresswindow', 'false'
 
-            arg '-mixin.config=mixins.summumskyblockmod.json'
+            arg '-mixin.config=mixins.skyblockmod.json'
             arg '--username=SummumDev' + Random.newInstance().nextInt(999)
 
             mods {
-                summumskyblockmod {
+                skyblockmod {
                     source sourceSets.main
                 }
             }
@@ -73,7 +73,7 @@ minecraft {
             property 'forge.logging.console.level', 'debug'
 
             mods {
-                summumskyblockmod {
+                skyblockmod {
                     source sourceSets.main
                 }
             }
@@ -86,10 +86,10 @@ minecraft {
             property 'forge.logging.console.level', 'debug'
 
             // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
-            args '--mod', 'summumskyblockmod', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+            args '--mod', 'skyblockmod', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
 
             mods {
-                summumskyblockmod {
+                skyblockmod {
                     source sourceSets.main
                 }
             }
@@ -122,6 +122,8 @@ dependencies {
 
     clientShade 'com.github.MinnDevelopment:java-discord-rpc:v2.0.2'
     clientShade 'javazoom:jlayer:1.0.1'
+    clientShade 'com.dorkbox:TweenEngine:9.1'
+    clientShade 'uk.co.caprica:vlcj:4.7.3'
     serverShade 'mysql:mysql-connector-java:8.0.30'
     shade 'org.json:json:20220320'
 }
@@ -131,15 +133,15 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 jar {
     manifest {
         attributes([
-                "Specification-Title": "summumskyblockmod",
-                "Specification-Vendor": "summumskyblockmodsareus",
-                "Specification-Version": "1", // We are version 1 of ourselves
-                "Implementation-Title": project.name,
-                "Implementation-Version": "${version}",
-                "Implementation-Vendor" :"summumskyblockmodsareus",
-                "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
-                'TweakClass': 'org.spongepowered.asm.launch.MixinTweaker',
-                'MixinConfigs': 'summumskyblockmod.mixin.json',
+                "Specification-Title"        : "skyblockmod",
+                "Specification-Vendor"       : "skyblockmodsnc",
+                "Specification-Version"      : "1", // We are version 1 of ourselves
+                "Implementation-Title"       : project.name,
+                "Implementation-Version"     : "${version}",
+                "Implementation-Vendor"      : "skyblockmodsnc",
+                "Implementation-Timestamp"   : new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+                'TweakClass'                 : 'org.spongepowered.asm.launch.MixinTweaker',
+                'MixinConfigs'               : 'skyblockmod.mixin.json',
                 'FMLCorePluginContainsFMLMod': 'true',
         ])
     }
@@ -151,6 +153,7 @@ task clientJar(type: ShadowJar) {
     from sourceSets.main.output
     group 'summum runs'
     exclude 'fr/summumnetwork/skyblockmod/server/**'
+    exclude 'fr/summumnetwork/skyblockmod/mixins/server/**'
     classifier 'client'
 }
 
@@ -160,6 +163,7 @@ task serverJar(type: ShadowJar) {
     from sourceSets.main.output
     group 'summum runs'
     exclude 'fr/summumnetwork/skyblockmod/client/**'
+    exclude 'fr/summumnetwork/skyblockmod/mixins/client/**'
     exclude 'club/minnced/discord/**'
     classifier 'server'
 }

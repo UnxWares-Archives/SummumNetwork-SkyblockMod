@@ -1,7 +1,6 @@
 package fr.summumnetwork.skyblockmod.core.network;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.core.network.client.CGetCrateRewardsPacket;
 import fr.summumnetwork.skyblockmod.core.network.client.CTestPacket;
 import fr.summumnetwork.skyblockmod.core.network.server.SOpenCratePacket;
 import fr.summumnetwork.skyblockmod.core.network.server.SPlayerPacket;
@@ -13,18 +12,11 @@ import net.minecraftforge.fml.network.simple.SimpleChannel;
 
 import java.util.Optional;
 
-/**
+/*
+ * (c) SummumNetwork 2022-2023.
  *
- * SummumSkyblock Mod
- *
- * @author SummumNetwork Team
- * @version 1.0
- * @since 02-03-2022
- * @link https://www.summum-network.net
- *
- * SummumNetwork© All right Reserved
- *
- **/
+ * SummumNetwork All right Reserved
+ */
 
 public class NetworkRegistry {
 
@@ -42,7 +34,5 @@ public class NetworkRegistry {
         CHANNEL.registerMessage(4, SPlayerPacket.class, SPlayerPacket::encode, SPlayerPacket::decode, SPlayerPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         //Crate Packets
         CHANNEL.registerMessage(5, SOpenCratePacket.class, SOpenCratePacket::encode, SOpenCratePacket::decode, SOpenCratePacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-        CHANNEL.registerMessage(6, CGetCrateRewardsPacket.class, CGetCrateRewardsPacket::encode, CGetCrateRewardsPacket::decode, CGetCrateRewardsPacket::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
-
     }
 }

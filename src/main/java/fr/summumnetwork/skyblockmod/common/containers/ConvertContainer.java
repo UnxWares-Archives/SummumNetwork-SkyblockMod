@@ -1,7 +1,7 @@
 package fr.summumnetwork.skyblockmod.common.containers;
 
-import fr.summumnetwork.skyblockmod.core.init.ContainersRegistry;
-import fr.summumnetwork.skyblockmod.core.init.ItemsRegistry;
+import fr.summumnetwork.skyblockmod.core.registries.ContainersRegistry;
+import fr.summumnetwork.skyblockmod.core.registries.ItemsRegistry;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.IInventory;

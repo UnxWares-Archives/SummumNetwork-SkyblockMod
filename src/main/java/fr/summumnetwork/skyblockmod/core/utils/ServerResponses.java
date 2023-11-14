@@ -1,14 +1,20 @@
 package fr.summumnetwork.skyblockmod.core.utils;
 
-import fr.summumnetwork.skyblockmod.common.commands.impl.radio.values.RadioValues;
+import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.radio.values.RadioValues;
 import net.minecraft.util.text.TextFormatting;
+
+/*
+ * (c) SummumNetwork 2022-2023.
+ *
+ * SummumNetwork All right Reserved
+ */
 
 public enum ServerResponses {
 
     MISSING_PERMISSIONS("Vous n'avez pas la permission !"),
     DONT_USE_HERE("Vous ne pouvez pas utiliser ceci dans cette \" + TextFormatting.GOLD + \"\" + TextFormatting.BOLD +  \"zone \" + TextFormatting.WHITE + \"!"),
-    DONT_HAVE_ITEM("Vous ne pouvez pas avoir ceci dans votre " + TextFormatting.GOLD + "" + TextFormatting.BOLD +  "inventaire " + TextFormatting.WHITE + "!"),
-    DONT_PVP_HERE("Vous ne pouvez pas " + TextFormatting.GOLD + "" + TextFormatting.BOLD +  "pvp " + TextFormatting.WHITE + "ici !"),
+    DONT_HAVE_ITEM("Vous ne pouvez pas avoir ceci dans votre " + TextFormatting.GOLD + "" + TextFormatting.BOLD + "inventaire " + TextFormatting.WHITE + "!"),
+    DONT_PVP_HERE("Vous ne pouvez pas " + TextFormatting.GOLD + "" + TextFormatting.BOLD + "pvp " + TextFormatting.WHITE + "ici !"),
     FEATURE_NOT_AVAILABLE("Cette fonctionnalité n'est pas disponible"),
     ITEM_SMELT("L'item a été cuit !"),
     ITEM_CANNOT_BE_SMELT("L'item ne peut être cuit !"),

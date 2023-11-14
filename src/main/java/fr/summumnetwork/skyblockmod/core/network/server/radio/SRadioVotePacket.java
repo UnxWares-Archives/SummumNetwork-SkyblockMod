@@ -1,6 +1,6 @@
 package fr.summumnetwork.skyblockmod.core.network.server.radio;
 
-import fr.summumnetwork.skyblockmod.client.render.gui.radio.GuiRadioVote;
+import fr.summumnetwork.skyblockmod.client.ui.screen.radio.GuiRadioVote;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.PacketBuffer;
 import net.minecraftforge.api.distmarker.Dist;
@@ -10,18 +10,11 @@ import net.minecraftforge.fml.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
-/**
+/*
+ * (c) SummumNetwork 2022-2023.
  *
- * SummumSkyblock Mod
- *
- * @author SummumNetwork Team
- * @version 1.0
- * @since 02-03-2022
- * @link https://www.summum-network.net
- *
- * SummumNetwork© All right Reserved
- *
- **/
+ * SummumNetwork All right Reserved
+ */
 
 public class SRadioVotePacket {
 
@@ -49,9 +42,7 @@ public class SRadioVotePacket {
 
     @OnlyIn(Dist.CLIENT)
     public static void handlePacket(SRadioVotePacket packet, Supplier<NetworkEvent.Context> context) {
-
         Minecraft.getInstance().setScreen(new GuiRadioVote());
-
     }
 
 }

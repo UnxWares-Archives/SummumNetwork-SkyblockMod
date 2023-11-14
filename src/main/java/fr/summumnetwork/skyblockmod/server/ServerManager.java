@@ -1,38 +1,48 @@
 package fr.summumnetwork.skyblockmod.server;
 
 
-import fr.summumnetwork.skyblockmod.server.api.ModAPI;
-import fr.summumnetwork.skyblockmod.server.clearlag.ClearLagManager;
-import fr.summumnetwork.skyblockmod.server.crates.CrateManager;
-import fr.summumnetwork.skyblockmod.server.database.ModDatabase;
+import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.server.config.ConfigManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fml.LogicalSide;
-import net.minecraftforge.fml.LogicalSidedProvider;
 import net.minecraftforge.fml.event.lifecycle.FMLDedicatedServerSetupEvent;
+import net.minecraftforge.fml.event.server.FMLServerStoppingEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.server.ServerLifecycleHooks;
 
 @OnlyIn(Dist.DEDICATED_SERVER)
 public class ServerManager {
 
-    private static MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+    private final ConfigManager configManager = new ConfigManager();
+    private final GameplayManager gameplayManager = new GameplayManager();
+
     public void init() {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::serverSetup);
 
-        ModDatabase.init();
-        ModAPI.init();
-        CrateManager.init();
-        ClearLagManager.init();
+        this.configManager.loadServerConfig();
+        this.gameplayManager.init();
     }
 
-    private void serverSetup(FMLDedicatedServerSetupEvent e) {
+    private void serverSetup(final FMLDedicatedServerSetupEvent e) {
 
+    }
+
+    private void serverStopping(final FMLServerStoppingEvent e) {
+        this.getGameplayManager().shutdown();
+        SkyblockMod.getSchedulerManager().shutdown();
     }
 
     public static MinecraftServer getServer() {
-        return server;
+        return ServerLifecycleHooks.getCurrentServer();
+    }
+
+    public ConfigManager getConfigManager() {
+        return configManager;
+    }
+
+    public GameplayManager getGameplayManager() {
+        return gameplayManager;
     }
 }

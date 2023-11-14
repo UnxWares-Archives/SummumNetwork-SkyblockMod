@@ -1,0 +1,13 @@
+{
+  "area.skyblockmod.entering": "Entering in %s",
+
+  "gui.skyblockmod.area.available": "Available Areas",
+  "component.skyblockmod.area.element.tooltip.highlight": "Show borders of selected area",
+
+  "misc.skyblockmod.status.show": "Status: §ashow",
+  "misc.skyblockmod.status.hide": "Status: §4hide",
+
+  "multiplayer.player.joined": "",
+  "multiplayer.player.joined.renamed": "",
+  "multiplayer.player.left": ""
+}
