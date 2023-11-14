@@ -38,9 +38,16 @@ public class AFKEventHandler {
 
     public static void handlePlayerAFKStay(PlayerStayEvent event){
         if(time.get(event.getPlayer()) >= 1200) {
-            SkyblockMod.getServerManager().getGameplayManager().getAfkLocationsManager().teleportAtAFK(event.getPlayer());
+            if (time.get(event.getPlayer()) < 1300) {
+                SkyblockMod.getServerManager().getGameplayManager().getAfkLocationsManager().teleportAtAFK(event.getPlayer());
+                time.replace(event.getPlayer(), 1300);
+            }
             return;
         }
         time.replace(event.getPlayer(), time.get(event.getPlayer()) + 1);
+    }
+
+    public static void setTime(ServerPlayerEntity player, Integer newTime) {
+        time.replace(player, newTime);
     }
 }

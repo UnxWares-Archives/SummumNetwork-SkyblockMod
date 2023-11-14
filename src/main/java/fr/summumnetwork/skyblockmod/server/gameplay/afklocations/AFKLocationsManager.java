@@ -81,4 +81,24 @@ public class AFKLocationsManager {
         }
         PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.teleport.failed"));
     }
+
+    public void delAFKLocation(ServerPlayerEntity player, Integer id){
+        if (this.repository.getAfkLocations().stream().anyMatch(a -> Objects.equals(a.getId(), id))){
+            final Optional<AFKLocation> optionalAFKLocation = this.repository.getAFKLocationById(id);
+            if  (!optionalAFKLocation.isPresent()) {
+                PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.deleted.failed"));
+                return;
+            }
+            final AFKLocation localAFKLocation = optionalAFKLocation.get();
+            final CompletableFuture<AFKLocation> deletedAFKLocationFuture = this.repository.delete(localAFKLocation);
+            deletedAFKLocationFuture.thenAccept(deletedWarp -> {
+                PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.deleted.success"));
+            }).exceptionally(exception -> {
+                PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.deleted.failed"));
+                return null;
+            });
+            return;
+        }
+        PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.exist.failed"));
+    }
 }
