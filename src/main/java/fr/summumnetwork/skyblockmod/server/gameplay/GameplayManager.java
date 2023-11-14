@@ -13,7 +13,10 @@ import com.google.gson.GsonBuilder;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.server.ServerManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.afklocations.AFKLocationsManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.GameApiManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.afklocation.AFKLocationResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.afklocation.AFKLocationsArrayResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreaResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreasArrayResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.spawn.SpawnArrayResponse;
@@ -27,9 +30,11 @@ import fr.summumnetwork.skyblockmod.server.gameplay.dimensions.DimensionManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.spawn.SpawnManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.sync.game.GameSyncManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.warps.WarpsManager;
+import fr.summumnetwork.skyblockmod.server.objects.AFKLocation;
 import fr.summumnetwork.skyblockmod.server.objects.Spawn;
 import fr.summumnetwork.skyblockmod.server.objects.Warp;
 import fr.summumnetwork.skyblockmod.server.utils.gson.GsonExclude;
+import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.AFKLocationGsonAdapter;
 import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.AreaGsonAdapter;
 import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.SpawnGsonAdapter;
 import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.WarpGsonAdapter;
@@ -47,6 +52,7 @@ public class GameplayManager {
     private final AreaManager areaManager;
     private final SpawnManager spawnManager;
     private final WarpsManager warpsManager;
+    private final AFKLocationsManager afkLocationsManager;
 
     private Gson gson;
 
@@ -59,6 +65,7 @@ public class GameplayManager {
         this.areaManager = new AreaManager(this);
         this.spawnManager = new SpawnManager(this);
         this.warpsManager = new WarpsManager(this);
+        this.afkLocationsManager = new AFKLocationsManager(this);
     }
 
     public void init() {
@@ -74,6 +81,7 @@ public class GameplayManager {
         this.areaManager.init();
         this.spawnManager.init();
         this.warpsManager.init();
+        this.afkLocationsManager.init();
 
         /* Sync Steps */
         this.gameSyncManager.sync();
@@ -93,6 +101,9 @@ public class GameplayManager {
         builder.registerTypeAdapter(WarpsArrayResponse.class, new WarpsArrayResponse.TypeAdapter());
         builder.registerTypeAdapter(WarpResponse.class, new WarpResponse.TypeAdapter());
         builder.registerTypeAdapter(Warp.class, new WarpGsonAdapter());
+        builder.registerTypeAdapter(AFKLocationsArrayResponse.class, new AFKLocationsArrayResponse.TypeAdapter());
+        builder.registerTypeAdapter(AFKLocationResponse.class, new AFKLocationResponse.TypeAdapter());
+        builder.registerTypeAdapter(AFKLocation.class, new AFKLocationGsonAdapter());
 
         builder.addSerializationExclusionStrategy(new ExclusionStrategy() {
             @Override
@@ -152,5 +163,9 @@ public class GameplayManager {
 
     public WarpsManager getWarpsManager() {
         return warpsManager;
+    }
+
+    public AFKLocationsManager getAfkLocationsManager(){
+        return afkLocationsManager;
     }
 }

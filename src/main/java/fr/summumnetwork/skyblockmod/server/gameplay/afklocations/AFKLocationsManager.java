@@ -1,0 +1,104 @@
+package fr.summumnetwork.skyblockmod.server.gameplay.afklocations;
+
+import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
+import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.spawn.SpawnRepository;
+import fr.summumnetwork.skyblockmod.server.objects.AFKLocation;
+import fr.summumnetwork.skyblockmod.server.objects.Spawn;
+import fr.summumnetwork.skyblockmod.server.objects.Warp;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.util.text.TranslationTextComponent;
+
+import java.util.*;
+import java.util.concurrent.CompletableFuture;
+
+public class AFKLocationsManager {
+
+    private final GameplayManager gameplayManager;
+    private final AFKLocationsRepository repository;
+
+    public AFKLocationsManager(GameplayManager gameplayManager) {
+        this.gameplayManager = gameplayManager;
+        this.repository = new AFKLocationsRepository(gameplayManager);
+    }
+
+    public void init(){
+        SkyblockMod.LOGGER.info("[AFKLocationsManager] Initializing SpawnManager !");
+
+        this.gameplayManager.getGameSyncManager().addRepository(this.repository);
+    }
+
+    public void setAFKLocation(ServerPlayerEntity player, AFKLocation afkLocation){
+        if (this.repository.getAfkLocations().stream().anyMatch(a -> Objects.equals(a.getId(), afkLocation.getId()))){
+            final Optional<AFKLocation> optionalAFKLocation = this.repository.getAFKLocationById(afkLocation.getId());
+            if  (!optionalAFKLocation.isPresent()) {
+                PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.updated.failed"));
+                return;
+            }
+            final AFKLocation localAFKLocation = optionalAFKLocation.get();
+            afkLocation.setId(localAFKLocation.getId());
+            final CompletableFuture<AFKLocation> updatedAFKLocationFuture = this.repository.update(afkLocation);
+
+            updatedAFKLocationFuture.thenAccept(updatedWarp -> {
+                PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.updated.success"));
+            }).exceptionally(exception -> {
+                PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.updated.failed"));
+                return null;
+            });
+            return;
+        }
+        final CompletableFuture<AFKLocation> createdAFKLocationFuture = this.repository.create(afkLocation);
+        createdAFKLocationFuture.thenAccept(updatedWarp -> {
+            PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.created.success"));
+        }).exceptionally(exception -> {
+            PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.created.failed"));
+            return null;
+        });
+    }
+    public void teleportAtAFK(ServerPlayerEntity player){
+
+        final ArrayList<Integer> idsList = this.repository.getAfkLocationsIds();
+
+        Random random = new Random();
+        int randomLocation = idsList.get(random.nextInt(idsList.size()));
+
+        if (this.repository.getAfkLocations().stream().anyMatch(a -> Objects.equals(a.getId(), randomLocation))){
+            final Optional<AFKLocation> optionalAFKLocation = this.repository.getAFKLocationById(randomLocation);
+            if (!optionalAFKLocation.isPresent()) {
+                PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.exist.failed"));
+                return;
+            }
+            final AFKLocation localAFKLocation = optionalAFKLocation.get();
+
+            if (!player.getLevel().dimension().location().equals(localAFKLocation.getDimension())) gameplayManager.getDimensionManager().changeDimension(player, gameplayManager.getDimensionManager().getWorldByResourceLocation(localAFKLocation.getDimension()));
+            player.moveTo(localAFKLocation.getPosition().x, localAFKLocation.getPosition().y, localAFKLocation.getPosition().z, localAFKLocation.getRotation().y, localAFKLocation.getRotation().x);
+            player.teleportTo(localAFKLocation.getPosition().x, localAFKLocation.getPosition().y, localAFKLocation.getPosition().z);
+
+            PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.teleport.success"));
+
+            return;
+        }
+        PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.teleport.failed"));
+    }
+
+    public void delAFKLocation(ServerPlayerEntity player, Integer id){
+        if (this.repository.getAfkLocations().stream().anyMatch(a -> Objects.equals(a.getId(), id))){
+            final Optional<AFKLocation> optionalAFKLocation = this.repository.getAFKLocationById(id);
+            if  (!optionalAFKLocation.isPresent()) {
+                PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.deleted.failed"));
+                return;
+            }
+            final AFKLocation localAFKLocation = optionalAFKLocation.get();
+            final CompletableFuture<AFKLocation> deletedAFKLocationFuture = this.repository.delete(localAFKLocation);
+            deletedAFKLocationFuture.thenAccept(deletedWarp -> {
+                PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.deleted.success"));
+            }).exceptionally(exception -> {
+                PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.deleted.failed"));
+                return null;
+            });
+            return;
+        }
+        PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.exist.failed"));
+    }
+}
