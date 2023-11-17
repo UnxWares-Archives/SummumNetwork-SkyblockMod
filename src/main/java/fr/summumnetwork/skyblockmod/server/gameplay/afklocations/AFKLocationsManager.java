@@ -24,7 +24,7 @@ public class AFKLocationsManager {
     }
 
     public void init(){
-        SkyblockMod.LOGGER.info("[AFKLocationsManager] Initializing SpawnManager !");
+        SkyblockMod.LOGGER.info("[AFKLocationsManager] Initializing AFKLocationsManager !");
 
         this.gameplayManager.getGameSyncManager().addRepository(this.repository);
     }

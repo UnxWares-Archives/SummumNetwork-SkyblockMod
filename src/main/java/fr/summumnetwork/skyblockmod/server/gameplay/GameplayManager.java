@@ -25,6 +25,7 @@ import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.warps.WarpResp
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.warps.WarpsArrayResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.azlink.AzlinkManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.clearlag.ClearlagManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.dimensions.DimensionManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.spawn.SpawnManager;
@@ -53,6 +54,7 @@ public class GameplayManager {
     private final SpawnManager spawnManager;
     private final WarpsManager warpsManager;
     private final AFKLocationsManager afkLocationsManager;
+    private final ClearlagManager clearlagManager;
 
     private Gson gson;
 
@@ -66,6 +68,7 @@ public class GameplayManager {
         this.spawnManager = new SpawnManager(this);
         this.warpsManager = new WarpsManager(this);
         this.afkLocationsManager = new AFKLocationsManager(this);
+        this.clearlagManager = new ClearlagManager();
     }
 
     public void init() {
@@ -82,6 +85,7 @@ public class GameplayManager {
         this.spawnManager.init();
         this.warpsManager.init();
         this.afkLocationsManager.init();
+        this.clearlagManager.init();
 
         /* Sync Steps */
         this.gameSyncManager.sync();
@@ -167,5 +171,9 @@ public class GameplayManager {
 
     public AFKLocationsManager getAfkLocationsManager(){
         return afkLocationsManager;
+    }
+
+    public ClearlagManager getClearlagManager() {
+        return clearlagManager;
     }
 }
