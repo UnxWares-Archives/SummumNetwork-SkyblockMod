@@ -8,13 +8,13 @@ package fr.summumnetwork.skyblockmod.server.gameplay.commands;
 
 public class CommandExecutor {
 
-    private final String name;
+    private final String[] literals;
 
-    public CommandExecutor(String name) {
-        this.name = name;
+    public CommandExecutor(String... literals) {
+        this.literals = literals;
     }
 
-    public String getName() {
-        return name;
+    public String[] getLiterals() {
+        return literals;
     }
 }

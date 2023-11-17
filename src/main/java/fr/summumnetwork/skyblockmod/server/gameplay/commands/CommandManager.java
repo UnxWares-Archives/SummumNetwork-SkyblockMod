@@ -48,30 +48,57 @@ public class CommandManager {
     }
 
     public static void registerCommand(CommandDispatcher<CommandSource> dispatcher, CommandExecutor executor) {
-        //Setup argument builder
-        LiteralArgumentBuilder<CommandSource> argumentBuilder = Commands.literal(executor.getName());
+        Arrays.stream(executor.getLiterals()).forEach(literal -> {
+            //Setup argument builder
+            LiteralArgumentBuilder<CommandSource> argumentBuilder = Commands.literal(literal);
 
-        //Setup a Map for multi cmd
-        HashMap<Method, String> methodsToCombine = Maps.newHashMap();
+            //Setup a Map for multi cmd
+            HashMap<Method, String> methodsToCombine = Maps.newHashMap();
 
-        //Get all method of executor
-        for (Method method : executor.getClass().getDeclaredMethods()) {
+            //Get all method of executor
+            for (Method method : executor.getClass().getDeclaredMethods()) {
 
-            //Verify and get annotation
-            if (!method.isAnnotationPresent(CommandHandler.class)) continue;
-            CommandHandler details = method.getAnnotation(CommandHandler.class);
+                //Verify and get annotation
+                if (!method.isAnnotationPresent(CommandHandler.class)) continue;
+                CommandHandler details = method.getAnnotation(CommandHandler.class);
 
-            //Verify if method return statement is a Integer
-            if (!method.getReturnType().toString().equals("int")) return;
+                //Verify if method return statement is a Integer
+                if (!method.getReturnType().toString().equals("int")) return;
 
-            //If are not sub commands
-            if (details.value().isEmpty()) {
-                //If are not parameters
-                if (details.parameters().length == 0) {
-                    argumentBuilder.executes((context) -> performCommand(context, Lists.newArrayList(), details, method, executor));
+                //If are not sub commands
+                if (details.value().isEmpty()) {
+                    //If are not parameters
+                    if (details.parameters().length == 0) {
+                        argumentBuilder.executes((context) -> performCommand(context, Lists.newArrayList(), details, method, executor));
+                    }
+                    //They are parameters to handle
+                    else {
+                        ArrayList<AbstractArgumentType<?>> parameters = Lists.newArrayList();
+
+                        Arrays.stream(details.parameters()).forEach(param -> {
+                            try {
+                                parameters.add(param.newInstance());
+                            } catch (InstantiationException | IllegalAccessException e) {
+                                SkyblockMod.LOGGER.error("[CommandManager] Failed to create new argument ", e);
+                                throw new RuntimeException(e);
+                            }
+                        });
+
+                        argumentBuilder.then(genCommand(parameters, details, method, executor));
+                    }
+
+                } else {
+                    methodsToCombine.put(method, details.value());
                 }
-                //They are parameters to handle
-                else {
+            }
+
+            methodsToCombine.forEach(((method, name) -> {
+
+                CommandHandler details = method.getAnnotation(CommandHandler.class);
+
+                if (details.parameters().length == 0) {
+                    argumentBuilder.then(Commands.literal(name).executes(context -> performCommand(context, Lists.newArrayList(), details, method, executor)));
+                } else {
                     ArrayList<AbstractArgumentType<?>> parameters = Lists.newArrayList();
 
                     Arrays.stream(details.parameters()).forEach(param -> {
@@ -83,37 +110,12 @@ public class CommandManager {
                         }
                     });
 
-                    argumentBuilder.then(genCommand(parameters, details, method, executor));
+                    argumentBuilder.then(Commands.literal(name).then(genCommand(parameters, details, method, executor)));
                 }
+            }));
 
-            } else {
-                methodsToCombine.put(method, details.value());
-            }
-        }
-
-        methodsToCombine.forEach(((method, name) -> {
-
-            CommandHandler details = method.getAnnotation(CommandHandler.class);
-
-            if (details.parameters().length == 0) {
-                argumentBuilder.then(Commands.literal(name).executes(context -> performCommand(context, Lists.newArrayList(), details, method, executor)));
-            } else {
-                ArrayList<AbstractArgumentType<?>> parameters = Lists.newArrayList();
-
-                Arrays.stream(details.parameters()).forEach(param -> {
-                    try {
-                        parameters.add(param.newInstance());
-                    } catch (InstantiationException | IllegalAccessException e) {
-                        SkyblockMod.LOGGER.error("[CommandManager] Failed to create new argument ", e);
-                        throw new RuntimeException(e);
-                    }
-                });
-
-                argumentBuilder.then(Commands.literal(name).then(genCommand(parameters, details, method, executor)));
-            }
-        }));
-
-        dispatcher.register(argumentBuilder);
+            dispatcher.register(argumentBuilder);
+        });
     }
 
     private static ArgumentBuilder genCommand(ArrayList<AbstractArgumentType<?>> parameters, CommandHandler details, Method method, CommandExecutor executor) {
@@ -135,7 +137,7 @@ public class CommandManager {
                         .executes(ctx -> performCommand(ctx, parameters, details, method, executor))
                         .then(lastPotentialArg);
             } catch (ArrayIndexOutOfBoundsException e) {
-                SkyblockMod.LOGGER.error("[CommandManager] An error occurred on loading " + executor.getName() + ": last parameter cannot be optional if is single");
+                SkyblockMod.LOGGER.error("[CommandManager] An error occurred on loading " + executor.getLiterals() + ": last parameter cannot be optional if is single");
                 return Commands.literal("");
             }
         } else lastArg = lastPotentialArg;
@@ -200,7 +202,7 @@ public class CommandManager {
         } catch (Exception e) {
             if (SkyblockMod.DEBUG_MODE) e.printStackTrace();
 
-            SkyblockMod.LOGGER.error("[CommandManager] An error on executing command " + executor.getName() + ": " + e.getMessage());
+            SkyblockMod.LOGGER.error("[CommandManager] An error on executing command " + executor.getLiterals() + ": " + e.getMessage());
             return 1;
         }
 
