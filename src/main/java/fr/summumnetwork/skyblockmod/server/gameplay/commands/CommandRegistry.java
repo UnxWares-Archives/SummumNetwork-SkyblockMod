@@ -17,9 +17,7 @@ import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.money.ConvertC
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.radio.RadioCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.spawn.SetspawnCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.spawn.SpawnCommand;
-import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.utilities.FurnaceCommand;
-import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.utilities.GamemodeCommand;
-import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.utilities.TpsCommand;
+import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.utilities.*;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.warp.DelwarpCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.warp.SetwarpCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.warp.WarpCommand;
@@ -43,6 +41,8 @@ public enum CommandRegistry {
     SET_AFK(SetafkCommand.class),
     AFK(AfkCommand.class),
     DEL_AFK(DelafkCommand.class),
+    FEED(FeedCommand.class),
+    HEAL(HealCommand.class),
     ;
 
     private final CommandExecutor command;
