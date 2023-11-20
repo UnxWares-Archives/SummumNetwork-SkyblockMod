@@ -7,6 +7,7 @@ import fr.summumnetwork.skyblockmod.server.gameplay.dimensions.DimensionManager;
 import fr.summumnetwork.skyblockmod.server.objects.Spawn;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.text.TranslationTextComponent;
+import net.minecraft.world.server.ServerWorld;
 
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -59,7 +60,11 @@ public class SpawnManager {
 
         final Spawn spawn = optionalSpawn.get();
 
-        if (!player.getLevel().dimension().location().equals(spawn.getDimension())) gameplayManager.getDimensionManager().changeDimension(player, gameplayManager.getDimensionManager().getWorldByResourceLocation(spawn.getDimension()));
+        if (!player.getLevel().dimension().location().equals(spawn.getDimension())){
+            final Optional<ServerWorld> serverWorld = gameplayManager.getDimensionManager().getWorldByResourceLocation(spawn.getDimension());
+            if (!serverWorld.isPresent()) return;
+            gameplayManager.getDimensionManager().changeDimension(player, serverWorld.get());
+        }
         player.moveTo(spawn.getPosition().x, spawn.getPosition().y, spawn.getPosition().z, spawn.getRotation().y, spawn.getRotation().x);
         player.teleportTo(spawn.getPosition().x, spawn.getPosition().y, spawn.getPosition().z);
 
