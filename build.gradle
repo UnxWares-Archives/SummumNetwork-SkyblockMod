@@ -124,7 +124,6 @@ dependencies {
     clientShade 'javazoom:jlayer:1.0.1'
     clientShade 'com.dorkbox:TweenEngine:9.1'
     clientShade 'uk.co.caprica:vlcj:4.7.3'
-    serverShade 'mysql:mysql-connector-java:8.0.30'
     shade 'org.json:json:20220320'
 }
 
