@@ -23,6 +23,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
+import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
 
 public class DimensionManager {
 
@@ -113,22 +115,9 @@ public class DimensionManager {
         return null;
     }
 
-    public ServerWorld getWorldByResourceLocation(ResourceLocation location) {
-        if (location.getNamespace().equals(SkyblockMod.MOD_ID)) {
-            for (Map.Entry<DimensionInfo, RegistryKey<World>> entry : this.dimRegistry.entrySet()) {
-                if (!entry.getValue().getRegistryName().equals(location)) continue;
-                return ServerManager.getServer().getLevel(entry.getValue());
-            }
-            return null;
-        }
+    public Optional<ServerWorld> getWorldByResourceLocation(ResourceLocation location) {
 
-        if (location.getNamespace().equals("minecraft")) {
-            for (ServerWorld world : ServerManager.getServer().getAllLevels()) {
-                if (location.getPath().equals(world.dimension().location().getPath())) return world;
-            }
-            return null;
-        }
+        return StreamSupport.stream(ServerManager.getServer().getAllLevels().spliterator(), false).filter(serverWorld -> serverWorld.dimension().location().equals(location)).findFirst();
 
-        return null;
     }
 }

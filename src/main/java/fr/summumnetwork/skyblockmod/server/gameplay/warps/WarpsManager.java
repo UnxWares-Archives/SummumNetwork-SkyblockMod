@@ -6,6 +6,7 @@ import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import fr.summumnetwork.skyblockmod.server.objects.Warp;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.text.TranslationTextComponent;
+import net.minecraft.world.server.ServerWorld;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -64,7 +65,12 @@ public class WarpsManager {
             }
             final Warp localWarp = optionalWarp.get();
 
-            if (!player.getLevel().dimension().location().equals(localWarp.getDimension())) gameplayManager.getDimensionManager().changeDimension(player, gameplayManager.getDimensionManager().getWorldByResourceLocation(localWarp.getDimension()));
+            if (!player.getLevel().dimension().location().equals(localWarp.getDimension())) {
+                final Optional<ServerWorld> serverWorld = gameplayManager.getDimensionManager().getWorldByResourceLocation(localWarp.getDimension());
+                if (!serverWorld.isPresent()) return;
+                gameplayManager.getDimensionManager().changeDimension(player, serverWorld.get());
+            }
+
             player.moveTo(localWarp.getPosition().x, localWarp.getPosition().y, localWarp.getPosition().z, localWarp.getRotation().y, localWarp.getRotation().x);
             player.teleportTo(localWarp.getPosition().x, localWarp.getPosition().y, localWarp.getPosition().z);
 

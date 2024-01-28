@@ -9,6 +9,7 @@ import fr.summumnetwork.skyblockmod.server.objects.Spawn;
 import fr.summumnetwork.skyblockmod.server.objects.Warp;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.text.TranslationTextComponent;
+import net.minecraft.world.server.ServerWorld;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -24,7 +25,7 @@ public class AFKLocationsManager {
     }
 
     public void init(){
-        SkyblockMod.LOGGER.info("[AFKLocationsManager] Initializing SpawnManager !");
+        SkyblockMod.LOGGER.info("[AFKLocationsManager] Initializing AFKLocationsManager !");
 
         this.gameplayManager.getGameSyncManager().addRepository(this.repository);
     }
@@ -71,7 +72,11 @@ public class AFKLocationsManager {
             }
             final AFKLocation localAFKLocation = optionalAFKLocation.get();
 
-            if (!player.getLevel().dimension().location().equals(localAFKLocation.getDimension())) gameplayManager.getDimensionManager().changeDimension(player, gameplayManager.getDimensionManager().getWorldByResourceLocation(localAFKLocation.getDimension()));
+            if (!player.getLevel().dimension().location().equals(localAFKLocation.getDimension())) {
+                final Optional<ServerWorld> serverWorld = gameplayManager.getDimensionManager().getWorldByResourceLocation(localAFKLocation.getDimension());
+                if (!serverWorld.isPresent()) return;
+                gameplayManager.getDimensionManager().changeDimension(player, serverWorld.get());
+            }
             player.moveTo(localAFKLocation.getPosition().x, localAFKLocation.getPosition().y, localAFKLocation.getPosition().z, localAFKLocation.getRotation().y, localAFKLocation.getRotation().x);
             player.teleportTo(localAFKLocation.getPosition().x, localAFKLocation.getPosition().y, localAFKLocation.getPosition().z);
 
