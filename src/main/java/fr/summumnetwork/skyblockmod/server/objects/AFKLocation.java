@@ -5,23 +5,27 @@ import net.minecraft.util.math.vector.Vector2f;
 import net.minecraft.util.math.vector.Vector3d;
 
 public class AFKLocation {
-    private int id;
+
+    private String id;
     private ResourceLocation dimension;
     private Vector3d position;
     private Vector2f rotation;
 
-    public AFKLocation(int id, ResourceLocation dimension, Vector3d position, Vector2f rotation) {
+    public AFKLocation() {
+    }
+
+    public AFKLocation(String id, ResourceLocation dimension, Vector3d position, Vector2f rotation) {
         this.id = id;
         this.dimension = dimension;
         this.position = position;
         this.rotation = rotation;
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 

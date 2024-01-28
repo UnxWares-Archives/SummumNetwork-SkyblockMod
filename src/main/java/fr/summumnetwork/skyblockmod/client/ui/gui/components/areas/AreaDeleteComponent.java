@@ -46,7 +46,7 @@ public class AreaDeleteComponent extends UIComponent {
         final TexturedButtonComponent deleteButton = new TexturedButtonComponent(this, 0, 14, 140.5, 32, this.texture, 637, 409, 140.5f, 32f);
 
         deleteButton.addMouseClickListeners((mouseX, mouseY, id) -> {
-            if (area.equals(this.areaManager.getAreas().stream().min(Comparator.comparingInt(Area::getId)).orElse(null))) return;
+            if (area.isDefault()) return;
 
             new C2SAreaDeletePacket(new AreaPacketData(area)).sendToServer();
             SkyblockMod.getClientManager().getGameplayManager().getMinecraft().setScreen(null);

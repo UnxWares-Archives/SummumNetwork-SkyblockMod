@@ -8,8 +8,8 @@ package fr.summumnetwork.skyblockmod.server.gameplay.api;
 
 import com.google.gson.Gson;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.server.config.ServerConfig;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
+import fr.summumnetwork.skyblockmod.server.config.ServerConfig;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.exceptions.GameApiException;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.exceptions.GameApiForbiddenException;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.exceptions.GameApiMalformedUrlException;
@@ -126,6 +126,8 @@ public class GameApiManager extends ClientHttpService {
                     .exceptionally(ex -> {
                         SkyblockMod.LOGGER.error("[GameApiManager] An error was occurred when trying to request " + endpoint);
                         SkyblockMod.LOGGER.error(ex.getMessage());
+
+                        if (SkyblockMod.DEBUG_MODE) ex.printStackTrace();
 
                         this.checkHealth();
                         return null;

@@ -70,4 +70,8 @@ public class SpawnManager {
 
         PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.spawn.teleport.success"));
     }
+
+    public Optional<Spawn> getSpawn() {
+        return this.repository.getSpawn();
+    }
 }

@@ -63,7 +63,7 @@ public class AreaElementComponent extends UIComponent {
         highlightButton.addChildren(highlightTooltip);
 
         this.addChildren(
-                new TextComponent(this, 25, 0, String.format("%s (id: %s)", this.area.getName(), this.area.getId()), 0.07f, ColorUtils.LIGHT_GRAY.getColor()).centerY(),
+                new TextComponent(this, 25, 0, String.format("%s (default: %s)", this.area.getName(), this.area.isDefault()), 0.07f, ColorUtils.LIGHT_GRAY.getColor()).centerY(),
                 highlightButton.centerY().endX(), modifyButton.centerY().endX());
     }
 

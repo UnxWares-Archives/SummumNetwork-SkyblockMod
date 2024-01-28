@@ -65,7 +65,7 @@ public class AreaRepository implements IRepository<Area> {
     @Override
     public CompletableFuture<Area> update(Area area) {
         SkyblockMod.LOGGER.info("[AreaRepository] Updating area id " + area.getId());
-        final Optional<Area> optionalLocalArea = this.areas.stream().filter(a -> a.getId() == area.getId()).findFirst();
+        final Optional<Area> optionalLocalArea = this.areas.stream().filter(a -> Objects.equals(a.getId(), area.getId())).findFirst();
 
         if (!optionalLocalArea.isPresent()) {
             SkyblockMod.LOGGER.warn("[AreaRepository] Failed to update area id " + area.getId());
@@ -90,7 +90,7 @@ public class AreaRepository implements IRepository<Area> {
     @Override
     public CompletableFuture<Area> delete(Area area) {
         SkyblockMod.LOGGER.info("[AreaRepository] Deleting area id " + area.getId());
-        final Optional<Area> optionalLocalArea = this.areas.stream().filter(a -> a.getId() == area.getId()).findFirst();
+        final Optional<Area> optionalLocalArea = this.areas.stream().filter(a -> Objects.equals(a.getId(), area.getId())).findFirst();
 
         if (!optionalLocalArea.isPresent()) {
             SkyblockMod.LOGGER.warn("[AreaRepository] Failed to update area id " + area.getId());
@@ -111,8 +111,8 @@ public class AreaRepository implements IRepository<Area> {
         });
     }
 
-    public Optional<Area> getAreaById(int id) {
-        return this.areas.stream().filter(a -> a.getId() == id).findFirst();
+    public Optional<Area> getAreaById(String id) {
+        return this.areas.stream().filter(a -> Objects.equals(a.getId(), id)).findFirst();
     }
 
     @Override

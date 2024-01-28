@@ -64,33 +64,7 @@ public class AreasArrayResponse extends GameApiResponse {
             JsonArray array = json.getAsJsonArray();
 
             for (int i = 0; i < array.size(); i++) {
-                JsonObject object = array.get(i).getAsJsonObject();
-
-                final int id = object.get("id").getAsInt();
-                final String name = object.get("name").getAsString();
-                final int priority = object.get("priority").getAsInt();
-                final int time = object.get("time").getAsInt();
-                final boolean overrideTime = object.get("overrideTime").getAsBoolean();
-                final WeatherType weather = WeatherType.valueOf(object.get("weather").getAsString());
-                final boolean overrideWeather = object.get("overrideWeather").getAsBoolean();
-
-                final JsonObject flagsObject = object.get("flags").getAsJsonObject();
-                final Map<AreaFlag, Boolean> flags = Maps.newHashMap();
-
-                for (Map.Entry<String, JsonElement> entry : flagsObject.entrySet()) {
-                    flags.put(AreaFlag.valueOf(entry.getKey()), entry.getValue().getAsBoolean());
-                }
-
-                final JsonObject dimensionObject = object.get("dimension").getAsJsonObject();
-                final ResourceLocation dimension = new ResourceLocation(dimensionObject.get("namespace").getAsString(), dimensionObject.get("path").getAsString());
-
-                final JsonObject aPositionObject = object.get("aPosition").getAsJsonObject();
-                final Vector3d aPosition = new Vector3d(aPositionObject.get("x").getAsDouble(), aPositionObject.get("y").getAsDouble(), aPositionObject.get("z").getAsDouble());
-
-                final JsonObject bPositionObject = object.get("bPosition").getAsJsonObject();
-                final Vector3d bPosition = new Vector3d(bPositionObject.get("x").getAsDouble(), bPositionObject.get("y").getAsDouble(), bPositionObject.get("z").getAsDouble());
-
-                areas.add(new Area(id, name, priority, time, overrideTime, weather, overrideWeather, flags, dimension, aPosition, bPosition));
+                areas.add(SkyblockMod.getServerManager().getGameplayManager().getGson().fromJson(array.get(i), Area.class));
             }
 
             return new AreasArrayResponse(areas);

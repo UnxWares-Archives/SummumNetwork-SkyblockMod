@@ -8,6 +8,7 @@ import fr.summumnetwork.skyblockmod.server.objects.AFKLocation;
 import fr.summumnetwork.skyblockmod.server.objects.Spawn;
 import fr.summumnetwork.skyblockmod.server.objects.Warp;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.util.Util;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.server.ServerWorld;
 
@@ -58,11 +59,15 @@ public class AFKLocationsManager {
         });
     }
     public void teleportAtAFK(ServerPlayerEntity player){
+        final ArrayList<String> idsList = this.repository.getAfkLocationsIds();
 
-        final ArrayList<Integer> idsList = this.repository.getAfkLocationsIds();
+        if (idsList.isEmpty()){
+            PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.exist.failed"));
+            return;
+        }
 
-        Random random = new Random();
-        int randomLocation = idsList.get(random.nextInt(idsList.size()));
+        final Random random = new Random();
+        final String randomLocation = idsList.get(random.nextInt(idsList.size()));
 
         if (this.repository.getAfkLocations().stream().anyMatch(a -> Objects.equals(a.getId(), randomLocation))){
             final Optional<AFKLocation> optionalAFKLocation = this.repository.getAFKLocationById(randomLocation);
@@ -87,7 +92,7 @@ public class AFKLocationsManager {
         PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.teleport.failed"));
     }
 
-    public void delAFKLocation(ServerPlayerEntity player, Integer id){
+    public void delAFKLocation(ServerPlayerEntity player, String id){
         if (this.repository.getAfkLocations().stream().anyMatch(a -> Objects.equals(a.getId(), id))){
             final Optional<AFKLocation> optionalAFKLocation = this.repository.getAFKLocationById(id);
             if  (!optionalAFKLocation.isPresent()) {
@@ -105,5 +110,10 @@ public class AFKLocationsManager {
             return;
         }
         PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.exist.failed"));
+    }
+
+    public void list(ServerPlayerEntity player) {
+        player.sendMessage(new TranslationTextComponent("commands.afklocations.list.title"), Util.NIL_UUID);
+        this.repository.getAfkLocations().forEach(afkLocation -> player.sendMessage(new TranslationTextComponent("commands.afklocations.list.entry", afkLocation.getId(), afkLocation.getPosition()), Util.NIL_UUID));
     }
 }

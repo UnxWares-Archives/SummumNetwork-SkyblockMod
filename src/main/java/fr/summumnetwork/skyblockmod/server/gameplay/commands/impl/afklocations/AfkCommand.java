@@ -32,4 +32,11 @@ public class AfkCommand extends CommandExecutor {
         afkLocationsManager.teleportAtAFK(player);
         return 0;
     }
+
+    @CommandHandler(value = "list")
+    public int handleList(CommandContext<CommandSource> context) throws CommandSyntaxException {
+        final ServerPlayerEntity player = context.getSource().getPlayerOrException();
+        afkLocationsManager.list(player);
+        return 0;
+    }
 }

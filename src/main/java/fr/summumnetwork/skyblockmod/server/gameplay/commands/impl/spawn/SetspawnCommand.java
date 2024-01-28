@@ -21,6 +21,7 @@ import net.minecraft.util.math.vector.Vector3d;
 public class SetspawnCommand extends CommandExecutor {
 
     private final SpawnManager spawnManager;
+
     public SetspawnCommand() {
         super("setspawn");
         this.spawnManager = SkyblockMod.getServerManager().getGameplayManager().getSpawnManager();
@@ -33,7 +34,10 @@ public class SetspawnCommand extends CommandExecutor {
         final Vector3d position = new Vector3d(Math.round(player.position().x*100.0)/100.0, Math.round(player.position().y*100.0)/100.0, Math.round(player.position().z*100.0)/100.0);
         final Vector2f rotation = new Vector2f(Math.round(player.getRotationVector().x*100f)/100f, Math.round(player.getRotationVector().y*100f)/100f);
 
-        final Spawn spawn = new Spawn(0, player.getLevel().dimension().location(), position, rotation);
+        final Spawn spawn = new Spawn();
+        spawn.setDimension(player.getLevel().dimension().location());
+        spawn.setPosition(position);
+        spawn.setRotation(rotation);
 
         spawnManager.setSpawn(player, spawn);
 

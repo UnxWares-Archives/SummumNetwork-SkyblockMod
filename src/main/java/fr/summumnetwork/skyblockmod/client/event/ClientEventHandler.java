@@ -5,6 +5,7 @@ import fr.summumnetwork.skyblockmod.client.gameplay.GameplayManager;
 import fr.summumnetwork.skyblockmod.client.gameplay.keybindings.KeybindingHandler;
 import fr.summumnetwork.skyblockmod.client.render.AreaHighlightRenderer;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.client.event.RenderWorldLastEvent;
@@ -30,6 +31,11 @@ public class ClientEventHandler {
     @SubscribeEvent
     public static void onRenderOverlay(final RenderGameOverlayEvent.Pre e) {
         gameplayManager.getKamiModulesManager().renderGameOverlay(e);
+    }
+
+    @SubscribeEvent
+    public static void onLoggedOut(final ClientPlayerNetworkEvent.LoggedOutEvent e) {
+        gameplayManager.getAreaManager().onLoggedOut();
     }
 
     @SubscribeEvent

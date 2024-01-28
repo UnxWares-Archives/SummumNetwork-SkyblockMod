@@ -23,9 +23,10 @@ import java.util.Map;
 
 public class AreaPacketData implements IPacketData {
 
-    private int id;
+    private String id;
     private String name;
     private int priority;
+    private boolean isDefault;
     private long time;
     private boolean overrideTime;
     private WeatherType weather;
@@ -40,6 +41,7 @@ public class AreaPacketData implements IPacketData {
         this.id = area.getId();
         this.name = area.getName();
         this.priority = area.getPriority();
+        this.isDefault = area.isDefault();
         this.time = area.getTime();
         this.overrideTime = area.isOverrideTime();
         this.weather = area.getWeather();
@@ -52,9 +54,10 @@ public class AreaPacketData implements IPacketData {
 
     @Override
     public void read(PacketBuffer input) {
-        this.id = input.readInt();
+        this.id = input.readUtf();
         this.name = input.readUtf();
         this.priority = input.readInt();
+        this.isDefault = input.readBoolean();
         this.time = input.readLong();
         this.overrideTime = input.readBoolean();
         this.weather = WeatherType.getById(input.readInt());
@@ -74,9 +77,10 @@ public class AreaPacketData implements IPacketData {
 
     @Override
     public void write(PacketBuffer output) {
-        output.writeInt(this.id);
+        output.writeUtf(this.id);
         output.writeUtf(this.name);
         output.writeInt(this.priority);
+        output.writeBoolean(this.isDefault);
         output.writeLong(this.time);
         output.writeBoolean(this.overrideTime);
         output.writeInt(this.weather.getId());
@@ -98,16 +102,16 @@ public class AreaPacketData implements IPacketData {
     }
 
     public Area getArea() {
-        return new Area(this.getId(), this.getName(), this.getPriority(),
+        return new Area(this.getId(), this.getName(), this.getPriority(), this.isDefault(),
                 this.getTime(), this.isOverrideTime(), this.getWeather(), this.isOverrideWeather(),
                 this.getFlags(), this.getDimension(), this.getaPosition(), this.getbPosition());
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 
@@ -125,6 +129,14 @@ public class AreaPacketData implements IPacketData {
 
     public void setPriority(int priority) {
         this.priority = priority;
+    }
+
+    public boolean isDefault() {
+        return isDefault;
+    }
+
+    public void setDefault(boolean aDefault) {
+        isDefault = aDefault;
     }
 
     public long getTime() {

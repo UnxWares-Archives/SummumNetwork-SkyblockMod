@@ -26,8 +26,8 @@ public class DelafkCommand extends CommandExecutor {
         this.afkLocationsManager = SkyblockMod.getServerManager().getGameplayManager().getAfkLocationsManager();
     }
 
-    @CommandHandler(parameters = {IntegerArgumentType.class})
-    public int handle(CommandContext<CommandSource> context, Integer AFKLocation) throws CommandSyntaxException {
+    @CommandHandler(parameters = {StringArgumentType.class})
+    public int handle(CommandContext<CommandSource> context, String AFKLocation) throws CommandSyntaxException {
         final ServerPlayerEntity player = context.getSource().getPlayerOrException();
         afkLocationsManager.delAFKLocation(player, AFKLocation);
         return 0;
