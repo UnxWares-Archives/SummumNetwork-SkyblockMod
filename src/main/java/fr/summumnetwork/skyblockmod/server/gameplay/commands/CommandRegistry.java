@@ -43,6 +43,10 @@ public enum CommandRegistry {
     DEL_AFK(DelafkCommand.class),
     FEED(FeedCommand.class),
     HEAL(HealCommand.class),
+    BROADCAST(BroadcastCommand.class),
+    ENDERCHEST(EnderChestCommand.class),
+    CRAFT(CraftCommand.class),
+    ANVIL(AnvilCommand.class),
     ;
 
     private final CommandExecutor command;
