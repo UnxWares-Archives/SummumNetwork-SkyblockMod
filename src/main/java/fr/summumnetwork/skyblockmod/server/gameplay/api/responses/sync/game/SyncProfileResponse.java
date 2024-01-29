@@ -9,15 +9,10 @@ import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.GameApiRespons
 public class SyncProfileResponse extends GameApiResponse {
 
     private String id;
-    private String uuid;
     private String applicationId;
 
     public String getId() {
         return id;
-    }
-
-    public String getUuid() {
-        return uuid;
     }
 
     public String getApplicationId() {

@@ -116,6 +116,6 @@ public class SpawnRepository implements IRepository<Spawn> {
     }
 
     public Optional<Spawn> getSpawn(){
-        return this.spawns.stream().min(Comparator.comparingInt(Spawn::getId));
+        return this.spawns.stream().min(Comparator.comparing(Spawn::getId));
     }
 }

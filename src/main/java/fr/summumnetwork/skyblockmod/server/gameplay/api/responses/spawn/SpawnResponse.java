@@ -39,23 +39,7 @@ public class SpawnResponse extends GameApiResponse {
                 return new SpawnResponse(object.get("error").getAsString(), object.get("statusCode").getAsInt());
             }
 
-            try{
-                final int id = object.get("id").getAsInt();
-
-                final JsonObject dimensionObject = object.get("dimension").getAsJsonObject();
-                final ResourceLocation dimension = new ResourceLocation(dimensionObject.get("namespace").getAsString(), dimensionObject.get("path").getAsString());
-
-                final JsonObject positionObject = object.get("position").getAsJsonObject();
-                final Vector3d position = new Vector3d(positionObject.get("x").getAsDouble(), positionObject.get("y").getAsDouble(), positionObject.get("z").getAsDouble());
-
-                final JsonObject rotationObject = object.get("rotation").getAsJsonObject();
-                final Vector2f rotation = new Vector2f(rotationObject.get("yaw").getAsFloat(), rotationObject.get("pitch").getAsFloat());
-
-                return new SpawnResponse(new Spawn(id, dimension, position, rotation));
-            } catch (Exception e){
-                SkyblockMod.LOGGER.error("[SpawnResponse] Error while deserializing SpawnResponse", e);
-                return null;
-            }
+            return new SpawnResponse(SkyblockMod.getServerManager().getGameplayManager().getGson().fromJson(object, Spawn.class));
         }
     }
 }

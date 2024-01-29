@@ -38,23 +38,7 @@ public class AFKLocationResponse extends GameApiResponse {
                 return new AFKLocationResponse(object.get("error").getAsString(), object.get("statusCode").getAsInt());
             }
 
-            try{
-                final int id = object.get("id").getAsInt();
-
-                final JsonObject dimensionObject = object.get("dimension").getAsJsonObject();
-                final ResourceLocation dimension = new ResourceLocation(dimensionObject.get("namespace").getAsString(), dimensionObject.get("path").getAsString());
-
-                final JsonObject positionObject = object.get("position").getAsJsonObject();
-                final Vector3d position = new Vector3d(positionObject.get("x").getAsDouble(), positionObject.get("y").getAsDouble(), positionObject.get("z").getAsDouble());
-
-                final JsonObject rotationObject = object.get("rotation").getAsJsonObject();
-                final Vector2f rotation = new Vector2f(rotationObject.get("yaw").getAsFloat(), rotationObject.get("pitch").getAsFloat());
-
-                return new AFKLocationResponse(new AFKLocation(id, dimension, position, rotation));
-            } catch (Exception e){
-                SkyblockMod.LOGGER.error("[AFKLocationResponse] Error while deserializing AFKLocation", e);
-                return null;
-            }
+            return new AFKLocationResponse(SkyblockMod.getServerManager().getGameplayManager().getGson().fromJson(object, AFKLocation.class));
         }
     }
 }

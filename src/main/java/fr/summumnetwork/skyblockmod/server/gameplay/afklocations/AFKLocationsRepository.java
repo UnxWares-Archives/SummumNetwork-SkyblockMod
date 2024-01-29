@@ -103,7 +103,7 @@ public class AFKLocationsRepository implements IRepository<AFKLocation> {
         });
     }
 
-    public Optional<AFKLocation> getAFKLocationById(Integer id) {
+    public Optional<AFKLocation> getAFKLocationById(String id) {
         return this.afkLocations.stream().filter(a -> Objects.equals(a.getId(), id)).findFirst();
     }
 
@@ -116,8 +116,8 @@ public class AFKLocationsRepository implements IRepository<AFKLocation> {
         return afkLocations;
     }
 
-    public ArrayList<Integer> getAfkLocationsIds() {
-        final ArrayList<Integer> idList = new ArrayList<>();
+    public ArrayList<String> getAfkLocationsIds() {
+        final ArrayList<String> idList = new ArrayList<>();
         for (AFKLocation afkLocation : afkLocations){
             idList.add(afkLocation.getId());
         }

@@ -61,7 +61,7 @@ public class AreaCommand extends CommandExecutor {
     }
 
     @CommandHandler(value = "delete", parameters = {IntegerArgumentType.class})
-    public int delete(CommandContext<CommandSource> context, int id) throws CommandSyntaxException {
+    public int delete(CommandContext<CommandSource> context, String id) throws CommandSyntaxException {
         final ServerPlayerEntity player = context.getSource().getPlayerOrException();
 
         this.areaManager.deleteArea(player, id);
@@ -76,7 +76,7 @@ public class AreaCommand extends CommandExecutor {
     }
 
     @CommandHandler(value = "migrateFlags", parameters = {IntegerArgumentType.class})
-    public int migrateFlags(CommandContext<CommandSource> context, int id) throws CommandSyntaxException {
+    public int migrateFlags(CommandContext<CommandSource> context, String id) throws CommandSyntaxException {
         final ServerPlayerEntity player = context.getSource().getPlayerOrException();
 
         this.areaManager.migrateFlags(player, id);

@@ -12,6 +12,7 @@ import fr.summumnetwork.skyblockmod.core.network.impl.c2s.C2SAreaUpdatePacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.text.StringTextComponent;
 
+import java.util.Objects;
 import java.util.Set;
 
 /*
@@ -48,13 +49,13 @@ public class AreaManager {
     }
 
     private void updateArea(Area area) {
-        this.areas.stream().filter(area1 ->  area1.getId() == area.getId()).findFirst().ifPresent(this.areas::remove);
+        this.areas.stream().filter(area1 -> Objects.equals(area1.getId(), area.getId())).findFirst().ifPresent(this.areas::remove);
         this.areas.add(area);
     }
 
     public void deleteArea(Area area) {
         SkyblockMod.LOGGER.info("[AreaManager] DELETING AREA " + new Gson().toJson(area));
-        this.areas.stream().filter(area1 ->  area1.getId() == area.getId()).findFirst().ifPresent(this.areas::remove);
+        this.areas.stream().filter(area1 -> Objects.equals(area1.getId(), area.getId())).findFirst().ifPresent(this.areas::remove);
     }
 
     public void showAvailableMenu() {
@@ -78,8 +79,12 @@ public class AreaManager {
         Minecraft.getInstance().gui.getChat().addMessage(new StringTextComponent("[ClientMessage] You entered area " + area.getName()));
     }
 
-    private boolean isAreaRegistered(int areaId) {
-        return this.areas.stream().anyMatch(area -> area.getId() == areaId);
+    public void onLoggedOut() {
+        this.areas.clear();
+    }
+
+    private boolean isAreaRegistered(String areaId) {
+        return this.areas.stream().anyMatch(area -> Objects.equals(area.getId(), areaId));
     }
 
     public Set<Area> getAreas() {

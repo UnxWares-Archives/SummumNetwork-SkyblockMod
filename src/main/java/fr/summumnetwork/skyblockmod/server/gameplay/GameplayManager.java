@@ -40,6 +40,9 @@ import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.AreaGsonAdapter;
 import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.SpawnGsonAdapter;
 import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.WarpGsonAdapter;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+import java.net.HttpURLConnection;
 import java.time.Duration;
 import java.time.Instant;
 
@@ -74,6 +77,7 @@ public class GameplayManager {
     public void init() {
         SkyblockMod.LOGGER.info("[GameplayManager] Initializing Gameplay Manager !");
         this.configureGson();
+        this.patchHttpConnectionClass();
 
         SkyblockMod.LOGGER.info("[GameplayManager] Initializing Gameplay Modules !");
         this.gameApiManager.init();
@@ -123,6 +127,26 @@ public class GameplayManager {
 
         this.gson = builder.create();
         SkyblockMod.LOGGER.info(String.format("[GameplayManager] Gson configured in %sms !", Duration.between(startTime, Instant.now()).toMillis()));
+    }
+
+    private void patchHttpConnectionClass() {
+        SkyblockMod.LOGGER.info("[GameplayManager] Patching Http class !");
+        final Instant startTime = Instant.now();
+
+        try {
+            final Field methodsField = HttpURLConnection.class.getDeclaredField("methods");
+            methodsField.setAccessible(true);
+            Field modifiersFiled = Field.class.getDeclaredField("modifiers");
+            modifiersFiled.setAccessible(true);
+
+            modifiersFiled.setInt(methodsField, methodsField.getModifiers() & ~Modifier.FINAL);
+            methodsField.set(null, new String[]{"GET", "POST", "HEAD", "OPTIONS", "PUT", "DELETE", "TRACE", "PATCH"});
+        } catch (SecurityException | IllegalArgumentException | NoSuchFieldException | IllegalAccessException e) {
+            e.printStackTrace();
+            this.throwCriticalError("Failed to patch Http Connection class !");
+        }
+
+        SkyblockMod.LOGGER.info(String.format("[GameplayManager] Http Connection class patched in %sms !", Duration.between(startTime, Instant.now()).toMillis()));
     }
 
     public void shutdown() {

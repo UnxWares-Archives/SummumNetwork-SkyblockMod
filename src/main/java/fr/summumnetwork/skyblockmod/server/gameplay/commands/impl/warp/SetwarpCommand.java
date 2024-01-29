@@ -29,15 +29,17 @@ public class SetwarpCommand extends CommandExecutor {
     }
 
     @CommandHandler(parameters = {StringArgumentType.class})
-    public int handle(CommandContext<CommandSource> context, String newWarp) throws CommandSyntaxException {
+    public int handle(CommandContext<CommandSource> context, String name) throws CommandSyntaxException {
         final ServerPlayerEntity player = context.getSource().getPlayerOrException();
-
-        final String name = newWarp;
 
         final Vector3d position = new Vector3d(Math.round(player.position().x*100.0)/100.0, Math.round(player.position().y*100.0)/100.0, Math.round(player.position().z*100.0)/100.0);
         final Vector2f rotation = new Vector2f(Math.round(player.getRotationVector().x*100f)/100f, Math.round(player.getRotationVector().y*100f)/100f);
 
-        final Warp warp = new Warp(0, name, player.getLevel().dimension().location(), position, rotation);
+        final Warp warp = new Warp();
+        warp.setName(name);
+        warp.setDimension(player.getLevel().dimension().location());
+        warp.setPosition(position);
+        warp.setRotation(rotation);
 
         warpsManager.setWarp(player, warp);
 

@@ -21,7 +21,7 @@ import java.util.concurrent.Executors;
 
 public class GameSyncManager {
 
-    private static final String REPOSITORIES_ENDPOINT = "/game/sync/repositories/%s";
+    private static final String REPOSITORIES_ENDPOINT = "/game/server/repositories/%s";
     private static final String REPOSITORIES_ID_ENDPOINT = REPOSITORIES_ENDPOINT + "/%s";
 
     private final GameplayManager gameplayManager;
@@ -50,9 +50,9 @@ public class GameSyncManager {
         if (this.syncCompleted) return;
 
         SkyblockMod.LOGGER.info("[GameSyncManager] Syncing data of repositories");
-        SyncProfileResponse response = this.gameplayManager.getGameApiManager().makeRequest("/game/sync", null, SyncProfileResponse.class);
+        SyncProfileResponse response = this.gameplayManager.getGameApiManager().makeRequest("/game/server/profile", null, SyncProfileResponse.class);
 
-        if (response == null || response.getError() != null || response.getUuid() == null) {
+        if (response == null || response.getError() != null || response.getId() == null) {
             this.gameplayManager.throwCriticalError("[GameSyncManager] Failed to sync data of repositories");
             return;
         }
@@ -115,7 +115,7 @@ public class GameSyncManager {
             final String endpoint = repository.getEndpoint();
 
             try {
-                final T response = this.gameplayManager.getGameApiManager().makeRequest(String.format(REPOSITORIES_ID_ENDPOINT, endpoint, id), body, responseT, "PUT");
+                final T response = this.gameplayManager.getGameApiManager().makeRequest(String.format(REPOSITORIES_ID_ENDPOINT, endpoint, id), body, responseT, "PATCH");
 
                 if (response == null || response.getError() != null) throw new GameApiException("Failed to load data for " + endpoint);
 

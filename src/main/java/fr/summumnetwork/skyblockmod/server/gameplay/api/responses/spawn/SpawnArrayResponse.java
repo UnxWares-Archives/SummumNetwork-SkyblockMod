@@ -2,6 +2,7 @@ package fr.summumnetwork.skyblockmod.server.gameplay.api.responses.spawn;
 
 import com.google.common.collect.Lists;
 import com.google.gson.*;
+import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.GameApiResponse;
 import fr.summumnetwork.skyblockmod.server.objects.Spawn;
 import net.minecraft.util.ResourceLocation;
@@ -48,20 +49,7 @@ public class SpawnArrayResponse extends GameApiResponse {
             JsonArray array = json.getAsJsonArray();
 
             for (int i = 0; i < array.size(); i++){
-                JsonObject object = array.get(i).getAsJsonObject();
-
-                final int id = object.get("id").getAsInt();
-
-                final JsonObject dimensionObject = object.get("dimension").getAsJsonObject();
-                final ResourceLocation dimension = new ResourceLocation(dimensionObject.get("namespace").getAsString(), dimensionObject.get("path").getAsString());
-
-                final JsonObject positionObject = object.get("position").getAsJsonObject();
-                final Vector3d position = new Vector3d(positionObject.get("x").getAsDouble(), positionObject.get("y").getAsDouble(), positionObject.get("z").getAsDouble());
-
-                final JsonObject rotationObject = object.get("rotation").getAsJsonObject();
-                final Vector2f rotation = new Vector2f(rotationObject.get("yaw").getAsFloat(), rotationObject.get("pitch").getAsFloat());
-
-                spawns.add(new Spawn(id, dimension, position, rotation));
+                spawns.add(SkyblockMod.getServerManager().getGameplayManager().getGson().fromJson(array.get(i), Spawn.class));
             }
 
             return new SpawnArrayResponse(spawns);

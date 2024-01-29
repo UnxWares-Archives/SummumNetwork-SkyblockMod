@@ -10,6 +10,7 @@ import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
 import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaDeletePacket;
 import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaEnteringPacket;
 import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaRegisterPacket;
+import fr.summumnetwork.skyblockmod.server.ServerManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.ResourceLocation;
@@ -46,7 +47,8 @@ public class AreaManager {
     }
 
     public void registerArea(ServerPlayerEntity player, Area area) {
-        if (this.repository.getAreas().stream().noneMatch(a -> a.getId() == area.getId())) {
+        System.out.println("Checking area with id: " + area.getId());
+        if (this.repository.getAreas().stream().noneMatch(a -> Objects.equals(a.getId(), area.getId()))) {
             SkyblockMod.LOGGER.info("[AreaManager] REGISTERING NEW AREA " + new Gson().toJson(area));
             final CompletableFuture<Area> createdAreaFuture = this.repository.create(area);
 
@@ -88,7 +90,7 @@ public class AreaManager {
         this.registerArea(player, area);
     }
 
-    public void deleteArea(ServerPlayerEntity player, int id) {
+    public void deleteArea(ServerPlayerEntity player, String id) {
         final Optional<Area> optionalArea = this.repository.getAreaById(id);
 
         if (!optionalArea.isPresent()) {
@@ -149,7 +151,7 @@ public class AreaManager {
         }
     }
 
-    public void migrateFlags(ServerPlayerEntity player, int id) {
+    public void migrateFlags(ServerPlayerEntity player, String id) {
         Optional<Area> optionalArea = this.repository.getAreaById(id);
 
         if (!optionalArea.isPresent()) {
@@ -169,7 +171,26 @@ public class AreaManager {
     }
 
     public Optional<Area> getDefaultArea() {
-        return this.repository.getAreas().stream().min(Comparator.comparingInt(Area::getId));
+        final Optional<Area> optionalArea = this.repository.getAreas().stream().filter(Area::isDefault).findFirst();
+        if (optionalArea.isPresent()) return optionalArea;
+
+        final Area defaultArea = new Area("Default Area", 100, true,
+                6000L, false, WeatherType.CLEAR, false,
+                Arrays.stream(AreaFlag.values()).collect(Collectors.toMap(flag -> flag, flag -> false)),
+                ServerManager.getServer().overworld().dimension().location(),
+                new Vector3d(0, 0, 0), new Vector3d(0, 0, 0));
+
+        try {
+            Area createdDefaultArea = this.repository.create(defaultArea).join();
+
+            SkyblockMod.LOGGER.info("[AreaManager] Successfully created area default area with id " + createdDefaultArea.getId());
+            new S2CAreaRegisterPacket(new AreaPacketData(createdDefaultArea)).sendToAllClients();
+
+            return Optional.of(createdDefaultArea);
+        } catch (Exception exception) {
+            SkyblockMod.LOGGER.warn("[AreaManager] Failed to create area default area !");
+            return Optional.empty();
+        }
     }
 
     public Set<Area> getAreas() {

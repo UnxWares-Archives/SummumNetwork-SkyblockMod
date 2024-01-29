@@ -5,13 +5,17 @@ import net.minecraft.util.math.vector.Vector2f;
 import net.minecraft.util.math.vector.Vector3d;
 
 public class Warp {
-    private int id;
+
+    private String id;
     private String name;
     private ResourceLocation dimension;
     private Vector3d position;
     private Vector2f rotation;
 
-    public Warp(int id, String name, ResourceLocation dimension, Vector3d position, Vector2f rotation) {
+    public Warp() {
+    }
+
+    public Warp(String id, String name, ResourceLocation dimension, Vector3d position, Vector2f rotation) {
         this.id = id;
         this.name = name;
         this.dimension = dimension;
@@ -19,11 +23,11 @@ public class Warp {
         this.rotation = rotation;
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 

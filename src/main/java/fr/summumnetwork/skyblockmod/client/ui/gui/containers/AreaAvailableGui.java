@@ -56,10 +56,10 @@ public class AreaAvailableGui extends UIContainer {
 
     @Override
     protected void initContainer() {
-        this.areas = this.areaManager.getAreas().stream().sorted(Comparator.comparingInt(Area::getId))
+        this.areas = this.areaManager.getAreas().stream().sorted(Comparator.comparing(Area::getName))
                 .filter(area -> area.getDimension().equals(
                         Objects.requireNonNull(this.areaManager.getGameplayManager().getMinecraft().player).level.dimension().location()) ||
-                        area.equals(this.areaManager.getAreas().stream().min(Comparator.comparingInt(Area::getId)).orElse(null))).collect(Collectors.toList());
+                        area.isDefault()).collect(Collectors.toList());
 
         this.pageSelectorComponent = new HorizontalPageSelectorComponent(this.getNode(), 0, -20);
         this.pageSelectorComponent.setCurrentPage(this.currentPage);

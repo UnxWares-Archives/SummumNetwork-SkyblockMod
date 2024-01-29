@@ -16,9 +16,10 @@ import java.util.Map;
 
 public class Area {
 
-    private int id;
+    private String id;
     private String name;
     private int priority;
+    private boolean isDefault;
 
     private long time;
     private boolean overrideTime;
@@ -38,9 +39,10 @@ public class Area {
 
     }
 
-    public Area(String name, int priority, long time, boolean overrideTime, WeatherType weather, boolean overrideWeather, Map<AreaFlag, Boolean> flags, ResourceLocation dimension, Vector3d aPosition, Vector3d bPosition) {
+    public Area(String name, int priority, boolean isDefault, long time, boolean overrideTime, WeatherType weather, boolean overrideWeather, Map<AreaFlag, Boolean> flags, ResourceLocation dimension, Vector3d aPosition, Vector3d bPosition) {
         this.name = name;
         this.priority = priority;
+        this.isDefault = isDefault;
         this.time = time;
         this.overrideTime = overrideTime;
         this.weather = weather;
@@ -51,10 +53,11 @@ public class Area {
         this.bPosition = bPosition;
     }
 
-    public Area(int id, String name, int priority, long time, boolean overrideTime, WeatherType weather, boolean overrideWeather, Map<AreaFlag, Boolean> flags, ResourceLocation dimension, Vector3d aPosition, Vector3d bPosition) {
+    public Area(String id, String name, int priority, boolean isDefault, long time, boolean overrideTime, WeatherType weather, boolean overrideWeather, Map<AreaFlag, Boolean> flags, ResourceLocation dimension, Vector3d aPosition, Vector3d bPosition) {
         this.id = id;
         this.name = name;
         this.priority = priority;
+        this.isDefault = isDefault;
         this.time = time;
         this.overrideTime = overrideTime;
         this.weather = weather;
@@ -80,11 +83,11 @@ public class Area {
                 vec.z() >= minVec.z() && vec.z() <= maxVec.z();
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 
@@ -102,6 +105,14 @@ public class Area {
 
     public void setPriority(int priority) {
         this.priority = priority;
+    }
+
+    public boolean isDefault() {
+        return isDefault;
+    }
+
+    public void setDefault(boolean aDefault) {
+        isDefault = aDefault;
     }
 
     public long getTime() {
