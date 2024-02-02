@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.server.handlers;
+package fr.summumnetwork.skyblockmod.server.listeners.handlers;
 
 /*
  * (c) SummumNetwork 2022-2023.

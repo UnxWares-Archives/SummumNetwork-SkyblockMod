@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.server.handlers;
+package fr.summumnetwork.skyblockmod.server.listeners.handlers;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
@@ -18,33 +18,14 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
  * SummumNetwork All right Reserved
  */
 
-public class PlayerConnectionHandler {
-
-    //private static final AreaManager areaManager = SkyblockMod.getServerManager().getGameplayManager().getAreaManager();
-    private static final GameplayManager gameplayManager = SkyblockMod.getServerManager().getGameplayManager();
-
-    public static void handlePlayerConnection(PlayerEvent.PlayerLoggedInEvent e) {
-        final ServerPlayerEntity player = (ServerPlayerEntity) e.getPlayer();
-
-        if (!gameplayManager.getGameSyncManager().isSyncCompleted()) {
-            player.connection.disconnect(new TranslationTextComponent("disconnect.sync.incomplete"));
-            return;
-        }
-
+public class MessagesEventHandler {
+    public static void handlePlayerConnection(ServerPlayerEntity player) {
         for (ServerPlayerEntity playerEntity : ServerManager.getServer().getPlayerList().getPlayers()) {
             PlayerUtils.showInformationInChat(playerEntity, TextFormatting.WHITE + "[" + TextFormatting.GREEN + "+" + TextFormatting.WHITE + "] " + TextFormatting.GOLD + "[Créateur] " +/*Grades*/ player.getName().getString() + TextFormatting.WHITE + " vient de rentrer dans le jeu !");
         }
-
-        for (Area area : gameplayManager.getAreaManager().getAreas()) {
-            final AreaPacketData data = new AreaPacketData(area);
-
-            new S2CAreaRegisterPacket(data).sendToClient(player);
-        }
     }
 
-    public static void handlePlayerDisconnection(PlayerEvent.PlayerLoggedOutEvent e) {
-        ServerPlayerEntity player = (ServerPlayerEntity) e.getPlayer();
-
+    public static void handlePlayerDisconnection(ServerPlayerEntity player) {
         for (ServerPlayerEntity playerEntity : ServerManager.getServer().getPlayerList().getPlayers()) {
             PlayerUtils.showInformationInChat(playerEntity, TextFormatting.WHITE + "[" + TextFormatting.RED + "-" + TextFormatting.WHITE + "] " + TextFormatting.GOLD + "[Créateur] " +/*Grades*/ player.getName().getString() + TextFormatting.WHITE + " vient de partir en voyage !");
         }
