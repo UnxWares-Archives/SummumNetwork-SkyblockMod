@@ -3,12 +3,10 @@ package fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.afklocations;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.common.arguments.StringArgumentType;
 import fr.summumnetwork.skyblockmod.server.gameplay.afklocations.AFKLocationsManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandExecutor;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandHandler;
-import fr.summumnetwork.skyblockmod.server.gameplay.warps.WarpsManager;
-import fr.summumnetwork.skyblockmod.server.handlers.AFKEventHandler;
+import fr.summumnetwork.skyblockmod.server.listeners.handlers.AFKEventHandler;
 import net.minecraft.command.CommandSource;
 import net.minecraft.entity.player.ServerPlayerEntity;
 /*
