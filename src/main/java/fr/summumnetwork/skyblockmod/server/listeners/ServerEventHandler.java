@@ -6,6 +6,7 @@ import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import fr.summumnetwork.skyblockmod.server.enums.BlockedInteractionsItems;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.farm.FarmManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.staff.StaffManager;
 import fr.summumnetwork.skyblockmod.server.listeners.events.PlayerMoveEvent;
 import fr.summumnetwork.skyblockmod.server.listeners.events.PlayerStayEvent;
 import fr.summumnetwork.skyblockmod.server.listeners.handlers.*;
@@ -33,6 +34,8 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = SkyblockMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.DEDICATED_SERVER)
 public class ServerEventHandler {
 
+    private static final StaffManager staffManager = SkyblockMod.getServerManager().getGameplayManager().getStaffManager();
+
     @SubscribeEvent
     public static void onLivingUpdate(final LivingEvent.LivingUpdateEvent event) {
         if (event.getEntity() instanceof ServerPlayerEntity) PlayerEntityEventHandler.onUpdate(event);
@@ -52,6 +55,7 @@ public class ServerEventHandler {
     public static void onPlayerJoin(final PlayerEvent.PlayerLoggedInEvent event) {
         final ServerPlayerEntity player = (ServerPlayerEntity) event.getPlayer();
         GameplayEventHandler.handleSyncConnection(player);
+        StaffEventHandler.handlePlayerConnection(player);
         MessagesEventHandler.handlePlayerConnection(player);
         AFKEventHandler.handlePlayerAFKConnection(player);
         AreaEventHandler.sendAreasToPlayer(player);
@@ -60,8 +64,11 @@ public class ServerEventHandler {
     @SubscribeEvent
     public static void onPlayerQuit(final PlayerEvent.PlayerLoggedOutEvent event) {
         final ServerPlayerEntity player = (ServerPlayerEntity) event.getPlayer();
-        MessagesEventHandler.handlePlayerDisconnection(player);
+        if (staffManager.getStaffModeEnablePlayers().contains(player)) {
+            MessagesEventHandler.handlePlayerDisconnection(player);
+        }
         AFKEventHandler.handlePlayerAFKDisconnection(player);
+        StaffEventHandler.handleStaffDisconnection(player);
     }
 
     @SubscribeEvent
