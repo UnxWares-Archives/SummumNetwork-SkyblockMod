@@ -1,5 +1,5 @@
 {
   "variants": {
-    "": { "model":  "summumskyblockmod:block/crate_block" }
+    "": { "model":  "skyblockmod:block/crate_block" }
   }
 }
