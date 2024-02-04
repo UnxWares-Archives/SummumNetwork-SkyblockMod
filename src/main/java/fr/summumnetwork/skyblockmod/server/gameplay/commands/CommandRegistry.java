@@ -17,6 +17,7 @@ import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.money.ConvertC
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.radio.RadioCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.spawn.SetspawnCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.spawn.SpawnCommand;
+import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.staff.MaintenanceCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.staff.StaffCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.utilities.*;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.warp.DelwarpCommand;
@@ -48,7 +49,8 @@ public enum CommandRegistry {
     ENDERCHEST(EnderChestCommand.class),
     CRAFT(CraftCommand.class),
     ANVIL(AnvilCommand.class),
-    STAFF(StaffCommand.class)
+    STAFF(StaffCommand.class),
+    MAINTENANCE(MaintenanceCommand.class)
     ;
 
     private final CommandExecutor command;

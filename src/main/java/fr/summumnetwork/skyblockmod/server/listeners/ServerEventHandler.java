@@ -1,27 +1,20 @@
 package fr.summumnetwork.skyblockmod.server.listeners;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
-import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import fr.summumnetwork.skyblockmod.server.enums.BlockedInteractionsItems;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandManager;
-import fr.summumnetwork.skyblockmod.server.gameplay.farm.FarmManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.staff.StaffManager;
 import fr.summumnetwork.skyblockmod.server.listeners.events.PlayerMoveEvent;
 import fr.summumnetwork.skyblockmod.server.listeners.events.PlayerStayEvent;
 import fr.summumnetwork.skyblockmod.server.listeners.handlers.*;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.event.entity.living.LivingFallEvent;
-import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -59,6 +52,7 @@ public class ServerEventHandler {
         MessagesEventHandler.handlePlayerConnection(player);
         AFKEventHandler.handlePlayerAFKConnection(player);
         AreaEventHandler.sendAreasToPlayer(player);
+        MaintenanceEventHandler.handleMaintenanceKick(player);
     }
 
     @SubscribeEvent

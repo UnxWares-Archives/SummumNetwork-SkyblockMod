@@ -1,14 +1,11 @@
 package fr.summumnetwork.skyblockmod.server.gameplay.staff;
 
 import com.google.common.collect.Lists;
-import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.server.ServerManager;
 import fr.summumnetwork.skyblockmod.server.listeners.handlers.MessagesEventHandler;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.network.play.server.SPlayerListItemPacket;
 import net.minecraft.network.play.server.SPlayerListItemPacket.Action;
-import net.minecraft.potion.EffectInstance;
-import net.minecraft.potion.Effects;
 import net.minecraft.world.GameType;
 
 import java.util.List;
