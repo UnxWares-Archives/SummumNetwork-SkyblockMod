@@ -33,23 +33,14 @@ public class SoundRemoverTile extends TileEntity {
 
     private SoundRemoverType soundRemoverType;
 
-    private boolean blockDisabled;
-
     public SoundRemoverTile() {
         super(TileEntitiesRegistry.SOUND_REMOVER_TILE.get());
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
-            blockDisabled = true;
-        });
-        DistExecutor.unsafeRunWhenOn(Dist.DEDICATED_SERVER, () -> () -> {
-
-        });
+        setSoundRemoverTier(SoundRemoverType.TIER1);
     }
 
     @Override
     public void load(BlockState state, CompoundNBT nbt) {
         super.load(state, nbt);
-
-        if (isBlockDisabled()) return;
 
         for (SoundRemoverType type : SoundRemoverType.values()) {
 
@@ -63,29 +54,21 @@ public class SoundRemoverTile extends TileEntity {
     public CompoundNBT save(CompoundNBT nbt) {
         super.save(nbt);
 
-        if (isBlockDisabled()) return nbt;
-
         nbt.putString("soundRemoverType", soundRemoverType.getId());
 
         return nbt;
     }
 
     public void setSoundRemoverTier(SoundRemoverType soundRemoverType) {
-        if (isBlockDisabled()) return;
         this.soundRemoverType = soundRemoverType;
     }
 
     public void openSoundRemover(SoundRemoverTile tile, PlayerEntity player) {
-        SkyblockMod.LOGGER.info("OPENED");
+        SkyblockMod.LOGGER.info("OPENED " + tile.getSoundRemoverType() + " " + player.getName().getString());
         //NetworkRegistry.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player.getServer().getPlayerList().getPlayer(player.getUUID())), new SOpenCratePacket(this.getLoots(), rewards.get(player.getGameProfile().getName())));
     }
 
     public SoundRemoverType getSoundRemoverType() {
-        if (isBlockDisabled()) return null;
         return soundRemoverType;
-    }
-
-    public boolean isBlockDisabled() {
-        return blockDisabled;
     }
 }

@@ -5,7 +5,9 @@ import java.util.stream.Stream;
 public enum SoundRemoverType {
 
     TIER1("tier1"),
-    TIER2("tier2");
+    TIER2("tier2"),
+    TIER3("tier3"),
+    TIER4("tier4");
 
     String id;
 
