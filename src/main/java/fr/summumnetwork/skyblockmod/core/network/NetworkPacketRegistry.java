@@ -4,10 +4,7 @@ package fr.summumnetwork.skyblockmod.core.network;
 import fr.summumnetwork.skyblockmod.core.network.impl.c2s.C2SAreaDeletePacket;
 import fr.summumnetwork.skyblockmod.core.network.impl.c2s.C2SAreaUpdatePacket;
 import fr.summumnetwork.skyblockmod.core.network.impl.c2s.C2SCreateRewardsPacket;
-import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaDeletePacket;
-import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaEnteringPacket;
-import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaMenuPacket;
-import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaRegisterPacket;
+import fr.summumnetwork.skyblockmod.core.network.impl.s2c.*;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -30,6 +27,7 @@ public enum NetworkPacketRegistry {
     S2C_AREA_ENTERING(4, S2CAreaEnteringPacket.class),
     C2S_AREA_UPDATE(5, C2SAreaUpdatePacket.class),
     C2S_AREA_DELETE(6, C2SAreaDeletePacket.class),
+    S2C_ABILITIES(7, S2CAbilitiesPacket.class)
     ;
 
     private final int id;
