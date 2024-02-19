@@ -77,13 +77,13 @@ public class AFKLocationsManager {
             }
             final AFKLocation localAFKLocation = optionalAFKLocation.get();
 
-            if (!player.getLevel().dimension().location().equals(localAFKLocation.getDimension())) {
+            if (!player.getServerWorld().getDimensionKey().getLocation().equals(localAFKLocation.getDimension())) {
                 final Optional<ServerWorld> serverWorld = gameplayManager.getDimensionManager().getWorldByResourceLocation(localAFKLocation.getDimension());
                 if (!serverWorld.isPresent()) return;
                 gameplayManager.getDimensionManager().changeDimension(player, serverWorld.get());
             }
-            player.moveTo(localAFKLocation.getPosition().x, localAFKLocation.getPosition().y, localAFKLocation.getPosition().z, localAFKLocation.getRotation().y, localAFKLocation.getRotation().x);
-            player.teleportTo(localAFKLocation.getPosition().x, localAFKLocation.getPosition().y, localAFKLocation.getPosition().z);
+            player.setLocationAndAngles(localAFKLocation.getPosition().x, localAFKLocation.getPosition().y, localAFKLocation.getPosition().z, localAFKLocation.getRotation().y, localAFKLocation.getRotation().x);
+            player.setPositionAndUpdate(localAFKLocation.getPosition().x, localAFKLocation.getPosition().y, localAFKLocation.getPosition().z);
 
             PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.afklocations.teleport.success"));
 
@@ -113,7 +113,7 @@ public class AFKLocationsManager {
     }
 
     public void list(ServerPlayerEntity player) {
-        player.sendMessage(new TranslationTextComponent("commands.afklocations.list.title"), Util.NIL_UUID);
-        this.repository.getAfkLocations().forEach(afkLocation -> player.sendMessage(new TranslationTextComponent("commands.afklocations.list.entry", afkLocation.getId(), afkLocation.getPosition()), Util.NIL_UUID));
+        player.sendMessage(new TranslationTextComponent("commands.afklocations.list.title"), Util.DUMMY_UUID);
+        this.repository.getAfkLocations().forEach(afkLocation -> player.sendMessage(new TranslationTextComponent("commands.afklocations.list.entry", afkLocation.getId(), afkLocation.getPosition()), Util.DUMMY_UUID));
     }
 }

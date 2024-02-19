@@ -17,16 +17,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(World.class)
 public abstract class MixinClientWorld {
 
-    @Inject(at = @At(value = "HEAD"), method = "getRainLevel", cancellable = true)
-    public void getRainLevel(CallbackInfoReturnable<Float> cir) {
+    @Inject(at = @At(value = "HEAD"), method = "getRainStrength", cancellable = true)
+    public void getRainStrength(CallbackInfoReturnable<Float> cir) {
         final AreaManager areaManager = SkyblockMod.getClientManager().getGameplayManager().getAreaManager();
 
         if (areaManager.getCurrentArea() != null && areaManager.getCurrentArea().isOverrideWeather())
             cir.setReturnValue(areaManager.getCurrentArea().getWeather() == WeatherType.RAIN || areaManager.getCurrentArea().getWeather() == WeatherType.THUNDER ? 1f : 0f);
     }
 
-    @Inject(at = @At(value = "HEAD"), method = "getThunderLevel", cancellable = true)
-    public void getThunderLevel(CallbackInfoReturnable<Float> cir) {
+    @Inject(at = @At(value = "HEAD"), method = "getThunderStrength", cancellable = true)
+    public void getThunderStrength(CallbackInfoReturnable<Float> cir) {
         final AreaManager areaManager = SkyblockMod.getClientManager().getGameplayManager().getAreaManager();
 
         if (areaManager.getCurrentArea() != null && areaManager.getCurrentArea().isOverrideWeather())

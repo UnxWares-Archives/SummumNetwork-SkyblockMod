@@ -9,6 +9,7 @@ import net.minecraft.util.Hand;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.fml.LogicalSidedProvider;
+import org.jetbrains.annotations.NotNull;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -23,18 +24,18 @@ public class CoinItem extends Item {
     }
 
     @Override
-    public ActionResult<ItemStack> use(World p_77659_1_, PlayerEntity p_77659_2_, Hand p_77659_3_) {
+    public @NotNull ActionResult<ItemStack> onItemRightClick(World p_77659_1_, PlayerEntity p_77659_2_, Hand p_77659_3_) {
         World world = p_77659_1_;
         PlayerEntity player = p_77659_2_;
-        ItemStack stack = player.getItemInHand(p_77659_3_);
+        ItemStack stack = player.getHeldItem(p_77659_3_);
 
-        if (!world.isClientSide) {
-            player.inventory.removeItem(stack);
+        if (!world.isRemote) {
+            player.inventory.deleteStack(stack);
 
             MinecraftServer source = LogicalSidedProvider.INSTANCE.get(LogicalSide.SERVER);
-            source.getCommands().performCommand(source.createCommandSourceStack(), "eco " + player.getGameProfile().getName() + " give " + stack.getCount() *1000);
+            source.getCommandManager().handleCommand(source.getCommandSource(), "eco " + player.getGameProfile().getName() + " give " + stack.getCount() *1000);
         }
 
-        return super.use(p_77659_1_, p_77659_2_, p_77659_3_);
+        return super.onItemRightClick(p_77659_1_, p_77659_2_, p_77659_3_);
     }
 }

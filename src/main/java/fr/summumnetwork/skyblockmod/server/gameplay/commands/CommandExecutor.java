@@ -6,6 +6,11 @@ package fr.summumnetwork.skyblockmod.server.gameplay.commands;
  * SummumNetwork All right Reserved
  */
 
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.minecraft.command.CommandSource;
+import net.minecraft.entity.player.ServerPlayerEntity;
+
 public class CommandExecutor {
 
     private final String[] literals;

@@ -13,7 +13,7 @@ import fr.summumnetwork.skyblockmod.common.arguments.IntegerArgumentType;
 import fr.summumnetwork.skyblockmod.common.arguments.StringArgumentType;
 import fr.summumnetwork.skyblockmod.common.arguments.Vec3ArgumentType;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
-import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaMenuPacket;
+import fr.summumnetwork.skyblockmod.core.network.impl.server.SAreaMenuPlayPacket;
 import fr.summumnetwork.skyblockmod.server.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandExecutor;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandHandler;
@@ -38,21 +38,21 @@ public class AreaCommand extends CommandExecutor {
 
     @CommandHandler(value = "menu")
     public int menu(CommandContext<CommandSource> context) throws CommandSyntaxException {
-        final ServerPlayerEntity player = context.getSource().getPlayerOrException();
+        final ServerPlayerEntity player = context.getSource().asPlayer();
 
-        new S2CAreaMenuPacket().sendToClient(player);
+        new SAreaMenuPlayPacket().sendToClient(player);
 
         return 0;
     }
 
     @CommandHandler(value = "create", parameters = {StringArgumentType.class, Vec3ArgumentType.class, Vec3ArgumentType.class, IntegerArgumentType.class})
     public int create(CommandContext<CommandSource> context, String name, Vector3d aPosition, Vector3d bPosition, int priority) throws CommandSyntaxException {
-        final ServerPlayerEntity player = context.getSource().getPlayerOrException();
+        final ServerPlayerEntity player = context.getSource().asPlayer();
 
         final Area area = new Area();
         area.setName(name);
         area.setPriority(priority);
-        area.setDimension(player.getLevel().dimension().location());
+        area.setDimension(player.getServerWorld().getDimensionKey().getLocation());
         area.setaPosition(aPosition);
         area.setbPosition(bPosition);
         this.areaManager.createArea(player, area);
@@ -62,7 +62,7 @@ public class AreaCommand extends CommandExecutor {
 
     @CommandHandler(value = "delete", parameters = {IntegerArgumentType.class})
     public int delete(CommandContext<CommandSource> context, String id) throws CommandSyntaxException {
-        final ServerPlayerEntity player = context.getSource().getPlayerOrException();
+        final ServerPlayerEntity player = context.getSource().asPlayer();
 
         this.areaManager.deleteArea(player, id);
         return 0;
@@ -77,7 +77,7 @@ public class AreaCommand extends CommandExecutor {
 
     @CommandHandler(value = "migrateFlags", parameters = {IntegerArgumentType.class})
     public int migrateFlags(CommandContext<CommandSource> context, String id) throws CommandSyntaxException {
-        final ServerPlayerEntity player = context.getSource().getPlayerOrException();
+        final ServerPlayerEntity player = context.getSource().asPlayer();
 
         this.areaManager.migrateFlags(player, id);
         return 0;

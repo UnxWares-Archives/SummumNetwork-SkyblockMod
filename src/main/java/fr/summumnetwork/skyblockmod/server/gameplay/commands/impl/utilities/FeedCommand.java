@@ -17,9 +17,9 @@ public class FeedCommand extends CommandExecutor {
 
     @CommandHandler(parameters = {})
     public int handle(CommandContext<CommandSource> context) throws CommandSyntaxException {
-        ServerPlayerEntity player = context.getSource().getPlayerOrException();
-        player.getFoodData().setFoodLevel(20);
-        player.getFoodData().setSaturation(20.0F);
+        ServerPlayerEntity player = context.getSource().asPlayer();
+        player.getFoodStats().setFoodLevel(20);
+        player.getFoodStats().setFoodSaturationLevel(20.0F);
         PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.feed.use.success"));
         return 0;
     }

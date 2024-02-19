@@ -14,7 +14,7 @@ public class CraftCommand extends CommandExecutor {
 
     @CommandHandler(parameters = {})
     public int handle(CommandContext<CommandSource> context) throws CommandSyntaxException {
-        final ServerPlayerEntity player = context.getSource().getPlayerOrException();
+        final ServerPlayerEntity player = context.getSource().asPlayer();
         NativeGUIOpenUtils.openCraftingTable(player);
         return 0;
     }

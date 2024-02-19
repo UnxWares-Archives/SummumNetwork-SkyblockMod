@@ -34,8 +34,8 @@ public class KamiMainScreen extends Screen {
 
     @Override
     protected void init() {
-        this.scaledWidth = Objects.requireNonNull(this.minecraft).getWindow().getGuiScaledWidth();
-        this.scaledHeight = this.minecraft.getWindow().getGuiScaledHeight();
+        this.scaledWidth = Objects.requireNonNull(this.minecraft).getMainWindow().getScaledWidth();
+        this.scaledHeight = this.minecraft.getMainWindow().getScaledHeight();
 
         this.entryAnimationTick = 0;
     }

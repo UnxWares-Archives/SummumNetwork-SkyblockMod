@@ -14,7 +14,7 @@ public class AnvilCommand extends CommandExecutor {
 
     @CommandHandler(parameters = {})
     public int handle(CommandContext<CommandSource> context) throws CommandSyntaxException {
-        final ServerPlayerEntity player = context.getSource().getPlayerOrException();
+        final ServerPlayerEntity player = context.getSource().asPlayer();
         NativeGUIOpenUtils.openAnvil(player);
         return 0;
     }

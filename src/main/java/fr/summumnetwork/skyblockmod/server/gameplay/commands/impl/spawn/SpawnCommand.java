@@ -27,7 +27,7 @@ public class SpawnCommand extends CommandExecutor {
 
     @CommandHandler
     public int handle(CommandContext<CommandSource> context) throws CommandSyntaxException {
-        ServerPlayerEntity player = context.getSource().getPlayerOrException();
+        ServerPlayerEntity player = context.getSource().asPlayer();
 
         spawnManager.teleportAtSpawn(player);
 

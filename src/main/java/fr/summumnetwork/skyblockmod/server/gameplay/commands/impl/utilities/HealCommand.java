@@ -17,7 +17,7 @@ public class HealCommand extends CommandExecutor {
 
     @CommandHandler(parameters = {})
     public int handle(CommandContext<CommandSource> context) throws CommandSyntaxException {
-        ServerPlayerEntity player = context.getSource().getPlayerOrException();
+        ServerPlayerEntity player = context.getSource().asPlayer();
         player.setHealth(20.0F);
         PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.heal.use.success"));
         return 0;

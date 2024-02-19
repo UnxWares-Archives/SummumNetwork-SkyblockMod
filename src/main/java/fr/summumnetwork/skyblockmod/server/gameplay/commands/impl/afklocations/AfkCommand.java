@@ -27,7 +27,7 @@ public class AfkCommand extends CommandExecutor {
 
     @CommandHandler()
     public int handle(CommandContext<CommandSource> context) throws CommandSyntaxException {
-        final ServerPlayerEntity player = context.getSource().getPlayerOrException();
+        final ServerPlayerEntity player = context.getSource().asPlayer();
         AFKEventHandler.setTime(player, 1300);
         afkLocationsManager.teleportAtAFK(player);
         return 0;
@@ -35,7 +35,7 @@ public class AfkCommand extends CommandExecutor {
 
     @CommandHandler(value = "list")
     public int handleList(CommandContext<CommandSource> context) throws CommandSyntaxException {
-        final ServerPlayerEntity player = context.getSource().getPlayerOrException();
+        final ServerPlayerEntity player = context.getSource().asPlayer();
         afkLocationsManager.list(player);
         return 0;
     }

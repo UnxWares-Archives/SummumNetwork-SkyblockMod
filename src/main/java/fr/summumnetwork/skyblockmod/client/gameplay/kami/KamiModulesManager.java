@@ -88,7 +88,7 @@ public class KamiModulesManager {
 
     public void showKamiMainScreen() {
         this.isEditModeEnabled = true;
-        Minecraft.getInstance().setScreen(new KamiMainScreen());
+        Minecraft.getInstance().displayGuiScreen(new KamiMainScreen());
     }
 
     public void enableCrosshairs() {

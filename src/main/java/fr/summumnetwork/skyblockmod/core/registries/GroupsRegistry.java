@@ -15,16 +15,15 @@ public class GroupsRegistry {
 
     public static final ItemGroup ITEMS_TAB = new ItemGroup("summum_items_tab") {
         @Override
-        @Nullable
-        public ItemStack makeIcon() {
+        public ItemStack createIcon() {
             return new ItemStack(ItemsRegistry.COIN.get());
         }
     };
 
     public static final ItemGroup BLOCKS_TAB = new ItemGroup("summum_blocks_tab") {
         @Override
-        public ItemStack makeIcon() {
-            return new ItemStack(BlocksRegistry.CRATE_BLOCK.get().asItem());
+        public ItemStack createIcon() {
+            return new ItemStack(null);
         }
     };
 }

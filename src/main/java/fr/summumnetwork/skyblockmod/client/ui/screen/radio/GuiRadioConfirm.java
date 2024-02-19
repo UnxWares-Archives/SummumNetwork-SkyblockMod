@@ -37,17 +37,17 @@ public class GuiRadioConfirm extends Screen {
         this.addButton(new ButtonHover(guiLeft + 54, guiTop + 66, (button) -> {
             PlayerEntity player = Minecraft.getInstance().player;
 
-            player.closeContainer();
+            player.closeScreen();
 
-            Minecraft.getInstance().getConnection().send(new CChatMessagePacket("/radio vote yes"));
+            Minecraft.getInstance().getConnection().sendPacket(new CChatMessagePacket("/radio vote yes"));
         }));
 
         this.addButton(new ButtonHover(guiLeft + 154, guiTop + 66, (button) -> {
             PlayerEntity player = Minecraft.getInstance().player;
 
-            player.closeContainer();
+            player.closeScreen();
 
-            Minecraft.getInstance().getConnection().send(new CChatMessagePacket("/radio vote no"));
+            Minecraft.getInstance().getConnection().sendPacket(new CChatMessagePacket("/radio vote no"));
         }));
     }
 
@@ -57,7 +57,7 @@ public class GuiRadioConfirm extends Screen {
     }
 
     private void drawBackground(MatrixStack p_230430_1_) {
-        this.minecraft.getTextureManager().bind(GUI_TEXTURE_LOCATION);
+        this.minecraft.getTextureManager().bindTexture(GUI_TEXTURE_LOCATION);
         this.blit(p_230430_1_, guiLeft, guiTop, 0, 0, this.xSize, this.ySize);
     }
 }

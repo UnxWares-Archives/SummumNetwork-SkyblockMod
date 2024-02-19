@@ -1,11 +1,18 @@
 package fr.summumnetwork.skyblockmod.mixins.client;
 
 import com.google.common.collect.Lists;
+import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.ui.screen.KCodeEEScreen;
+import net.minecraft.client.gui.screen.ConnectingScreen;
 import net.minecraft.client.gui.screen.MainMenuScreen;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.widget.button.Button;
 import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.StringTextComponent;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.ArrayList;
 
@@ -29,6 +36,14 @@ public abstract class MixinMainMenuScreen extends Screen {
         super(pTitle);
     }
 
+    @Inject(at = @At(value = "TAIL"), method = "init")
+    public void init(CallbackInfo ci) {
+
+        this.addButton(new Button(0, 0, 100, 20, new StringTextComponent("Join localhost"), (button) -> {
+            SkyblockMod.getClientManager().getGameplayManager().joinServer();
+        }));
+    }
+
     @Override
     public boolean keyPressed(int pKeyCode, int pScanCode, int pModifiers) {
         boolean isKCode = false;
@@ -44,7 +59,7 @@ public abstract class MixinMainMenuScreen extends Screen {
             }
         }
         if (isKCode) {
-            this.minecraft.setScreen(new KCodeEEScreen());
+            this.minecraft.displayGuiScreen(new KCodeEEScreen());
             return true;
         }
 

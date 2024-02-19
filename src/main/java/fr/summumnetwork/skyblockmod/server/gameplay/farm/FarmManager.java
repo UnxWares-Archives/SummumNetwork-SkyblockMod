@@ -5,6 +5,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.CropsBlock;
 import net.minecraft.block.StemGrownBlock;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraftforge.event.world.BlockEvent;
 
 ;
@@ -18,7 +19,8 @@ import net.minecraftforge.event.world.BlockEvent;
 public class FarmManager {
 
     public static void blockBreak(BlockEvent.BreakEvent e) {
-        PlayerEntity player = e.getPlayer();
+        if (!(e.getPlayer() instanceof ServerPlayerEntity)) return;
+        ServerPlayerEntity player = (ServerPlayerEntity) e.getPlayer();
         Block block = e.getState().getBlock();
 
         //if (PermissionsManager.asPlayerPermission(player.getStringUUID(), "summum.farm.break")) return;
@@ -26,11 +28,11 @@ public class FarmManager {
         e.setCanceled(true);
 
         FarmAllowedCrops.stream()
-                .filter(b -> block.is(b.getBlock()))
+                .filter(b -> block.matchesBlock(b.getBlock()))
                 .forEach(b -> {
                     if (e.getState().getBlock() instanceof StemGrownBlock) {
 
-                        Block.dropResources(e.getState(), player.level, e.getPos());
+                        Block.spawnDrops(e.getState(), player.getServerWorld(), e.getPos());
                         e.setCanceled(false);
 
                     } else if (e.getState().getBlock() instanceof CropsBlock) {
@@ -38,8 +40,8 @@ public class FarmManager {
 
                         if (!cropsBlock.isMaxAge(e.getState())) return;
 
-                        Block.dropResources(e.getState(), player.level, e.getPos());
-                        player.level.setBlock(e.getPos(), cropsBlock.getStateForAge(0), 2);
+                        Block.spawnDrops(e.getState(), player.getServerWorld(), e.getPos());
+                        player.getServerWorld().setBlockState(e.getPos(), cropsBlock.withAge(0), 2);
                     }
                 });
     }

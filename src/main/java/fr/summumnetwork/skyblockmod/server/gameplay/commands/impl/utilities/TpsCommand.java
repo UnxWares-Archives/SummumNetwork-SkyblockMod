@@ -19,7 +19,7 @@ public class TpsCommand extends CommandExecutor {
 
     @CommandHandler
     public int handle(CommandContext<CommandSource> context) {
-        context.getSource().sendSuccess(new StringTextComponent(String.valueOf(TpsMonitor.getServerTps())), false);
+        context.getSource().sendFeedback(new StringTextComponent(String.valueOf(TpsMonitor.getServerTps())), false);
         return 0;
     }
 }

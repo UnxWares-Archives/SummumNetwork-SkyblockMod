@@ -51,7 +51,7 @@ public class AreaEditFlagGui extends UIContainer {
         this.pageSelectorComponent.setTotalPages((int) Math.ceil((double) this.data.getFlags().size() / this.pageSize));
 
         cancelButton.addMouseClickListeners((mouseX, mouseY, id) -> {
-            this.onClose();
+            this.closeScreen();
             this.areaManager.setEditingArea(null);
             this.areaManager.showAvailableMenu();
         });

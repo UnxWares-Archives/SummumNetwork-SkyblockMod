@@ -14,6 +14,8 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
+import java.util.Objects;
+
 /*
  * (c) SummumNetwork 2022-2023.
  *
@@ -46,7 +48,7 @@ public class ClientManager {
     }
 
     private void clientSetup(FMLClientSetupEvent e) {
-        ScreenManager.register(ContainersRegistry.CONVERT.get(), ConvertScreen::new);
+        ScreenManager.registerFactory(ContainersRegistry.CONVERT.get(), ConvertScreen::new);
         KeybindingRegistry.registerKeybindings();
         ArgumentsRegistry.register();
     }

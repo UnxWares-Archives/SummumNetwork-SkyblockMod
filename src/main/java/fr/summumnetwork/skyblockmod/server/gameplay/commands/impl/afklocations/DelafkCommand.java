@@ -28,7 +28,7 @@ public class DelafkCommand extends CommandExecutor {
 
     @CommandHandler(parameters = {StringArgumentType.class})
     public int handle(CommandContext<CommandSource> context, String AFKLocation) throws CommandSyntaxException {
-        final ServerPlayerEntity player = context.getSource().getPlayerOrException();
+        final ServerPlayerEntity player = context.getSource().asPlayer();
         afkLocationsManager.delAFKLocation(player, AFKLocation);
         return 0;
     }

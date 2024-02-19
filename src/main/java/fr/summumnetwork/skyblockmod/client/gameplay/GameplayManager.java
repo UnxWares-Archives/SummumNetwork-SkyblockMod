@@ -10,6 +10,9 @@ import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.client.gameplay.kami.KamiModulesManager;
 import fr.summumnetwork.skyblockmod.client.ui.media.VideoManager;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screen.ConnectingScreen;
+import net.minecraft.client.gui.screen.MainMenuScreen;
+import net.minecraft.client.multiplayer.ServerData;
 
 public class GameplayManager {
 
@@ -17,6 +20,8 @@ public class GameplayManager {
     private final AreaManager areaManager;
     private final KamiModulesManager kamiModulesManager;
     private final VideoManager videoManager;
+
+    private ConnectingScreen connectingScreen;
 
     public GameplayManager() {
         this.minecraft = Minecraft.getInstance();
@@ -28,6 +33,12 @@ public class GameplayManager {
     public void init() {
         this.areaManager.init();
         this.kamiModulesManager.loadModules();
+    }
+
+    public void joinServer() {
+        this.connectingScreen = new ConnectingScreen(new MainMenuScreen(), this.minecraft, new ServerData("SummumNetwork", "localhost", false));
+
+        this.minecraft.displayGuiScreen(this.connectingScreen);
     }
 
     public Minecraft getMinecraft() {
@@ -44,5 +55,9 @@ public class GameplayManager {
 
     public VideoManager getVideoManager() {
         return videoManager;
+    }
+
+    public ConnectingScreen getConnectingScreen() {
+        return connectingScreen;
     }
 }

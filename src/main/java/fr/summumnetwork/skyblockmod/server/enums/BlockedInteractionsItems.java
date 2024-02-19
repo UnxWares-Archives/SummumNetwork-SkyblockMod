@@ -38,7 +38,7 @@ public enum BlockedInteractionsItems {
 
         public static void handlePlayerInteractions(PlayerInteractEvent e) {
             PlayerEntity player = e.getPlayer();
-            Item item = player.getItemInHand(Hand.MAIN_HAND).getItem();
+            Item item = player.getHeldItem(Hand.MAIN_HAND).getItem();
 
             BlockedInteractionsItems.stream()
                     .filter(i -> ForgeRegistries.ITEMS.getValue(new ResourceLocation(i.getItem())) == item)
@@ -48,16 +48,16 @@ public enum BlockedInteractionsItems {
                                 e.setCanceled(true);
                                 break;
                             case WITHOUT_IS:
-                                if (player.level.toString().equals("ServerLevel[bskyblock_world]")) return;
-                                if (player.level.toString().equals("ServerLevel[bskyblock_world_end]")) return;
-                                if (player.level.toString().equals("ServerLevel[bskyblock_world_nether]")) return;
+                                if (player.world.toString().equals("ServerLevel[bskyblock_world]")) return;
+                                if (player.world.toString().equals("ServerLevel[bskyblock_world_end]")) return;
+                                if (player.world.toString().equals("ServerLevel[bskyblock_world_nether]")) return;
                                 e.setCanceled(true);
                                 break;
                             case WITHOUT_IS_ARENA:
-                                if (player.level.toString().equals("ServerLevel[bskyblock_world]")) return;
-                                if (player.level.toString().equals("ServerLevel[bskyblock_world_end]")) return;
-                                if (player.level.toString().equals("ServerLevel[bskyblock_world_nether]")) return;
-                                if (player.level.toString().equals("ServerLevel[arena]")) return;
+                                if (player.world.toString().equals("ServerLevel[bskyblock_world]")) return;
+                                if (player.world.toString().equals("ServerLevel[bskyblock_world_end]")) return;
+                                if (player.world.toString().equals("ServerLevel[bskyblock_world_nether]")) return;
+                                if (player.world.toString().equals("ServerLevel[arena]")) return;
                                 e.setCanceled(true);
                                 break;
                         }

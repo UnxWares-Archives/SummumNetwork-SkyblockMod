@@ -12,22 +12,22 @@ import net.minecraft.util.text.TranslationTextComponent;
 public class NativeGUIOpenUtils {
 
     public static void openEnderChest(ServerPlayerEntity player){
-        player.openMenu(new SimpleNamedContainerProvider((p_226928_1_, p_226928_2_, p_226928_3_) -> {
-            return ChestContainer.threeRows(p_226928_1_, p_226928_2_, player.getEnderChestInventory());
+        player.openContainer(new SimpleNamedContainerProvider((p_226928_1_, p_226928_2_, p_226928_3_) -> {
+            return ChestContainer.createGeneric9X3(p_226928_1_, p_226928_2_, player.getInventoryEnderChest());
         }, new TranslationTextComponent("container.enderchest")));
     }
 
     public static void openCraftingTable(ServerPlayerEntity player){
-        player.openMenu(new SimpleNamedContainerProvider((p_220270_2_, p_220270_3_, p_220270_4_) -> {
+        player.openContainer(new SimpleNamedContainerProvider((p_220270_2_, p_220270_3_, p_220270_4_) -> {
             return new WorkbenchContainer(p_220270_2_, p_220270_3_);
         }, new TranslationTextComponent("container.crafting")));
-        player.awardStat(Stats.INTERACT_WITH_CRAFTING_TABLE);
+        player.addStat(Stats.INTERACT_WITH_CRAFTING_TABLE);
     }
 
     public static void openAnvil(ServerPlayerEntity player){
-        player.openMenu(new SimpleNamedContainerProvider((p_220272_2_, p_220272_3_, p_220272_4_) -> {
+        player.openContainer(new SimpleNamedContainerProvider((p_220272_2_, p_220272_3_, p_220272_4_) -> {
             return new RepairContainer(p_220272_2_, p_220272_3_);
         }, new TranslationTextComponent("container.repair")));
-        player.awardStat(Stats.INTERACT_WITH_ANVIL);
+        player.addStat(Stats.INTERACT_WITH_ANVIL);
     }
 }

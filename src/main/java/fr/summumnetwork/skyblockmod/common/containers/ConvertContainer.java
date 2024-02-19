@@ -39,42 +39,43 @@ public class ConvertContainer extends Container {
         this.addSlot(this.convertSlot = new ConvertSlot(playerInventory.player));
     }
 
+
     @Override
-    public ItemStack quickMoveStack(PlayerEntity player, int slot) {
-        Slot sourceSlot = this.slots.get(slot);
-        if (sourceSlot == null || !sourceSlot.hasItem()) {
+    public ItemStack transferStackInSlot(PlayerEntity player, int slot) {
+        Slot sourceSlot = this.inventorySlots.get(slot);
+        if (sourceSlot == null || !sourceSlot.getHasStack()) {
             return ItemStack.EMPTY;
         }
-        ItemStack sourceStack = sourceSlot.getItem();
+        ItemStack sourceStack = sourceSlot.getStack();
         ItemStack copyOfSourceStack = sourceStack.copy();
 
         if (slot < 36) {
-            if (!this.moveItemStackTo(sourceSlot.getItem(), 36, 36 + 1, false)) {
+            if (!this.mergeItemStack(sourceSlot.getStack(), 36, 36 + 1, false)) {
                 return ItemStack.EMPTY;
             }
         } else {
-            if (!this.moveItemStackTo(sourceSlot.getItem(), 0, 36, false)) {
+            if (!this.mergeItemStack(sourceSlot.getStack(), 0, 36, false)) {
                 return ItemStack.EMPTY;
             }
         }
 
         if (sourceStack.isEmpty()) {
-            sourceSlot.set(ItemStack.EMPTY);
+            sourceSlot.putStack(ItemStack.EMPTY);
         } else {
-            sourceSlot.setChanged();
+            sourceSlot.onSlotChanged();
         }
 
         sourceSlot.onTake(player, sourceStack);
         return copyOfSourceStack;
     }
 
-    @Override
-    public boolean stillValid(PlayerEntity player) {
-        return true;
-    }
-
     public ConvertSlot getConvertSlot() {
         return convertSlot;
+    }
+
+    @Override
+    public boolean canInteractWith(PlayerEntity playerEntity) {
+        return true;
     }
 
     public static class ConvertSlot extends Slot {
@@ -94,8 +95,8 @@ public class ConvertContainer extends Container {
         }
 
         @Override
-        public void set(ItemStack stack) {
-            if (stack.getItem() == ItemsRegistry.COIN.get() && !this.player.level.isClientSide) {
+        public void putStack(ItemStack stack) {
+            if (stack.getItem() == ItemsRegistry.COIN.get() && !this.player.world.isRemote) {
                 // TODO: CONVERT COINS
                 /*DistExecutor.unsafeRunWhenOn(Dist.DEDICATED_SERVER, () -> () -> {
                     SkyblockMod.LOGGER.info(WebsiteAPI.getUserInfo(player.getStringUUID()));
@@ -104,35 +105,35 @@ public class ConvertContainer extends Container {
         }
 
         @Override
-        public void onQuickCraft(ItemStack p_75220_1_, ItemStack p_75220_2_) {}
+        public void onSlotChange(ItemStack p_75220_1_, ItemStack p_75220_2_) {}
 
         @Override
-        public int getMaxStackSize() {
+        public int getSlotStackLimit() {
             return Integer.MAX_VALUE;
         }
 
         @Override
-        public int getMaxStackSize(ItemStack stack) {
+        public int getItemStackLimit(ItemStack stack) {
             return Integer.MAX_VALUE;
         }
 
         @Override
-        public ItemStack getItem() {
+        public ItemStack getStack() {
             return ItemStack.EMPTY;
         }
 
         @Override
-        public boolean mayPickup(PlayerEntity p_82869_1_) {
+        public boolean canTakeStack(PlayerEntity p_82869_1_) {
             return false;
         }
 
         @Override
-        public boolean mayPlace(ItemStack stack) {
+        public boolean isItemValid(ItemStack stack) {
             return stack.getItem() == ItemsRegistry.COIN.get();
         }
 
         @Override
-        public ItemStack remove(int amount) {
+        public ItemStack decrStackSize(int amount) {
             return ItemStack.EMPTY;
         }
 

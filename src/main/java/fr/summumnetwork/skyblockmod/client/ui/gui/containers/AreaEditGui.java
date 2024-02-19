@@ -68,7 +68,7 @@ public class AreaEditGui extends UIContainer {
                 new AreaDeleteComponent(this.getNode(), -horizontalPadding, -verticalPadding, this.componentsTexture, this.areaManager, this.area).endX().endY());
 
         cancelButton.addMouseClickListeners((mouseX, mouseY, id) -> {
-            this.onClose();
+            this.closeScreen();
             this.areaManager.setEditingArea(null);
             this.areaManager.showAvailableMenu();
         });
@@ -78,11 +78,6 @@ public class AreaEditGui extends UIContainer {
         });
 
         this.addComponents(cancelButton.endX().endY(), saveButton.endX().endY());
-    }
-
-    @Override
-    public void onClose() {
-        super.onClose();
     }
 
     @Override

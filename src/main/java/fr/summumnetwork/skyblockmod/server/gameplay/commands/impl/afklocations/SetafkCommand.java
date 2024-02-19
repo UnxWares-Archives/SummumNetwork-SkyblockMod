@@ -41,14 +41,14 @@ public class SetafkCommand extends CommandExecutor {
 
     @CommandHandler(parameters = { StringArgumentType.class })
     public int handleWithId(CommandContext<CommandSource> context, String id) throws CommandSyntaxException {
-        final ServerPlayerEntity player = context.getSource().getPlayerOrException();
+        final ServerPlayerEntity player = context.getSource().asPlayer();
 
-        final Vector3d position = new Vector3d(Math.round(player.position().x*100.0)/100.0, Math.round(player.position().y*100.0)/100.0, Math.round(player.position().z*100.0)/100.0);
-        final Vector2f rotation = new Vector2f(Math.round(player.getRotationVector().x*100f)/100f, Math.round(player.getRotationVector().y*100f)/100f);
+        final Vector3d position = new Vector3d(Math.round(player.getPositionVec().x*100.0)/100.0, Math.round(player.getPositionVec().y*100.0)/100.0, Math.round(player.getPositionVec().z*100.0)/100.0);
+        final Vector2f rotation = new Vector2f(Math.round(player.rotationYaw*100f)/100f, Math.round(player.rotationPitch*100f)/100f);
 
         final AFKLocation afkLocation = new AFKLocation();
         if (id != null) afkLocation.setId(id);
-        afkLocation.setDimension(player.getLevel().dimension().location());
+        afkLocation.setDimension(player.getServerWorld().getDimensionKey().getLocation());
         afkLocation.setPosition(position);
         afkLocation.setRotation(rotation);
 

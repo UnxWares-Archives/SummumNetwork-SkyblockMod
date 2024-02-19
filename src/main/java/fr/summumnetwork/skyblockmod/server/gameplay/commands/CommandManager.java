@@ -186,7 +186,7 @@ public class CommandManager {
             try {
                 responseParam.add(type.getValue(context, String.valueOf(index.getAndIncrement())));
             } catch (CommandSyntaxException e) {
-                context.getSource().sendFailure(new StringTextComponent(e.getMessage()));
+                context.getSource().sendErrorMessage(new StringTextComponent(e.getMessage()));
                 paramError.set(true);
             }
         });

@@ -18,7 +18,7 @@ public class ItemsRegistry {
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, SkyblockMod.MOD_ID);
 
-    public static final RegistryObject<Item> COIN = ITEMS.register("coin", () -> new CoinItem(new Item.Properties().tab(GroupsRegistry.ITEMS_TAB)));
-    public static final RegistryObject<Item> CRATE_KEY = ITEMS.register("crate_key", () -> new CrateKeyItem(new Item.Properties().tab(GroupsRegistry.ITEMS_TAB)));
+    public static final RegistryObject<Item> COIN = ITEMS.register("coin", () -> new CoinItem(new Item.Properties().group(GroupsRegistry.ITEMS_TAB)));
+    public static final RegistryObject<Item> CRATE_KEY = ITEMS.register("crate_key", () -> new CrateKeyItem(new Item.Properties().group(GroupsRegistry.ITEMS_TAB)));
 
 }

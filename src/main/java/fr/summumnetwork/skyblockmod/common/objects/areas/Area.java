@@ -70,17 +70,17 @@ public class Area {
 
     public boolean isInAreaBounds(Vector3d vec) {
         final Vector3d minVec = new Vector3d(
-                Math.min(this.getaPosition().x(), this.getbPosition().x()),
-                Math.min(this.getaPosition().y(), this.getbPosition().y()),
-                Math.min(this.getaPosition().z(), this.getbPosition().z()));
+                Math.min(this.getaPosition().getX(), this.getbPosition().getX()),
+                Math.min(this.getaPosition().getY(), this.getbPosition().getY()),
+                Math.min(this.getaPosition().getZ(), this.getbPosition().getZ()));
         final Vector3d maxVec = new Vector3d(
-                Math.max(this.getaPosition().x(), this.getbPosition().x()),
-                Math.max(this.getaPosition().y(), this.getbPosition().y()),
-                Math.max(this.getaPosition().z(), this.getbPosition().z()));
+                Math.max(this.getaPosition().getX(), this.getbPosition().getX()),
+                Math.max(this.getaPosition().getY(), this.getbPosition().getY()),
+                Math.max(this.getaPosition().getZ(), this.getbPosition().getZ()));
 
-        return vec.x() >= minVec.x() && vec.x() <= maxVec.x() &&
-                vec.y() >= minVec.y() && vec.y() <= maxVec.y() &&
-                vec.z() >= minVec.z() && vec.z() <= maxVec.z();
+        return vec.getX() >= minVec.getX() && vec.getX() <= maxVec.getX() &&
+                vec.getY() >= minVec.getY() && vec.getY() <= maxVec.getY() &&
+                vec.getZ() >= minVec.getZ() && vec.getZ() <= maxVec.getZ();
     }
 
     public String getId() {

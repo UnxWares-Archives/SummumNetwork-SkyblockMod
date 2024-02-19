@@ -2,7 +2,6 @@ package fr.summumnetwork.skyblockmod;
 
 import fr.summumnetwork.skyblockmod.client.ClientManager;
 import fr.summumnetwork.skyblockmod.core.network.NetworkManager;
-import fr.summumnetwork.skyblockmod.core.network.NetworkRegistry;
 import fr.summumnetwork.skyblockmod.core.registries.BlocksRegistry;
 import fr.summumnetwork.skyblockmod.core.registries.ContainersRegistry;
 import fr.summumnetwork.skyblockmod.core.registries.ItemsRegistry;
@@ -19,6 +18,8 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.time.Instant;
+
 /*
  * (c) SummumNetwork 2022-2023.
  *
@@ -29,7 +30,7 @@ import org.apache.logging.log4j.Logger;
 public class SkyblockMod {
 
     public static final String MOD_ID = "skyblockmod";
-    public static final Boolean DEBUG_MODE = true;
+    public static final Boolean DEBUG_MODE = false;
     public static final Logger LOGGER = LogManager.getLogger();
 
     @OnlyIn(Dist.CLIENT)
@@ -40,6 +41,8 @@ public class SkyblockMod {
 
     private static SchedulerManager schedulerManager;
 
+    private static Instant startTime;
+
     public SkyblockMod() {
         this.loadPreFML();
         this.loadFML();
@@ -49,6 +52,8 @@ public class SkyblockMod {
     private void loadPreFML() {
         schedulerManager = new SchedulerManager();
         schedulerManager.init();
+
+        startTime = Instant.now();
     }
 
     private void loadFML() {
@@ -75,7 +80,6 @@ public class SkyblockMod {
 
     private void setup(final FMLCommonSetupEvent event) {
         NetworkManager.registerPackets();
-        NetworkRegistry.init();
     }
 
     public static ClientManager getClientManager() {
@@ -88,5 +92,9 @@ public class SkyblockMod {
 
     public static SchedulerManager getSchedulerManager() {
         return schedulerManager;
+    }
+
+    public static Instant getStartTime() {
+        return startTime;
     }
 }

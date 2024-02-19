@@ -15,7 +15,7 @@ import java.util.Locale;
 public class FontRenderer {
 	
 	public static final Tessellator TESSELLATOR = Tessellator.getInstance();
-	public static final BufferBuilder BUFFER_BUILDER = TESSELLATOR.getBuilder();
+	public static final BufferBuilder BUFFER_BUILDER = TESSELLATOR.getBuffer();
 	public static final String styleCodes = "0123456789abcdefklmnor";
 	public static final int[] colorCodes = new int[32];
 	
@@ -85,11 +85,11 @@ public class FontRenderer {
 		boolean strikethroughStyle = false;
 		boolean underlineStyle = false;
 		
-		GlStateManager._enableBlend();
-		GlStateManager._blendFunc(GL30.GL_SRC_ALPHA, GL30.GL_ONE_MINUS_SRC_ALPHA);
-		matrices.pushPose();
+		GlStateManager.enableBlend();
+		GlStateManager.blendFunc(GL30.GL_SRC_ALPHA, GL30.GL_ONE_MINUS_SRC_ALPHA);
+		matrices.push();
 		matrices.scale(scale, scale, 1f);
-		Matrix4f matrix = matrices.last().pose();
+		Matrix4f matrix = matrices.getLast().getMatrix();
 		
 		for(int i = 0; i < text.length(); i++) {
 			char c0 = text.charAt(i);
@@ -139,33 +139,33 @@ public class FontRenderer {
 
 				if(strikethroughStyle) {
 					float h = font.getFontHeight() + 2;
-					GlStateManager._disableTexture();
+					GlStateManager.disableTexture();
 					BUFFER_BUILDER.begin(7, DefaultVertexFormats.POSITION_COLOR);
-					BUFFER_BUILDER.vertex(matrix, posX, posY + h + 3f, 0).color(red, green, blue, alpha).endVertex();
-					BUFFER_BUILDER.vertex(matrix, posX + f, posY + h + 3f, 0).color(red, green, blue, alpha).endVertex();
-					BUFFER_BUILDER.vertex(matrix, posX + f, posY + h, 0).color(red, green, blue, alpha).endVertex();
-					BUFFER_BUILDER.vertex(matrix, posX, posY + h, 0).color(red, green, blue, alpha).endVertex();
-					TESSELLATOR.end();
-					GlStateManager._enableTexture();
+					BUFFER_BUILDER.pos(matrix, posX, posY + h + 3f, 0).color(red, green, blue, alpha).endVertex();
+					BUFFER_BUILDER.pos(matrix, posX + f, posY + h + 3f, 0).color(red, green, blue, alpha).endVertex();
+					BUFFER_BUILDER.pos(matrix, posX + f, posY + h, 0).color(red, green, blue, alpha).endVertex();
+					BUFFER_BUILDER.pos(matrix, posX, posY + h, 0).color(red, green, blue, alpha).endVertex();
+					TESSELLATOR.draw();
+					GlStateManager.enableTexture();
 				}
 
 				if(underlineStyle) {
 					float y1 = posY + font.getFontHeight() * 2 + 2;
-					GlStateManager._disableTexture();
+					GlStateManager.disableTexture();
 					BUFFER_BUILDER.begin(7, DefaultVertexFormats.POSITION_COLOR);
-					BUFFER_BUILDER.vertex(matrix, posX, y1 + 4, 0).color(red, green, blue, alpha).endVertex();
-					BUFFER_BUILDER.vertex(matrix, posX + f, y1 + 4, 0).color(red, green, blue, alpha).endVertex();
-					BUFFER_BUILDER.vertex(matrix, posX + f, y1 + 2, 0).color(red, green, blue, alpha).endVertex();
-					BUFFER_BUILDER.vertex(matrix, posX, y1 + 2, 0).color(red, green, blue, alpha).endVertex();
-					TESSELLATOR.end();
-					GlStateManager._enableTexture();
+					BUFFER_BUILDER.pos(matrix, posX, y1 + 4, 0).color(red, green, blue, alpha).endVertex();
+					BUFFER_BUILDER.pos(matrix, posX + f, y1 + 4, 0).color(red, green, blue, alpha).endVertex();
+					BUFFER_BUILDER.pos(matrix, posX + f, y1 + 2, 0).color(red, green, blue, alpha).endVertex();
+					BUFFER_BUILDER.pos(matrix, posX, y1 + 2, 0).color(red, green, blue, alpha).endVertex();
+					TESSELLATOR.draw();
+					GlStateManager.enableTexture();
 				}
 				posX += f;
 			}
 		}
 		
-		matrices.popPose();
-		GlStateManager._disableBlend();
+		matrices.pop();
+		GlStateManager.disableBlend();
 	}
 
 	public static Vector2f measureText(FontManager font, String text, float scale) {

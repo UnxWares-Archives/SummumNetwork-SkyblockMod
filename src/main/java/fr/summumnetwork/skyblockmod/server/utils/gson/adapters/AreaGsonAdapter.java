@@ -37,15 +37,15 @@ public class AreaGsonAdapter implements JsonSerializer<Area>, JsonDeserializer<A
         object.add("dimension", dimension);
 
         JsonObject aPosition = new JsonObject();
-        aPosition.addProperty("x", src.getaPosition().x());
-        aPosition.addProperty("y", src.getaPosition().y());
-        aPosition.addProperty("z", src.getaPosition().z());
+        aPosition.addProperty("x", src.getaPosition().getX());
+        aPosition.addProperty("y", src.getaPosition().getY());
+        aPosition.addProperty("z", src.getaPosition().getZ());
         object.add("aPosition", aPosition);
 
         JsonObject bPosition = new JsonObject();
-        bPosition.addProperty("x", src.getbPosition().x());
-        bPosition.addProperty("y", src.getbPosition().y());
-        bPosition.addProperty("z", src.getbPosition().z());
+        bPosition.addProperty("x", src.getbPosition().getX());
+        bPosition.addProperty("y", src.getbPosition().getY());
+        bPosition.addProperty("z", src.getbPosition().getZ());
         object.add("bPosition", bPosition);
 
         return object;

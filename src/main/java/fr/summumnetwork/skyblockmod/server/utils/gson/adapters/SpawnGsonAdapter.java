@@ -21,9 +21,9 @@ public class SpawnGsonAdapter implements JsonSerializer<Spawn>, JsonDeserializer
         object.add("dimension", dimension);
 
         JsonObject position = new JsonObject();
-        position.addProperty("x", src.getPosition().x());
-        position.addProperty("y", src.getPosition().y());
-        position.addProperty("z", src.getPosition().z());
+        position.addProperty("x", src.getPosition().getX());
+        position.addProperty("y", src.getPosition().getY());
+        position.addProperty("z", src.getPosition().getZ());
         object.add("position", position);
 
         JsonObject rotation = new JsonObject();

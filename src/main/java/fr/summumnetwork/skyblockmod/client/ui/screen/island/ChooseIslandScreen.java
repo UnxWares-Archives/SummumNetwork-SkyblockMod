@@ -37,37 +37,37 @@ public class ChooseIslandScreen extends Screen {
         this.addButton(new ButtonHover(guiLeft + 44, guiTop + 72, (button) -> {
             PlayerEntity player = Minecraft.getInstance().player;
 
-            player.closeContainer();
+            player.closeScreen();
 
-            Minecraft.getInstance().getConnection().send(new CChatMessagePacket("/is create default"));
+            Minecraft.getInstance().getConnection().sendPacket(new CChatMessagePacket("/is create default"));
         }));
         this.addButton(new ButtonHover(guiLeft + 169, guiTop + 72, (button) -> {
             PlayerEntity player = Minecraft.getInstance().player;
 
-            player.closeContainer();
+            player.closeScreen();
 
-            Minecraft.getInstance().getConnection().send(new CChatMessagePacket("/is create big"));
+            Minecraft.getInstance().getConnection().sendPacket(new CChatMessagePacket("/is create big"));
         }));
         this.addButton(new ButtonHover(guiLeft + 107, guiTop + 109, (button) -> {
             PlayerEntity player = Minecraft.getInstance().player;
 
-            player.closeContainer();
+            player.closeScreen();
 
-            Minecraft.getInstance().getConnection().send(new CChatMessagePacket("/is create desert"));
+            Minecraft.getInstance().getConnection().sendPacket(new CChatMessagePacket("/is create desert"));
         }));
         this.addButton(new ButtonHover(guiLeft + 44, guiTop + 142, (button) -> {
             PlayerEntity player = Minecraft.getInstance().player;
 
-            player.closeContainer();
+            player.closeScreen();
 
-            Minecraft.getInstance().getConnection().send(new CChatMessagePacket("/is create null"));
+            Minecraft.getInstance().getConnection().sendPacket(new CChatMessagePacket("/is create null"));
         }));
         this.addButton(new ButtonHover(guiLeft + 169, guiTop + 142, (button) -> {
             PlayerEntity player = Minecraft.getInstance().player;
 
-            player.closeContainer();
+            player.closeScreen();
 
-            Minecraft.getInstance().getConnection().send(new CChatMessagePacket("/is create null"));
+            Minecraft.getInstance().getConnection().sendPacket(new CChatMessagePacket("/is create null"));
         }));
 
     }
@@ -78,7 +78,7 @@ public class ChooseIslandScreen extends Screen {
     }
 
     private void drawBackground(MatrixStack p_230430_1_) {
-        this.minecraft.getTextureManager().bind(GUI_TEXTURE_LOCATION);
+        this.minecraft.getTextureManager().bindTexture(GUI_TEXTURE_LOCATION);
         this.blit(p_230430_1_, guiLeft, guiTop, 0, 0, this.xSize, this.ySize);
     }
 

@@ -27,7 +27,7 @@ public class AreaFlagEventHandler {
     public static void onBlockBreak(final BlockEvent.BreakEvent e) {
         final ServerPlayerEntity player = (ServerPlayerEntity) e.getPlayer();
         final BlockPos pos = e.getPos();
-        final Optional<Area> optionalArea = areaManager.getAreaInRange(new Vector3d(pos.getX(), pos.getY(), pos.getZ()), player.getLevel().dimension().location());
+        final Optional<Area> optionalArea = areaManager.getAreaInRange(new Vector3d(pos.getX(), pos.getY(), pos.getZ()), player.getServerWorld().getDimensionKey().getLocation());
 
         if (!optionalArea.isPresent()) return;
         final Area area = optionalArea.get();

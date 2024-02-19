@@ -14,7 +14,7 @@ public abstract class KamiModule implements IKamiModule {
 
     protected KamiModulesManager modulesManager = SkyblockMod.getClientManager().getGameplayManager().getKamiModulesManager();
     protected Tessellator tessellator = Tessellator.getInstance();
-    protected BufferBuilder bufferBuilder = tessellator.getBuilder();
+    protected BufferBuilder bufferBuilder = tessellator.getBuffer();
 
     public boolean isModuleEnabled;
     public String moduleName;
@@ -58,23 +58,23 @@ public abstract class KamiModule implements IKamiModule {
         this.bufferBuilder.begin(GL11.GL_LINES, DefaultVertexFormats.POSITION_COLOR);
 
         //TOP LINE
-        this.bufferBuilder.vertex(this.x, this.y, 0).color(184, 65, 45, 255).endVertex();
-        this.bufferBuilder.vertex(this.x + this.width, this.y, 0).color(184, 65, 45, 255).endVertex();
+        this.bufferBuilder.pos(this.x, this.y, 0).color(184, 65, 45, 255).endVertex();
+        this.bufferBuilder.pos(this.x + this.width, this.y, 0).color(184, 65, 45, 255).endVertex();
 
         //LEFT LINE
-        this.bufferBuilder.vertex(this.x, this.y, 0).color(184, 65, 45, 255).endVertex();
-        this.bufferBuilder.vertex(this.x, this.y + this.height, 0).color(184, 65, 45, 255).endVertex();
+        this.bufferBuilder.pos(this.x, this.y, 0).color(184, 65, 45, 255).endVertex();
+        this.bufferBuilder.pos(this.x, this.y + this.height, 0).color(184, 65, 45, 255).endVertex();
 
         //RIGHT LINE
-        this.bufferBuilder.vertex(this.x + this.width, this.y, 0).color(184, 65, 45, 255).endVertex();
-        this.bufferBuilder.vertex(this.x + this.width, this.y + this.height, 0).color(184, 65, 45, 255).endVertex();
+        this.bufferBuilder.pos(this.x + this.width, this.y, 0).color(184, 65, 45, 255).endVertex();
+        this.bufferBuilder.pos(this.x + this.width, this.y + this.height, 0).color(184, 65, 45, 255).endVertex();
 
         //BOTTOM LINE
-        this.bufferBuilder.vertex(this.x, this.y + this.height, 0).color(184, 65, 45, 255).endVertex();
-        this.bufferBuilder.vertex(this.x + this.width, this.y + this.height, 0).color(184, 65, 45, 255).endVertex();
+        this.bufferBuilder.pos(this.x, this.y + this.height, 0).color(184, 65, 45, 255).endVertex();
+        this.bufferBuilder.pos(this.x + this.width, this.y + this.height, 0).color(184, 65, 45, 255).endVertex();
 
-        this.bufferBuilder.end();
-        WorldVertexBufferUploader.end(this.bufferBuilder);
+        this.bufferBuilder.finishDrawing();
+        WorldVertexBufferUploader.draw(this.bufferBuilder);
 
         RenderSystem.enableTexture();
         RenderSystem.disableBlend();

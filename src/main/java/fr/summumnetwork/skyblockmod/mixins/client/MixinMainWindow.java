@@ -27,21 +27,21 @@ import java.nio.ByteBuffer;
 public abstract class MixinMainWindow {
 
     @Shadow
-    public abstract long getWindow();
+    public abstract long getHandle();
 
-    @Inject(at = @At(value = "HEAD"), method = "setTitle(Ljava/lang/String;)V", cancellable = true)
-    public void setTitle(CallbackInfo info) {
+    @Inject(at = @At(value = "HEAD"), method = "setWindowTitle", cancellable = true)
+    public void setWindowTitle(CallbackInfo info) {
         info.cancel();
         String windowTitle;
 
-        if (SkyblockMod.DEBUG_MODE) windowTitle = "SummumNetwork Skyblock • " + Minecraft.getInstance().getUser().getName() + " (DEBUG MODE)";
-        else windowTitle = "SummumNetwork Skyblock • " + Minecraft.getInstance().getUser().getName() + " ";
+        if (SkyblockMod.DEBUG_MODE) windowTitle = "SummumNetwork Skyblock • " + Minecraft.getInstance().getSession().getUsername() + " (DEBUG MODE)";
+        else windowTitle = "SummumNetwork Skyblock • " + Minecraft.getInstance().getSession().getUsername() + " ";
 
-        GLFW.glfwSetWindowTitle(getWindow(), windowTitle);
+        GLFW.glfwSetWindowTitle(this.getHandle(), windowTitle);
     }
 
-    @Inject(at = @At(value = "HEAD"), method = "setIcon(Ljava/io/InputStream;Ljava/io/InputStream;)V", cancellable = true)
-    public void setIcon(CallbackInfo info) {
+    @Inject(at = @At(value = "HEAD"), method = "setWindowIcon", cancellable = true)
+    public void setWindowIcon(CallbackInfo info) {
         info.cancel();
 
         try (InputStream iconStream = SkyblockMod.class.getResourceAsStream("/icon.png")) {
@@ -63,7 +63,7 @@ public abstract class MixinMainWindow {
 
             GLFWImage.Buffer icons = GLFWImage.malloc(1);
             icons.position(0).width(width).height(height).pixels(iconBuffer);
-            GLFW.glfwSetWindowIcon(getWindow(), icons);
+            GLFW.glfwSetWindowIcon(this.getHandle(), icons);
 
             icons.free();
         } catch (IOException e) {

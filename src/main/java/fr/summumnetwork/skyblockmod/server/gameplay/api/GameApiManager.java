@@ -22,18 +22,24 @@ import org.apache.commons.lang3.StringUtils;
 
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.text.SimpleDateFormat;
+import java.util.TimeZone;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 
 public class GameApiManager extends ClientHttpService {
 
     private final GameplayManager gameplayManager;
+    private final SimpleDateFormat dateFormat;
 
     private Gson gson;
     private URL baseUrl;
 
     public GameApiManager(GameplayManager gameplayManager) {
         this.gameplayManager = gameplayManager;
+
+        this.dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
+        this.dateFormat.setTimeZone(TimeZone.getTimeZone("Europe/Paris"));
     }
 
     public void init() {
@@ -136,5 +142,9 @@ public class GameApiManager extends ClientHttpService {
         } catch (MalformedURLException e) {
             throw new GameApiMalformedUrlException("Malformed GameApi Server url " + this.baseUrl + "/" + endpoint);
         }
+    }
+
+    public SimpleDateFormat getDateFormat() {
+        return dateFormat;
     }
 }

@@ -10,7 +10,6 @@ import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.afklocations.A
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.afklocations.DelafkCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.afklocations.SetafkCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.areas.AreaCommand;
-import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.crate.CrateCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.dimension.DimTpCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.home.HomeCommand;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.money.ConvertCommand;
@@ -24,7 +23,6 @@ import fr.summumnetwork.skyblockmod.server.gameplay.commands.impl.warp.WarpComma
 
 public enum CommandRegistry {
 
-    CRATE(CrateCommand.class),
     HOME(HomeCommand.class),
     CONVERT(ConvertCommand.class),
     RADIO(RadioCommand.class),

@@ -8,12 +8,16 @@ package fr.summumnetwork.skyblockmod.server.gameplay.dimensions;
 
 import com.google.common.collect.Maps;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.server.ServerManager;
+import fr.summumnetwork.skyblockmod.server.utils.ServerUtils;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.RegistryKey;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.vector.Vector2f;
 import net.minecraft.util.registry.Registry;
 import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
@@ -23,7 +27,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
-import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
 public class DimensionManager {
@@ -49,7 +52,7 @@ public class DimensionManager {
             if (!dimInfo.isPresent()) throw new RuntimeException("Failed to get DimensionInfo for " + value.getName());
 
             final DimensionInfo info = dimInfo.get();
-            final RegistryKey<World> registryKey = RegistryKey.create(Registry.DIMENSION_REGISTRY, new ResourceLocation(SkyblockMod.MOD_ID, info.getName()));
+            final RegistryKey<World> registryKey = RegistryKey.getOrCreateKey(Registry.WORLD_KEY, new ResourceLocation(SkyblockMod.MOD_ID, info.getName()));
 
             SkyblockMod.LOGGER.info("[DimensionManager] Registering " + info.getName() + " dimension");
             this.dimRegistry.put(info, registryKey);
@@ -60,7 +63,7 @@ public class DimensionManager {
         this.dimensionInfos.forEach(dimensionInfo -> {
             if (this.dimRegistry.containsKey(dimensionInfo) || dimensionInfo.getName().equals("overworld")) return;
 
-            final RegistryKey<World> registryKey = RegistryKey.create(Registry.DIMENSION_REGISTRY, new ResourceLocation(SkyblockMod.MOD_ID, dimensionInfo.getName()));
+            final RegistryKey<World> registryKey = RegistryKey.getOrCreateKey(Registry.WORLD_KEY, new ResourceLocation(SkyblockMod.MOD_ID, dimensionInfo.getName()));
 
             SkyblockMod.LOGGER.info("[DimensionManager] Registering " + dimensionInfo.getName() + " dimension");
             this.dimRegistry.put(dimensionInfo, registryKey);
@@ -74,10 +77,11 @@ public class DimensionManager {
 
             @Override
             public Entity placeEntity(Entity entity, ServerWorld currentWorld, ServerWorld destWorld, float yaw, Function<Boolean, Entity> repositionEntity) {
-                entity.setLevel(destinationWorld);
+                if (!(entity instanceof ServerPlayerEntity)) return entity;
+
+                entity.setWorld(destinationWorld);
                 destinationWorld.addDuringPortalTeleport((ServerPlayerEntity) entity);
-                entity.moveTo(dimInfo.getSpawnX(), dimInfo.getSpawnY(), dimInfo.getSpawnZ(), dimInfo.getSpawnYaw(), dimInfo.getSpawnPitch());
-                entity.teleportTo(dimInfo.getSpawnX(), dimInfo.getSpawnY(), dimInfo.getSpawnZ());
+                PlayerUtils.teleportTo((PlayerEntity) entity, new BlockPos(dimInfo.getSpawnX(), dimInfo.getSpawnY(), dimInfo.getSpawnZ()), new Vector2f(dimInfo.getSpawnYaw(), dimInfo.getSpawnPitch()));
                 return entity;
             }
 
@@ -90,7 +94,7 @@ public class DimensionManager {
         /* Change Player Respawn Point */
         BlockPos pos = new BlockPos(dimInfo.getSpawnX(), dimInfo.getSpawnY(), dimInfo.getSpawnZ());
 
-        player.setRespawnPosition(destinationWorld.dimension(), pos, 0.0f, true, false);
+        PlayerUtils.setRespawnPoint(player, destinationWorld.getDimensionKey(), pos, 0.0f, true, false);
     }
 
     public ServerWorld getWorldByName(String name) {
@@ -98,26 +102,26 @@ public class DimensionManager {
             if (!entry.getKey().getName().equals(name)) continue;
 
             RegistryKey<World> registryKey = entry.getValue();
-            return ServerManager.getServer().getLevel(registryKey);
+            return ServerManager.getServer().getWorld(registryKey);
         }
         return null;
     }
 
     public DimensionInfo getDimensionInfoByWorld(ServerWorld world) {
-        if (world.equals(ServerManager.getServer().overworld())) {
+        if (world.equals(ServerUtils.getOverworld())) {
             Optional<DimensionInfo> overworldInfo = this.dimensionInfos.stream().filter(dimensionInfo -> dimensionInfo.getName().equals("spawn")).findFirst();
             return overworldInfo.orElse(null);
         }
 
         for (Map.Entry<DimensionInfo, RegistryKey<World>> entry : this.dimRegistry.entrySet()) {
-            if (world.dimension().equals(entry.getValue())) return entry.getKey();
+            if (world.getDimensionKey().equals(entry.getValue())) return entry.getKey();
         }
         return null;
     }
 
     public Optional<ServerWorld> getWorldByResourceLocation(ResourceLocation location) {
 
-        return StreamSupport.stream(ServerManager.getServer().getAllLevels().spliterator(), false).filter(serverWorld -> serverWorld.dimension().location().equals(location)).findFirst();
+        return StreamSupport.stream(ServerManager.getServer().getWorlds().spliterator(), false).filter(serverWorld -> serverWorld.getDimensionKey().getLocation().equals(location)).findFirst();
 
     }
 }

@@ -5,9 +5,14 @@ package fr.summumnetwork.skyblockmod.client;/*
  */
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.ui.media.impl.MainMenuVideoContainer;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screen.MainMenuScreen;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TranslationTextComponent;
+
+import java.time.Duration;
+import java.time.Instant;
 
 public class ClientBootstrap {
 
@@ -16,7 +21,7 @@ public class ClientBootstrap {
     private boolean isClientInitialized;
     private Step currentStep;
     private String currentStepInformation;
-    private boolean playMainMenuVideo;
+    private boolean clientResourceLoadingFinished;
 
     public ClientBootstrap(ClientManager clientManager) {
         this.clientManager = clientManager;
@@ -29,7 +34,7 @@ public class ClientBootstrap {
         this.setCurrentStep(Step.PREPARE);
         this.prepareClientRender();
 
-        this.playMainMenuVideo = true;
+        this.clientResourceLoadingFinished = false;
         this.bootstrap();
     }
 
@@ -71,6 +76,15 @@ public class ClientBootstrap {
         this.clientManager.getVideoManager().init();
     }
 
+    public void finishResourceLoading() {
+        if (this.isClientResourceLoadingFinished()) return;
+        this.clientResourceLoadingFinished = true;
+
+        SkyblockMod.LOGGER.info(String.format("[SummumNetwork] Client started in %sms, made with <3 and have fun !", Duration.between(SkyblockMod.getStartTime(), Instant.now()).toMillis()));
+
+        Minecraft.getInstance().displayGuiScreen(new MainMenuVideoContainer());
+    }
+
     private void loadClient() {
         this.clientManager.getGameplayManager().init();
     }
@@ -99,12 +113,12 @@ public class ClientBootstrap {
         this.currentStep = currentStep;
     }
 
-    public boolean isPlayMainMenuVideo() {
-        return playMainMenuVideo;
+    public boolean isClientResourceLoadingFinished() {
+        return clientResourceLoadingFinished;
     }
 
-    public void setPlayMainMenuVideo(boolean playMainMenuVideo) {
-        this.playMainMenuVideo = playMainMenuVideo;
+    public void setClientResourceLoadingFinished(boolean clientResourceLoadingFinished) {
+        this.clientResourceLoadingFinished = clientResourceLoadingFinished;
     }
 
     public enum Step {

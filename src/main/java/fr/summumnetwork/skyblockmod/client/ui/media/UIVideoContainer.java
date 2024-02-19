@@ -69,12 +69,12 @@ public abstract class UIVideoContainer extends UIContainer {
 
     private void initPlayer() {
         final Minecraft minecraft = Minecraft.getInstance();
-        minecraft.getSoundManager().pause();
+        minecraft.getSoundHandler().pause();
 
         this.player = new VideoPlayer(null, minecraft, VideoPlayer.Memory::create);
         SkyblockMod.LOGGER.info("Playing video (" + (!controlBlocked ? "not" : "") + "blocked) (" + mrl + ")");
 
-        player.setVolume((int) (Minecraft.getInstance().options.getSoundSourceVolume(SoundCategory.MASTER)));
+        player.setVolume((int) (Minecraft.getInstance().gameSettings.getSoundLevel(SoundCategory.MASTER)));
         player.start(this.mrl);
         this.started = true;
     }
@@ -87,7 +87,7 @@ public abstract class UIVideoContainer extends UIContainer {
 
         if ((this.player.isEnded() || this.player.isStopped() || this.player.getRawPlayerState().equals(State.ERROR))
                 && this.isLoaded || this.player.getRawPlayerState().equals(State.ERROR)) {
-            this.onClose();
+            this.closeScreen();
         }
 
         if (!this.player.isStopped() || !this.player.isEnded())
@@ -107,14 +107,14 @@ public abstract class UIVideoContainer extends UIContainer {
         final float scale = 0.05f;
         final double textHeight = font.getTextHeight("AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz");
 
-        stack.pushPose();
+        stack.push();
         stack.translate(0, this.height, 0);
 
         FontRenderer.drawString(stack, font, String.format("State: %s", player.getRawPlayerState().name()), 0, -textHeight, scale, ColorUtils.WHITE.getColor());
         FontRenderer.drawString(stack, font, String.format("Time: %s (%s) / %s (%s)", dateFormat.format(new Date(player.getTime())), player.getTime(), dateFormat.format(new Date(player.getDuration())), player.getDuration()), 0, -textHeight * 2, scale, ColorUtils.WHITE.getColor());
         FontRenderer.drawString(stack, font, String.format("Media Duration: %s (%s)", dateFormat.format(new Date(player.getMediaInfoDuration())), player.getMediaInfoDuration()), 0, -textHeight * 3, scale, ColorUtils.WHITE.getColor());
 
-        stack.popPose();
+        stack.pop();
     }
 
     private void renderBlackBackground(MatrixStack stack) {
@@ -166,13 +166,13 @@ public abstract class UIVideoContainer extends UIContainer {
     }
 
     @Override
-    public void onClose() {
+    public void closeScreen() {
         this.started = false;
         this.player.stop();
-        this.minecraft.getSoundManager().resume();
+        Minecraft.getInstance().getSoundHandler().resume();
         this.player.release();
 
-        super.onClose();
+        super.closeScreen();
     }
 
     @Override
@@ -185,7 +185,7 @@ public abstract class UIVideoContainer extends UIContainer {
         if (this.controlBlocked) return super.keyPressed(pKeyCode, pScanCode, pModifiers);
 
         /* SHIFT + ESC */
-        if (Screen.hasShiftDown() && pKeyCode == GLFW.GLFW_KEY_ESCAPE) this.onClose();
+        if (Screen.hasShiftDown() && pKeyCode == GLFW.GLFW_KEY_ESCAPE) this.closeScreen();
 
         return super.keyPressed(pKeyCode, pScanCode, pModifiers);
     }

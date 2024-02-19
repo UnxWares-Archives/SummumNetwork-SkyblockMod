@@ -125,11 +125,11 @@ public class UINode {
     }
 
     public int getScaledWidth() {
-        return Minecraft.getInstance().getWindow().getGuiScaledWidth();
+        return Minecraft.getInstance().getMainWindow().getScaledWidth();
     }
 
     public int getScaledHeight() {
-        return Minecraft.getInstance().getWindow().getGuiScaledHeight();
+        return Minecraft.getInstance().getMainWindow().getScaledHeight();
     }
 
     public double getX() {

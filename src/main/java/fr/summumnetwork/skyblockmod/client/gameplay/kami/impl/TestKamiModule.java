@@ -38,13 +38,13 @@ public class TestKamiModule extends KamiModule {
 
         bufferBuilder.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
 
-        bufferBuilder.vertex(this.x, this.y, 0).color(255, 200, 255, 255).endVertex();
-        bufferBuilder.vertex(this.x, this.y + this.height, 0).color(255, 200, 255, 255).endVertex();
-        bufferBuilder.vertex(this.x + this.width, this.y + this.height, 0).color(255, 200, 255, 255).endVertex();
-        bufferBuilder.vertex(this.x + this.width, this.y, 0).color(255, 200, 255, 255).endVertex();
+        bufferBuilder.pos(this.x, this.y, 0).color(255, 200, 255, 255).endVertex();
+        bufferBuilder.pos(this.x, this.y + this.height, 0).color(255, 200, 255, 255).endVertex();
+        bufferBuilder.pos(this.x + this.width, this.y + this.height, 0).color(255, 200, 255, 255).endVertex();
+        bufferBuilder.pos(this.x + this.width, this.y, 0).color(255, 200, 255, 255).endVertex();
 
-        bufferBuilder.end();
-        WorldVertexBufferUploader.end(bufferBuilder);
+        bufferBuilder.finishDrawing();
+        WorldVertexBufferUploader.draw(bufferBuilder);
 
         RenderSystem.enableTexture();
         RenderSystem.disableBlend();

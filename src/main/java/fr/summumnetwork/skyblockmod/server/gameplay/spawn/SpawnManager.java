@@ -6,6 +6,8 @@ import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.dimensions.DimensionManager;
 import fr.summumnetwork.skyblockmod.server.objects.Spawn;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.vector.Vector2f;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.server.ServerWorld;
 
@@ -60,13 +62,12 @@ public class SpawnManager {
 
         final Spawn spawn = optionalSpawn.get();
 
-        if (!player.getLevel().dimension().location().equals(spawn.getDimension())){
+        if (!player.getServerWorld().getDimensionKey().getLocation().equals(spawn.getDimension())){
             final Optional<ServerWorld> serverWorld = gameplayManager.getDimensionManager().getWorldByResourceLocation(spawn.getDimension());
             if (!serverWorld.isPresent()) return;
             gameplayManager.getDimensionManager().changeDimension(player, serverWorld.get());
         }
-        player.moveTo(spawn.getPosition().x, spawn.getPosition().y, spawn.getPosition().z, spawn.getRotation().y, spawn.getRotation().x);
-        player.teleportTo(spawn.getPosition().x, spawn.getPosition().y, spawn.getPosition().z);
+        PlayerUtils.teleportTo(player, new BlockPos(spawn.getPosition().x, spawn.getPosition().y, spawn.getPosition().z), new Vector2f(spawn.getRotation().y, spawn.getRotation().x));
 
         PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.spawn.teleport.success"));
     }

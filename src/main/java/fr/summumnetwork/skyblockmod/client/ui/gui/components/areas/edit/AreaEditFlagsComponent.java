@@ -49,7 +49,7 @@ public class AreaEditFlagsComponent extends UIComponent {
         final TexturedButtonComponent buttonComponent = new TexturedButtonComponent(this, 0, 14, 140.5, 32, this.texture, 350, 409, 140.5f, 32f);
 
         buttonComponent.addMouseClickListeners((mouseX, mouseY, id) -> {
-            Minecraft.getInstance().setScreen(new AreaEditFlagGui(this.areaManager, this.data));
+            Minecraft.getInstance().displayGuiScreen(new AreaEditFlagGui(this.areaManager, this.data));
         });
 
         this.addChildren(buttonComponent.centerX().centerY());

@@ -36,9 +36,9 @@ public class GuiRadioVote extends Screen {
         this.addButton(new ButtonHover(guiLeft + 103, guiTop + 66, (button) -> {
             PlayerEntity player = Minecraft.getInstance().player;
 
-            player.closeContainer();
+            player.closeScreen();
 
-            Minecraft.getInstance().setScreen(new GuiRadioConfirm());
+            Minecraft.getInstance().displayGuiScreen(new GuiRadioConfirm());
         }));
     }
 
@@ -48,7 +48,7 @@ public class GuiRadioVote extends Screen {
     }
 
     private void drawBackground(MatrixStack p_230430_1_) {
-        this.minecraft.getTextureManager().bind(GUI_TEXTURE_LOCATION);
+        this.minecraft.getTextureManager().bindTexture(GUI_TEXTURE_LOCATION);
         this.blit(p_230430_1_, guiLeft, guiTop, 0, 0, this.xSize, this.ySize);
     }
 }

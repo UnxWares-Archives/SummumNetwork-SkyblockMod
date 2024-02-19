@@ -35,14 +35,14 @@ public class RPCManager {
         this.RPC.largeImageKey = "summumnetwork";
         this.RPC.details = "Chargement du jeu";
         this.RPC.smallImageKey = "summumnetwork";
-        this.RPC.smallImageText = mc.getUser().getName();
+        this.RPC.smallImageText = mc.getSession().getUsername();
         this.rpcLib.Discord_UpdatePresence(this.RPC);
         this.isStarted = true;
 
         new Thread(() -> {
             while (!Thread.currentThread().isInterrupted() && mc.isRunning() && this.isStarted) {
                 try {
-                    if (mc.screen instanceof MainMenuScreen) {
+                    if (mc.currentScreen instanceof MainMenuScreen) {
                         this.makeChanges(rpc -> {
                             rpc.details = "Dans le menu principal";
                         });

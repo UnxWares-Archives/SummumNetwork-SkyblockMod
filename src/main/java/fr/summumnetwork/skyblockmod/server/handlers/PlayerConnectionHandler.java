@@ -3,7 +3,7 @@ package fr.summumnetwork.skyblockmod.server.handlers;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
-import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaRegisterPacket;
+import fr.summumnetwork.skyblockmod.core.network.impl.server.SAreaRegisterPlayPacket;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.server.ServerManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
@@ -31,6 +31,8 @@ public class PlayerConnectionHandler {
             return;
         }
 
+        gameplayManager.createPlayerManager(player);
+
         for (ServerPlayerEntity playerEntity : ServerManager.getServer().getPlayerList().getPlayers()) {
             PlayerUtils.showInformationInChat(playerEntity, TextFormatting.WHITE + "[" + TextFormatting.GREEN + "+" + TextFormatting.WHITE + "] " + TextFormatting.GOLD + "[Créateur] " +/*Grades*/ player.getName().getString() + TextFormatting.WHITE + " vient de rentrer dans le jeu !");
         }
@@ -38,12 +40,14 @@ public class PlayerConnectionHandler {
         for (Area area : gameplayManager.getAreaManager().getAreas()) {
             final AreaPacketData data = new AreaPacketData(area);
 
-            new S2CAreaRegisterPacket(data).sendToClient(player);
+            new SAreaRegisterPlayPacket(data).sendToClient(player);
         }
     }
 
     public static void handlePlayerDisconnection(PlayerEvent.PlayerLoggedOutEvent e) {
         ServerPlayerEntity player = (ServerPlayerEntity) e.getPlayer();
+
+        gameplayManager.removePlayerManager(player);
 
         for (ServerPlayerEntity playerEntity : ServerManager.getServer().getPlayerList().getPlayers()) {
             PlayerUtils.showInformationInChat(playerEntity, TextFormatting.WHITE + "[" + TextFormatting.RED + "-" + TextFormatting.WHITE + "] " + TextFormatting.GOLD + "[Créateur] " +/*Grades*/ player.getName().getString() + TextFormatting.WHITE + " vient de partir en voyage !");

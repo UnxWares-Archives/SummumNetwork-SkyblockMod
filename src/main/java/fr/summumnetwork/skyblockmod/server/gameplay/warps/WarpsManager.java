@@ -5,6 +5,7 @@ import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import fr.summumnetwork.skyblockmod.server.objects.Warp;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.server.ServerWorld;
 
@@ -65,14 +66,13 @@ public class WarpsManager {
             }
             final Warp localWarp = optionalWarp.get();
 
-            if (!player.getLevel().dimension().location().equals(localWarp.getDimension())) {
+            if (!player.getServerWorld().getDimensionKey().getLocation().equals(localWarp.getDimension())) {
                 final Optional<ServerWorld> serverWorld = gameplayManager.getDimensionManager().getWorldByResourceLocation(localWarp.getDimension());
                 if (!serverWorld.isPresent()) return;
                 gameplayManager.getDimensionManager().changeDimension(player, serverWorld.get());
             }
 
-            player.moveTo(localWarp.getPosition().x, localWarp.getPosition().y, localWarp.getPosition().z, localWarp.getRotation().y, localWarp.getRotation().x);
-            player.teleportTo(localWarp.getPosition().x, localWarp.getPosition().y, localWarp.getPosition().z);
+            PlayerUtils.teleportTo(player, new BlockPos(localWarp.getPosition().x, localWarp.getPosition().y, localWarp.getPosition().z), localWarp.getRotation());
 
             PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.warp.teleport.success"));
 

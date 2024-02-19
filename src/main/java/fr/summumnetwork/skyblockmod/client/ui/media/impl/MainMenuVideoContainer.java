@@ -7,6 +7,7 @@ package fr.summumnetwork.skyblockmod.client.ui.media.impl;
  */
 
 import fr.summumnetwork.skyblockmod.client.ui.media.UIVideoContainer;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.MainMenuScreen;
 import net.minecraft.util.text.TranslationTextComponent;
 
@@ -24,9 +25,9 @@ public class MainMenuVideoContainer extends UIVideoContainer {
     }
 
     @Override
-    public void onClose() {
-        super.onClose();
-        this.minecraft.setScreen(new MainMenuScreen());
+    public void closeScreen() {
+        super.closeScreen();
+        Minecraft.getInstance().displayGuiScreen(new MainMenuScreen());
     }
 
     @Override

@@ -44,11 +44,11 @@ public class OldHomeCommand implements Command<CommandSource> {
     public int run(CommandContext<CommandSource> context) throws CommandSyntaxException {
         CommandSource source = (CommandSource) context.getSource();
         PlayerEntity player = (PlayerEntity) source.getEntity();
-        World world = player.level;
+        World world = player.getEntityWorld();
         ArrayList<String> homeList;
         String homeListString = "";
 
-        if (!world.isClientSide) {
+        if (!world.isRemote()) {
             if (args.size() == 0) {
                 PlayerUtils.showInformationInChat(player, ServerResponses.NO_HOME_SELECTED.getMessage());
                 return 0;

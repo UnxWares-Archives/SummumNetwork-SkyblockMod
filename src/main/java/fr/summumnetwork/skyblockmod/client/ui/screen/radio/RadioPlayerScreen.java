@@ -36,14 +36,14 @@ public class RadioPlayerScreen extends Screen {
         this.addButton(new ButtonHover(guiLeft + 67, guiTop + 72, (button) -> {
             PlayerEntity player = Minecraft.getInstance().player;
 
-            player.closeContainer();
+            player.closeScreen();
 
         }));
 
         this.addButton(new ButtonHover(guiLeft + 142, guiTop + 72, (button) -> {
             PlayerEntity player = Minecraft.getInstance().player;
 
-            player.closeContainer();
+            player.closeScreen();
 
         }));
     }
@@ -54,7 +54,7 @@ public class RadioPlayerScreen extends Screen {
     }
 
     private void drawBackground(MatrixStack p_230430_1_) {
-        this.minecraft.getTextureManager().bind(GUI_TEXTURE_LOCATION);
+        this.minecraft.getTextureManager().bindTexture(GUI_TEXTURE_LOCATION);
         this.blit(p_230430_1_, guiLeft, guiTop, 0, 0, this.xSize, this.ySize);
     }
 

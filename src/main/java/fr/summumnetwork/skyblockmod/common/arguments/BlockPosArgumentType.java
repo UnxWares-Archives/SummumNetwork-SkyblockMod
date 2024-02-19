@@ -50,10 +50,10 @@ public class BlockPosArgumentType extends AbstractArgumentType<ILocationArgument
     @Override
     public BlockPos getValue(CommandContext<CommandSource> context, String name) throws CommandSyntaxException {
         BlockPos blockpos = context.getArgument(name, ILocationArgument.class).getBlockPos(context.getSource());
-        if (!context.getSource().getLevel().hasChunkAt(blockpos)) {
+        if (!context.getSource().getWorld().isBlockLoaded(blockpos)) {
             throw new SimpleCommandExceptionType(new TranslationTextComponent("argument.pos.unloaded")).create();
         } else {
-            if (!ServerWorld.isInWorldBounds(blockpos)) {
+            if (!ServerWorld.isValid(blockpos)) {
                 throw new SimpleCommandExceptionType(new TranslationTextComponent("argument.pos.outofworld")).create();
             } else {
                 return blockpos;
@@ -68,9 +68,9 @@ public class BlockPosArgumentType extends AbstractArgumentType<ILocationArgument
         if (!s.isEmpty() && s.charAt(0) == '^') {
             collection = Collections.singleton(ISuggestionProvider.Coordinates.DEFAULT_LOCAL);
         } else {
-            collection = ((ISuggestionProvider)context.getSource()).getRelevantCoordinates();
+            collection = ((ISuggestionProvider)context.getSource()).func_217294_q();
         }
 
-        return ISuggestionProvider.suggestCoordinates(s, collection, builder, Commands.createValidator(this::parse));
+        return ISuggestionProvider.func_209000_a(s, collection, builder, Commands.predicate(this::parse));
     }
 }

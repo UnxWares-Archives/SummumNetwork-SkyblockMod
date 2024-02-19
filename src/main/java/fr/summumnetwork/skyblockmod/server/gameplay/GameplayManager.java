@@ -6,6 +6,7 @@ package fr.summumnetwork.skyblockmod.server.gameplay;
  * SummumNetwork All right Reserved
  */
 
+import com.google.common.collect.Maps;
 import com.google.gson.ExclusionStrategy;
 import com.google.gson.FieldAttributes;
 import com.google.gson.Gson;
@@ -21,6 +22,7 @@ import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreaResp
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreasArrayResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.spawn.SpawnArrayResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.spawn.SpawnResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.players.PlayerProfileResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.warps.WarpResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.warps.WarpsArrayResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.areas.AreaManager;
@@ -28,28 +30,35 @@ import fr.summumnetwork.skyblockmod.server.gameplay.azlink.AzlinkManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.clearlag.ClearlagManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.dimensions.DimensionManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.players.PlayerManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.spawn.SpawnManager;
-import fr.summumnetwork.skyblockmod.server.gameplay.sync.game.GameSyncManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.sync.PlayerSyncManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.sync.ServerSyncManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.warps.WarpsManager;
 import fr.summumnetwork.skyblockmod.server.objects.AFKLocation;
 import fr.summumnetwork.skyblockmod.server.objects.Spawn;
 import fr.summumnetwork.skyblockmod.server.objects.Warp;
+import fr.summumnetwork.skyblockmod.server.objects.players.PlayerProfile;
 import fr.summumnetwork.skyblockmod.server.utils.gson.GsonExclude;
 import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.AFKLocationGsonAdapter;
 import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.AreaGsonAdapter;
 import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.SpawnGsonAdapter;
 import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.WarpGsonAdapter;
+import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.PlayerProfileGsonAdapter;
+import net.minecraft.entity.player.ServerPlayerEntity;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.net.HttpURLConnection;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Map;
 
 public class GameplayManager {
 
     private final GameApiManager gameApiManager;
-    private final GameSyncManager gameSyncManager;
+    private final ServerSyncManager serverSyncManager;
+    private final PlayerSyncManager playerSyncManager;
     private final AzlinkManager azlinkManager;
     private final CommandManager commandManager;
     private final DimensionManager dimensionManager;
@@ -58,12 +67,14 @@ public class GameplayManager {
     private final WarpsManager warpsManager;
     private final AFKLocationsManager afkLocationsManager;
     private final ClearlagManager clearlagManager;
+    private final Map<ServerPlayerEntity, PlayerManager> playerManagers;
 
     private Gson gson;
 
     public GameplayManager() {
         this.gameApiManager = new GameApiManager(this);
-        this.gameSyncManager = new GameSyncManager(this);
+        this.serverSyncManager = new ServerSyncManager(this);
+        this.playerSyncManager = new PlayerSyncManager(this);
         this.azlinkManager = new AzlinkManager();
         this.commandManager = new CommandManager();
         this.dimensionManager = new DimensionManager();
@@ -72,6 +83,7 @@ public class GameplayManager {
         this.warpsManager = new WarpsManager(this);
         this.afkLocationsManager = new AFKLocationsManager(this);
         this.clearlagManager = new ClearlagManager();
+        this.playerManagers = Maps.newHashMap();
     }
 
     public void init() {
@@ -81,7 +93,8 @@ public class GameplayManager {
 
         SkyblockMod.LOGGER.info("[GameplayManager] Initializing Gameplay Modules !");
         this.gameApiManager.init();
-        this.gameSyncManager.init();
+        this.serverSyncManager.init();
+        this.playerSyncManager.init();
         this.azlinkManager.init();
         this.commandManager.init();
         this.dimensionManager.init();
@@ -92,7 +105,7 @@ public class GameplayManager {
         this.clearlagManager.init();
 
         /* Sync Steps */
-        this.gameSyncManager.sync();
+        this.serverSyncManager.sync();
     }
 
     private void configureGson() {
@@ -112,6 +125,8 @@ public class GameplayManager {
         builder.registerTypeAdapter(AFKLocationsArrayResponse.class, new AFKLocationsArrayResponse.TypeAdapter());
         builder.registerTypeAdapter(AFKLocationResponse.class, new AFKLocationResponse.TypeAdapter());
         builder.registerTypeAdapter(AFKLocation.class, new AFKLocationGsonAdapter());
+        builder.registerTypeAdapter(PlayerProfile.class, new PlayerProfileGsonAdapter());
+        builder.registerTypeAdapter(PlayerProfileResponse.class, new PlayerProfileResponse.TypeAdapter());
 
         builder.addSerializationExclusionStrategy(new ExclusionStrategy() {
             @Override
@@ -149,13 +164,34 @@ public class GameplayManager {
         SkyblockMod.LOGGER.info(String.format("[GameplayManager] Http Connection class patched in %sms !", Duration.between(startTime, Instant.now()).toMillis()));
     }
 
+    public void createPlayerManager(ServerPlayerEntity player) {
+        if (this.playerManagers.containsKey(player)) return;
+
+        final PlayerManager playerManager = this.playerSyncManager.getPendingManager(player.getGameProfile());
+        if (playerManager == null) {
+            player.disconnect();
+            return;
+        }
+
+        playerManager.init();
+        this.playerManagers.put(player, playerManager);
+
+        this.playerSyncManager.removePendingManager(player.getGameProfile());
+    }
+
+    public void removePlayerManager(ServerPlayerEntity player) {
+        this.playerManagers.remove(player);
+    }
+
     public void shutdown() {
-        this.gameSyncManager.shutdown();
+        this.serverSyncManager.shutdown();
         this.azlinkManager.shutdown();
     }
 
     public void throwCriticalError(String message) {
+        SkyblockMod.LOGGER.error(message);
         ServerManager.getServer().close();
+        System.exit(1);
         throw new RuntimeException(message);
     }
 
@@ -167,8 +203,12 @@ public class GameplayManager {
         return gameApiManager;
     }
 
-    public GameSyncManager getGameSyncManager() {
-        return gameSyncManager;
+    public ServerSyncManager getGameSyncManager() {
+        return serverSyncManager;
+    }
+
+    public PlayerSyncManager getPlayerSyncManager() {
+        return playerSyncManager;
     }
 
     public AzlinkManager getAzlinkManager() {
@@ -199,5 +239,9 @@ public class GameplayManager {
 
     public ClearlagManager getClearlagManager() {
         return clearlagManager;
+    }
+
+    public PlayerManager getPlayerManager(ServerPlayerEntity player) {
+        return this.playerManagers.get(player);
     }
 }

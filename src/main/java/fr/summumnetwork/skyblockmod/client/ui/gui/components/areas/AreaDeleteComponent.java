@@ -14,9 +14,7 @@ import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedButtonComponent;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
-import fr.summumnetwork.skyblockmod.core.network.impl.c2s.C2SAreaDeletePacket;
-
-import java.util.Comparator;
+import fr.summumnetwork.skyblockmod.core.network.impl.client.CAreaDeletePlayPacket;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -48,8 +46,8 @@ public class AreaDeleteComponent extends UIComponent {
         deleteButton.addMouseClickListeners((mouseX, mouseY, id) -> {
             if (area.isDefault()) return;
 
-            new C2SAreaDeletePacket(new AreaPacketData(area)).sendToServer();
-            SkyblockMod.getClientManager().getGameplayManager().getMinecraft().setScreen(null);
+            new CAreaDeletePlayPacket(new AreaPacketData(area)).sendToServer();
+            SkyblockMod.getClientManager().getGameplayManager().getMinecraft().displayGuiScreen(null);
         });
 
         this.addChildren(deleteButton.centerX().centerY());

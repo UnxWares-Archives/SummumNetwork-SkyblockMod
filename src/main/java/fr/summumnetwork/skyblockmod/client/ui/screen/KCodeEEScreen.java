@@ -24,8 +24,8 @@ public class KCodeEEScreen extends Screen {
 
     @Override
     protected void init() {
-        this.scaledWidth = this.minecraft.getWindow().getGuiScaledWidth();
-        this.scaledHeight = this.minecraft.getWindow().getGuiScaledHeight();
+        this.scaledWidth = this.minecraft.getMainWindow().getScaledWidth();
+        this.scaledHeight = this.minecraft.getMainWindow().getScaledHeight();
         this.currentTick = 0;
         this.textureIndex = 0;
     }
@@ -48,21 +48,21 @@ public class KCodeEEScreen extends Screen {
 
     private void drawBackground(MatrixStack matrixStack) {
         Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferBuilder = tessellator.getBuilder();
+        BufferBuilder bufferBuilder = tessellator.getBuffer();
 
-        GlStateManager._enableBlend();
-        GlStateManager._blendFunc(GL30.GL_SRC_ALPHA, GL30.GL_ONE_MINUS_SRC_ALPHA);
+        GlStateManager.enableBlend();
+        GlStateManager.blendFunc(GL30.GL_SRC_ALPHA, GL30.GL_ONE_MINUS_SRC_ALPHA);
 
-        minecraft.getTextureManager().bind(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/ee/kcode-" + this.textureIndex + ".png"));
+        minecraft.getTextureManager().bindTexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/ee/kcode-" + this.textureIndex + ".png"));
 
         bufferBuilder.begin(7, DefaultVertexFormats.POSITION_TEX);
-        bufferBuilder.vertex(0, 0, 0).uv(0, 0).endVertex();
-        bufferBuilder.vertex(0, scaledHeight, 0).uv(0, 1).endVertex();
-        bufferBuilder.vertex(scaledWidth, scaledHeight, 0).uv(1, 1).endVertex();
-        bufferBuilder.vertex(scaledWidth, 0, 0).uv(1, 0).endVertex();
-        tessellator.end();
+        bufferBuilder.pos(0, 0, 0).tex(0, 0).endVertex();
+        bufferBuilder.pos(0, scaledHeight, 0).tex(0, 1).endVertex();
+        bufferBuilder.pos(scaledWidth, scaledHeight, 0).tex(1, 1).endVertex();
+        bufferBuilder.pos(scaledWidth, 0, 0).tex(1, 0).endVertex();
+        tessellator.draw();
 
-        GlStateManager._bindTexture(0);
-        GlStateManager._disableBlend();
+        GlStateManager.bindTexture(0);
+        GlStateManager.disableBlend();
     }
 }

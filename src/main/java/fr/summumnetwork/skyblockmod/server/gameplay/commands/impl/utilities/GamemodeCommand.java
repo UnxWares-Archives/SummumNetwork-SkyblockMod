@@ -25,18 +25,18 @@ public class GamemodeCommand extends CommandExecutor {
 
     @CommandHandler(parameters = {StringArgumentType.class})
     public int handle(CommandContext<CommandSource> context, String gamemode) throws CommandSyntaxException {
-        ServerPlayerEntity player = context.getSource().getPlayerOrException();
+        ServerPlayerEntity player = context.getSource().asPlayer();
         if (gamemode.equals("0") || gamemode.equals("survival")) {
-            player.setGameMode(GameType.SURVIVAL);
+            player.setGameType(GameType.SURVIVAL);
             PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.gamemode.set.survival"));
         } else if (gamemode.equals("1") || gamemode.equals("creative")) {
-            player.setGameMode(GameType.CREATIVE);
+            player.setGameType(GameType.CREATIVE);
             PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.gamemode.set.creative"));
         } else if (gamemode.equals("2") || gamemode.equals("adventure")){
-            player.setGameMode(GameType.ADVENTURE);
+            player.setGameType(GameType.ADVENTURE);
             PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.gamemode.set.adventure"));
         } else if (gamemode.equals("3") || gamemode.equals("spectator")){
-            player.setGameMode(GameType.SPECTATOR);
+            player.setGameType(GameType.SPECTATOR);
             PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.gamemode.set.spectator"));
         } else {
             PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.gamemode.set.error"));

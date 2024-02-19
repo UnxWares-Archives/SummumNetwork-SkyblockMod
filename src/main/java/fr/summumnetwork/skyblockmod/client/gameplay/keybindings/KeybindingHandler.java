@@ -6,6 +6,6 @@ import net.minecraftforge.client.event.InputEvent;
 public class KeybindingHandler {
 
     public static void handleKeybinding(InputEvent.KeyInputEvent e) {
-        if (KeybindingRegistry.KAMI_MAIN_SCREEN.consumeClick()) SkyblockMod.getClientManager().getGameplayManager().getKamiModulesManager().showKamiMainScreen();
+        if (KeybindingRegistry.KAMI_MAIN_SCREEN.isPressed()) SkyblockMod.getClientManager().getGameplayManager().getKamiModulesManager().showKamiMainScreen();
     }
 }

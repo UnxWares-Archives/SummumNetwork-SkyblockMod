@@ -1,6 +1,7 @@
 package fr.summumnetwork.skyblockmod.server.handlers;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.core.network.NetworkManager;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ServerResponses;
 import fr.summumnetwork.skyblockmod.server.enums.BlockedInteractionsItems;
@@ -9,6 +10,7 @@ import fr.summumnetwork.skyblockmod.server.gameplay.farm.FarmManager;
 import fr.summumnetwork.skyblockmod.server.handlers.events.PlayerMoveEvent;
 import fr.summumnetwork.skyblockmod.server.handlers.events.PlayerStayEvent;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.network.PacketBuffer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
@@ -20,6 +22,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.network.NetworkEvent;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -41,37 +44,8 @@ public class ServerEventHandler {
     }
 
     @SubscribeEvent
-    public static void onBlockBreak(final BlockEvent.BreakEvent e) {
-        PlayerEntity player = e.getPlayer();
-
-        switch (player.level.toString()) {
-            case "ServerLevel[farm]":
-                FarmManager.blockBreak(e);
-                break;
-        }
-    }
-
-    @SubscribeEvent
     public static void onPlayerInteract(final PlayerInteractEvent e) {
         BlockedInteractionsItems.BlockedInteractionsItemsHandler.handlePlayerInteractions(e);
-    }
-
-    @SubscribeEvent
-    public static void onAttackEntity(final AttackEntityEvent e) {
-        //TODO MOVE LATER
-        if (!(e.getTarget() instanceof PlayerEntity)) return;
-        if (!e.getPlayer().level.toString().equals("ServerLevel[arena]")) return;
-        e.setCanceled(true);
-        PlayerUtils.showInformationInChat(e.getPlayer(), ServerResponses.DONT_PVP_HERE.getMessage());
-    }
-
-    @SubscribeEvent
-    public static void onLivingFall(final LivingFallEvent event) {
-        //TODO MOVE LATER
-        if (!(event.getEntity() instanceof PlayerEntity)) return;
-        if (event.getEntity().level.toString().equals("ServerLevel[arena]")) return;
-
-        event.setCanceled(true);
     }
 
     @SubscribeEvent
@@ -100,4 +74,5 @@ public class ServerEventHandler {
     public static void playerStay(PlayerStayEvent event) {
         AFKEventHandler.handlePlayerAFKStay(event);
     }
+
 }

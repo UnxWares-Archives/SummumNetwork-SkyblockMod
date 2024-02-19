@@ -8,7 +8,7 @@ import fr.summumnetwork.skyblockmod.client.ui.gui.containers.AreaAvailableGui;
 import fr.summumnetwork.skyblockmod.client.ui.gui.containers.AreaEditGui;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
-import fr.summumnetwork.skyblockmod.core.network.impl.c2s.C2SAreaUpdatePacket;
+import fr.summumnetwork.skyblockmod.core.network.impl.client.CAreaUpdatePlayPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.text.StringTextComponent;
 
@@ -59,24 +59,24 @@ public class AreaManager {
     }
 
     public void showAvailableMenu() {
-        this.gameplayManager.getMinecraft().setScreen(new AreaAvailableGui(this));
+        this.gameplayManager.getMinecraft().displayGuiScreen(new AreaAvailableGui(this));
     }
 
     public void showEditMenu(Area area) {
-        this.gameplayManager.getMinecraft().setScreen(new AreaEditGui(this, area));
+        this.gameplayManager.getMinecraft().displayGuiScreen(new AreaEditGui(this, area));
     }
 
     public void applyEditedAreaChanges() {
-        new C2SAreaUpdatePacket(this.editingArea).sendToServer();
+        new CAreaUpdatePlayPacket(this.editingArea).sendToServer();
         this.editingArea = null;
 
-        SkyblockMod.getClientManager().getGameplayManager().getMinecraft().setScreen(null);
+        SkyblockMod.getClientManager().getGameplayManager().getMinecraft().displayGuiScreen(null);
     }
 
     public void enterArea(Area area) {
         this.setCurrentArea(area);
 
-        Minecraft.getInstance().gui.getChat().addMessage(new StringTextComponent("[ClientMessage] You entered area " + area.getName()));
+        Minecraft.getInstance().ingameGUI.getChatGUI().func_238495_b_(new StringTextComponent("[ClientMessage] You entered area " + area.getName()));
     }
 
     public void onLoggedOut() {

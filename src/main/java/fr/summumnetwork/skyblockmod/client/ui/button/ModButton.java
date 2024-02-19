@@ -34,7 +34,7 @@ public class ModButton extends ModWidget {
             if (p_231046_1_ != 257 && p_231046_1_ != 32 && p_231046_1_ != 335) {
                 return false;
             } else {
-                this.playDownSound(Minecraft.getInstance().getSoundManager());
+                this.playDownSound(Minecraft.getInstance().getSoundHandler());
                 this.onPress();
                 return true;
             }

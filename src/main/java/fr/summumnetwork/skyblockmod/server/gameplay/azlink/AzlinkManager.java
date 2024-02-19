@@ -121,12 +121,12 @@ public class AzlinkManager {
     private void dispatchCommands(Map<String, List<String>> commands) {
         for (Map.Entry<String, List<String>> entry : commands.entrySet()) {
             final String playerName = entry.getKey();
-            final ServerPlayerEntity player = ServerManager.getServer().getPlayerList().getPlayerByName(playerName);
+            final ServerPlayerEntity player = ServerManager.getServer().getPlayerList().getPlayerByUsername(playerName);
 
             for (String command : entry.getValue()) {
-                ServerManager.getServer().getCommands().performCommand(ServerManager.getServer().createCommandSourceStack(),
+                ServerManager.getServer().getCommandManager().handleCommand(ServerManager.getServer().getCommandSource(),
                         command.replace("{player}", playerName)
-                        .replace("{uuid}", player != null ? player.getUUID().toString() : "?"));
+                        .replace("{uuid}", player != null ? player.getUniqueID().toString() : "?"));
             }
         }
     }
@@ -147,21 +147,21 @@ public class AzlinkManager {
     private AzlinkServerData getServerData(boolean fullData) {
         List<AzlinkPlayerData> players = Lists.newArrayList();
         ServerManager.getServer().getPlayerList().getPlayers()
-                .forEach(player -> players.add(new AzlinkPlayerData(player.getName().getString(), player.getUUID())));
+                .forEach(player -> players.add(new AzlinkPlayerData(player.getName().getString(), player.getUniqueID())));
         final int maxPlayers = ServerManager.getServer().getMaxPlayers();
         final double cpuUsage = SystemUtils.getCpuUsage();
 
-        final String version = ServerManager.getServer().getServerVersion();
+        final String version = ServerManager.getServer().getMinecraftVersion();
         final AzlinkSystemData system = fullData ? new AzlinkSystemData(SystemUtils.getMemoryUsage(), cpuUsage) : null;
-        final AzlinkWorldData world = fullData ? new AzlinkWorldData(TpsMonitor.getServerTps(), Streams.stream(ServerManager.getServer().getAllLevels())
-                .mapToInt(w -> w.getChunkSource().getLoadedChunksCount())
-                .sum(), Streams.stream(ServerManager.getServer().getAllLevels())
-                .mapToInt(w -> Iterables.size(w.getAllEntities()))
+        final AzlinkWorldData world = fullData ? new AzlinkWorldData(TpsMonitor.getServerTps(), Streams.stream(ServerManager.getServer().getWorlds())
+                .mapToInt(w -> w.getChunkProvider().getLoadedChunksCount())
+                .sum(), Streams.stream(ServerManager.getServer().getWorlds())
+                .mapToInt(w -> Iterables.size(w.getEntitiesIteratable()))
                 .sum()) : null;
         final AzlinkPlatformData data = new AzlinkPlatformData(
                 AzlinkPlatformData.AzlinkPlatformType.FORGE,
                 new AzlinkPlatformData.AzlinkPlatformInfo(AzlinkPlatformData.AzlinkPlatformType.FORGE.getName(),
-                        ServerManager.getServer().getServerVersion()));
+                        ServerManager.getServer().getMinecraftVersion()));
         return new AzlinkServerData(data, version, players, maxPlayers, system, world, fullData);
     }
 

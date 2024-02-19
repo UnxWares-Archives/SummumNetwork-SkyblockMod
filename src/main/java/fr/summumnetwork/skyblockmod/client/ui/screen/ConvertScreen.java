@@ -17,51 +17,55 @@ public class ConvertScreen extends ContainerScreen<ConvertContainer> {
     public ConvertScreen(ConvertContainer container, PlayerInventory playerInventory, ITextComponent title) {
         super(container, playerInventory, title);
 
-        this.imageWidth = 256;
-        this.imageHeight = 214;
+        this.width = 256;
+        this.height = 214;
     }
 
     @Override
     public void render(MatrixStack matrixStack, int mouseX, int mouseY, float partialTicks) {
         this.renderBackground(matrixStack);
-        ConvertContainer.ConvertSlot convertSlot = this.menu.getConvertSlot();
+        ConvertContainer.ConvertSlot convertSlot = this.container.getConvertSlot();
 
-        this.menu.slots.remove(convertSlot);
+        this.container.inventorySlots.remove(convertSlot);
         super.render(matrixStack, mouseX, mouseY, partialTicks);
-        this.menu.slots.add(convertSlot);
+        this.container.inventorySlots.add(convertSlot);
 
-        if (this.isHovering(convertSlot.x, convertSlot.y, convertSlot.getWidth(), convertSlot.getHeight(), mouseX, mouseY) && convertSlot.isActive()) {
+        if (this.isHovering(convertSlot.xPos, convertSlot.yPos, convertSlot.getWidth(), convertSlot.getHeight(), mouseX, mouseY) && convertSlot.isEnabled()) {
             this.hoveredSlot = convertSlot;
             RenderSystem.disableDepthTest();
             RenderSystem.colorMask(true, true, true, false);
 
-            int slotColor = this.getSlotColor(convertSlot.x);
-            this.fillGradient(matrixStack, this.leftPos + convertSlot.x, this.topPos + convertSlot.y, this.leftPos + convertSlot.x + convertSlot.getWidth(), this.topPos + convertSlot.y + convertSlot.getHeight(), slotColor, slotColor);
+            int slotColor = this.getSlotColor(convertSlot.xPos);
+            this.fillGradient(matrixStack, this.guiLeft + convertSlot.xPos, this.guiTop + convertSlot.yPos, this.guiLeft + convertSlot.xPos + convertSlot.getWidth(), this.guiTop + convertSlot.yPos + convertSlot.getHeight(), slotColor, slotColor);
             RenderSystem.colorMask(true, true, true, true);
             RenderSystem.enableDepthTest();
         }
 
-        this.renderTooltip(matrixStack, mouseX, mouseY);
+        this.renderHoveredTooltip(matrixStack, mouseX, mouseY);
+    }
+
+    @Override
+    protected void drawGuiContainerForegroundLayer(MatrixStack p_230451_1_, int p_230451_2_, int p_230451_3_) {
+        
+    }
+
+    @Override
+    protected void renderHoveredTooltip(MatrixStack p_230459_1_, int p_230459_2_, int p_230459_3_) {
+    }
+
+    @Override
+    protected void drawGuiContainerBackgroundLayer(MatrixStack matrixStack, float v, int i, int i1) {
+        RenderSystem.color4f(1.0F, 1.0F, 1.0F, 1.0F);
+        this.minecraft.getTextureManager().bindTexture(BACKGROUND);
+        this.blit(matrixStack, (this.width - this.xSize) / 2, (this.height - this.ySize) / 2, 0, 0, this.xSize, this.ySize);
     }
 
     public boolean isHovering(Slot slot, double mouseX, double mouseY) {
-        return slot instanceof ConvertContainer.ConvertSlot || this.isHovering(slot.x, slot.y, 16, 16, mouseX, mouseY);
+        return slot instanceof ConvertContainer.ConvertSlot || this.isHovering(slot.xPos, slot.yPos, 16, 16, mouseX, mouseY);
     }
 
 
     public boolean isHovering(int x, int y, int width, int height, double mouseX, double mouseY) {
-        return mouseX >= this.leftPos + x - 1 && mouseX <= this.leftPos + x + width + 1 && mouseY >= this.topPos + y - 1 && mouseY <= this.topPos + y + height + 1;
-    }
-
-    @Override
-    protected void renderLabels(MatrixStack p_230451_1_, int p_230451_2_, int p_230451_3_) {
-
-    }
-
-    @Override
-    protected void renderBg(MatrixStack matrixStack, float partialTicks, int mouseX, int mouseY) {
-        RenderSystem.color4f(1.0F, 1.0F, 1.0F, 1.0F);
-        this.minecraft.getTextureManager().bind(BACKGROUND);
-        this.blit(matrixStack, (this.width - this.imageWidth) / 2, (this.height - this.imageHeight) / 2, 0, 0, this.imageWidth, this.imageHeight);
+        return mouseX >= this.guiLeft + x - 1 && mouseX <= this.guiLeft + x + width + 1 && mouseY >= this.guiTop + y - 1 && mouseY <= this.guiTop + y + height + 1;
     }
 }

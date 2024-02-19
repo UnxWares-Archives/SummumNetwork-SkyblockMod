@@ -54,15 +54,15 @@ public class VideoLanScreen extends Screen {
         super(new StringTextComponent(""));
 
         Minecraft minecraft = Minecraft.getInstance();
-        Minecraft.getInstance().getSoundManager().pause();
+        Minecraft.getInstance().getSoundHandler().pause();
 
         this.volume = volume;
         this.controlBlocked = controlBlocked;
 
         this.player = new VideoPlayer(null, minecraft, VideoPlayer.Memory::create);
-        SkyblockMod.LOGGER.info("Playing video (" + (!controlBlocked ? "not" : "") + "blocked) (" + url + " with volume: " + (int) (Minecraft.getInstance().options.getSoundSourceVolume(SoundCategory.MASTER) * volume));
+        SkyblockMod.LOGGER.info("Playing video (" + (!controlBlocked ? "not" : "") + "blocked) (" + url + " with volume: " + (int) (Minecraft.getInstance().gameSettings.getSoundLevel(SoundCategory.MASTER) * volume));
 
-        player.setVolume((int) (Minecraft.getInstance().options.getSoundSourceVolume(SoundCategory.MASTER) * volume));
+        player.setVolume((int) (Minecraft.getInstance().gameSettings.getSoundLevel(SoundCategory.MASTER) * volume));
         player.start(url);
         started = true;
     }
@@ -163,7 +163,7 @@ public class VideoLanScreen extends Screen {
     }
 
     private void draw(MatrixStack stack, String text, int height) {
-        drawString(stack, Minecraft.getInstance().font, text, 5, height, 0xffffff);
+        drawString(stack, Minecraft.getInstance().fontRenderer, text, 5, height, 0xffffff);
     }
 
     @Override
@@ -182,14 +182,14 @@ public class VideoLanScreen extends Screen {
                 volume += 5;
             } else {
                 volume = 100;
-                float masterVolume = Minecraft.getInstance().options.getSoundSourceVolume(SoundCategory.MASTER);
+                float masterVolume = Minecraft.getInstance().gameSettings.getSoundLevel(SoundCategory.MASTER);
                 if (masterVolume <= 0.95)
-                    Minecraft.getInstance().options.setSoundCategoryVolume(SoundCategory.MASTER, masterVolume + 0.1F);
+                    Minecraft.getInstance().gameSettings.setSoundLevel(SoundCategory.MASTER, masterVolume + 0.1F);
                 else
-                    Minecraft.getInstance().options.setSoundCategoryVolume(SoundCategory.MASTER, 1);
+                    Minecraft.getInstance().gameSettings.setSoundLevel(SoundCategory.MASTER, 1);
             }
 
-            float actualVolume = Minecraft.getInstance().options.getSoundSourceVolume(SoundCategory.MASTER);
+            float actualVolume = Minecraft.getInstance().gameSettings.getSoundLevel(SoundCategory.MASTER);
             float newVolume = volume * actualVolume;
             SkyblockMod.LOGGER.info("Volume UP to: " + newVolume);
             player.setVolume((int) newVolume);
@@ -202,7 +202,7 @@ public class VideoLanScreen extends Screen {
             } else {
                 volume = 0;
             }
-            float actualVolume = Minecraft.getInstance().options.getSoundSourceVolume(SoundCategory.MASTER);
+            float actualVolume = Minecraft.getInstance().gameSettings.getSoundLevel(SoundCategory.MASTER);
             float newVolume = volume * actualVolume;
             SkyblockMod.LOGGER.info("Volume DOWN to: " + newVolume);
             player.setVolume((int) newVolume);
@@ -255,17 +255,17 @@ public class VideoLanScreen extends Screen {
         if (started) {
             started = false;
             player.stop();
-            Minecraft.getInstance().getSoundManager().resume();
-            GlStateManager._deleteTexture(videoTexture);
+            Minecraft.getInstance().getSoundHandler().resume();
+            GlStateManager.deleteTexture(videoTexture);
             player.release();
         }
     }
 
     @Override
     protected void init() {
-        if (Minecraft.getInstance().screen != null) {
-            this.width = Minecraft.getInstance().screen.width;
-            this.height = Minecraft.getInstance().screen.height;
+        if (Minecraft.getInstance().currentScreen != null) {
+            this.width = Minecraft.getInstance().currentScreen.width;
+            this.height = Minecraft.getInstance().currentScreen.height;
         }
         super.init();
     }

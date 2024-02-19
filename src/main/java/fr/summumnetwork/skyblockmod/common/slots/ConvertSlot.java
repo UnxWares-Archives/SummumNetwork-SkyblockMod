@@ -52,7 +52,7 @@ public class ConvertSlot {
     }
 
     public ItemStack getItem() {
-        return this.container.getItem(this.slot);
+        return this.container.getStackInSlot(this.slot);
     }
 
     public boolean hasItem() {
@@ -60,16 +60,16 @@ public class ConvertSlot {
     }
 
     public void set(ItemStack p_75215_1_) {
-        this.container.setItem(this.slot, p_75215_1_);
+        this.container.setInventorySlotContents(this.slot, p_75215_1_);
         this.setChanged();
     }
 
     public void setChanged() {
-        this.container.setChanged();
+        this.container.markDirty();
     }
 
     public int getMaxStackSize() {
-        return this.container.getMaxStackSize();
+        return this.container.getInventoryStackLimit();
     }
 
     public int getMaxStackSize(ItemStack p_178170_1_) {
@@ -83,7 +83,7 @@ public class ConvertSlot {
     }
 
     public ItemStack remove(int p_75209_1_) {
-        return this.container.removeItem(this.slot, p_75209_1_);
+        return this.container.decrStackSize(this.slot, p_75209_1_);
     }
 
     public boolean mayPickup(PlayerEntity p_82869_1_) {

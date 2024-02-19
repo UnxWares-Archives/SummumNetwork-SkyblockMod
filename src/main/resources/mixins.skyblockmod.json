@@ -6,14 +6,19 @@
   "client": [
     "client.MixinClientWorld",
     "client.MixinClientWorld$MixinClientWorldInfo",
+    "client.MixinConnectingScreen",
     "client.MixinContainerScreen",
+    "client.MixinDownloadTerrainScreen",
     "client.MixinEarlyLoaderGUI",
     "client.MixinMainMenuScreen",
     "client.MixinMainWindow",
     "client.MixinMinecraft",
+    "client.MixinNetworkHooks",
     "client.MixinResourceLoadProgressGui"
   ],
   "server": [
+    "server.network.MixinFMLHandshakeHandler",
+    "server.network.MixinNetworkHooks"
   ],
   "injectors": {
     "defaultRequire": 1

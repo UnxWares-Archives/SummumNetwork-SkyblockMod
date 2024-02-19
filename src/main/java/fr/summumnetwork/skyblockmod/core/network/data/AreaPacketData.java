@@ -54,8 +54,8 @@ public class AreaPacketData implements IPacketData {
 
     @Override
     public void read(PacketBuffer input) {
-        this.id = input.readUtf();
-        this.name = input.readUtf();
+        this.id = input.readString();
+        this.name = input.readString();
         this.priority = input.readInt();
         this.isDefault = input.readBoolean();
         this.time = input.readLong();
@@ -66,7 +66,7 @@ public class AreaPacketData implements IPacketData {
         final int flagsSize = input.readInt();
         this.flags = Maps.newHashMap();
         for (int i = 0; i < flagsSize; i++) {
-            AreaFlag flag = input.readEnum(AreaFlag.class);
+            AreaFlag flag = input.readEnumValue(AreaFlag.class);
             this.flags.put(flag, input.readBoolean());
         }
 
@@ -77,8 +77,8 @@ public class AreaPacketData implements IPacketData {
 
     @Override
     public void write(PacketBuffer output) {
-        output.writeUtf(this.id);
-        output.writeUtf(this.name);
+        output.writeString(this.id);
+        output.writeString(this.name);
         output.writeInt(this.priority);
         output.writeBoolean(this.isDefault);
         output.writeLong(this.time);
@@ -88,17 +88,17 @@ public class AreaPacketData implements IPacketData {
 
         output.writeInt(this.flags.size());
         for (Map.Entry<AreaFlag, Boolean> entry : this.flags.entrySet()) {
-            output.writeEnum(entry.getKey());
+            output.writeEnumValue(entry.getKey());
             output.writeBoolean(entry.getValue());
         }
 
         output.writeResourceLocation(this.dimension);
-        output.writeDouble(this.aPosition.x());
-        output.writeDouble(this.aPosition.y());
-        output.writeDouble(this.aPosition.z());
-        output.writeDouble(this.bPosition.x());
-        output.writeDouble(this.bPosition.y());
-        output.writeDouble(this.bPosition.z());
+        output.writeDouble(this.aPosition.getX());
+        output.writeDouble(this.aPosition.getY());
+        output.writeDouble(this.aPosition.getZ());
+        output.writeDouble(this.bPosition.getX());
+        output.writeDouble(this.bPosition.getY());
+        output.writeDouble(this.bPosition.getZ());
     }
 
     public Area getArea() {

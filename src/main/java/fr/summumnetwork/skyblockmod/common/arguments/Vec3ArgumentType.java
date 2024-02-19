@@ -41,10 +41,10 @@ public class Vec3ArgumentType extends AbstractArgumentType<ILocationArgument> {
         if (!s.isEmpty() && s.charAt(0) == '^') {
             collection = Collections.singleton(ISuggestionProvider.Coordinates.DEFAULT_LOCAL);
         } else {
-            collection = ((ISuggestionProvider)context.getSource()).getAbsoluteCoordinates();
+            collection = ((ISuggestionProvider)context.getSource()).func_217293_r();
         }
 
-        return ISuggestionProvider.suggestCoordinates(s, collection, builder, Commands.createValidator(this::parse));
+        return ISuggestionProvider.func_209000_a(s, collection, builder, Commands.predicate(this::parse));
     }
 
     @Override

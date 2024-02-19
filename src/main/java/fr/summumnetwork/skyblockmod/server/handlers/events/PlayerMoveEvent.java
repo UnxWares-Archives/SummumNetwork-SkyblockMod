@@ -31,11 +31,11 @@ public class PlayerMoveEvent extends Event {
         if (event.phase == TickEvent.Phase.START) return;
         ServerPlayerEntity player = (ServerPlayerEntity) event.player;
         if (!playerPositionList.containsKey(player)){
-            playerPositionList.put(player, player.position());
+            playerPositionList.put(player, player.getPositionVec());
             return;
         }
-        if (playerPositionList.get(player) != player.position()) {
-            playerPositionList.replace(player, player.position());
+        if (playerPositionList.get(player) != player.getPositionVec()) {
+            playerPositionList.replace(player, player.getPositionVec());
             MinecraftForge.EVENT_BUS.post(new PlayerMoveEvent(player));
         } else {
             MinecraftForge.EVENT_BUS.post(new PlayerStayEvent(player));

@@ -32,7 +32,7 @@ public enum BlockedItems {
 
         public static void handlePlayerTick(TickEvent.PlayerTickEvent e) {
             PlayerInventory inventory = e.player.inventory;
-            NonNullList<ItemStack> items = inventory.items;
+            NonNullList<ItemStack> items = inventory.mainInventory;
 
             for (ItemStack stack : items) {
                 Item item = stack.getItem();
@@ -40,7 +40,7 @@ public enum BlockedItems {
                 BlockedItems.stream()
                         .filter(i -> ForgeRegistries.ITEMS.getValue(new ResourceLocation(i.getItem())) == item)
                         .forEach(i -> {
-                            inventory.removeItem(stack);
+                            inventory.deleteStack(stack);
                         });
             }
         }

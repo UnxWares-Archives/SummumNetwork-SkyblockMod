@@ -229,7 +229,7 @@ public class UIUtils {
      */
     private static void drawTexturedRect(UITexture texture, double x, double y, double width, double height, float uMin, float vMin, float uMax, float vMax) {
         Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferBuilder = tessellator.getBuilder();
+        BufferBuilder bufferBuilder = tessellator.getBuffer();
 
         RenderSystem.enableBlend();
         RenderSystem.enableBlend();
@@ -237,15 +237,15 @@ public class UIUtils {
 
         RenderSystem.enableTexture();
         RenderSystem.activeTexture(GL20.GL_TEXTURE0);
-        minecraft.getTextureManager().bind(texture.getTexture());
+        minecraft.getTextureManager().bindTexture(texture.getTexture());
 
         bufferBuilder.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_TEX);
-        bufferBuilder.vertex(x, y, 0).uv(uMin, vMin).endVertex();
-        bufferBuilder.vertex(x, y + height, 0).uv(uMin, vMax).endVertex();
-        bufferBuilder.vertex(x + width, y + height, 0).uv(uMax, vMax).endVertex();
-        bufferBuilder.vertex(x + width, y, 0).uv(uMax, vMin).endVertex();
-        bufferBuilder.end();
-        WorldVertexBufferUploader.end(bufferBuilder);
+        bufferBuilder.pos(x, y, 0).tex(uMin, vMin).endVertex();
+        bufferBuilder.pos(x, y + height, 0).tex(uMin, vMax).endVertex();
+        bufferBuilder.pos(x + width, y + height, 0).tex(uMax, vMax).endVertex();
+        bufferBuilder.pos(x + width, y, 0).tex(uMax, vMin).endVertex();
+        bufferBuilder.finishDrawing();
+        WorldVertexBufferUploader.draw(bufferBuilder);
 
         RenderSystem.bindTexture(0);
         RenderSystem.disableBlend();
@@ -338,19 +338,19 @@ public class UIUtils {
         float b = color.getBlue() / 255.0F;
 
         Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferBuilder = tessellator.getBuilder();
+        BufferBuilder bufferBuilder = tessellator.getBuffer();
 
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableTexture();
 
         bufferBuilder.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
-        bufferBuilder.vertex(x, y, 0).color(r, g, b, 1.0f).endVertex();
-        bufferBuilder.vertex(x, y + height, 0).color(r, g, b, 1.0f).endVertex();
-        bufferBuilder.vertex(x + width, y + height, 0).color(r, g, b, 1.0f).endVertex();
-        bufferBuilder.vertex(x + width, y, 0).color(r, g, b, 1.0f).endVertex();
-        bufferBuilder.end();
-        WorldVertexBufferUploader.end(bufferBuilder);
+        bufferBuilder.pos(x, y, 0).color(r, g, b, 1.0f).endVertex();
+        bufferBuilder.pos(x, y + height, 0).color(r, g, b, 1.0f).endVertex();
+        bufferBuilder.pos(x + width, y + height, 0).color(r, g, b, 1.0f).endVertex();
+        bufferBuilder.pos(x + width, y, 0).color(r, g, b, 1.0f).endVertex();
+        bufferBuilder.finishDrawing();
+        WorldVertexBufferUploader.draw(bufferBuilder);
 
         RenderSystem.enableTexture();
         RenderSystem.disableBlend();
@@ -448,19 +448,19 @@ public class UIUtils {
         float b = color.getBlue() / 255.0F;
 
         Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferBuilder = tessellator.getBuilder();
+        BufferBuilder bufferBuilder = tessellator.getBuffer();
 
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableTexture();
 
         bufferBuilder.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
-        bufferBuilder.vertex(x, y, 0).color(r, g, b, alpha).endVertex();
-        bufferBuilder.vertex(x, y + height, 0).color(r, g, b, alpha).endVertex();
-        bufferBuilder.vertex(x + width, y + height, 0).color(r, g, b, alpha).endVertex();
-        bufferBuilder.vertex(x + width, y, 0).color(r, g, b, alpha).endVertex();
-        bufferBuilder.end();
-        WorldVertexBufferUploader.end(bufferBuilder);
+        bufferBuilder.pos(x, y, 0).color(r, g, b, alpha).endVertex();
+        bufferBuilder.pos(x, y + height, 0).color(r, g, b, alpha).endVertex();
+        bufferBuilder.pos(x + width, y + height, 0).color(r, g, b, alpha).endVertex();
+        bufferBuilder.pos(x + width, y, 0).color(r, g, b, alpha).endVertex();
+        bufferBuilder.finishDrawing();
+        WorldVertexBufferUploader.draw(bufferBuilder);
 
         RenderSystem.enableTexture();
         RenderSystem.disableBlend();
@@ -507,7 +507,7 @@ public class UIUtils {
         float b = color.getBlue() / 255.0F;
 
         Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferBuilder = tessellator.getBuilder();
+        BufferBuilder bufferBuilder = tessellator.getBuffer();
 
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
@@ -515,10 +515,10 @@ public class UIUtils {
         RenderSystem.lineWidth((float) width);
 
         bufferBuilder.begin(GL11.GL_LINES, DefaultVertexFormats.POSITION_COLOR);
-        bufferBuilder.vertex(x, y, 0).color(r, g, b, 1.0f).endVertex();
-        bufferBuilder.vertex(x, y + height, 0).color(r, g, b, 1.0f).endVertex();
-        bufferBuilder.end();
-        WorldVertexBufferUploader.end(bufferBuilder);
+        bufferBuilder.pos(x, y, 0).color(r, g, b, 1.0f).endVertex();
+        bufferBuilder.pos(x, y + height, 0).color(r, g, b, 1.0f).endVertex();
+        bufferBuilder.finishDrawing();
+        WorldVertexBufferUploader.draw(bufferBuilder);
 
         RenderSystem.enableTexture();
         RenderSystem.disableBlend();

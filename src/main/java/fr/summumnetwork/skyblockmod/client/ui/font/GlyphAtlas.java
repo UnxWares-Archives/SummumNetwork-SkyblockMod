@@ -109,7 +109,7 @@ public class GlyphAtlas {
 		if(glyph == null)
 			return 0;
 
-		GlStateManager._bindTexture(texId);
+		GlStateManager.bindTexture(texId);
 		float pageX = glyph.x / (float)imgSize;
 		float pageY = glyph.y / (float)imgSize;
 		float pageWidth = glyph.width / (float)imgSize;
@@ -118,17 +118,17 @@ public class GlyphAtlas {
 		float height = glyph.height;
 
 		FontRenderer.BUFFER_BUILDER.begin(7, DefaultVertexFormats.POSITION_COLOR_TEX);
-		FontRenderer.BUFFER_BUILDER.vertex(matrix, x, y + height, 0).color(red, green, blue, alpha)
-				.uv(pageX, pageY + pageHeight).endVertex();
-		FontRenderer.BUFFER_BUILDER.vertex(matrix, x + width, y + height, 0).color(red, green, blue, alpha)
-				.uv(pageX + pageWidth, pageY + pageHeight).endVertex();
-		FontRenderer.BUFFER_BUILDER.vertex(matrix, x + width, y, 0).color(red, green, blue, alpha)
-				.uv(pageX + pageWidth, pageY).endVertex();
-		FontRenderer.BUFFER_BUILDER.vertex(matrix, x, y, 0).color(red, green, blue, alpha)
-				.uv(pageX, pageY).endVertex();
-		FontRenderer.TESSELLATOR.end();
+		FontRenderer.BUFFER_BUILDER.pos(matrix, x, y + height, 0).color(red, green, blue, alpha)
+				.tex(pageX, pageY + pageHeight).endVertex();
+		FontRenderer.BUFFER_BUILDER.pos(matrix, x + width, y + height, 0).color(red, green, blue, alpha)
+				.tex(pageX + pageWidth, pageY + pageHeight).endVertex();
+		FontRenderer.BUFFER_BUILDER.pos(matrix, x + width, y, 0).color(red, green, blue, alpha)
+				.tex(pageX + pageWidth, pageY).endVertex();
+		FontRenderer.BUFFER_BUILDER.pos(matrix, x, y, 0).color(red, green, blue, alpha)
+				.tex(pageX, pageY).endVertex();
+		FontRenderer.TESSELLATOR.draw();
 
-		GlStateManager._bindTexture(0);
+		GlStateManager.bindTexture(0);
 
 		return width - italicSpacing;
 	}

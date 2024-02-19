@@ -44,9 +44,9 @@ public class OldSethomeCommand implements Command<CommandSource> {
     public int run(CommandContext<CommandSource> context) throws CommandSyntaxException {
         CommandSource source = (CommandSource) context.getSource();
         PlayerEntity player = (PlayerEntity) source.getEntity();
-        World world = player.level;
+        World world = player.getEntityWorld();
 
-        if (!world.isClientSide) {
+        if (!world.isRemote()) {
             if (args.size() == 0) {
 
                 return 0;

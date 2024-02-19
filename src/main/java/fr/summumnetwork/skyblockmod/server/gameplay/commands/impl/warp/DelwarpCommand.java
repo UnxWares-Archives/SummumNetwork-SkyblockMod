@@ -29,7 +29,7 @@ public class DelwarpCommand extends CommandExecutor {
 
     @CommandHandler(parameters = {StringArgumentType.class})
     public int handle(CommandContext<CommandSource> context, String warp) throws CommandSyntaxException {
-        final ServerPlayerEntity player = context.getSource().getPlayerOrException();
+        final ServerPlayerEntity player = context.getSource().asPlayer();
         warpsManager.delWarp(player, warp);
         return 0;
     }
