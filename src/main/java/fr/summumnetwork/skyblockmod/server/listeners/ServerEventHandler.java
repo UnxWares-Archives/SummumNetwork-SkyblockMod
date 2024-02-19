@@ -47,7 +47,7 @@ public class ServerEventHandler {
     @SubscribeEvent
     public static void onPlayerJoin(final PlayerEvent.PlayerLoggedInEvent event) {
         final ServerPlayerEntity player = (ServerPlayerEntity) event.getPlayer();
-        GameplayEventHandler.handleSyncConnection(player);
+        GameplayEventHandler.handlePlayerConnection(player);
         StaffEventHandler.handlePlayerConnection(player);
         MessagesEventHandler.handlePlayerConnection(player);
         AFKEventHandler.handlePlayerAFKConnection(player);
@@ -58,6 +58,7 @@ public class ServerEventHandler {
     @SubscribeEvent
     public static void onPlayerQuit(final PlayerEvent.PlayerLoggedOutEvent event) {
         final ServerPlayerEntity player = (ServerPlayerEntity) event.getPlayer();
+        GameplayEventHandler.handlePlayerDisconnection(player);
         if (staffManager.getStaffModeEnablePlayers().contains(player)) {
             MessagesEventHandler.handlePlayerDisconnection(player);
         }

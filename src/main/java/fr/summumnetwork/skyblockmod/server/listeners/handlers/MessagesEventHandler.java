@@ -3,7 +3,6 @@ package fr.summumnetwork.skyblockmod.server.listeners.handlers;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
-import fr.summumnetwork.skyblockmod.core.network.impl.s2c.S2CAreaRegisterPacket;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.server.ServerManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;

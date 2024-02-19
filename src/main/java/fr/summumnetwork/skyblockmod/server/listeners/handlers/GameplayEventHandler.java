@@ -9,9 +9,17 @@ public class GameplayEventHandler {
 
     private static final GameplayManager gameplayManager = SkyblockMod.getServerManager().getGameplayManager();
 
-    public static void handleSyncConnection(ServerPlayerEntity player) {
+    public static void handlePlayerConnection(ServerPlayerEntity player) {
+        /* Verify if server is ready to receive player */
         if (!gameplayManager.getGameSyncManager().isSyncCompleted()) {
             player.connection.disconnect(new TranslationTextComponent("disconnect.sync.incomplete"));
+            return;
         }
+
+        gameplayManager.createPlayerManager(player);
+    }
+
+    public static void handlePlayerDisconnection(ServerPlayerEntity player) {
+        gameplayManager.removePlayerManager(player);
     }
 }

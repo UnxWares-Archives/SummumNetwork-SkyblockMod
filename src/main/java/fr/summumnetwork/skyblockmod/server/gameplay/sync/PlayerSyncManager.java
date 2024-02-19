@@ -65,7 +65,7 @@ public class PlayerSyncManager {
     public void handleHello(NetworkManager manager, int packetId) {
         final Optional<GameProfile> optionalGameProfile = this.getGameProfile(manager);
 
-        if (!optionalGameProfile.isPresent()) {
+        if (!optionalGameProfile.isPresent() || optionalGameProfile.get().getId().toString().isEmpty()) {
             this.disconnect(manager, new TranslationTextComponent("handshake.skyblockmod.invalid_state"));
             return;
         }

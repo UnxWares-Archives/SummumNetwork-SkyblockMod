@@ -30,7 +30,7 @@ import java.time.Instant;
 public class SkyblockMod {
 
     public static final String MOD_ID = "skyblockmod";
-    public static final Boolean DEBUG_MODE = false;
+    public static final Boolean DEBUG_MODE = true;
     public static final Logger LOGGER = LogManager.getLogger();
 
     @OnlyIn(Dist.CLIENT)

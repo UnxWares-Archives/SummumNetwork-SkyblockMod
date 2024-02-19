@@ -1,7 +1,5 @@
 package fr.summumnetwork.skyblockmod.common.blocks;
 
-import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.common.tiles.CrateTile;
 import fr.summumnetwork.skyblockmod.common.tiles.SoundRemoverTile;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -24,7 +22,7 @@ import java.util.Objects;
 public class SoundRemoverBlock extends Block {
 
     public SoundRemoverBlock() {
-        super(Properties.of(Material.WOOD).strength(2.0F, 2.0F));
+        super(Properties.create(Material.WOOD).hardnessAndResistance(2.0F, 2.0F));
     }
 
     @Override
@@ -45,10 +43,10 @@ public class SoundRemoverBlock extends Block {
     }
 
     @Override
-    public ActionResultType use(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockRayTraceResult p_225533_6_) {
+    public ActionResultType onBlockActivated(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockRayTraceResult p_225533_6_) {
 
-        if ((world.getBlockEntity(pos) instanceof SoundRemoverTile)) {
-            SoundRemoverTile tile = (SoundRemoverTile) world.getBlockEntity(pos);
+        if ((world.getTileEntity(pos) instanceof SoundRemoverTile)) {
+            SoundRemoverTile tile = (SoundRemoverTile) world.getTileEntity(pos);
 
             Objects.requireNonNull(tile).openSoundRemover(tile,player);
 

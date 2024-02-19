@@ -37,7 +37,6 @@ import fr.summumnetwork.skyblockmod.server.gameplay.sync.PlayerSyncManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.sync.ServerSyncManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.staff.MaintenanceManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.staff.StaffManager;
-import fr.summumnetwork.skyblockmod.server.gameplay.sync.game.GameSyncManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.warps.WarpsManager;
 import fr.summumnetwork.skyblockmod.server.objects.AFKLocation;
 import fr.summumnetwork.skyblockmod.server.objects.ServerProfile;

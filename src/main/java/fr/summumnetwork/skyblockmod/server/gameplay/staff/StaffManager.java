@@ -19,7 +19,7 @@ public class StaffManager {
             staffModeEnablePlayers.remove(player);
             sendPacketsWhenVanish(player, Action.REMOVE_PLAYER);
             player.setInvisible(false);
-            player.setGameMode(GameType.SURVIVAL);
+            player.setGameType(GameType.SURVIVAL);
             sendPacketsVanish(player, Action.ADD_PLAYER);
             MessagesEventHandler.handlePlayerConnection(player);
             return;
@@ -27,7 +27,7 @@ public class StaffManager {
         sendPacketsWhenVanish(player, Action.ADD_PLAYER);
         staffModeEnablePlayers.add(player);
         player.setInvisible(true);
-        player.setGameMode(GameType.SPECTATOR);
+        player.setGameType(GameType.SPECTATOR);
         sendPacketsVanish(player, Action.REMOVE_PLAYER);
         MessagesEventHandler.handlePlayerDisconnection(player);
     }
@@ -43,7 +43,7 @@ public class StaffManager {
 
         for (ServerPlayerEntity players : list) {
             if (!players.equals(player) && !staffModeEnablePlayers.contains(players)) {
-                players.connection.send(new SPlayerListItemPacket(action, player));
+                players.connection.sendPacket(new SPlayerListItemPacket(action, player));
             }
         }
     }
@@ -52,21 +52,21 @@ public class StaffManager {
         player.refreshTabListName();
 
         for (ServerPlayerEntity players : staffModeEnablePlayers){
-            player.connection.send(new SPlayerListItemPacket(Action.REMOVE_PLAYER, players));
+            player.connection.sendPacket(new SPlayerListItemPacket(Action.REMOVE_PLAYER, players));
         }
     }
 
     public void removeAtDisconnection(ServerPlayerEntity player){
         staffModeEnablePlayers.remove(player);
         player.setInvisible(false);
-        player.setGameMode(GameType.SURVIVAL);
+        player.setGameType(GameType.SURVIVAL);
     }
 
     public void sendPacketsWhenVanish(ServerPlayerEntity player, Action action){
         player.refreshTabListName();
 
         for (ServerPlayerEntity players : staffModeEnablePlayers){
-            player.connection.send(new SPlayerListItemPacket(action, players));
+            player.connection.sendPacket(new SPlayerListItemPacket(action, players));
         }
     }
 }

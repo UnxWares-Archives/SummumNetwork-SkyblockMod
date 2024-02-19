@@ -30,6 +30,11 @@ public class PlayerUtils {
         player.func_242111_a(dimension, pos, p_242111_3_, p_242111_4_, p_242111_5_);
     }
 
+    public static void teleportTo(PlayerEntity player, BlockPos pos) {
+        player.setPositionAndRotation(pos.getX(), pos.getY(), pos.getZ(), player.rotationYaw, player.rotationPitch);
+        player.setPositionAndUpdate(pos.getX(), pos.getY(), pos.getZ());
+    }
+
     public static void teleportTo(PlayerEntity player, BlockPos pos, Vector2f rotation) {
         player.setPositionAndRotation(pos.getX(), pos.getY(), pos.getZ(), rotation.x, rotation.y);
         player.setPositionAndUpdate(pos.getX(), pos.getY(), pos.getZ());

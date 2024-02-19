@@ -28,7 +28,7 @@ public class StaffCommand extends CommandExecutor {
 
     @CommandHandler
     public int handle(CommandContext<CommandSource> context) throws CommandSyntaxException {
-        ServerPlayerEntity player = context.getSource().getPlayerOrException();
+        ServerPlayerEntity player = context.getSource().asPlayer();
         staffManager.setStaffMode(player);
         return 0;
     }

@@ -1,26 +1,21 @@
-package fr.summumnetwork.skyblockmod.core.network.impl.s2c;
+package fr.summumnetwork.skyblockmod.core.network.impl.server;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.gameplay.abilities.AbilitiesManager;
-import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.core.network.NetworkPacketRegistry;
-import fr.summumnetwork.skyblockmod.core.network.S2CPacket;
+import fr.summumnetwork.skyblockmod.core.network.SPlayPacket;
 import fr.summumnetwork.skyblockmod.core.network.data.AbilitiesPacketData;
-import net.minecraft.client.Minecraft;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
-public class S2CAbilitiesPacket extends S2CPacket<AbilitiesPacketData> {
+public class SAbilitiesPacket extends SPlayPacket<AbilitiesPacketData> {
 
-    public S2CAbilitiesPacket() {
+    public SAbilitiesPacket() {
         super(new AbilitiesPacketData());
     }
 
-    public S2CAbilitiesPacket(AbilitiesPacketData data) {
+    public SAbilitiesPacket(AbilitiesPacketData data) {
         super(data);
     }
 

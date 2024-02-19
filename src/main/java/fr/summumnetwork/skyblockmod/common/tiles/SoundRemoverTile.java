@@ -6,10 +6,7 @@ import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.items.CrateKeyItem;
 import fr.summumnetwork.skyblockmod.core.enums.CrateType;
 import fr.summumnetwork.skyblockmod.core.enums.SoundRemoverType;
-import fr.summumnetwork.skyblockmod.core.network.NetworkRegistry;
-import fr.summumnetwork.skyblockmod.core.network.server.SOpenCratePacket;
 import fr.summumnetwork.skyblockmod.core.registries.TileEntitiesRegistry;
-import fr.summumnetwork.skyblockmod.server.gameplay.crates.CrateManager;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
@@ -39,8 +36,8 @@ public class SoundRemoverTile extends TileEntity {
     }
 
     @Override
-    public void load(BlockState state, CompoundNBT nbt) {
-        super.load(state, nbt);
+    public void read(BlockState state, CompoundNBT nbt) {
+        super.read(state, nbt);
 
         for (SoundRemoverType type : SoundRemoverType.values()) {
 
@@ -51,8 +48,8 @@ public class SoundRemoverTile extends TileEntity {
 
     @NotNull
     @Override
-    public CompoundNBT save(CompoundNBT nbt) {
-        super.save(nbt);
+    public CompoundNBT write(CompoundNBT nbt) {
+        super.write(nbt);
 
         nbt.putString("soundRemoverType", soundRemoverType.getId());
 

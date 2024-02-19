@@ -11,5 +11,5 @@ public class TileEntitiesRegistry {
 
     public static final DeferredRegister<TileEntityType<?>> TILES = DeferredRegister.create(ForgeRegistries.TILE_ENTITIES, SkyblockMod.MOD_ID);
 
-    public static final RegistryObject<TileEntityType<?>> SOUND_REMOVER_TILE = TILES.register("sound_remover_tile", () -> TileEntityType.Builder.of(SoundRemoverTile::new, BlocksRegistry.SOUND_REMOVER_BLOCK.get()).build(null));
+    public static final RegistryObject<TileEntityType<?>> SOUND_REMOVER_TILE = TILES.register("sound_remover_tile", () -> TileEntityType.Builder.create(SoundRemoverTile::new, BlocksRegistry.SOUND_REMOVER_BLOCK.get()).build(null));
 }
