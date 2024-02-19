@@ -6,6 +6,7 @@ package fr.summumnetwork.skyblockmod.client.gameplay;
  * SummumNetwork All right Reserved
  */
 
+import fr.summumnetwork.skyblockmod.client.gameplay.abilities.AbilitiesManager;
 import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.client.gameplay.kami.KamiModulesManager;
 import fr.summumnetwork.skyblockmod.client.ui.media.VideoManager;
@@ -20,6 +21,7 @@ public class GameplayManager {
     private final AreaManager areaManager;
     private final KamiModulesManager kamiModulesManager;
     private final VideoManager videoManager;
+    private final AbilitiesManager abilitiesManager;
 
     private ConnectingScreen connectingScreen;
 
@@ -28,6 +30,7 @@ public class GameplayManager {
         this.areaManager = new AreaManager(this);
         this.kamiModulesManager = new KamiModulesManager();
         this.videoManager = new VideoManager();
+        this.abilitiesManager = new AbilitiesManager();
     }
 
     public void init() {
@@ -55,6 +58,10 @@ public class GameplayManager {
 
     public VideoManager getVideoManager() {
         return videoManager;
+    }
+
+    public AbilitiesManager getAbilitiesManager() {
+        return abilitiesManager;
     }
 
     public ConnectingScreen getConnectingScreen() {

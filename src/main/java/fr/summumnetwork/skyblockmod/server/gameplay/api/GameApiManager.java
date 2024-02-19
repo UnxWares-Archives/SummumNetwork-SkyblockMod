@@ -17,7 +17,9 @@ import fr.summumnetwork.skyblockmod.server.gameplay.api.exceptions.GameApiUnauth
 import fr.summumnetwork.skyblockmod.server.gameplay.api.requests.AuthenticationRequest;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.AuthenticationResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.GameApiResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.server.ServerProfileResponse;
 import fr.summumnetwork.skyblockmod.server.http.ClientHttpService;
+import fr.summumnetwork.skyblockmod.server.objects.ServerProfile;
 import org.apache.commons.lang3.StringUtils;
 
 import java.net.MalformedURLException;
@@ -34,6 +36,7 @@ public class GameApiManager extends ClientHttpService {
 
     private Gson gson;
     private URL baseUrl;
+    private ServerProfile serverProfile;
 
     public GameApiManager(GameplayManager gameplayManager) {
         this.gameplayManager = gameplayManager;
@@ -66,6 +69,14 @@ public class GameApiManager extends ClientHttpService {
         this.setAccessToken(authResponse.getAccessToken());
 
         SkyblockMod.LOGGER.info("[GameApiManager] Server was authenticated !");
+
+        final ServerProfile serverProfileFetched = this.fetchServerProfile();
+
+        if (serverProfileFetched == null) throw new RuntimeException("Failed to fetch server profile: " + authResponse.getError());
+
+        this.serverProfile = serverProfileFetched;
+
+        SkyblockMod.LOGGER.info("[GameApiManager] Server profile was fetched");
     }
 
     private void checkHealth() {
@@ -142,6 +153,32 @@ public class GameApiManager extends ClientHttpService {
         } catch (MalformedURLException e) {
             throw new GameApiMalformedUrlException("Malformed GameApi Server url " + this.baseUrl + "/" + endpoint);
         }
+    }
+
+    private ServerProfile fetchServerProfile(){
+        final ServerProfileResponse serverProfileResponse = this.makeRequest("/game/server/profile", null, ServerProfileResponse.class);
+
+        if(serverProfileResponse == null || serverProfileResponse.getError() != null || serverProfileResponse.getServerProfile() == null){
+            return null;
+        }
+
+        return serverProfileResponse.getServerProfile();
+    }
+
+    public ServerProfile updateServerProfile(ServerProfile profile){
+        final ServerProfileResponse serverProfileResponse = this.makeRequest("/game/server/profile", profile, ServerProfileResponse.class, "PATCH");
+
+        if(serverProfileResponse == null || serverProfileResponse.getError() != null || serverProfileResponse.getServerProfile() == null){
+            return null;
+        }
+
+        this.serverProfile = serverProfileResponse.getServerProfile();
+
+        return this.serverProfile;
+    }
+
+    public ServerProfile getServerProfile() {
+        return serverProfile;
     }
 
     public SimpleDateFormat getDateFormat() {

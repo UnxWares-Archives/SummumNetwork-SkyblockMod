@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.server.handlers.events;
+package fr.summumnetwork.skyblockmod.server.listeners.events;
 
 import com.google.common.collect.Maps;
 import fr.summumnetwork.skyblockmod.SkyblockMod;

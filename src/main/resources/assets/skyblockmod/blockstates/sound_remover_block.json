@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model":  "skyblockmod:block/sound_remover_block" }
+  }
+}

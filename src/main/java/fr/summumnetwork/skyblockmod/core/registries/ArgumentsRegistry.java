@@ -19,5 +19,6 @@ public class ArgumentsRegistry {
         ArgumentTypes.register("skyblockmod:phrase_string", PhraseStringArgumentType.class, new ArgumentSerializer<>(PhraseStringArgumentType::new));
         ArgumentTypes.register("skyblockmod:blockpos", BlockPosArgumentType.class, new ArgumentSerializer<>(BlockPosArgumentType::new));
         ArgumentTypes.register("skyblockmod:vec3", Vec3ArgumentType.class, new ArgumentSerializer<>(Vec3ArgumentType::new));
+        ArgumentTypes.register("skyblockmod:float", FloatArgumentType.class, new ArgumentSerializer<>(FloatArgumentType::new));
     }
 }

@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.server.handlers.events;
+package fr.summumnetwork.skyblockmod.server.listeners.events;
 
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraftforge.eventbus.api.Event;

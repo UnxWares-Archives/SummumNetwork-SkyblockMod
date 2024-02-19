@@ -23,6 +23,7 @@ import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreasArr
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.spawn.SpawnArrayResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.spawn.SpawnResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.players.PlayerProfileResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.server.ServerProfileResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.warps.WarpResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.warps.WarpsArrayResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.areas.AreaManager;
@@ -34,8 +35,12 @@ import fr.summumnetwork.skyblockmod.server.gameplay.players.PlayerManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.spawn.SpawnManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.sync.PlayerSyncManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.sync.ServerSyncManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.staff.MaintenanceManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.staff.StaffManager;
+import fr.summumnetwork.skyblockmod.server.gameplay.sync.game.GameSyncManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.warps.WarpsManager;
 import fr.summumnetwork.skyblockmod.server.objects.AFKLocation;
+import fr.summumnetwork.skyblockmod.server.objects.ServerProfile;
 import fr.summumnetwork.skyblockmod.server.objects.Spawn;
 import fr.summumnetwork.skyblockmod.server.objects.Warp;
 import fr.summumnetwork.skyblockmod.server.objects.players.PlayerProfile;
@@ -46,6 +51,7 @@ import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.SpawnGsonAdapter;
 import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.WarpGsonAdapter;
 import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.PlayerProfileGsonAdapter;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import fr.summumnetwork.skyblockmod.server.utils.gson.adapters.*;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -68,6 +74,8 @@ public class GameplayManager {
     private final AFKLocationsManager afkLocationsManager;
     private final ClearlagManager clearlagManager;
     private final Map<ServerPlayerEntity, PlayerManager> playerManagers;
+    private final StaffManager staffManager;
+    private final MaintenanceManager maintenanceManager;
 
     private Gson gson;
 
@@ -84,6 +92,8 @@ public class GameplayManager {
         this.afkLocationsManager = new AFKLocationsManager(this);
         this.clearlagManager = new ClearlagManager();
         this.playerManagers = Maps.newHashMap();
+        this.staffManager = new StaffManager();
+        this.maintenanceManager = new MaintenanceManager();
     }
 
     public void init() {
@@ -127,6 +137,8 @@ public class GameplayManager {
         builder.registerTypeAdapter(AFKLocation.class, new AFKLocationGsonAdapter());
         builder.registerTypeAdapter(PlayerProfile.class, new PlayerProfileGsonAdapter());
         builder.registerTypeAdapter(PlayerProfileResponse.class, new PlayerProfileResponse.TypeAdapter());
+        builder.registerTypeAdapter(ServerProfileResponse.class, new ServerProfileResponse.TypeAdapter());
+        builder.registerTypeAdapter(ServerProfile.class, new ServerProfileGsonAdapter());
 
         builder.addSerializationExclusionStrategy(new ExclusionStrategy() {
             @Override
@@ -243,5 +255,13 @@ public class GameplayManager {
 
     public PlayerManager getPlayerManager(ServerPlayerEntity player) {
         return this.playerManagers.get(player);
+    }
+
+    public StaffManager getStaffManager() {
+        return staffManager;
+    }
+
+    public MaintenanceManager getMaintenanceManager() {
+        return maintenanceManager;
     }
 }
