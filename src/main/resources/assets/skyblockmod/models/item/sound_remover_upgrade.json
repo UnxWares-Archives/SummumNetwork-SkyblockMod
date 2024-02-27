@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "skyblockmod:item/sound_remover_upgrade"
+  }
+}

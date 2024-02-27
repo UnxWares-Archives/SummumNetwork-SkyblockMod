@@ -119,5 +119,5 @@ public abstract class UIContainer extends Screen {
         return node;
     }
 
-    public abstract int getScaleFactor();
+    public abstract double getScaleFactor();
 }

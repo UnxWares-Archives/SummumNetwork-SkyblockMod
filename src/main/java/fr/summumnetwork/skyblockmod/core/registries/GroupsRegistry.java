@@ -16,7 +16,7 @@ public class GroupsRegistry {
     public static final ItemGroup ITEMS_TAB = new ItemGroup("summum_items_tab") {
         @Override
         public ItemStack createIcon() {
-            return new ItemStack(ItemsRegistry.COIN.get());
+            return new ItemStack(ItemsRegistry.SOUND_REMOVER_UPGRADE.get());
         }
     };
 

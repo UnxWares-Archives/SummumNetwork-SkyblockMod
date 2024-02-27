@@ -103,7 +103,7 @@ public class AreaEditFlagGui extends UIContainer {
     }
 
     @Override
-    public int getScaleFactor() {
-        return 4;
+    public double getScaleFactor() {
+        return 3.5;
     }
 }

@@ -30,7 +30,7 @@ public class ConvertScreen extends ContainerScreen<ConvertContainer> {
         super.render(matrixStack, mouseX, mouseY, partialTicks);
         this.container.inventorySlots.add(convertSlot);
 
-        if (this.isHovering(convertSlot.xPos, convertSlot.yPos, convertSlot.getWidth(), convertSlot.getHeight(), mouseX, mouseY) && convertSlot.isEnabled()) {
+        /*if (this.isHovering(convertSlot.xPos, convertSlot.yPos, convertSlot.getWidth(), convertSlot.getHeight(), mouseX, mouseY) && convertSlot.isEnabled()) {
             this.hoveredSlot = convertSlot;
             RenderSystem.disableDepthTest();
             RenderSystem.colorMask(true, true, true, false);
@@ -39,7 +39,7 @@ public class ConvertScreen extends ContainerScreen<ConvertContainer> {
             this.fillGradient(matrixStack, this.guiLeft + convertSlot.xPos, this.guiTop + convertSlot.yPos, this.guiLeft + convertSlot.xPos + convertSlot.getWidth(), this.guiTop + convertSlot.yPos + convertSlot.getHeight(), slotColor, slotColor);
             RenderSystem.colorMask(true, true, true, true);
             RenderSystem.enableDepthTest();
-        }
+        }*/
 
         this.renderHoveredTooltip(matrixStack, mouseX, mouseY);
     }

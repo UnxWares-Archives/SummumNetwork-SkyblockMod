@@ -26,8 +26,7 @@ public enum NetworkPacketRegistry {
     S_AREA_ENTERING(3, SAreaEnteringPlayPacket.class),
     C_AREA_UPDATE(4, CAreaUpdatePlayPacket.class),
     C_AREA_DELETE(5, CAreaDeletePlayPacket.class),
-    S2C_ABILITIES(6, SAbilitiesPacket.class)
-
+    S2C_ABILITIES(6, SAbilitiesPacket.class),
     ;
 
     private final int id;

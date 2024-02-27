@@ -1,0 +1,11 @@
+sound_remover_components.png
+size:1024,256
+repeat:none
+infos
+bounds:162,24,128,135
+search
+bounds:292,115,45,44
+search_bar
+bounds:2,161,980,49
+sound_container
+bounds:2,2,158,157

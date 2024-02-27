@@ -22,7 +22,7 @@ public class ConvertCommand extends CommandExecutor {
     @CommandHandler
     public int handle(CommandContext<CommandSource> context) {
         ServerPlayerEntity player = (ServerPlayerEntity) context.getSource().getEntity();
-        NetworkHooks.openGui(player, new ConvertContainer.Provider());
+        /*NetworkHooks.openGui(player, new ConvertContainer.Provider());*/
         return 0;
     }
 }
