@@ -8,7 +8,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.flex.HorizontalFlexComponent;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.icons.IconComponent;
 import fr.summumnetwork.skyblockmod.core.enums.WeatherType;
@@ -107,7 +107,7 @@ public class AreaEditWeatherComponent extends UIComponent {
     }
 
     @Override
-    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks) {
-        UIUtils.renderTexturedRect(this.texture, x, y, width, height, 0, 297, 343, 144);
+    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks, float alpha) {
+        UIUtils.renderTexturedRect(this.texture, x, y, width, height, 0, 297, 343, 144, alpha);
     }
 }

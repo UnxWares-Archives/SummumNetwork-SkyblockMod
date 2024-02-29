@@ -6,7 +6,7 @@ import fr.summumnetwork.skyblockmod.client.gameplay.kami.KamiModule;
 import fr.summumnetwork.skyblockmod.client.gameplay.kami.KamiModuleSettings;
 import fr.summumnetwork.skyblockmod.client.gameplay.kami.KamiModulesManager;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.button.TexturedButton;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.util.ResourceLocation;

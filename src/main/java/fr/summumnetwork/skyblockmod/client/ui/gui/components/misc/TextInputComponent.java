@@ -9,7 +9,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
-import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
 import net.minecraft.client.gui.screen.Screen;
 import org.lwjgl.glfw.GLFW;
 
@@ -92,7 +92,7 @@ public class TextInputComponent extends UIComponent {
     }
 
     @Override
-    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks) {
+    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks, float alpha) {
         if (this.isFocused && this.animationTicks % 30 > 15) UIUtils.renderColoredVerticalLine(x + width + 1, y + 1, 2.0f, height - 2, this.color);
     }
 

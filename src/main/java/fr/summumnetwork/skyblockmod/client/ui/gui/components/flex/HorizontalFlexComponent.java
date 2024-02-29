@@ -64,7 +64,7 @@ public class HorizontalFlexComponent extends UIComponent {
     }
 
     @Override
-    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks) {
+    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks, float alpha) {
         //UIUtils.renderColoredRect(x, y, width, height, ColorUtils.SPECIAL_ORANGE.getColor());
     }
 

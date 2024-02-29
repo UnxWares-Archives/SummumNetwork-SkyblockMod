@@ -1,11 +1,5 @@
 package fr.summumnetwork.skyblockmod.client.ui;
 
-/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
-
 import net.minecraft.client.Minecraft;
 
 /*
@@ -28,6 +22,7 @@ public class UINode {
     protected boolean centerY;
     protected boolean endX;
     protected boolean endY;
+    protected boolean isFullScreen;
 
     public UINode(double x, double y, double width, double height) {
         this.x = x;
@@ -71,11 +66,24 @@ public class UINode {
         this.centerY = true;
     }
 
+    public UINode(double scaleFactor) {
+        this.width = (double) this.getScaledWidth() / scaleFactor;
+        this.height = (double) this.getScaledHeight() / scaleFactor;
+        this.renderX = this.x;
+        this.renderY = this.y;
+        this.scaleFactor = scaleFactor;
+        this.isFullScreen = true;
+    }
+
     public void updateNode() {
         if (this.centerX) this.setX(this.getCenteredX());
         if (this.centerY) this.setY(this.getCenteredY());
         if (this.endX) this.setX(this.getEndX());
         if (this.endY) this.setY(this.getEndY());
+        if (this.isFullScreen) {
+            this.width = this.getScaledWidth();
+            this.height = this.getScaledHeight();
+        }
         this.setRenderX(this.getX());
         this.setRenderY(this.getY());
     }

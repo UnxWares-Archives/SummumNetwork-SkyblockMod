@@ -10,9 +10,9 @@ import com.google.common.collect.Lists;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
-import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.utils.AtlasTextures;
+import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.font.FontRenderer;
-import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
 import net.minecraft.util.text.ITextComponent;
 
 import java.awt.*;
@@ -20,18 +20,21 @@ import java.util.List;
 
 public class TooltipComponent extends UIComponent {
 
-    private List<ITextComponent> tooltips;
-    private float scale = 0.1f;
+    private final float textScale;
 
-    public TooltipComponent(UINode parentNode, ITextComponent... tooltips) {
+    private List<ITextComponent> tooltips;
+    private boolean centerText;
+
+    public TooltipComponent(UINode parentNode, float textScale, ITextComponent... tooltips) {
         super(parentNode, 0, 0, 0, 0);
+        this.textScale = textScale;
         this.tooltips = Lists.newArrayList(tooltips);
     }
 
-    public TooltipComponent(UINode parentNode, float scale, ITextComponent... tooltips) {
+    public TooltipComponent(UINode parentNode, ITextComponent... tooltips) {
         super(parentNode, 0, 0, 0, 0);
+        this.textScale = 0.05f;
         this.tooltips = Lists.newArrayList(tooltips);
-        this.scale = scale;
     }
 
     @Override
@@ -40,18 +43,35 @@ public class TooltipComponent extends UIComponent {
     }
 
     public void renderTooltip(MatrixStack matrixStack, double x, double y) {
+        final int width = 520;
+        final int height = 62;
+
+        final double renderScale = 4.5;
+
+        int repeatCenter = 0;
+        if (this.tooltips.size() > 2) repeatCenter = this.tooltips.size() / 2;
+        final double totalHeight = ((height * 2) + (height * repeatCenter) / renderScale);
+
         final double xPadding = 1;
         final double yPadding = 2;
+        final double textMargin = 80;
         final double tooltipX = x - xPadding;
-        final double tooltipY = y - this.height - yPadding;
+        final double tooltipY = y - (totalHeight /  renderScale);
 
-        UIUtils.renderColoredRect(tooltipX - 1, tooltipY - 1, this.width + 2 + xPadding, this.height + 2 + yPadding, ColorUtils.SPECIAL_ORANGE_1.getColor(), 0.85f);
-        UIUtils.renderColoredRect(tooltipX, tooltipY, this.width + xPadding, this.height + yPadding, ColorUtils.SPECIAL_ORANGE.getColor(), 0.65f);
+        //TOP
+        UIUtils.renderTexturedRect(AtlasTextures.TOOLTIPS, tooltipX - xPadding, tooltipY - yPadding, (double) width / renderScale, (double) height / renderScale, 2, 2, width, height, 1f);
+        //CENTER
+        for (int i = 0; i < repeatCenter; i++) {
+            UIUtils.renderTexturedRect(AtlasTextures.TOOLTIPS, tooltipX - xPadding, (tooltipY - yPadding) + (((double) height / renderScale) * (i + 1)), (double) width / renderScale, (double) height / renderScale, 1044, 2, width, height, 1f);
+        }
+        //BOTTOM
+        UIUtils.renderTexturedRect(AtlasTextures.TOOLTIPS, tooltipX - xPadding, (tooltipY - yPadding) + (((double) height / renderScale) * (repeatCenter + 1)), (double) width / renderScale, (double) height / renderScale, 523, 2, width, height, 1f);
 
-        double yOffset = 0;
 
+        double yOffset = textMargin;
         for (ITextComponent text : tooltips) {
-            FontRenderer.drawString(matrixStack, fontManager, text.getString(), (tooltipX + xPadding) / scale,(tooltipY / scale) + yOffset, scale, Color.WHITE);
+            if (this.centerText) FontRenderer.drawCenteredXString(matrixStack, fontManager, text.getString(), (tooltipX - xPadding + ((double) width / 2 / renderScale)) / textScale, (tooltipY / this.textScale) + yOffset + totalHeight, this.textScale, Color.WHITE);
+            else FontRenderer.drawString(matrixStack, fontManager, text.getString(), (tooltipX + xPadding) / this.textScale + textMargin,(tooltipY / this.textScale) + yOffset, this.textScale, Color.WHITE);
             yOffset += fontManager.getTextHeight(text.getString());
         }
     }
@@ -61,9 +81,9 @@ public class TooltipComponent extends UIComponent {
         int totalHeight = 0;
 
         for (ITextComponent text : tooltips) {
-            int textWidth = (int) (fontManager.getTextWidth(text.getString()) * scale);
+            int textWidth = (int) (fontManager.getTextWidth(text.getString()) * this.textScale);
             width = Math.max(textWidth, width);
-            totalHeight += (int) (fontManager.getTextHeight(text.getString()) * scale);
+            totalHeight += (int) (fontManager.getTextHeight(text.getString()) * this.textScale);
         }
 
         this.width = width + 1;
@@ -76,5 +96,13 @@ public class TooltipComponent extends UIComponent {
     }
 
     @Override
-    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks) {}
+    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks, float alpha) {}
+
+    public List<ITextComponent> getTooltips() {
+        return tooltips;
+    }
+
+    public void setCenterText(boolean centerText) {
+        this.centerText = centerText;
+    }
 }

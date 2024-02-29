@@ -5,6 +5,7 @@ package fr.summumnetwork.skyblockmod.client.ui.gui.components.misc;/*
  */
 
 import com.mojang.blaze3d.matrix.MatrixStack;
+import com.mojang.blaze3d.systems.RenderSystem;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
@@ -38,6 +39,7 @@ public class TextComponent extends UIComponent {
 
     private float scale;
     private String text;
+    private boolean isShadowed;
 
     public TextComponent(UINode parentNode, int x, int y, String text, float scale, Color color) {
         super(parentNode,
@@ -71,13 +73,20 @@ public class TextComponent extends UIComponent {
     }
 
     @Override
-    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks) {
-        FontRenderer.drawString(matrixStack, this.fontManager, this.text, x / this.scale, y / this.scale, this.scale, this.color);
+    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks, float alpha) {
+        final Color color = new Color(this.color.getRed() / 255.0F, this.color.getGreen() / 255.0F, this.color.getBlue() / 255.0F, alpha);
+
+        if (this.isShadowed) FontRenderer.drawShadowedString(matrixStack, this.fontManager, this.text, x / this.scale, y / this.scale, this.scale, color);
+        else FontRenderer.drawString(matrixStack, this.fontManager, this.text, x / this.scale, y / this.scale, this.scale, color);
     }
 
     private void updateBounds() {
         this.width = this.fontManager.getTextWidth(this.text) * this.scale;
         this.height = this.fontManager.getTextHeight(this.text) * this.scale;
+    }
+
+    public void setShadowed(boolean shadowed) {
+        isShadowed = shadowed;
     }
 
     public TextComponent setScale(float scale) {

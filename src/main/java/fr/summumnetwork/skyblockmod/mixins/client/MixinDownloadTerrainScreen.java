@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(DownloadTerrainScreen.class)
 public class MixinDownloadTerrainScreen {
 
-    private static final UITexture BACKGROUND = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/background/loading_background1.png"), 1920, 1080);
+    private static final UITexture BACKGROUND = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/background/loading1.png"), 1920, 1080);
 
     @Shadow @Final private static ITextComponent field_243307_a;
 

@@ -1,6 +1,7 @@
 package fr.summumnetwork.skyblockmod.server.config;
 
 import com.google.common.collect.Lists;
+import fr.summumnetwork.skyblockmod.server.enums.ServerFeatures;
 import fr.summumnetwork.skyblockmod.server.gameplay.dimensions.DimensionInfo;
 
 import java.util.List;
@@ -14,6 +15,7 @@ public class ServerConfig {
     private final int azlinkPort;
     private final String applicationId;
     private final String applicationSecret;
+    private final List<ServerFeatures> features;
     private final List<DimensionInfo> dimensions;
 
     public ServerConfig() {
@@ -24,6 +26,7 @@ public class ServerConfig {
         this.azlinkPort = 0;
         this.applicationId = "yourGameApiApplicationID";
         this.applicationSecret = "yourGameApiApplicationSecret";
+        this.features = Lists.newArrayList(ServerFeatures.values());
         this.dimensions = Lists.newArrayList(new DimensionInfo());
     }
 
@@ -53,6 +56,10 @@ public class ServerConfig {
 
     public String getApplicationSecret() {
         return applicationSecret;
+    }
+
+    public List<ServerFeatures> getFeatures() {
+        return features;
     }
 
     public List<DimensionInfo> getDimensions() {

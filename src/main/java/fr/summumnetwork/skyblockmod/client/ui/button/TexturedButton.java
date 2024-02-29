@@ -2,7 +2,7 @@ package fr.summumnetwork.skyblockmod.client.ui.button;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
 import net.minecraft.client.gui.widget.button.AbstractButton;
 import net.minecraft.util.text.StringTextComponent;
 import org.jetbrains.annotations.NotNull;
@@ -36,7 +36,7 @@ public class TexturedButton extends AbstractButton {
 
     @Override
     public void render(@NotNull MatrixStack pMatrixStack, int pMouseX, int pMouseY, float pPartialTicks) {
-        UIUtils.renderTexturedRect(this.resource, this.x, this.y, this.width, this.height, this.uMin, this.vMin, this.width, this.height);
+        UIUtils.renderTexturedRect(this.resource, this.x, this.y, this.width, this.height, this.uMin, this.vMin, this.width, this.height, 1f);
     }
 
     public void updateBounds(int x, int y) {

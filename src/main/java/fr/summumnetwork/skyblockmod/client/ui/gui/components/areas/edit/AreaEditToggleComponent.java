@@ -9,7 +9,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedButtonComponent;
+import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedComponent;
 
 import java.util.Arrays;
 import java.util.List;
@@ -41,8 +41,8 @@ public class AreaEditToggleComponent extends UIComponent {
 
     @Override
     protected void initComponent() {
-        final TexturedButtonComponent activeToggle = new TexturedButtonComponent(this, 0, 0, 101, 22, this.texture, 708, 385, 101, 22);
-        final TexturedButtonComponent disableToggle =  new TexturedButtonComponent(this, 0, 0, 101, 22, this.texture, 823, 385, 101, 22);
+        final TexturedComponent activeToggle = new TexturedComponent(this, 0, 0, 101, 22, this.texture, 708, 385, 101, 22);
+        final TexturedComponent disableToggle =  new TexturedComponent(this, 0, 0, 101, 22, this.texture, 823, 385, 101, 22);
 
         if (this.isActive) {
             activeToggle.setCustomAlpha(0.5f);
@@ -78,7 +78,7 @@ public class AreaEditToggleComponent extends UIComponent {
     }
 
     @Override
-    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks) {
+    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks, float alpha) {
 
     }
 }

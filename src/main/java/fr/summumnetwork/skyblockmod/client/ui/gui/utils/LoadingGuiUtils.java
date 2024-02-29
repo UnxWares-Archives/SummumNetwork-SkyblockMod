@@ -3,12 +3,11 @@ package fr.summumnetwork.skyblockmod.client.ui.gui.utils;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.font.FontManager;
 import fr.summumnetwork.skyblockmod.client.ui.font.FontRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.text.ITextComponent;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.awt.*;
 
@@ -28,7 +27,7 @@ public class LoadingGuiUtils {
         final String textString = text.getString();
         final float textScale = 0.08f;
         FontRenderer.drawCenteredXString(matrixStack, FONT, textString,
-                ((double) scaledWidth / 2) / textScale, (scaledHeight - ((double) bandHeight / 2) - (FONT.getTextHeight(textString) * textScale)) / textScale,
+                ((double) scaledWidth / 2) / textScale, (scaledHeight - ((double) bandHeight / 2) - (((double) FONT.getTextHeight(textString) / 2) * textScale)) / textScale,
                 textScale, Color.WHITE);
     }
 }

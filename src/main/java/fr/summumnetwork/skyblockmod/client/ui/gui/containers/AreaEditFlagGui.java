@@ -9,10 +9,10 @@ import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.client.ui.UIContainer;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.edit.flag.AreaEditFlagsStatusComponent;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.HorizontalPageSelectorComponent;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedButtonComponent;
+import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedComponent;
 import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.TranslationTextComponent;
@@ -43,8 +43,8 @@ public class AreaEditFlagGui extends UIContainer {
 
     @Override
     protected void initContainer() {
-        final TexturedButtonComponent cancelButton = new TexturedButtonComponent(this.getNode(), -243, -29, 150, 47, this.componentsTexture, 210, 447, 150, 47);
-        final TexturedButtonComponent saveButton = new TexturedButtonComponent(this.getNode(), -32, -29, 199, 47, this.componentsTexture, 0, 447, 199, 47);
+        final TexturedComponent cancelButton = new TexturedComponent(this.getNode(), -243, -29, 150, 47, this.componentsTexture, 210, 447, 150, 47);
+        final TexturedComponent saveButton = new TexturedComponent(this.getNode(), -32, -29, 199, 47, this.componentsTexture, 0, 447, 199, 47);
 
         this.pageSelectorComponent = new HorizontalPageSelectorComponent(this.getNode(), 0, -20);
         this.pageSelectorComponent.setCurrentPage(this.currentPage);
@@ -104,6 +104,6 @@ public class AreaEditFlagGui extends UIContainer {
 
     @Override
     public double getScaleFactor() {
-        return 3.5;
+        return 4;
     }
 }

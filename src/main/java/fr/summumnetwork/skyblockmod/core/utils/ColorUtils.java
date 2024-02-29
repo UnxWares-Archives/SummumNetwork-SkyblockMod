@@ -32,8 +32,9 @@ public enum ColorUtils {
     WHITE(Color.WHITE),
     LIGHT_GRAY(new Color(85, 85, 85)),
     LIGHT_GREEN(Color.GREEN),
+    LIGHT_ORANGE(new Color(231, 101, 38)),
     SPECIAL_ORANGE(new Color(184, 65, 45)), //SUMMUMNETWORK COLOR
-    SPECIAL_ORANGE_1(new Color(130, 36, 21)), //SUMMUMNETWORK COLOR VARIANT
+    SPECIAL_RED(new Color(166, 45, 30)), //SUMMUMNETWORK COLOR VARIANT
     PORCELAIN_PINK(new Color(220, 199, 199)),
     YELLOW(Color.YELLOW),
     LIGHT_BLUE(new Color(39, 180, 198)),
@@ -44,6 +45,10 @@ public enum ColorUtils {
 
     ColorUtils(Color color) {
         this.color = color;
+    }
+
+    public Color withAlpha(float alpha) {
+        return new Color(color.getRed() / 255.0F, color.getGreen() / 255.0F, color.getBlue() / 255.0F, alpha);
     }
 
     public Color getColor() {

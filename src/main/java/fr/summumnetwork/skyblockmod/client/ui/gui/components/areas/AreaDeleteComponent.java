@@ -10,8 +10,8 @@ import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedButtonComponent;
+import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedComponent;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
 import fr.summumnetwork.skyblockmod.core.network.impl.client.CAreaDeletePlayPacket;
@@ -41,7 +41,7 @@ public class AreaDeleteComponent extends UIComponent {
 
     @Override
     protected void initComponent() {
-        final TexturedButtonComponent deleteButton = new TexturedButtonComponent(this, 0, 14, 140.5, 32, this.texture, 637, 409, 140.5f, 32f);
+        final TexturedComponent deleteButton = new TexturedComponent(this, 0, 14, 140.5, 32, this.texture, 637, 409, 140.5f, 32f);
 
         deleteButton.addMouseClickListeners((mouseX, mouseY, id) -> {
             if (area.isDefault()) return;
@@ -54,7 +54,7 @@ public class AreaDeleteComponent extends UIComponent {
     }
 
     @Override
-    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks) {
-        UIUtils.renderTexturedRect(this.texture, x, y, width, height, 700, 260, 343, 120);
+    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks, float alpha) {
+        UIUtils.renderTexturedRect(this.texture, x, y, width, height, 700, 260, 343, 120, alpha);
     }
 }
