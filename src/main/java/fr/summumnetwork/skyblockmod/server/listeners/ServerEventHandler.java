@@ -1,6 +1,7 @@
 package fr.summumnetwork.skyblockmod.server.listeners;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.common.tiles.SoundRemoverTile;
 import fr.summumnetwork.skyblockmod.server.enums.BlockedInteractionsItems;
 import fr.summumnetwork.skyblockmod.server.gameplay.commands.CommandManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.staff.StaffManager;
@@ -8,6 +9,9 @@ import fr.summumnetwork.skyblockmod.server.listeners.events.PlayerMoveEvent;
 import fr.summumnetwork.skyblockmod.server.listeners.events.PlayerStayEvent;
 import fr.summumnetwork.skyblockmod.server.listeners.handlers.*;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.world.chunk.Chunk;
+import net.minecraft.world.chunk.IChunk;
+import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
@@ -15,6 +19,7 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.world.ChunkEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 

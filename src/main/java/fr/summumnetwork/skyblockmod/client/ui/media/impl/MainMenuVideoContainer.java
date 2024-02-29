@@ -31,7 +31,7 @@ public class MainMenuVideoContainer extends UIVideoContainer {
     }
 
     @Override
-    public int getScaleFactor() {
+    public double getScaleFactor() {
         return 1;
     }
 }

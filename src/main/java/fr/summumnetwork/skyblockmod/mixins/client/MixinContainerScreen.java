@@ -23,7 +23,7 @@ public abstract class MixinContainerScreen {
         if (slot instanceof ConvertContainer.ConvertSlot) {
             ConvertContainer.ConvertSlot convertSlot = (ConvertContainer.ConvertSlot) slot;
 
-            cir.setReturnValue(this.isPointInRegion(convertSlot.xPos, convertSlot.yPos, convertSlot.getWidth(), convertSlot.getHeight(), mouseX, mouseY));
+            /*cir.setReturnValue(this.isPointInRegion(convertSlot.xPos, convertSlot.yPos, convertSlot.getWidth(), convertSlot.getHeight(), mouseX, mouseY));*/
         }
     }
 

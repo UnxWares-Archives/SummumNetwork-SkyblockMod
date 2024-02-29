@@ -4,14 +4,15 @@ import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.gameplay.GameplayManager;
 import fr.summumnetwork.skyblockmod.client.gameplay.keybindings.KeybindingHandler;
 import fr.summumnetwork.skyblockmod.client.render.AreaHighlightRenderer;
+import fr.summumnetwork.skyblockmod.common.tiles.SoundRemoverTile;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.client.event.RenderWorldLastEvent;
+import net.minecraftforge.event.world.ChunkEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.network.NetworkEvent;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -43,6 +44,21 @@ public class ClientEventHandler {
     public static void onWorldRender(final RenderWorldLastEvent e) {
         AreaHighlightRenderer.onWorldRender(e);
     }
+
+    /*@SubscribeEvent
+    public static void onPlaySound(PlaySoundEvent event) {
+        ISound sound = event.getSound();
+        SoundCategory category = sound.getCategory();
+        SkyblockMod.LOGGER.warn(category);
+        if (category == SoundCategory.AMBIENT || category == SoundCategory.BLOCKS || category == SoundCategory.HOSTILE || category == SoundCategory.WEATHER || category == SoundCategory.NEUTRAL || category == SoundCategory.RECORDS){
+            double soundX = sound.getX();
+            double soundY = sound.getY();
+            double soundZ = sound.getZ();
+            BlockPos soundPos = new BlockPos(soundX, soundY, soundZ);
+            gameplayManager.getSoundRemoverManager().allActiveSounds.putIfAbsent(sound, soundPos);
+        }
+    }*/
+
 }
 
 

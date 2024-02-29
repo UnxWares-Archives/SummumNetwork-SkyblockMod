@@ -23,7 +23,7 @@ import net.minecraft.client.Minecraft;
 public class UINode {
 
     protected double renderX, renderY, x, y, width, height;
-    protected int scaleFactor;
+    protected double scaleFactor;
     protected boolean centerX;
     protected boolean centerY;
     protected boolean endX;
@@ -38,7 +38,7 @@ public class UINode {
         this.height = height;
     }
 
-    public UINode(double x, double y, double width, double height, int scaleFactor) {
+    public UINode(double x, double y, double width, double height, double scaleFactor) {
         this.x = x;
         this.y = y;
         this.renderX = this.x;
@@ -59,7 +59,7 @@ public class UINode {
         this.centerY = true;
     }
 
-    public UINode(double width, double height, int scaleFactor) {
+    public UINode(double width, double height, double scaleFactor) {
         this.width = width / scaleFactor;
         this.height = height / scaleFactor;
         this.x = this.getCenteredX();
@@ -188,7 +188,7 @@ public class UINode {
         this.height = height;
     }
 
-    public int getScaleFactor() {
+    public double getScaleFactor() {
         return scaleFactor;
     }
 }

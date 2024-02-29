@@ -48,7 +48,7 @@ public class SoundRemoverBlock extends Block {
         if ((world.getTileEntity(pos) instanceof SoundRemoverTile)) {
             SoundRemoverTile tile = (SoundRemoverTile) world.getTileEntity(pos);
 
-            Objects.requireNonNull(tile).openSoundRemover(tile,player);
+            Objects.requireNonNull(tile).openSoundRemover(tile,player,world);
 
             return ActionResultType.SUCCESS;
         }
