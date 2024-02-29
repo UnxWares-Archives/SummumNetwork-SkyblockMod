@@ -114,6 +114,10 @@ public class FontManager {
 		return width;
 	}
 
+	public int getGenericHeight() {
+		return this.getTextHeight("AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz");
+	}
+
 	public int getTextHeight(String text) {
 		final GlyphAtlas atlas = getCurrentGP(false, false);
 

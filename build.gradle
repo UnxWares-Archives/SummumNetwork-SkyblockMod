@@ -122,7 +122,6 @@ dependencies {
 
     clientShade 'com.github.MinnDevelopment:java-discord-rpc:v2.0.2'
     clientShade 'javazoom:jlayer:1.0.1'
-    clientShade 'com.dorkbox:TweenEngine:9.1'
     clientShade 'uk.co.caprica:vlcj:4.7.3'
     shade 'org.json:json:20220320'
 }
@@ -163,6 +162,7 @@ task serverJar(type: ShadowJar) {
     group 'summum runs'
     exclude 'fr/summumnetwork/skyblockmod/client/**'
     exclude 'fr/summumnetwork/skyblockmod/mixins/client/**'
+    exclude 'aurelienribon/tweenengine/**'
     exclude 'club/minnced/discord/**'
     classifier 'server'
 }

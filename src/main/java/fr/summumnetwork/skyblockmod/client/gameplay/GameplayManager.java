@@ -6,6 +6,7 @@ package fr.summumnetwork.skyblockmod.client.gameplay;
  * SummumNetwork All right Reserved
  */
 
+import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.gameplay.abilities.AbilitiesManager;
 import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.client.gameplay.kami.KamiModulesManager;
@@ -39,7 +40,11 @@ public class GameplayManager {
     }
 
     public void joinServer() {
-        this.connectingScreen = new ConnectingScreen(new MainMenuScreen(), this.minecraft, new ServerData("SummumNetwork", "localhost", false));
+        this.joinServer(new ServerData("SummumNetwork", "localhost", false));
+    }
+
+    public void joinServer(ServerData data) {
+        this.connectingScreen = new ConnectingScreen(new MainMenuScreen(), this.minecraft, data);
 
         this.minecraft.displayGuiScreen(this.connectingScreen);
     }

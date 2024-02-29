@@ -26,6 +26,7 @@ public abstract class UIContainer extends Screen {
     protected final List<UIComponent> components;
 
     protected UINode node;
+    protected long firstRenderTime;
 
     /* Default Constructor */
     public UIContainer(ITextComponent title, double x, double y, double width, double height) {
@@ -50,15 +51,14 @@ public abstract class UIContainer extends Screen {
     public UIContainer(ITextComponent title) {
         super(title);
         this.components = Lists.newArrayList();
-        this.node = new UINode(this.width, this.height, this.getScaleFactor());
-        this.node.setCenterX(true);
-        this.node.setCenterY(true);
+        this.node = new UINode(this.getScaleFactor());
     }
 
     @Override
     protected void init() {
         super.init();
         this.components.clear();
+        this.firstRenderTime = 0L;
         this.initContainer();
 
         for (UIComponent component : this.components) {
@@ -68,6 +68,8 @@ public abstract class UIContainer extends Screen {
 
     @Override
     public void render(@NotNull MatrixStack matrixStack, int mouseX, int mouseY, float partialTicks) {
+        if (this.firstRenderTime == 0L) this.firstRenderTime = System.currentTimeMillis();
+
         this.renderContainerBackground(matrixStack, this.getNode().getX(), this.getNode().getY(), this.getNode().getWidth(), this.getNode().getHeight());
         for (UIComponent component : this.components) {
             component.render(matrixStack, this.getNode().getX(), this.getNode().getY(), mouseX, mouseY, partialTicks);
@@ -102,6 +104,10 @@ public abstract class UIContainer extends Screen {
         return super.keyPressed(pKeyCode, pScanCode, pModifiers);
     }
 
+    protected void resetFirstRenderTime() {
+        this.firstRenderTime = System.currentTimeMillis();
+    }
+
     @Override
     public boolean isPauseScreen() {
         return false;
@@ -119,5 +125,5 @@ public abstract class UIContainer extends Screen {
         return node;
     }
 
-    public abstract int getScaleFactor();
+    public abstract double getScaleFactor();
 }

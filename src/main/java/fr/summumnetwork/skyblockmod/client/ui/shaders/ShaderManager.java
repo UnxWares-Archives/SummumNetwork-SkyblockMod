@@ -18,6 +18,7 @@ public class ShaderManager {
 
     private int shadersSize;
     private int compiledShaders;
+    private boolean shadersCompiled;
 
     public ShaderManager(ClientManager clientManager) {
         this.clientManager = clientManager;
@@ -34,13 +35,18 @@ public class ShaderManager {
             this.compiledShaders++;
             shader.getShader().compile();
             this.clientManager.getClientBootstrap().setCurrentStepInformation(String.format("%s (%s/%s)", ClientBootstrap.StepInformation.COMPILING_SHADERS.getText().getString(), this.compiledShaders, this.shadersSize));
-           /* SkyblockMod.getClientManager().getClientLoader().setCustomStageMessage(
-                    SkyblockMod.getClientManager().getClientLoader().getCurrentInitialisationStage().getMessage() + String.format(" (%s/%s)", this.compiledShaders, this.shadersSize));*/
+
             SkyblockMod.LOGGER.info(String.format("[ShaderManager] Compiled %s/%s shaders", this.compiledShaders, this.shadersSize));
         });
         SkyblockMod.LOGGER.info(String.format("[ShaderManager] Compiled %s shaders in %sms", this.compiledShaders, Duration.between(startTime, Instant.now()).toMillis()));
         SkyblockMod.LOGGER.info("[ShaderManager] Creating shaders effects");
 
         Stream.of(ShadersEffects.values()).forEach(ShadersEffects::load);
+
+        this.shadersCompiled = true;
+    }
+
+    public boolean isShadersCompiled() {
+        return shadersCompiled;
     }
 }

@@ -14,7 +14,7 @@
     "client.MixinMainWindow",
     "client.MixinMinecraft",
     "client.MixinNetworkHooks",
-    "client.MixinResourceLoadProgressGui"
+    "client.MixinResourceLoadProgressGui",
   ],
   "server": [
     "server.network.MixinFMLHandshakeHandler",

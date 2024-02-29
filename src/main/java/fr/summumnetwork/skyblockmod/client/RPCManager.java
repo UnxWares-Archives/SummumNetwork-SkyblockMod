@@ -39,9 +39,18 @@ public class RPCManager {
         this.rpcLib.Discord_UpdatePresence(this.RPC);
         this.isStarted = true;
 
+
         new Thread(() -> {
             while (!Thread.currentThread().isInterrupted() && mc.isRunning() && this.isStarted) {
                 try {
+                    if (SkyblockMod.DEBUG_MODE) {
+                        this.makeChanges(rpc -> {
+                            rpc.details = "Development in progress...";
+
+                        });
+                        return;
+                    }
+
                     if (mc.currentScreen instanceof MainMenuScreen) {
                         this.makeChanges(rpc -> {
                             rpc.details = "Dans le menu principal";

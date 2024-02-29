@@ -36,6 +36,8 @@ public abstract class UIComponent extends UINode {
     protected final UINode parentNode;
     protected final List<TriConsumer<Double, Double, Integer>> mouseClickListeners;
 
+    protected float customAlpha;
+
     public UIComponent(UINode parentNode, double x, double y, double width, double height) {
         super(x, y, width, height);
         this.fontManager = SkyblockMod.getClientManager().getFontManager();
@@ -49,6 +51,7 @@ public abstract class UIComponent extends UINode {
         this.width = width / this.scaleFactor;
         this.height = height / this.scaleFactor;
         this.mouseClickListeners = Lists.newArrayList();
+        this.customAlpha = -1;
     }
 
     public UIComponent(UINode parentNode, double x, double y, double width, double height, int customScaleFactor) {
@@ -64,6 +67,7 @@ public abstract class UIComponent extends UINode {
         this.width = width / customScaleFactor;
         this.height = height / customScaleFactor;
         this.mouseClickListeners = Lists.newArrayList();
+        this.customAlpha = -1;
     }
 
     protected void init() {
@@ -81,7 +85,7 @@ public abstract class UIComponent extends UINode {
                 x + this.renderX,
                 y + this.renderY,
                 this.width, this.height,
-                mouseX, mouseY, partialTicks);
+                mouseX, mouseY, partialTicks, this.getCustomAlpha() != -1f ? this.getCustomAlpha() : 1f);
 
         for (UIComponent component : this.children) {
             component.render(matrixStack, x + this.renderX, y + this.renderY, mouseX, mouseY, partialTicks);
@@ -91,7 +95,7 @@ public abstract class UIComponent extends UINode {
                 .forEach(t -> ((TooltipComponent) t).renderTooltip(matrixStack, mouseX, mouseY));
     }
 
-    protected abstract void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks);
+    protected abstract void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks, float alpha);
 
     @Override
     public void updateNode(UINode parent) {
@@ -166,5 +170,13 @@ public abstract class UIComponent extends UINode {
         this.renderY = this.getEndY(this.parentNode);
         this.endY = true;
         return this;
+    }
+
+    public float getCustomAlpha() {
+        return customAlpha;
+    }
+
+    public void setCustomAlpha(float customAlpha) {
+        this.customAlpha = customAlpha;
     }
 }

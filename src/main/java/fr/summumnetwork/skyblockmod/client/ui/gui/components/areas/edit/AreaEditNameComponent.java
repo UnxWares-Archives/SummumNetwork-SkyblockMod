@@ -10,7 +10,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextInputComponent;
 import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
 import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
@@ -57,7 +57,7 @@ public class AreaEditNameComponent extends UIComponent {
     }
 
     @Override
-    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks) {
-        UIUtils.renderTexturedRect(this.texture, x, y, width, height, 350, 282, 343, 120);
+    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks, float alpha) {
+        UIUtils.renderTexturedRect(this.texture, x, y, width, height, 350, 282, 343, 120, alpha);
     }
 }

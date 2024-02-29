@@ -1,7 +1,8 @@
-package fr.summumnetwork.skyblockmod.client.ui;
+package fr.summumnetwork.skyblockmod.client.ui.utils;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.ui.UITexture;
 import fr.summumnetwork.skyblockmod.client.ui.font.FontManager;
 import fr.summumnetwork.skyblockmod.client.ui.shaders.ShaderEffect;
 import fr.summumnetwork.skyblockmod.client.ui.shaders.ShadersEffects;
@@ -23,17 +24,6 @@ import java.awt.*;
 
 public class UIUtils {
 
-    private static final Minecraft minecraft;
-    public static final FontManager fontManager;
-
-    private static final ShaderEffect roundedRectShader;
-
-    static {
-        minecraft = Minecraft.getInstance();
-        fontManager = SkyblockMod.getClientManager().getFontManager();
-        roundedRectShader = ShadersEffects.ROUNDED_RECT.getShaderEffect();
-    }
-
     /**
      * Renders a textured rectangle on the screen.
      *
@@ -44,7 +34,7 @@ public class UIUtils {
      * @param height the height of the rectangle
      */
     public static void renderTexturedRect(UITexture texture, int x, int y, int width, int height) {
-        drawTexturedRect(texture, x, y, width, height, 0, 0, 1, 1);
+        drawTexturedRect(texture, x, y, width, height, 0, 0, 1, 1, 1f);
     }
 
     /**
@@ -57,7 +47,35 @@ public class UIUtils {
      * @param height the height of the rectangle
      */
     public static void renderTexturedRect(UITexture texture, double x, double y, double width, double height) {
-        drawTexturedRect(texture, x, y, width, height, 0, 0, 1, 1);
+        drawTexturedRect(texture, x, y, width, height, 0, 0, 1, 1, 1f);
+    }
+
+    /**
+     * Renders a textured rectangle on the screen.
+     *
+     * @param texture the texture to be rendered
+     * @param x the x-coordinate of the top-left corner of the rectangle
+     * @param y the y-coordinate of the top-left corner of the rectangle
+     * @param width the width of the rectangle
+     * @param height the height of the rectangle
+     * @param alpha the alpha of render between 0-1F
+     */
+    public static void renderTexturedRect(UITexture texture, int x, int y, int width, int height, float alpha) {
+        drawTexturedRect(texture, x, y, width, height, 0, 0, 1, 1, alpha);
+    }
+
+    /**
+     * Renders a textured rectangle on the screen.
+     *
+     * @param texture the texture to be rendered
+     * @param x the x-coordinate of the top-left corner of the rectangle
+     * @param y the y-coordinate of the top-left corner of the rectangle
+     * @param width the width of the rectangle
+     * @param height the height of the rectangle
+     * @param alpha the alpha of render between 0-1F
+     */
+    public static void renderTexturedRect(UITexture texture, double x, double y, double width, double height, float alpha) {
+        drawTexturedRect(texture, x, y, width, height, 0, 0, 1, 1, alpha);
     }
 
     /**
@@ -72,14 +90,15 @@ public class UIUtils {
      * @param  v         the starting v-coordinate of the texture to be rendered
      * @param  uWidth    the width of the texture segment to be rendered
      * @param  vHeight   the height of the texture segment to be rendered
+     * @param  alpha     the alpha of render between 0-1F
      */
-    public static void renderTexturedRect(UITexture texture, int x, int y, int width, int height, float u, float v, float uWidth, float vHeight) {
+    public static void renderTexturedRect(UITexture texture, int x, int y, int width, int height, float u, float v, float uWidth, float vHeight, float alpha) {
         final float uMin = (float) (u / texture.getWidth());
         final float vMin = (float) (v / texture.getHeight());
         final float uMax = (float) ((u + uWidth) / texture.getWidth());
         final float vMax = (float) ((v + vHeight) / texture.getHeight());
 
-        drawTexturedRect(texture, x, y, width, height, uMin, vMin, uMax, vMax);
+        drawTexturedRect(texture, x, y, width, height, uMin, vMin, uMax, vMax, alpha);
     }
 
     /**
@@ -94,14 +113,15 @@ public class UIUtils {
      * @param  v         the starting v-coordinate of the texture to be rendered
      * @param  uWidth    the width of the texture segment to be rendered
      * @param  vHeight   the height of the texture segment to be rendered
+     * @param  alpha     the alpha of render between 0-1F
      */
-    public static void renderTexturedRect(UITexture texture, double x, double y, double width, double height, float u, float v, float uWidth, float vHeight) {
+    public static void renderTexturedRect(UITexture texture, double x, double y, double width, double height, float u, float v, float uWidth, float vHeight, float alpha) {
         final float uMin = (float) (u / texture.getWidth());
         final float vMin = (float) (v / texture.getHeight());
         final float uMax = (float) ((u + uWidth) / texture.getWidth());
         final float vMax = (float) ((v + vHeight) / texture.getHeight());
 
-        drawTexturedRect(texture, x, y, width, height, uMin, vMin, uMax, vMax);
+        drawTexturedRect(texture, x, y, width, height, uMin, vMin, uMax, vMax, alpha);
     }
 
     /**
@@ -112,9 +132,12 @@ public class UIUtils {
      * @param  y          the y-coordinate of the top-left corner of the rectangle
      * @param  width      the width of the rectangle
      * @param  height     the height of the rectangle
+     * @param  alpha      the alpha of render between 0-1F
      * @param  radius     the radius of the rounded corners
      */
-    public static void renderTexturedRoundedCornersRect(UITexture texture, int x, int y, int width, int height, float radius) {
+    public static void renderTexturedRoundedCornersRect(UITexture texture, int x, int y, int width, int height, float alpha, float radius) {
+        final ShaderEffect roundedRectShader = ShadersEffects.ROUNDED_RECT.getShaderEffect();
+
         roundedRectShader.use();
         roundedRectShader.setUniform2f("rectPosition", x, y);
         roundedRectShader.setUniform2f("rectSize", width, height);
@@ -122,7 +145,7 @@ public class UIUtils {
         roundedRectShader.setUniform1i("useTex", 1);
         roundedRectShader.setUniform1i("texture", 0); //DEFAULT OPENGL RENDERING
 
-        drawTexturedRect(texture, x, y, width, height, 0, 0, 1, 1);
+        drawTexturedRect(texture, x, y, width, height, 0, 0, 1, 1, alpha);
 
         roundedRectShader.release();
     }
@@ -135,9 +158,12 @@ public class UIUtils {
      * @param  y          the y-coordinate of the top-left corner of the rectangle
      * @param  width      the width of the rectangle
      * @param  height     the height of the rectangle
+     * @param  alpha      the alpha of render between 0-1F
      * @param  radius     the radius of the rounded corners
      */
-    public static void renderTexturedRoundedCornersRect(UITexture texture, double x, double y, double width, double height, float radius) {
+    public static void renderTexturedRoundedCornersRect(UITexture texture, double x, double y, double width, double height, float alpha, float radius) {
+        final ShaderEffect roundedRectShader = ShadersEffects.ROUNDED_RECT.getShaderEffect();
+
         roundedRectShader.use();
         roundedRectShader.setUniform2f("rectPosition", (float) x, (float) y);
         roundedRectShader.setUniform2f("rectSize", (float) width, (float) height);
@@ -145,7 +171,7 @@ public class UIUtils {
         roundedRectShader.setUniform1i("useTex", 1);
         roundedRectShader.setUniform1i("texture", 0); //DEFAULT OPENGL RENDERING
 
-        drawTexturedRect(texture, x, y, width, height, 0, 0, 1, 1);
+        drawTexturedRect(texture, x, y, width, height, 0, 0, 1, 1, alpha);
 
         roundedRectShader.release();
     }
@@ -162,9 +188,12 @@ public class UIUtils {
      * @param  v          the v-coordinate of the texture's starting position
      * @param  uWidth     the width of the texture region to be rendered
      * @param  vHeight    the height of the texture region to be rendered
-     * @param  radius     the radius of the rounded corners
+     * @param  alpha      the alpha of render between 0-1F
+     * @param  radius     the radius of the rounded corner
      */
-    public static void renderTexturedRoundedCornersRect(UITexture texture, int x, int y, int width, int height, float u, float v, float uWidth, float vHeight, float radius) {
+    public static void renderTexturedRoundedCornersRect(UITexture texture, int x, int y, int width, int height, float u, float v, float uWidth, float vHeight, float alpha, float radius) {
+        final ShaderEffect roundedRectShader = ShadersEffects.ROUNDED_RECT.getShaderEffect();
+
         roundedRectShader.use();
         roundedRectShader.setUniform2f("rectPosition", x, y);
         roundedRectShader.setUniform2f("rectSize", width, height);
@@ -177,7 +206,7 @@ public class UIUtils {
         final float uMax = (float) ((u + uWidth) / texture.getWidth());
         final float vMax = (float) ((v + vHeight) / texture.getHeight());
 
-        drawTexturedRect(texture, x, y, width, height, uMin, vMin, uMax, vMax);
+        drawTexturedRect(texture, x, y, width, height, uMin, vMin, uMax, vMax, alpha);
 
         roundedRectShader.release();
     }
@@ -194,9 +223,12 @@ public class UIUtils {
      * @param  v         the v-coordinate of the top-left corner of the texture region
      * @param  uWidth    the width of the texture region
      * @param  vHeight   the height of the texture region
+     * @param  alpha     the alpha of render between 0-1F
      * @param  radius    the radius of the rounded corners
      */
-    public static void renderTexturedRoundedCornersRect(UITexture texture, double x, double y, double width, double height, float u, float v, float uWidth, float vHeight, float radius) {
+    public static void renderTexturedRoundedCornersRect(UITexture texture, double x, double y, double width, double height, float u, float v, float uWidth, float vHeight, float alpha, float radius) {
+        final ShaderEffect roundedRectShader = ShadersEffects.ROUNDED_RECT.getShaderEffect();
+
         roundedRectShader.use();
         roundedRectShader.setUniform2f("rectPosition", (float) x, (float) y);
         roundedRectShader.setUniform2f("rectSize", (float) width, (float) height);
@@ -209,7 +241,7 @@ public class UIUtils {
         final float uMax = (float) ((u + uWidth) / texture.getWidth());
         final float vMax = (float) ((v + vHeight) / texture.getHeight());
 
-        drawTexturedRect(texture, x, y, width, height, uMin, vMin, uMax, vMax);
+        drawTexturedRect(texture, x, y, width, height, uMin, vMin, uMax, vMax, alpha);
 
         roundedRectShader.release();
     }
@@ -226,18 +258,19 @@ public class UIUtils {
      * @param  vMin    the minimum V texture coordinate
      * @param  uMax    the maximum U texture coordinate
      * @param  vMax    the maximum V texture coordinate
+     * @param  alpha   the alpha of render between 0-1F
      */
-    private static void drawTexturedRect(UITexture texture, double x, double y, double width, double height, float uMin, float vMin, float uMax, float vMax) {
+    private static void drawTexturedRect(UITexture texture, double x, double y, double width, double height, float uMin, float vMin, float uMax, float vMax, float alpha) {
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder bufferBuilder = tessellator.getBuffer();
 
-        RenderSystem.enableBlend();
+        RenderSystem.color4f(1f, 1f, 1f, alpha);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
 
         RenderSystem.enableTexture();
         RenderSystem.activeTexture(GL20.GL_TEXTURE0);
-        minecraft.getTextureManager().bindTexture(texture.getTexture());
+        Minecraft.getInstance().getTextureManager().bindTexture(texture.getTexture());
 
         bufferBuilder.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_TEX);
         bufferBuilder.pos(x, y, 0).tex(uMin, vMin).endVertex();
@@ -249,6 +282,7 @@ public class UIUtils {
 
         RenderSystem.bindTexture(0);
         RenderSystem.disableBlend();
+        RenderSystem.color4f(1f, 1f, 1f, 1f);
     }
 
     /**
@@ -288,6 +322,8 @@ public class UIUtils {
      * @param  radius  the radius of the rounded corners
      */
     public static void renderColoredRoundedCornersRect(int x, int y, int width, int height, Color color, float radius) {
+        final ShaderEffect roundedRectShader = ShadersEffects.ROUNDED_RECT.getShaderEffect();
+
         roundedRectShader.use();
         roundedRectShader.setUniform2f("rectPosition", x, y);
         roundedRectShader.setUniform2f("rectSize", width, height);
@@ -311,6 +347,8 @@ public class UIUtils {
      * @param  radius the radius of the rounded corners
      */
     public static void renderColoredRoundedCornersRect(double x, double y, double width, double height, Color color, float radius) {
+        final ShaderEffect roundedRectShader = ShadersEffects.ROUNDED_RECT.getShaderEffect();
+
         roundedRectShader.use();
         roundedRectShader.setUniform2f("rectPosition", (float) x, (float) y);
         roundedRectShader.setUniform2f("rectSize", (float) width, (float) height);
@@ -396,6 +434,8 @@ public class UIUtils {
      * @param  radius    the radius of the rounded corners of the rectangle
      */
     public static void renderColoredRoundedCornersRect(int x, int y, int width, int height, Color color, float alpha, float radius) {
+        final ShaderEffect roundedRectShader = ShadersEffects.ROUNDED_RECT.getShaderEffect();
+
         roundedRectShader.use();
         roundedRectShader.setUniform2f("rectPosition", x, y);
         roundedRectShader.setUniform2f("rectSize", width, height);
@@ -420,6 +460,8 @@ public class UIUtils {
      * @param  radius the radius of the rounded corners
      */
     public static void renderColoredRoundedCornersRect(double x, double y, double width, double height, Color color, float alpha, float radius) {
+        final ShaderEffect roundedRectShader = ShadersEffects.ROUNDED_RECT.getShaderEffect();
+
         roundedRectShader.use();
         roundedRectShader.setUniform2f("rectPosition", (float) x, (float) y);
         roundedRectShader.setUniform2f("rectSize", (float) width, (float) height);

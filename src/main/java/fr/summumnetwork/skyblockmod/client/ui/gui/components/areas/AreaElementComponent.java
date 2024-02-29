@@ -6,9 +6,9 @@ import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextComponent;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedButtonComponent;
+import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedComponent;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TooltipComponent;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
@@ -47,9 +47,9 @@ public class AreaElementComponent extends UIComponent {
 
     @Override
     protected void initComponent() {
-        final TexturedButtonComponent modifyButton = new TexturedButtonComponent(this, -106, 0, 167, 38, this.texture, 0, 87, 167, 38);
-        final TexturedButtonComponent highlightButton = new TexturedButtonComponent(this, -41, 0, 38, 38, this.texture, 191, 87, 38, 38);
-        final TooltipComponent highlightTooltip = new TooltipComponent(this, 0.05f, this.getHighlightTooltips());
+        final TexturedComponent modifyButton = new TexturedComponent(this, -106, 0, 167, 38, this.texture, 0, 87, 167, 38);
+        final TexturedComponent highlightButton = new TexturedComponent(this, -41, 0, 38, 38, this.texture, 191, 87, 38, 38);
+        final TooltipComponent highlightTooltip = new TooltipComponent(this, this.getHighlightTooltips());
 
         modifyButton.addMouseClickListeners((mouseX, mouseY, id) -> {
             this.areaManager.showEditMenu(this.area);
@@ -72,8 +72,8 @@ public class AreaElementComponent extends UIComponent {
     }
 
     @Override
-    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks) {
-        UIUtils.renderTexturedRect(this.texture, x, y, width, height, 0, 0, 1002, 83);
+    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks, float alpha) {
+        UIUtils.renderTexturedRect(this.texture, x, y, width, height, 0, 0, 1002, 83, alpha);
     }
 
     private ITextComponent[] getHighlightTooltips() {

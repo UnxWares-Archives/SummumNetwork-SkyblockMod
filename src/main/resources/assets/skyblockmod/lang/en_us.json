@@ -2,6 +2,11 @@
   "area.skyblockmod.entering": "Entering in %s",
 
   "gui.skyblockmod.area.available": "Available Areas",
+  "gui.skyblockmod.copyright.mod": "Copyright SummumNetwork 2022-2024 - All rights reserved",
+  "gui.skyblockmod.copyright.mc": "Not approved by or associated with Mojang or Microsoft",
+  "gui.skyblockmod.main_menu.tooltip.status": "Skyblock - %s",
+  "gui.skyblockmod.main_menu.tooltip.credits": "Show credits",
+  "gui.skyblockmod.media.skip": "Press SPACE to skip this video",
   "component.skyblockmod.area.element.tooltip.highlight": "Show borders of selected area",
 
   "misc.skyblockmod.status.show": "Status: §ashow",

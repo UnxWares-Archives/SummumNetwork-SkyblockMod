@@ -5,6 +5,7 @@ package fr.summumnetwork.skyblockmod.client;/*
  */
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.ui.gui.containers.CustomMainMenuGui;
 import fr.summumnetwork.skyblockmod.client.ui.media.impl.MainMenuVideoContainer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.MainMenuScreen;
@@ -39,6 +40,8 @@ public class ClientBootstrap {
     }
 
     public void bootstrap() {
+        Minecraft.getInstance().getMainWindow().setWindowTitle("SummumNetwork Skyblock • Chargement du jeu...");
+
         new Thread(() -> {
             SkyblockMod.LOGGER.info("[ClientBootstrap] Bootstrapping client...");
 

@@ -9,8 +9,8 @@ import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedButtonComponent;
+import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedComponent;
 import fr.summumnetwork.skyblockmod.client.ui.gui.containers.AreaEditFlagGui;
 import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
 import net.minecraft.client.Minecraft;
@@ -46,7 +46,7 @@ public class AreaEditFlagsComponent extends UIComponent {
 
     @Override
     protected void initComponent() {
-        final TexturedButtonComponent buttonComponent = new TexturedButtonComponent(this, 0, 14, 140.5, 32, this.texture, 350, 409, 140.5f, 32f);
+        final TexturedComponent buttonComponent = new TexturedComponent(this, 0, 14, 140.5, 32, this.texture, 350, 409, 140.5f, 32f);
 
         buttonComponent.addMouseClickListeners((mouseX, mouseY, id) -> {
             Minecraft.getInstance().displayGuiScreen(new AreaEditFlagGui(this.areaManager, this.data));
@@ -56,7 +56,7 @@ public class AreaEditFlagsComponent extends UIComponent {
     }
 
     @Override
-    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks) {
-        UIUtils.renderTexturedRect(this.texture, x, y, width, height, 700, 0, 343, 120);
+    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks, float alpha) {
+        UIUtils.renderTexturedRect(this.texture, x, y, width, height, 700, 0, 343, 120, alpha);
     }
 }

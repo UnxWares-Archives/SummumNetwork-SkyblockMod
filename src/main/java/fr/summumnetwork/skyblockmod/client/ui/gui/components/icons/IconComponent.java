@@ -12,7 +12,7 @@ import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
 import net.minecraft.util.ResourceLocation;
 
@@ -36,14 +36,12 @@ public class IconComponent extends UIComponent {
     private final Icons icon;
 
     private Color color;
-    private float alpha;
 
     public IconComponent(UINode parentNode, double x, double y, double width, double height, Icons icon) {
         super(parentNode, x, y, width, height);
         this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/icons/icons_atlas.png"), 256, 128);
         this.icon = icon;
         this.color = ColorUtils.WHITE.getColor();
-        this.alpha = 1.0f;
     }
 
     @Override
@@ -52,20 +50,14 @@ public class IconComponent extends UIComponent {
     }
 
     @Override
-    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks) {
-        RenderSystem.color4f(this.color.getRed() / 255f, this.color.getGreen() / 255f, this.color.getBlue() / 255f, this.alpha);
-        UIUtils.renderTexturedRect(this.texture, x, y, width, height, this.icon.getuMin(), this.icon.getvMin(), this.icon.getuWidth(), this.icon.getvHeight());
+    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks, float alpha) {
+        RenderSystem.color4f(this.color.getRed() / 255f, this.color.getGreen() / 255f, this.color.getBlue() / 255f, alpha);
+        UIUtils.renderTexturedRect(this.texture, x, y, width, height, this.icon.getuMin(), this.icon.getvMin(), this.icon.getuWidth(), this.icon.getvHeight(), alpha);
         RenderSystem.color4f(1.0f, 1.0f, 1.0f, 1.0f);
     }
 
     public IconComponent withColor(Color color) {
         this.color = color;
-        return this;
-    }
-
-    public IconComponent withColor(Color color, float alpha) {
-        this.color = color;
-        this.alpha = alpha;
         return this;
     }
 

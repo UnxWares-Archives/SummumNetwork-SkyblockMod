@@ -8,8 +8,8 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
 import fr.summumnetwork.skyblockmod.client.ui.UINode;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedButtonComponent;
+import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedComponent;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 
 /*
@@ -41,11 +41,11 @@ public class AreaEditTriggersComponent extends UIComponent {
 
     @Override
     protected void initComponent() {
-        this.addChildren(new TexturedButtonComponent(this, 0, 14, 140.5, 32, this.texture, 493, 409, 140.5f, 32f).centerX().centerY());
+        this.addChildren(new TexturedComponent(this, 0, 14, 140.5, 32, this.texture, 493, 409, 140.5f, 32f).centerX().centerY());
     }
 
     @Override
-    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks) {
-        UIUtils.renderTexturedRect(this.texture, x, y, width, height, 700, 128, 343, 120);
+    protected void renderComponent(MatrixStack matrixStack, double x, double y, double width, double height, int mouseX, int mouseY, float partialTicks, float alpha) {
+        UIUtils.renderTexturedRect(this.texture, x, y, width, height, 700, 128, 343, 120, alpha);
     }
 }

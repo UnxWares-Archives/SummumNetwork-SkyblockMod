@@ -9,10 +9,10 @@ import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.client.ui.UIContainer;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.AreaDeleteComponent;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.edit.*;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedButtonComponent;
+import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedComponent;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
 import net.minecraft.util.ResourceLocation;
@@ -52,8 +52,8 @@ public class AreaEditGui extends UIContainer {
         final AreaPacketData data = new AreaPacketData(this.area);
         this.areaManager.setEditingArea(data);
 
-        final TexturedButtonComponent cancelButton = new TexturedButtonComponent(this.getNode(), -243, -29, 150, 47, this.componentsTexture, 210, 447, 150, 47);
-        final TexturedButtonComponent saveButton = new TexturedButtonComponent(this.getNode(), -32, -29, 199, 47, this.componentsTexture, 0, 447, 199, 47);
+        final TexturedComponent cancelButton = new TexturedComponent(this.getNode(), -243, -29, 150, 47, this.componentsTexture, 210, 447, 150, 47);
+        final TexturedComponent saveButton = new TexturedComponent(this.getNode(), -32, -29, 199, 47, this.componentsTexture, 0, 447, 199, 47);
 
         final int horizontalPadding = 168;
         final int verticalPadding= 166;
@@ -86,7 +86,7 @@ public class AreaEditGui extends UIContainer {
     }
 
     @Override
-    public int getScaleFactor() {
+    public double getScaleFactor() {
         return 4;
     }
 }

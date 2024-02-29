@@ -11,7 +11,7 @@ import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
 import fr.summumnetwork.skyblockmod.client.ui.UIContainer;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.AreaElementComponent;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.HorizontalPageSelectorComponent;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
@@ -104,7 +104,7 @@ public class AreaAvailableGui extends UIContainer {
     }
 
     @Override
-    public int getScaleFactor() {
+    public double getScaleFactor() {
         return 4;
     }
 }

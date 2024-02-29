@@ -10,7 +10,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.systems.RenderSystem;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.ui.UIContainer;
-import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.font.FontManager;
 import fr.summumnetwork.skyblockmod.client.ui.font.FontRenderer;
 import fr.summumnetwork.skyblockmod.client.ui.media.players.VideoPlayer;
@@ -19,7 +19,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.AbstractGui;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.util.SoundCategory;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TranslationTextComponent;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.opengl.GL11;
 import uk.co.caprica.vlcj.player.base.State;
@@ -33,36 +35,42 @@ public abstract class UIVideoContainer extends UIContainer {
 
     private final String mrl;
     private final boolean controlBlocked;
+    private final boolean canSkip;
 
     private VideoPlayer player;
     private boolean started;
     private boolean paused;
     private boolean isLoaded;
     private int videoTexture = -1;
+    private int customVolume;
+    private boolean showFadeOut;
 
-    public UIVideoContainer(ITextComponent title, double x, double y, double width, double height, String mrl, boolean controlBlocked) {
+    public UIVideoContainer(ITextComponent title, double x, double y, double width, double height, String mrl, boolean controlBlocked, boolean canSkip) {
         super(title, x, y, width, height);
 
         this.mrl = mrl;
         this.controlBlocked = controlBlocked;
+        this.canSkip = canSkip;
 
         this.initPlayer();
     }
 
-    public UIVideoContainer(ITextComponent title, double width, double height, String mrl, boolean controlBlocked) {
+    public UIVideoContainer(ITextComponent title, double width, double height, String mrl, boolean controlBlocked, boolean canSkip) {
         super(title, width, height);
 
         this.mrl = mrl;
         this.controlBlocked = controlBlocked;
+        this.canSkip = canSkip;
 
         this.initPlayer();
     }
 
-    public UIVideoContainer(ITextComponent title, String mrl, boolean controlBlocked) {
+    public UIVideoContainer(ITextComponent title, String mrl, boolean controlBlocked, boolean canSkip) {
         super(title);
 
         this.mrl = mrl;
         this.controlBlocked = controlBlocked;
+        this.canSkip = canSkip;
 
         this.initPlayer();
     }
@@ -74,7 +82,8 @@ public abstract class UIVideoContainer extends UIContainer {
         this.player = new VideoPlayer(null, minecraft, VideoPlayer.Memory::create);
         SkyblockMod.LOGGER.info("Playing video (" + (!controlBlocked ? "not" : "") + "blocked) (" + mrl + ")");
 
-        player.setVolume((int) (Minecraft.getInstance().gameSettings.getSoundLevel(SoundCategory.MASTER)));
+        if (this.customVolume <= 0) player.setVolume((int) (Minecraft.getInstance().gameSettings.getSoundLevel(SoundCategory.MASTER)));
+        else player.setVolume(this.customVolume);
         player.start(this.mrl);
         this.started = true;
     }
@@ -96,8 +105,35 @@ public abstract class UIVideoContainer extends UIContainer {
         if (this.paused)
             this.renderBlackBackground(matrixStack);
 
+        if (this.canSkip)
+            this.renderSkipIndication(matrixStack);
+
         if (SkyblockMod.DEBUG_MODE)
             this.renderDebug(matrixStack);
+    }
+
+    private void renderSkipIndication(MatrixStack stack) {
+        final FontManager font = SkyblockMod.getClientManager().getFontManager();
+
+        final float scale = 0.06f;
+        final double textHeight = font.getGenericHeight();
+
+        final float elapsedTime = (System.currentTimeMillis() - this.firstRenderTime) / 1500F;
+        float alpha = this.showFadeOut ? MathHelper.clamp(1F - elapsedTime, 0F, 1F) : MathHelper.clamp(elapsedTime, 0F, 1F);
+
+        if (alpha == 1F || alpha == 0F) {
+            this.showFadeOut = !this.showFadeOut;
+            this.resetFirstRenderTime();
+        }
+
+        final Color color = ColorUtils.WHITE.withAlpha(alpha);
+
+        stack.push();
+        stack.translate((double) this.width / 2, this.height, 0);
+
+        FontRenderer.drawCenteredXString(stack, font, new TranslationTextComponent("gui.skyblockmod.media.skip").getString(), 0, -textHeight, scale, color);
+
+        stack.pop();
     }
 
     private void renderDebug(MatrixStack stack) {
@@ -105,7 +141,7 @@ public abstract class UIVideoContainer extends UIContainer {
         final DateFormat dateFormat = new SimpleDateFormat("HH:mm:ss");
 
         final float scale = 0.05f;
-        final double textHeight = font.getTextHeight("AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz");
+        final double textHeight = font.getGenericHeight();
 
         stack.push();
         stack.translate(0, this.height, 0);
@@ -182,11 +218,16 @@ public abstract class UIVideoContainer extends UIContainer {
 
     @Override
     public boolean keyPressed(int pKeyCode, int pScanCode, int pModifiers) {
+        if (this.canSkip && pKeyCode == GLFW.GLFW_KEY_SPACE) this.closeScreen();
         if (this.controlBlocked) return super.keyPressed(pKeyCode, pScanCode, pModifiers);
 
         /* SHIFT + ESC */
         if (Screen.hasShiftDown() && pKeyCode == GLFW.GLFW_KEY_ESCAPE) this.closeScreen();
 
         return super.keyPressed(pKeyCode, pScanCode, pModifiers);
+    }
+
+    public void setCustomVolume(int customVolume) {
+        this.customVolume = customVolume;
     }
 }
