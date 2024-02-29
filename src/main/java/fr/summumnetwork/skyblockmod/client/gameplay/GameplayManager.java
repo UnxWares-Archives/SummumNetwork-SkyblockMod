@@ -12,9 +12,13 @@ import fr.summumnetwork.skyblockmod.client.gameplay.blocks.sound_remover.SoundRe
 import fr.summumnetwork.skyblockmod.client.gameplay.kami.KamiModulesManager;
 import fr.summumnetwork.skyblockmod.client.ui.media.VideoManager;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.audio.Sound;
 import net.minecraft.client.gui.screen.ConnectingScreen;
 import net.minecraft.client.gui.screen.MainMenuScreen;
 import net.minecraft.client.multiplayer.ServerData;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class GameplayManager {
 
@@ -24,6 +28,7 @@ public class GameplayManager {
     private final VideoManager videoManager;
     private final AbilitiesManager abilitiesManager;
     private final SoundRemoverManager soundRemoverManager;
+    public List<Sound> sounds = new ArrayList<>();
 
     private ConnectingScreen connectingScreen;
 
@@ -73,5 +78,9 @@ public class GameplayManager {
 
     public SoundRemoverManager getSoundRemoverManager() {
         return soundRemoverManager;
+    }
+
+    public List<Sound> getSounds() {
+        return sounds;
     }
 }

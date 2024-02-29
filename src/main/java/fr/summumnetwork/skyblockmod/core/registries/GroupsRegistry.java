@@ -23,7 +23,7 @@ public class GroupsRegistry {
     public static final ItemGroup BLOCKS_TAB = new ItemGroup("summum_blocks_tab") {
         @Override
         public ItemStack createIcon() {
-            return new ItemStack(null);
+            return new ItemStack(BlocksRegistry.SOUND_REMOVER_BLOCK.get());
         }
     };
 }

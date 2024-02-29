@@ -27,6 +27,7 @@ public enum NetworkPacketRegistry {
     C_AREA_UPDATE(4, CAreaUpdatePlayPacket.class),
     C_AREA_DELETE(5, CAreaDeletePlayPacket.class),
     S2C_ABILITIES(6, SAbilitiesPacket.class),
+    S_SOUND_REMOVER_MAIN(7, SSoundRemoverMainPlayPacket.class)
     ;
 
     private final int id;
