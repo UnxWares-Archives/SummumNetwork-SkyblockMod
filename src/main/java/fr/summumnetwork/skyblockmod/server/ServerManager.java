@@ -1,8 +1,10 @@
 package fr.summumnetwork.skyblockmod.server;
 
 
+import com.google.common.collect.Lists;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.server.config.ConfigManager;
+import fr.summumnetwork.skyblockmod.server.enums.ServerFeatures;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.api.distmarker.Dist;
@@ -12,16 +14,28 @@ import net.minecraftforge.fml.event.server.FMLServerStoppingEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.server.ServerLifecycleHooks;
 
+import java.util.List;
+
 @OnlyIn(Dist.DEDICATED_SERVER)
 public class ServerManager {
 
-    private final ConfigManager configManager = new ConfigManager();
-    private final GameplayManager gameplayManager = new GameplayManager();
+    private final ConfigManager configManager;
+    private final GameplayManager gameplayManager;
+    private final List<ServerFeatures> serverFeatures;
+
+    public ServerManager() {
+        this.configManager = new ConfigManager();
+        this.gameplayManager = new GameplayManager();
+        this.serverFeatures = Lists.newArrayList();
+    }
 
     public void init() {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::serverSetup);
 
         this.configManager.loadServerConfig();
+
+        this.serverFeatures.addAll(this.configManager.getServerConfig().getFeatures());
+
         this.gameplayManager.init();
     }
 
@@ -44,5 +58,9 @@ public class ServerManager {
 
     public GameplayManager getGameplayManager() {
         return gameplayManager;
+    }
+
+    public boolean isFeatureEnabled(ServerFeatures feature) {
+        return this.serverFeatures.contains(feature);
     }
 }
