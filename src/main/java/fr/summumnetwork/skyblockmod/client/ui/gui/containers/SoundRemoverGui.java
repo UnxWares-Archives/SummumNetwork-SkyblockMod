@@ -5,15 +5,12 @@ import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.gameplay.blocks.sound_remover.SoundRemoverManager;
 import fr.summumnetwork.skyblockmod.client.ui.UIContainer;
 import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextComponent;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedButtonComponent;
+import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedComponent;
+import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.core.enums.SoundRemoverType;
 import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.audio.ISound;
-import net.minecraft.client.audio.Sound;
-import net.minecraft.client.audio.SoundEngine;
+
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.TranslationTextComponent;
 
@@ -40,12 +37,12 @@ public class SoundRemoverGui extends UIContainer {
 
     @Override
     protected void initContainer() {
-        final TexturedButtonComponent exitButton = new TexturedButtonComponent(this.getNode(), -30, 28, 58, 59, this.exitTexture, 0, 0, 58, 59);
+        final TexturedComponent exitButton = new TexturedComponent(this.getNode(), -30, 28, 58, 59, this.exitTexture, 0, 0, 58, 59);
         final TextComponent warningText = new TextComponent(this.getNode(), 0, -5, new TranslationTextComponent("gui.skyblockmod.sound_remover.warning").getString(), 0.06f, ColorUtils.WHITE.getColor());
 
-        final TexturedButtonComponent tierBackground = new TexturedButtonComponent(this.getNode(), -158, 226, 138, 49, this.tierTexture, 639, 139, 138, 49);
+        final TexturedComponent tierBackground = new TexturedComponent(this.getNode(), -158, 226, 138, 49, this.tierTexture, 639, 139, 138, 49);
         final TextComponent tierText = new TextComponent(this.getNode(), 0, 0, new TranslationTextComponent("gui.skyblockmod.sound_remover.tier", this.soundRemoverType.getId()).getString(), 0.06f, ColorUtils.WHITE.getColor());
-        final TexturedButtonComponent tierButton = new TexturedButtonComponent(this.getNode(), -159, 314, 128, 135, this.tierTexture, 2, 2, 128, 135);
+        final TexturedComponent tierButton = new TexturedComponent(this.getNode(), -159, 314, 128, 135, this.tierTexture, 2, 2, 128, 135);
 
 
         exitButton.addMouseClickListeners((mouseX, mouseY, id) -> {
