@@ -2,14 +2,12 @@ package fr.summumnetwork.skyblockmod.server.gameplay.warps;
 
 import com.google.common.collect.Sets;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.warps.WarpResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.warps.WarpsArrayResponse;
 import fr.summumnetwork.skyblockmod.server.objects.Warp;
 import fr.summumnetwork.skyblockmod.server.utils.IRepository;
 
-import java.util.Comparator;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
@@ -28,7 +26,7 @@ public class WarpsRepository implements IRepository<Warp> {
     @Override
     public CompletableFuture<Void> loadAll() {
         SkyblockMod.LOGGER.info("[WarpRepository] Loading warps from storage");
-        CompletableFuture<WarpsArrayResponse> fetchedWarpsResponse = SkyblockMod.getServerManager().getGameplayManager().getGameSyncManager().loadAll(this, WarpsArrayResponse.class);
+        CompletableFuture<WarpsArrayResponse> fetchedWarpsResponse = SkyblockMod.getServerManager().getGameplayManager().getServerSyncManager().loadAll(this, WarpsArrayResponse.class);
 
         return fetchedWarpsResponse.handle((fetchedWarps, throwable) -> {
             if (throwable != null) {
@@ -45,7 +43,7 @@ public class WarpsRepository implements IRepository<Warp> {
     @Override
     public CompletableFuture<Warp> create(Warp warp) {
         SkyblockMod.LOGGER.info("[WarpsRepository] Creating new warp " + warp.getId());
-        final CompletableFuture<WarpResponse> createdWarpResponse = SkyblockMod.getServerManager().getGameplayManager().getGameSyncManager().create(this, WarpResponse.class, warp);
+        final CompletableFuture<WarpResponse> createdWarpResponse = SkyblockMod.getServerManager().getGameplayManager().getServerSyncManager().create(this, WarpResponse.class, warp);
 
         return createdWarpResponse.handle((createdWarp, throwable) -> {
             if (throwable != null) {
@@ -69,7 +67,7 @@ public class WarpsRepository implements IRepository<Warp> {
         }
         final Warp localWarp = optionalLocalWarp.get();
 
-        final CompletableFuture<WarpResponse> updatedWarpResponse = SkyblockMod.getServerManager().getGameplayManager().getGameSyncManager().update(this, WarpResponse.class, warp, String.valueOf(localWarp.getId()));
+        final CompletableFuture<WarpResponse> updatedWarpResponse = SkyblockMod.getServerManager().getGameplayManager().getServerSyncManager().update(this, WarpResponse.class, warp, String.valueOf(localWarp.getId()));
 
         return updatedWarpResponse.handle((updatedWarp, throwable) -> {
             if (throwable != null) {
@@ -94,7 +92,7 @@ public class WarpsRepository implements IRepository<Warp> {
         }
         final Warp localWarp = optionalLocalWarp.get();
 
-        final CompletableFuture<WarpResponse> deletedWarpResponse = SkyblockMod.getServerManager().getGameplayManager().getGameSyncManager().delete(this, WarpResponse.class, warp, String.valueOf(localWarp.getId()));
+        final CompletableFuture<WarpResponse> deletedWarpResponse = SkyblockMod.getServerManager().getGameplayManager().getServerSyncManager().delete(this, WarpResponse.class, warp, String.valueOf(localWarp.getId()));
 
         return deletedWarpResponse.handle((deletedWarp, throwable) -> {
             if (throwable != null) {

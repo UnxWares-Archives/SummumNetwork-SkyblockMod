@@ -11,7 +11,7 @@ public class GameplayEventHandler {
 
     public static void handlePlayerConnection(ServerPlayerEntity player) {
         /* Verify if server is ready to receive player */
-        if (!gameplayManager.getGameSyncManager().isSyncCompleted()) {
+        if (!gameplayManager.getServerSyncManager().isSyncCompleted()) {
             player.connection.disconnect(new TranslationTextComponent("disconnect.sync.incomplete"));
             return;
         }

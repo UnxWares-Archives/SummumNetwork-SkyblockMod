@@ -3,7 +3,6 @@ package fr.summumnetwork.skyblockmod.server.gameplay.spawn;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
-import fr.summumnetwork.skyblockmod.server.gameplay.dimensions.DimensionManager;
 import fr.summumnetwork.skyblockmod.server.objects.Spawn;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.math.BlockPos;
@@ -27,7 +26,7 @@ public class SpawnManager {
     public void init(){
         SkyblockMod.LOGGER.info("[SpawnManager] Initializing SpawnManager !");
 
-        this.gameplayManager.getGameSyncManager().addRepository(this.repository);
+        this.gameplayManager.getServerSyncManager().addRepository(this.repository);
     }
 
     public void setSpawn(ServerPlayerEntity player, Spawn spawn){

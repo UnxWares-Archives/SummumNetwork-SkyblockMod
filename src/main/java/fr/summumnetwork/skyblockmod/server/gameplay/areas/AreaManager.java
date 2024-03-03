@@ -10,7 +10,6 @@ import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
 import fr.summumnetwork.skyblockmod.core.network.impl.server.SAreaDeletePlayPacket;
 import fr.summumnetwork.skyblockmod.core.network.impl.server.SAreaEnteringPlayPacket;
 import fr.summumnetwork.skyblockmod.core.network.impl.server.SAreaRegisterPlayPacket;
-import fr.summumnetwork.skyblockmod.server.ServerManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import fr.summumnetwork.skyblockmod.server.utils.ServerUtils;
 import net.minecraft.entity.player.ServerPlayerEntity;
@@ -44,7 +43,7 @@ public class AreaManager {
     public void init() {
         SkyblockMod.LOGGER.info("[AreaManager] Initializing AreaManager !");
 
-        this.gameplayManager.getGameSyncManager().addRepository(this.repository);
+        this.gameplayManager.getServerSyncManager().addRepository(this.repository);
     }
 
     public void registerArea(ServerPlayerEntity player, Area area) {

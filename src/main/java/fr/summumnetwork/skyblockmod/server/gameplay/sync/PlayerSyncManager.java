@@ -5,10 +5,9 @@ import com.google.gson.Gson;
 import com.mojang.authlib.GameProfile;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.enums.PlayerSyncState;
-import fr.summumnetwork.skyblockmod.core.network.HandshakeLoginPayloads;
 import fr.summumnetwork.skyblockmod.server.ServerManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.players.PlayerProfileResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.players.PlayerProfileResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.players.PlayerManager;
 import fr.summumnetwork.skyblockmod.core.network.handlers.ServerHandshakeHandler;
 import fr.summumnetwork.skyblockmod.server.objects.players.PlayerProfile;
@@ -21,7 +20,6 @@ import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraftforge.fml.loading.FMLLoader;
 import org.apache.commons.lang3.concurrent.BasicThreadFactory;
-import org.apache.commons.lang3.tuple.Pair;
 
 import java.lang.reflect.Field;
 import java.util.*;
@@ -29,7 +27,6 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.stream.Collectors;
 
 public class PlayerSyncManager {
 

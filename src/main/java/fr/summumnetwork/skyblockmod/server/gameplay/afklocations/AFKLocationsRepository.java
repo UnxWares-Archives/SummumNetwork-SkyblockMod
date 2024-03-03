@@ -24,7 +24,7 @@ public class AFKLocationsRepository implements IRepository<AFKLocation> {
     @Override
     public CompletableFuture<Void> loadAll() {
         SkyblockMod.LOGGER.info("[AFKLocationsRepository] Loading afk locations from storage");
-        CompletableFuture<AFKLocationsArrayResponse> fetchedAFKLocationsResponse = SkyblockMod.getServerManager().getGameplayManager().getGameSyncManager().loadAll(this, AFKLocationsArrayResponse.class);
+        CompletableFuture<AFKLocationsArrayResponse> fetchedAFKLocationsResponse = SkyblockMod.getServerManager().getGameplayManager().getServerSyncManager().loadAll(this, AFKLocationsArrayResponse.class);
 
         return fetchedAFKLocationsResponse.handle((fetchedAFKLocations, throwable) -> {
             if (throwable != null) {
@@ -41,7 +41,7 @@ public class AFKLocationsRepository implements IRepository<AFKLocation> {
     @Override
     public CompletableFuture<AFKLocation> create(AFKLocation afkLocation) {
         SkyblockMod.LOGGER.info("[AFKLocationsRepository] Creating new afk location " + afkLocation.getId());
-        final CompletableFuture<AFKLocationResponse> createdAFKLocationResponse = SkyblockMod.getServerManager().getGameplayManager().getGameSyncManager().create(this, AFKLocationResponse.class, afkLocation);
+        final CompletableFuture<AFKLocationResponse> createdAFKLocationResponse = SkyblockMod.getServerManager().getGameplayManager().getServerSyncManager().create(this, AFKLocationResponse.class, afkLocation);
 
         return createdAFKLocationResponse.handle((createdAFKLocations, throwable) -> {
             if (throwable != null) {
@@ -65,7 +65,7 @@ public class AFKLocationsRepository implements IRepository<AFKLocation> {
         }
         final AFKLocation localAFKLocation = optionalLocalAFKLocation.get();
 
-        final CompletableFuture<AFKLocationResponse> updatedAFKLocationResponse = SkyblockMod.getServerManager().getGameplayManager().getGameSyncManager().update(this, AFKLocationResponse.class, afkLocation, String.valueOf(localAFKLocation.getId()));
+        final CompletableFuture<AFKLocationResponse> updatedAFKLocationResponse = SkyblockMod.getServerManager().getGameplayManager().getServerSyncManager().update(this, AFKLocationResponse.class, afkLocation, String.valueOf(localAFKLocation.getId()));
 
         return updatedAFKLocationResponse.handle((updatedAFKLocation, throwable) -> {
             if (throwable != null) {
@@ -90,7 +90,7 @@ public class AFKLocationsRepository implements IRepository<AFKLocation> {
         }
         final AFKLocation localAFKLocation = optionalLocalAFKLocation.get();
 
-        final CompletableFuture<AFKLocationResponse> deletedAFKLocationResponse = SkyblockMod.getServerManager().getGameplayManager().getGameSyncManager().delete(this, AFKLocationResponse.class, afkLocation, String.valueOf(localAFKLocation.getId()));
+        final CompletableFuture<AFKLocationResponse> deletedAFKLocationResponse = SkyblockMod.getServerManager().getGameplayManager().getServerSyncManager().delete(this, AFKLocationResponse.class, afkLocation, String.valueOf(localAFKLocation.getId()));
 
         return deletedAFKLocationResponse.handle((deletedAFKLocation, throwable) -> {
             if (throwable != null) {

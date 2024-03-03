@@ -22,8 +22,8 @@ import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreaResp
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreasArrayResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.spawn.SpawnArrayResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.spawn.SpawnResponse;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.players.PlayerProfileResponse;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.server.ServerProfileResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.players.PlayerProfileResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.ServerProfileResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.warps.WarpResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.warps.WarpsArrayResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.areas.AreaManager;
@@ -214,7 +214,7 @@ public class GameplayManager {
         return gameApiManager;
     }
 
-    public ServerSyncManager getGameSyncManager() {
+    public ServerSyncManager getServerSyncManager() {
         return serverSyncManager;
     }
 

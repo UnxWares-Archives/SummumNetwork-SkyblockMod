@@ -8,6 +8,7 @@ package fr.summumnetwork.skyblockmod.server.gameplay.api;
 
 import com.google.gson.Gson;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.server.enums.ServerType;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import fr.summumnetwork.skyblockmod.server.config.ServerConfig;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.exceptions.GameApiException;
@@ -17,7 +18,7 @@ import fr.summumnetwork.skyblockmod.server.gameplay.api.exceptions.GameApiUnauth
 import fr.summumnetwork.skyblockmod.server.gameplay.api.requests.AuthenticationRequest;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.AuthenticationResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.GameApiResponse;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.server.ServerProfileResponse;
+import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.ServerProfileResponse;
 import fr.summumnetwork.skyblockmod.server.http.ClientHttpService;
 import fr.summumnetwork.skyblockmod.server.objects.ServerProfile;
 import org.apache.commons.lang3.StringUtils;
@@ -25,6 +26,7 @@ import org.apache.commons.lang3.StringUtils;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.text.SimpleDateFormat;
+import java.util.Optional;
 import java.util.TimeZone;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
@@ -70,13 +72,25 @@ public class GameApiManager extends ClientHttpService {
 
         SkyblockMod.LOGGER.info("[GameApiManager] Server was authenticated !");
 
-        final ServerProfile serverProfileFetched = this.fetchServerProfile();
+        final Optional<ServerProfile> fetchedServerProfile = this.fetchServerProfile();
 
-        if (serverProfileFetched == null) throw new RuntimeException("Failed to fetch server profile: " + authResponse.getError());
+        if (!fetchedServerProfile.isPresent()) throw new RuntimeException("Failed to fetch server profile: " + authResponse.getError());
 
-        this.serverProfile = serverProfileFetched;
+        this.serverProfile = fetchedServerProfile.get();
 
         SkyblockMod.LOGGER.info("[GameApiManager] Server profile was fetched");
+
+        this.serverProfile.setEnabledFeatures(SkyblockMod.getServerManager().getEnabledFeatures());
+        this.serverProfile.setServerType(ServerType.SKYBLOCK);
+
+        final Optional<ServerProfile> updatedServerProfile = this.updateServerProfile(this.serverProfile);
+
+        if (!updatedServerProfile.isPresent()) throw new RuntimeException("Failed to update server profile: " + authResponse.getError());
+        this.serverProfile = updatedServerProfile.get();
+
+        SkyblockMod.LOGGER.info("[GameApiManager] Server profile was updated");
+
+        SkyblockMod.LOGGER.info("[GameApiManager] GameApi initialization completed");
     }
 
     private void checkHealth() {
@@ -155,26 +169,26 @@ public class GameApiManager extends ClientHttpService {
         }
     }
 
-    private ServerProfile fetchServerProfile(){
+    private Optional<ServerProfile> fetchServerProfile(){
         final ServerProfileResponse serverProfileResponse = this.makeRequest("/game/server/profile", null, ServerProfileResponse.class);
 
         if(serverProfileResponse == null || serverProfileResponse.getError() != null || serverProfileResponse.getServerProfile() == null){
-            return null;
+            return Optional.empty();
         }
 
-        return serverProfileResponse.getServerProfile();
+        return Optional.ofNullable(serverProfileResponse.getServerProfile());
     }
 
-    public ServerProfile updateServerProfile(ServerProfile profile){
+    public Optional<ServerProfile> updateServerProfile(ServerProfile profile){
         final ServerProfileResponse serverProfileResponse = this.makeRequest("/game/server/profile", profile, ServerProfileResponse.class, "PATCH");
 
         if(serverProfileResponse == null || serverProfileResponse.getError() != null || serverProfileResponse.getServerProfile() == null){
-            return null;
+            return Optional.empty();
         }
 
         this.serverProfile = serverProfileResponse.getServerProfile();
 
-        return this.serverProfile;
+        return Optional.ofNullable(this.serverProfile);
     }
 
     public ServerProfile getServerProfile() {

@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.players;
+package fr.summumnetwork.skyblockmod.server.gameplay.api.responses.players;
 
 import com.google.gson.*;
 import fr.summumnetwork.skyblockmod.SkyblockMod;

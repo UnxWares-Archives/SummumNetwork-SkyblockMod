@@ -26,7 +26,7 @@ public class WarpsManager {
     public void init(){
         SkyblockMod.LOGGER.info("[WarpsManager] Initializing WarpsManager !");
 
-        this.gameplayManager.getGameSyncManager().addRepository(this.repository);
+        this.gameplayManager.getServerSyncManager().addRepository(this.repository);
     }
 
     public void setWarp(ServerPlayerEntity player, Warp warp){

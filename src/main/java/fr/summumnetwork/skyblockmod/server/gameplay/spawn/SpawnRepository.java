@@ -27,7 +27,7 @@ public class SpawnRepository implements IRepository<Spawn> {
     @Override
     public CompletableFuture<Void> loadAll() {
         SkyblockMod.LOGGER.info("[SpawnRepository] Loading spawns from storage");
-        CompletableFuture<SpawnArrayResponse> fetchedSpawnResponse = SkyblockMod.getServerManager().getGameplayManager().getGameSyncManager().loadAll(this, SpawnArrayResponse.class);
+        CompletableFuture<SpawnArrayResponse> fetchedSpawnResponse = SkyblockMod.getServerManager().getGameplayManager().getServerSyncManager().loadAll(this, SpawnArrayResponse.class);
 
         return fetchedSpawnResponse.handle((fetchedSpawn, throwable) -> {
             if (throwable != null) {
@@ -44,7 +44,7 @@ public class SpawnRepository implements IRepository<Spawn> {
     @Override
     public CompletableFuture<Spawn> create(Spawn spawn) {
         SkyblockMod.LOGGER.info("[SpawnRepository] Creating new spawn " + spawn.getId());
-        final CompletableFuture<SpawnResponse> createdSpawnResponse = SkyblockMod.getServerManager().getGameplayManager().getGameSyncManager().create(this, SpawnResponse.class, spawn);
+        final CompletableFuture<SpawnResponse> createdSpawnResponse = SkyblockMod.getServerManager().getGameplayManager().getServerSyncManager().create(this, SpawnResponse.class, spawn);
 
         return createdSpawnResponse.handle((createdSpawn, throwable) -> {
             if (throwable != null) {
@@ -68,7 +68,7 @@ public class SpawnRepository implements IRepository<Spawn> {
         }
         final Spawn localSpawn = optionalLocalSpawn.get();
 
-        final CompletableFuture<SpawnResponse> updatedSpawnResponse = SkyblockMod.getServerManager().getGameplayManager().getGameSyncManager().update(this, SpawnResponse.class, spawn, String.valueOf(localSpawn.getId()));
+        final CompletableFuture<SpawnResponse> updatedSpawnResponse = SkyblockMod.getServerManager().getGameplayManager().getServerSyncManager().update(this, SpawnResponse.class, spawn, String.valueOf(localSpawn.getId()));
 
         return updatedSpawnResponse.handle((updatedSpawn, throwable) -> {
             if (throwable != null) {
@@ -93,7 +93,7 @@ public class SpawnRepository implements IRepository<Spawn> {
         }
         final Spawn localSpawn = optionalLocalSpawn.get();
 
-        final CompletableFuture<SpawnResponse> deletedSpawnResponse = SkyblockMod.getServerManager().getGameplayManager().getGameSyncManager().delete(this, SpawnResponse.class, spawn, String.valueOf(localSpawn.getId()));
+        final CompletableFuture<SpawnResponse> deletedSpawnResponse = SkyblockMod.getServerManager().getGameplayManager().getServerSyncManager().delete(this, SpawnResponse.class, spawn, String.valueOf(localSpawn.getId()));
 
         return deletedSpawnResponse.handle((deletedSpawn, throwable) -> {
             if (throwable != null) {

@@ -1,4 +1,6 @@
-package fr.summumnetwork.skyblockmod.mixins.client;/*
+package fr.summumnetwork.skyblockmod.mixins.client;
+
+/*
  * (c) SummumNetwork 2022-2023.
  *
  * SummumNetwork All right Reserved

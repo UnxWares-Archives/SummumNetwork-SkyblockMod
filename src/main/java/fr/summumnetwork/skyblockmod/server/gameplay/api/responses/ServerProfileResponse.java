@@ -1,4 +1,4 @@
-package fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.server;/*
+package fr.summumnetwork.skyblockmod.server.gameplay.api.responses;/*
  * (c) SummumNetwork 2022-2023.
  *
  * SummumNetwork All right Reserved
@@ -6,7 +6,6 @@ package fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.server;/
 
 import com.google.gson.*;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.GameApiResponse;
 import fr.summumnetwork.skyblockmod.server.objects.ServerProfile;
 
 import java.lang.reflect.Type;

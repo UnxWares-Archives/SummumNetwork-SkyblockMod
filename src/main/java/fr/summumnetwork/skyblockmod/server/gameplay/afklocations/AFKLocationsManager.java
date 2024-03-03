@@ -3,10 +3,7 @@ package fr.summumnetwork.skyblockmod.server.gameplay.afklocations;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
-import fr.summumnetwork.skyblockmod.server.gameplay.spawn.SpawnRepository;
 import fr.summumnetwork.skyblockmod.server.objects.AFKLocation;
-import fr.summumnetwork.skyblockmod.server.objects.Spawn;
-import fr.summumnetwork.skyblockmod.server.objects.Warp;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.Util;
 import net.minecraft.util.text.TranslationTextComponent;
@@ -28,7 +25,7 @@ public class AFKLocationsManager {
     public void init(){
         SkyblockMod.LOGGER.info("[AFKLocationsManager] Initializing AFKLocationsManager !");
 
-        this.gameplayManager.getGameSyncManager().addRepository(this.repository);
+        this.gameplayManager.getServerSyncManager().addRepository(this.repository);
     }
 
     public void setAFKLocation(ServerPlayerEntity player, AFKLocation afkLocation){

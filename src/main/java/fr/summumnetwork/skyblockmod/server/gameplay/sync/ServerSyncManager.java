@@ -11,7 +11,6 @@ import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.exceptions.GameApiException;
 import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.GameApiResponse;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.sync.server.ServerProfileResponse;
 import fr.summumnetwork.skyblockmod.server.utils.IRepository;
 import org.apache.commons.lang3.concurrent.BasicThreadFactory;
 

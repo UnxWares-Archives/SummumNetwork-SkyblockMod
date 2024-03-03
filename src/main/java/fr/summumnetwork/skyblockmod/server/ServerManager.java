@@ -21,12 +21,12 @@ public class ServerManager {
 
     private final ConfigManager configManager;
     private final GameplayManager gameplayManager;
-    private final List<ServerFeatures> serverFeatures;
+    private final List<ServerFeatures> enabledFeatures;
 
     public ServerManager() {
         this.configManager = new ConfigManager();
         this.gameplayManager = new GameplayManager();
-        this.serverFeatures = Lists.newArrayList();
+        this.enabledFeatures = Lists.newArrayList();
     }
 
     public void init() {
@@ -34,7 +34,7 @@ public class ServerManager {
 
         this.configManager.loadServerConfig();
 
-        this.serverFeatures.addAll(this.configManager.getServerConfig().getFeatures());
+        this.enabledFeatures.addAll(this.configManager.getServerConfig().getFeatures());
 
         this.gameplayManager.init();
     }
@@ -60,7 +60,10 @@ public class ServerManager {
         return gameplayManager;
     }
 
+    public List<ServerFeatures> getEnabledFeatures() {
+        return enabledFeatures;
+    }
     public boolean isFeatureEnabled(ServerFeatures feature) {
-        return this.serverFeatures.contains(feature);
+        return this.enabledFeatures.contains(feature);
     }
 }
