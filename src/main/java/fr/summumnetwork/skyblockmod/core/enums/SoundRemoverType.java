@@ -1,17 +1,18 @@
 package fr.summumnetwork.skyblockmod.core.enums;
 
+import java.util.Objects;
 import java.util.stream.Stream;
 
 public enum SoundRemoverType {
 
-    TIER1("tier1"),
-    TIER2("tier2"),
-    TIER3("tier3"),
-    TIER4("tier4");
+    TIER1(1),
+    TIER2(2),
+    TIER3(3),
+    TIER4(4);
 
-    String id;
+    Integer id;
 
-    SoundRemoverType(String id) {
+    SoundRemoverType(Integer id) {
         this.id = id;
     }
 
@@ -19,7 +20,14 @@ public enum SoundRemoverType {
         return Stream.of(SoundRemoverType.values());
     }
 
-    public String getId() {
+    public Integer getId() {
         return id;
+    }
+
+    public static SoundRemoverType getTierById(Integer id){
+        for (SoundRemoverType v : values()) {
+            if (Objects.equals(v.getId(), id)) return v;
+        }
+        return null;
     }
 }

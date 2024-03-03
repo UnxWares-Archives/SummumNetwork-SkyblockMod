@@ -96,15 +96,13 @@ public class ConvertContainer extends Container {
 
         @Override
         public void putStack(ItemStack stack) {
-            if (stack.getItem() == ItemsRegistry.COIN.get() && !this.player.world.isRemote) {
-                // TODO: CONVERT COINS
                 /*DistExecutor.unsafeRunWhenOn(Dist.DEDICATED_SERVER, () -> () -> {
                     SkyblockMod.LOGGER.info(WebsiteAPI.getUserInfo(player.getStringUUID()));
                 });*/
             }
         }
 
-        @Override
+        /*@Override
         public void onSlotChange(ItemStack p_75220_1_, ItemStack p_75220_2_) {}
 
         @Override
@@ -129,7 +127,6 @@ public class ConvertContainer extends Container {
 
         @Override
         public boolean isItemValid(ItemStack stack) {
-            return stack.getItem() == ItemsRegistry.COIN.get();
         }
 
         @Override
@@ -158,5 +155,5 @@ public class ConvertContainer extends Container {
         public Container createMenu(int p_createMenu_1_, PlayerInventory p_createMenu_2_, PlayerEntity p_createMenu_3_) {
             return new ConvertContainer(p_createMenu_1_, p_createMenu_2_);
         }
-    }
+    }*/
 }

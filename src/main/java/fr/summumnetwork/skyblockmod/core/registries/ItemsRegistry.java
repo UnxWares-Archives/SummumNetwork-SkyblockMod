@@ -1,8 +1,8 @@
 package fr.summumnetwork.skyblockmod.core.registries;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.common.items.CoinItem;
 import fr.summumnetwork.skyblockmod.common.items.CrateKeyItem;
+import fr.summumnetwork.skyblockmod.common.items.SoundRemoverUpgradeItem;
 import net.minecraft.item.Item;
 import net.minecraftforge.fml.RegistryObject;
 import net.minecraftforge.registries.DeferredRegister;
@@ -18,7 +18,7 @@ public class ItemsRegistry {
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, SkyblockMod.MOD_ID);
 
-    public static final RegistryObject<Item> COIN = ITEMS.register("coin", () -> new CoinItem(new Item.Properties().group(GroupsRegistry.ITEMS_TAB)));
+    public static final RegistryObject<Item> SOUND_REMOVER_UPGRADE = ITEMS.register("sound_remover_upgrade", () -> new SoundRemoverUpgradeItem(new Item.Properties().group(GroupsRegistry.ITEMS_TAB)));
     public static final RegistryObject<Item> CRATE_KEY = ITEMS.register("crate_key", () -> new CrateKeyItem(new Item.Properties().group(GroupsRegistry.ITEMS_TAB)));
 
 }

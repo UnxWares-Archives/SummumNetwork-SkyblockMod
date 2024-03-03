@@ -9,12 +9,17 @@ package fr.summumnetwork.skyblockmod.client.gameplay;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.gameplay.abilities.AbilitiesManager;
 import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
+import fr.summumnetwork.skyblockmod.client.gameplay.blocks.sound_remover.SoundRemoverManager;
 import fr.summumnetwork.skyblockmod.client.gameplay.kami.KamiModulesManager;
 import fr.summumnetwork.skyblockmod.client.ui.media.VideoManager;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.audio.Sound;
 import net.minecraft.client.gui.screen.ConnectingScreen;
 import net.minecraft.client.gui.screen.MainMenuScreen;
 import net.minecraft.client.multiplayer.ServerData;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class GameplayManager {
 
@@ -23,6 +28,8 @@ public class GameplayManager {
     private final KamiModulesManager kamiModulesManager;
     private final VideoManager videoManager;
     private final AbilitiesManager abilitiesManager;
+    private final SoundRemoverManager soundRemoverManager;
+    public List<Sound> sounds = new ArrayList<>();
 
     private ConnectingScreen connectingScreen;
 
@@ -32,6 +39,7 @@ public class GameplayManager {
         this.kamiModulesManager = new KamiModulesManager();
         this.videoManager = new VideoManager();
         this.abilitiesManager = new AbilitiesManager();
+        this.soundRemoverManager = new SoundRemoverManager(this);
     }
 
     public void init() {
@@ -71,5 +79,13 @@ public class GameplayManager {
 
     public ConnectingScreen getConnectingScreen() {
         return connectingScreen;
+    }
+
+    public SoundRemoverManager getSoundRemoverManager() {
+        return soundRemoverManager;
+    }
+
+    public List<Sound> getSounds() {
+        return sounds;
     }
 }

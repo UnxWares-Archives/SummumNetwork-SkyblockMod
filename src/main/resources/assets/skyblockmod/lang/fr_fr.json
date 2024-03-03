@@ -3,5 +3,9 @@
 
   "multiplayer.player.joined": "",
   "multiplayer.player.joined.renamed": "",
-  "multiplayer.player.left": ""
+  "multiplayer.player.left": "",
+  "gui.skyblockmod.sound_remover.warning": "/!\\ Toutes les améliorations sont perdues lorsque le bloc est cassé /!\\",
+  "itemGroup.summum_items_tab": "Items de SummumNetwork",
+  "itemGroup.summum_blocks_tab": "Blocs de SummumNetwork",
+  "gui.skyblockmod.sound_remover.tier": "Niveau %s"
 }

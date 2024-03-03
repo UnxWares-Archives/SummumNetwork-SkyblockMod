@@ -14,5 +14,9 @@
 
   "multiplayer.player.joined": "",
   "multiplayer.player.joined.renamed": "",
-  "multiplayer.player.left": ""
+  "multiplayer.player.left": "",
+  "gui.skyblockmod.sound_remover.warning": "/!\\ All upgrades are lost when the block is broken /!\\",
+  "itemGroup.summum_items_tab": "Items of SummumNetwork",
+  "itemGroup.summum_blocks_tab": "Blocks of SummumNetwork",
+  "gui.skyblockmod.sound_remover.tier": "Tier %s"
 }

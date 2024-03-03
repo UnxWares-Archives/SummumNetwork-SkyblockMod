@@ -15,6 +15,7 @@
     "client.MixinMinecraft",
     "client.MixinNetworkHooks",
     "client.MixinResourceLoadProgressGui",
+    "client.MixinSoundHandlerAccessor"
   ],
   "server": [
     "server.network.MixinFMLHandshakeHandler",
