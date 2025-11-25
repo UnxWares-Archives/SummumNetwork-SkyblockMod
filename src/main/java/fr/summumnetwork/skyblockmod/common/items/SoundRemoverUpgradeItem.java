@@ -25,7 +25,7 @@ public class SoundRemoverUpgradeItem extends Item {
     }
 
     @Override
-    public @NotNull ActionResult<ItemStack> onItemRightClick(World p_77659_1_, PlayerEntity p_77659_2_, Hand p_77659_3_) {
-        return super.onItemRightClick(p_77659_1_, p_77659_2_, p_77659_3_);
+    public @NotNull ActionResult<ItemStack> use(World p_77659_1_, PlayerEntity p_77659_2_, Hand p_77659_3_) {
+        return super.use(p_77659_1_, p_77659_2_, p_77659_3_);
     }
 }

@@ -1,6 +1,7 @@
 package fr.summumnetwork.skyblockmod.client.gameplay.blocks.sound_remover;
 
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.client.ClientProxy;
 import fr.summumnetwork.skyblockmod.client.gameplay.GameplayManager;
 import fr.summumnetwork.skyblockmod.client.ui.gui.containers.SoundRemoverGui;
 import fr.summumnetwork.skyblockmod.common.tiles.SoundRemoverTile;
@@ -25,18 +26,18 @@ public class SoundRemoverManager {
     }
 
     public void showMainMenu(SoundRemoverType soundRemoverType){
-        this.gameplayManager.getMinecraft().displayGuiScreen(new SoundRemoverGui(soundRemoverType, this));
+        this.gameplayManager.getMinecraft().setScreen(new SoundRemoverGui(soundRemoverType, this));
     }
 
     public List<Sound> getFilteredSounds(){
-        return gameplayManager.getSounds().stream().filter(sound -> !sound.getSoundLocation().getPath().startsWith("ui") && !sound.getSoundLocation().getPath().startsWith("music")).collect(Collectors.toList());
+        return ClientProxy.getInstance().sounds.stream().filter(sound -> !sound.getLocation().getPath().startsWith("ui") && !sound.getLocation().getPath().startsWith("music")).collect(Collectors.toList());
     }
 
     public Map<String, List<Sound>> getAssignedName(){
         Pattern pattern = Pattern.compile("/(\\w+)/");
         Map<String, List<Sound>> groupedResources = new HashMap<>();
         for (Sound sound : this.getFilteredSounds()) {
-            Matcher matcher = pattern.matcher(sound.getSoundLocation().getPath());
+            Matcher matcher = pattern.matcher(sound.getLocation().getPath());
             if (matcher.find()) {
                 String groupName = matcher.group(1).substring(0, 1).toUpperCase() + matcher.group(1).substring(1);
 

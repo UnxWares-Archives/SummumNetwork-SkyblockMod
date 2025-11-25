@@ -7,12 +7,13 @@ package fr.summumnetwork.skyblockmod.server.gameplay.areas;
  */
 
 import com.google.common.collect.Sets;
+import fr.summumnetwork.basemod.api.manager.ServerManager;
+import fr.summumnetwork.basemod.server.ServerProxy;
+import fr.summumnetwork.basemod.server.sync.server.IRepository;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
-import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreaResponse;
-import fr.summumnetwork.skyblockmod.server.gameplay.api.responses.areas.AreasArrayResponse;
-import fr.summumnetwork.skyblockmod.server.utils.IRepository;
+import fr.summumnetwork.skyblockmod.server.api.responses.areas.AreaResponse;
+import fr.summumnetwork.skyblockmod.server.api.responses.areas.AreasArrayResponse;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -20,26 +21,23 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 public class AreaRepository implements IRepository<Area> {
-
-    private final GameplayManager gameplayManager;
+    
     private final Set<Area> areas;
 
-    public AreaRepository(GameplayManager gameplayManager) {
-        this.gameplayManager = gameplayManager;
+    public AreaRepository() {
         this.areas = Sets.newHashSet();
     }
 
     @Override
     public CompletableFuture<Void> loadAll() {
-        SkyblockMod.LOGGER.info("[AreaRepository] Loading areas from storage");
-        CompletableFuture<AreasArrayResponse> fetchedAreasResponse = SkyblockMod.getServerManager().getGameplayManager().getServerSyncManager().loadAll(this, AreasArrayResponse.class);
+        SkyblockMod.getInstance().getLogger().info("[AreaRepository] Loading areas from storage");
+        CompletableFuture<AreasArrayResponse> fetchedAreasResponse = ServerManager.getServerSyncManager().loadAll(this, AreasArrayResponse.class);
 
         return fetchedAreasResponse.handle((fetchedAreas, throwable) -> {
             if (throwable != null) {
-                this.gameplayManager.throwCriticalError("[AreaRepository] Failed to fetch areas from storage");
-                return null;
+                throw new RuntimeException("[AreaRepository] Failed to fetch areas from storage");
             }
-            SkyblockMod.LOGGER.info("[AreaRepository] Loaded " + fetchedAreas.getAreas().size() + " areas");
+            SkyblockMod.getInstance().getLogger().info("[AreaRepository] Loaded " + fetchedAreas.getAreas().size() + " areas");
 
             this.areas.addAll(Objects.requireNonNull(fetchedAreas).getAreas());
             return null;
@@ -48,12 +46,12 @@ public class AreaRepository implements IRepository<Area> {
 
     @Override
     public CompletableFuture<Area> create(Area area) {
-        SkyblockMod.LOGGER.info("[AreaRepository] Creating new area " + area.getName());
-        final CompletableFuture<AreaResponse> createdAreaResponse = SkyblockMod.getServerManager().getGameplayManager().getServerSyncManager().create(this, AreaResponse.class, area);
+        SkyblockMod.getInstance().getLogger().info("[AreaRepository] Creating new area " + area.getName());
+        final CompletableFuture<AreaResponse> createdAreaResponse = ServerManager.getServerSyncManager().create(this, AreaResponse.class, area);
 
         return createdAreaResponse.handle((createdArea, throwable) -> {
             if (throwable != null) {
-                SkyblockMod.LOGGER.info("[AreaRepository] Failed to create area " + area.getName());
+                SkyblockMod.getInstance().getLogger().info("[AreaRepository] Failed to create area " + area.getName());
                 return null;
             }
 
@@ -64,20 +62,20 @@ public class AreaRepository implements IRepository<Area> {
 
     @Override
     public CompletableFuture<Area> update(Area area) {
-        SkyblockMod.LOGGER.info("[AreaRepository] Updating area id " + area.getId());
+        SkyblockMod.getInstance().getLogger().info("[AreaRepository] Updating area id " + area.getId());
         final Optional<Area> optionalLocalArea = this.areas.stream().filter(a -> Objects.equals(a.getId(), area.getId())).findFirst();
 
         if (!optionalLocalArea.isPresent()) {
-            SkyblockMod.LOGGER.warn("[AreaRepository] Failed to update area id " + area.getId());
+            SkyblockMod.getInstance().getLogger().warn("[AreaRepository] Failed to update area id " + area.getId());
             return null;
         }
         final Area localArea = optionalLocalArea.get();
 
-        final CompletableFuture<AreaResponse> updatedAreaResponse = SkyblockMod.getServerManager().getGameplayManager().getServerSyncManager().update(this, AreaResponse.class, area, String.valueOf(localArea.getId()));
+        final CompletableFuture<AreaResponse> updatedAreaResponse = ServerManager.getServerSyncManager().update(this, AreaResponse.class, area, String.valueOf(localArea.getId()));
 
         return updatedAreaResponse.handle((updatedArea, throwable) -> {
            if (throwable != null) {
-               SkyblockMod.LOGGER.info("[AreaRepository] Failed to update area id " + area.getId());
+               SkyblockMod.getInstance().getLogger().info("[AreaRepository] Failed to update area id " + area.getId());
                return null;
            }
 
@@ -89,20 +87,20 @@ public class AreaRepository implements IRepository<Area> {
 
     @Override
     public CompletableFuture<Area> delete(Area area) {
-        SkyblockMod.LOGGER.info("[AreaRepository] Deleting area id " + area.getId());
+        SkyblockMod.getInstance().getLogger().info("[AreaRepository] Deleting area id " + area.getId());
         final Optional<Area> optionalLocalArea = this.areas.stream().filter(a -> Objects.equals(a.getId(), area.getId())).findFirst();
 
         if (!optionalLocalArea.isPresent()) {
-            SkyblockMod.LOGGER.warn("[AreaRepository] Failed to update area id " + area.getId());
+            SkyblockMod.getInstance().getLogger().warn("[AreaRepository] Failed to update area id " + area.getId());
             return null;
         }
         final Area localArea = optionalLocalArea.get();
 
-        final CompletableFuture<AreaResponse> deletedAreaResponse = SkyblockMod.getServerManager().getGameplayManager().getServerSyncManager().delete(this, AreaResponse.class, area, String.valueOf(localArea.getId()));
+        final CompletableFuture<AreaResponse> deletedAreaResponse = ServerManager.getServerSyncManager().delete(this, AreaResponse.class, area, String.valueOf(localArea.getId()));
 
         return deletedAreaResponse.handle((deletedArea, throwable) -> {
            if (throwable != null) {
-               SkyblockMod.LOGGER.info("[AreaRepository] Failed to delete area id " + area.getId());
+               SkyblockMod.getInstance().getLogger().info("[AreaRepository] Failed to delete area id " + area.getId());
                return null;
            }
 

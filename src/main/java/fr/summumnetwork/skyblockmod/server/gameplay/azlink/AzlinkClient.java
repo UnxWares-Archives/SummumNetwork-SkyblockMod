@@ -8,11 +8,11 @@ package fr.summumnetwork.skyblockmod.server.gameplay.azlink;
 
 import com.google.common.collect.Maps;
 import com.google.gson.Gson;
+import fr.summumnetwork.basemod.server.utils.http.ClientHttpService;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.server.gameplay.azlink.data.AzlinkEditMoneyResult;
 import fr.summumnetwork.skyblockmod.server.gameplay.azlink.data.AzlinkResponse;
 import fr.summumnetwork.skyblockmod.server.gameplay.azlink.data.AzlinkServerData;
-import fr.summumnetwork.skyblockmod.server.http.ClientHttpService;
 
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -56,7 +56,7 @@ public class AzlinkClient extends ClientHttpService {
         try {
             return new URL(this.azlinkManager.getAzUrl() + endpoint);
         } catch (MalformedURLException e) {
-            SkyblockMod.LOGGER.error("[AzlinkManager] Malformed url: " + this.azlinkManager.getAzUrl() + "/" + endpoint);
+            SkyblockMod.getInstance().getLogger().error("[AzlinkManager] Malformed url: " + this.azlinkManager.getAzUrl() + "/" + endpoint);
             throw new RuntimeException(e);
 
         }

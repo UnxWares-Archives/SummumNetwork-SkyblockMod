@@ -4,12 +4,13 @@ import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Streams;
+import fr.summumnetwork.basemod.api.manager.CommonManager;
+import fr.summumnetwork.basemod.api.manager.ServerManager;
+import fr.summumnetwork.basemod.server.config.ServerConfig;
+import fr.summumnetwork.basemod.server.utils.SystemUtils;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.server.ServerManager;
-import fr.summumnetwork.skyblockmod.server.config.ServerConfig;
+import fr.summumnetwork.skyblockmod.server.ServerProxy;
 import fr.summumnetwork.skyblockmod.server.gameplay.azlink.data.*;
-import fr.summumnetwork.skyblockmod.server.monitors.TpsMonitor;
-import fr.summumnetwork.skyblockmod.server.utils.SystemUtils;
 import net.minecraft.entity.player.ServerPlayerEntity;
 
 import java.net.MalformedURLException;
@@ -47,24 +48,24 @@ public class AzlinkManager {
     }
 
     public void init() {
-        SkyblockMod.LOGGER.info("[AzlinkManager] Initializing Azuriom Link !");
+        SkyblockMod.getInstance().getLogger().info("[AzlinkManager] Initializing Azuriom Link !");
 
         if (this.DISABLE_BRIDGE) return;
 
-        final ServerConfig serverConfig = SkyblockMod.getServerManager().getConfigManager().getServerConfig();
+        final ServerConfig serverConfig = ServerManager.getProxy().getServerConfig();
         try {
             this.azUrl = new URL(serverConfig.getAzUrl());
         } catch (MalformedURLException e) {
-            SkyblockMod.LOGGER.error("[AzlinkManager] Failed to fetch azUrl from server configuration !");
+            SkyblockMod.getInstance().getLogger().error("[AzlinkManager] Failed to fetch azUrl from server configuration !");
             throw new RuntimeException(e);
         }
         this.azKey = serverConfig.getAzKey();
 
-        SkyblockMod.LOGGER.info("[AzlinkManager] Starting Web Server");
+        SkyblockMod.getInstance().getLogger().info("[AzlinkManager] Starting Web Server");
         this.azlinkServer = new AzlinkServer();
         this.azlinkServer.start(serverConfig.getAzlinkPort(), new AzlinkHandler(this));
 
-        SkyblockMod.LOGGER.info("[AzlinkManager] Setting fetch task");
+        SkyblockMod.getInstance().getLogger().info("[AzlinkManager] Setting fetch task");
         this.lastFetch = Instant.MIN;
         this.lastFullDataFetch = Instant.MIN;
         final LocalDateTime start = LocalDateTime.now()
@@ -72,17 +73,17 @@ public class AzlinkManager {
                 .plusMinutes(1)
                 .plusSeconds(1 + (long) (Math.random() * 30));
         final long startDelay = Duration.between(LocalDateTime.now(), start).toMillis();
-        SkyblockMod.getSchedulerManager().scheduleNewDelayedTask(startDelay, () ->
-                SkyblockMod.getSchedulerManager().scheduleNewIntervalTask(TimeUnit.MINUTES.toMillis(1), this::fetch));
+        CommonManager.getSchedulerManager().scheduleNewDelayedTask(startDelay, () ->
+                CommonManager.getSchedulerManager().scheduleNewIntervalTask(TimeUnit.MINUTES.toMillis(1), this::fetch));
 
         /* Setting Http Client */
         this.azlinkClient = new AzlinkClient(this);
         this.azlinkClient.setUserAgent("AzLink java v1.0");
 
         this.azlinkClient.verifyStatus()
-                .thenRun(() -> SkyblockMod.LOGGER.info("[AzlinkManager] Successfully connected to " + this.azUrl))
+                .thenRun(() -> SkyblockMod.getInstance().getLogger().info("[AzlinkManager] Successfully connected to " + this.azUrl))
                 .exceptionally(ex -> {
-                    SkyblockMod.LOGGER.error("[AzlinkManager] Unable to connect to website: " + ex.getMessage());
+                    SkyblockMod.getInstance().getLogger().error("[AzlinkManager] Unable to connect to website: " + ex.getMessage());
                     return null;
                 });
     }
@@ -121,12 +122,12 @@ public class AzlinkManager {
     private void dispatchCommands(Map<String, List<String>> commands) {
         for (Map.Entry<String, List<String>> entry : commands.entrySet()) {
             final String playerName = entry.getKey();
-            final ServerPlayerEntity player = ServerManager.getServer().getPlayerList().getPlayerByUsername(playerName);
+            final ServerPlayerEntity player = ServerProxy.getServer().getPlayerList().getPlayerByName(playerName);
 
             for (String command : entry.getValue()) {
-                ServerManager.getServer().getCommandManager().handleCommand(ServerManager.getServer().getCommandSource(),
+                ServerProxy.getServer().getCommands().performCommand(ServerProxy.getServer().createCommandSourceStack(),
                         command.replace("{player}", playerName)
-                        .replace("{uuid}", player != null ? player.getUniqueID().toString() : "?"));
+                        .replace("{uuid}", player != null ? player.getUUID().toString() : "?"));
             }
         }
     }
@@ -146,22 +147,23 @@ public class AzlinkManager {
 
     private AzlinkServerData getServerData(boolean fullData) {
         List<AzlinkPlayerData> players = Lists.newArrayList();
-        ServerManager.getServer().getPlayerList().getPlayers()
-                .forEach(player -> players.add(new AzlinkPlayerData(player.getName().getString(), player.getUniqueID())));
-        final int maxPlayers = ServerManager.getServer().getMaxPlayers();
+        ServerProxy.getServer().getPlayerList().getPlayers()
+                .forEach(player -> players.add(new AzlinkPlayerData(player.getName().getString(), player.getUUID())));
+        final int maxPlayers = ServerProxy.getServer().getMaxPlayers();
         final double cpuUsage = SystemUtils.getCpuUsage();
 
-        final String version = ServerManager.getServer().getMinecraftVersion();
+        final String version = ServerProxy.getServer().getServerVersion();
         final AzlinkSystemData system = fullData ? new AzlinkSystemData(SystemUtils.getMemoryUsage(), cpuUsage) : null;
-        final AzlinkWorldData world = fullData ? new AzlinkWorldData(TpsMonitor.getServerTps(), Streams.stream(ServerManager.getServer().getWorlds())
-                .mapToInt(w -> w.getChunkProvider().getLoadedChunksCount())
-                .sum(), Streams.stream(ServerManager.getServer().getWorlds())
-                .mapToInt(w -> Iterables.size(w.getEntitiesIteratable()))
+        //TODO PUT REAL TPS HERE
+        final AzlinkWorldData world = fullData ? new AzlinkWorldData(20, Streams.stream(ServerProxy.getServer().getAllLevels())
+                .mapToInt(w -> w.getChunkSource().getLoadedChunksCount())
+                .sum(), Streams.stream(ServerProxy.getServer().getAllLevels())
+                .mapToInt(w -> Iterables.size(w.getAllEntities()))
                 .sum()) : null;
         final AzlinkPlatformData data = new AzlinkPlatformData(
                 AzlinkPlatformData.AzlinkPlatformType.FORGE,
                 new AzlinkPlatformData.AzlinkPlatformInfo(AzlinkPlatformData.AzlinkPlatformType.FORGE.getName(),
-                        ServerManager.getServer().getMinecraftVersion()));
+                        ServerProxy.getServer().getServerVersion()));
         return new AzlinkServerData(data, version, players, maxPlayers, system, world, fullData);
     }
 

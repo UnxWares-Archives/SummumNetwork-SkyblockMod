@@ -1,25 +1,15 @@
-package fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.edit;/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
+package fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.edit;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
+import fr.summumnetwork.basemod.client.ui.UIComponent;
+import fr.summumnetwork.basemod.client.ui.UINode;
+import fr.summumnetwork.basemod.client.ui.UITexture;
+import fr.summumnetwork.basemod.client.ui.gui.components.misc.TexturedComponent;
+import fr.summumnetwork.basemod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
-import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
-import fr.summumnetwork.skyblockmod.client.ui.UINode;
-import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedComponent;
 import fr.summumnetwork.skyblockmod.client.ui.gui.containers.AreaEditFlagGui;
-import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
+import fr.summumnetwork.skyblockmod.common.network.data.AreaPacketData;
 import net.minecraft.client.Minecraft;
-
-/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -49,7 +39,7 @@ public class AreaEditFlagsComponent extends UIComponent {
         final TexturedComponent buttonComponent = new TexturedComponent(this, 0, 14, 140.5, 32, this.texture, 350, 409, 140.5f, 32f);
 
         buttonComponent.addMouseClickListeners((mouseX, mouseY, id) -> {
-            Minecraft.getInstance().displayGuiScreen(new AreaEditFlagGui(this.areaManager, this.data));
+            Minecraft.getInstance().setScreen(new AreaEditFlagGui(this.areaManager, this.data));
         });
 
         this.addChildren(buttonComponent.centerX().centerY());

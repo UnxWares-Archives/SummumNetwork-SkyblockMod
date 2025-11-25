@@ -15,6 +15,6 @@ public class PlayerManager {
     }
 
     public void init() {
-        SkyblockMod.LOGGER.info("[PlayerManager] Initializing Player Manager for " + this.gameProfile.getId() + " !");
+        SkyblockMod.getInstance().getLogger().info("[PlayerManager] Initializing Player Manager for " + this.gameProfile.getId() + " !");
     }
 }

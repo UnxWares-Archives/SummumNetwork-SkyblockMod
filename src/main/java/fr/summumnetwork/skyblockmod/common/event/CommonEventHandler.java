@@ -1,6 +1,6 @@
 package fr.summumnetwork.skyblockmod.common.event;
 
-import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.SkyblockConstants;
 import net.minecraftforge.fml.common.Mod;
 
 /*
@@ -9,6 +9,6 @@ import net.minecraftforge.fml.common.Mod;
  * SummumNetwork All right Reserved
  */
 
-@Mod.EventBusSubscriber(modid = SkyblockMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@Mod.EventBusSubscriber(modid = SkyblockConstants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class CommonEventHandler {
 }

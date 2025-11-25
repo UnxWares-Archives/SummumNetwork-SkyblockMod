@@ -1,26 +1,20 @@
 package fr.summumnetwork.skyblockmod.client.ui.gui.components.areas;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
-import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.basemod.client.ui.UIComponent;
+import fr.summumnetwork.basemod.client.ui.UINode;
+import fr.summumnetwork.basemod.client.ui.UITexture;
+import fr.summumnetwork.basemod.client.ui.gui.components.misc.TextComponent;
+import fr.summumnetwork.basemod.client.ui.gui.components.misc.TexturedComponent;
+import fr.summumnetwork.basemod.client.ui.utils.UIUtils;
+import fr.summumnetwork.basemod.common.utils.ColorUtils;
+import fr.summumnetwork.skyblockmod.SkyblockConstants;
 import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
-import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
-import fr.summumnetwork.skyblockmod.client.ui.UINode;
-import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextComponent;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedComponent;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TooltipComponent;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
-import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TranslationTextComponent;
-
-/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -40,7 +34,7 @@ public class AreaElementComponent extends UIComponent {
                 y,
                 1002,
                 83);
-        this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/areas/element.png"), 1002, 125);
+        this.texture = new UITexture(new ResourceLocation(SkyblockConstants.MOD_ID, "textures/gui/components/areas/element.png"), 1002, 125);
         this.areaManager = areaManager;
         this.area = area;
     }

@@ -1,27 +1,11 @@
-package fr.summumnetwork.skyblockmod.client.ui.gui.components.misc;/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
+package fr.summumnetwork.skyblockmod.client.ui.gui.components.misc;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
-import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
-import fr.summumnetwork.skyblockmod.client.ui.UINode;
+import fr.summumnetwork.basemod.client.ui.UIComponent;
+import fr.summumnetwork.basemod.client.ui.UINode;
+import fr.summumnetwork.basemod.client.ui.gui.components.misc.TextComponent;
+import fr.summumnetwork.basemod.common.utils.ColorUtils;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.icons.IconComponent;
-import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
-
-
-/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
-
-/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
 
 /*
  * (c) SummumNetwork 2022-2023.

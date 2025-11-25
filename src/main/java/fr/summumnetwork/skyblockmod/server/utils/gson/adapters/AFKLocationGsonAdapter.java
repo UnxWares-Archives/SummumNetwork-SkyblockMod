@@ -21,9 +21,9 @@ public class AFKLocationGsonAdapter implements JsonSerializer<AFKLocation>, Json
         object.add("dimension", dimension);
 
         JsonObject position = new JsonObject();
-        position.addProperty("x", src.getPosition().getX());
-        position.addProperty("y", src.getPosition().getY());
-        position.addProperty("z", src.getPosition().getZ());
+        position.addProperty("x", src.getPosition().x());
+        position.addProperty("y", src.getPosition().y());
+        position.addProperty("z", src.getPosition().z());
         object.add("position", position);
 
         JsonObject rotation = new JsonObject();

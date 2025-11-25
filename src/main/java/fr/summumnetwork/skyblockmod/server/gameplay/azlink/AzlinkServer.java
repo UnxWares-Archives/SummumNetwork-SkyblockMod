@@ -6,7 +6,7 @@ package fr.summumnetwork.skyblockmod.server.gameplay.azlink;
  * SummumNetwork All right Reserved
  */
 
-import fr.summumnetwork.skyblockmod.server.http.ServerHttpService;
+import fr.summumnetwork.basemod.server.utils.http.ServerHttpService;
 
 public class AzlinkServer extends ServerHttpService {
 }

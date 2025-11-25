@@ -7,14 +7,14 @@ package fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.edit.flag;
  */
 
 import com.mojang.blaze3d.matrix.MatrixStack;
-import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
-import fr.summumnetwork.skyblockmod.client.ui.UINode;
-import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
+import fr.summumnetwork.basemod.client.ui.UIComponent;
+import fr.summumnetwork.basemod.client.ui.UINode;
+import fr.summumnetwork.basemod.client.ui.UITexture;
+import fr.summumnetwork.basemod.client.ui.gui.components.misc.TextComponent;
+import fr.summumnetwork.basemod.client.ui.utils.UIUtils;
+import fr.summumnetwork.basemod.common.utils.ColorUtils;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.edit.AreaEditToggleComponent;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextComponent;
 import fr.summumnetwork.skyblockmod.common.objects.areas.AreaFlag;
-import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
 
 import java.util.Map;
 import java.util.Optional;

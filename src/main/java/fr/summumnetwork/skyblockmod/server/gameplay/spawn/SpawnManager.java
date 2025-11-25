@@ -1,8 +1,8 @@
 package fr.summumnetwork.skyblockmod.server.gameplay.spawn;
 
+import fr.summumnetwork.basemod.api.manager.ServerManager;
+import fr.summumnetwork.basemod.common.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
-import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import fr.summumnetwork.skyblockmod.server.objects.Spawn;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.math.BlockPos;
@@ -14,19 +14,17 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 public class SpawnManager {
-
-    private final GameplayManager gameplayManager;
+    
     private final SpawnRepository repository;
 
-    public SpawnManager(GameplayManager gameplayManager) {
-        this.gameplayManager = gameplayManager;
-        this.repository = new SpawnRepository(gameplayManager);
+    public SpawnManager() {
+        this.repository = new SpawnRepository();
     }
 
     public void init(){
-        SkyblockMod.LOGGER.info("[SpawnManager] Initializing SpawnManager !");
+        SkyblockMod.getInstance().getLogger().info("[SpawnManager] Initializing SpawnManager !");
 
-        this.gameplayManager.getServerSyncManager().addRepository(this.repository);
+        ServerManager.getServerSyncManager().addRepository(this.repository);
     }
 
     public void setSpawn(ServerPlayerEntity player, Spawn spawn){
@@ -35,18 +33,18 @@ public class SpawnManager {
             final CompletableFuture<Spawn> updatedSpawnFuture = this.repository.update(spawn);
 
             updatedSpawnFuture.thenAccept(updatedSpawn -> {
-                PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.spawn.updated.success"));
+                PlayerUtils.sendChatMessage(player, new TranslationTextComponent("commands.spawn.updated.success"));
             }).exceptionally(exception -> {
-                PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.spawn.updated.failed"));
+                PlayerUtils.sendChatMessage(player, new TranslationTextComponent("commands.spawn.updated.failed"));
                 return null;
             });
             return;
         }
         final CompletableFuture<Spawn> createdSpawnFuture = this.repository.create(spawn);
         createdSpawnFuture.thenAccept(createdSpawn -> {
-            PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.spawn.created.success"));
+            PlayerUtils.sendChatMessage(player, new TranslationTextComponent("commands.spawn.created.success"));
         }).exceptionally(exception -> {
-            PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.spawn.created.failed"));
+            PlayerUtils.sendChatMessage(player, new TranslationTextComponent("commands.spawn.created.failed"));
             return null;
         });
     }
@@ -55,20 +53,20 @@ public class SpawnManager {
         final Optional<Spawn> optionalSpawn = this.repository.getSpawn();
 
         if (!optionalSpawn.isPresent()){
-            PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.spawn.teleport.failed"));
+            PlayerUtils.sendChatMessage(player, new TranslationTextComponent("commands.spawn.teleport.failed"));
             return;
         }
 
         final Spawn spawn = optionalSpawn.get();
 
-        if (!player.getServerWorld().getDimensionKey().getLocation().equals(spawn.getDimension())){
-            final Optional<ServerWorld> serverWorld = gameplayManager.getDimensionManager().getWorldByResourceLocation(spawn.getDimension());
+        if (!player.getLevel().dimension().location().equals(spawn.getDimension())){
+            final Optional<ServerWorld> serverWorld = ServerManager.getDimensionManager().getWorldByResourceLocation(spawn.getDimension());
             if (!serverWorld.isPresent()) return;
-            gameplayManager.getDimensionManager().changeDimension(player, serverWorld.get());
+            ServerManager.getDimensionManager().changeDimension(player, serverWorld.get());
         }
         PlayerUtils.teleportTo(player, new BlockPos(spawn.getPosition().x, spawn.getPosition().y, spawn.getPosition().z), new Vector2f(spawn.getRotation().y, spawn.getRotation().x));
 
-        PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.spawn.teleport.success"));
+        PlayerUtils.sendChatMessage(player, new TranslationTextComponent("commands.spawn.teleport.success"));
     }
 
     public Optional<Spawn> getSpawn() {

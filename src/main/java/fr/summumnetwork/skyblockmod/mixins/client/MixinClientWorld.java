@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(World.class)
 public abstract class MixinClientWorld {
 
-    @Inject(at = @At(value = "HEAD"), method = "getRainStrength", cancellable = true)
+    /*@Inject(at = @At(value = "HEAD"), method = "getRainStrength", cancellable = true)
     public void getRainStrength(CallbackInfoReturnable<Float> cir) {
         final AreaManager areaManager = SkyblockMod.getClientManager().getGameplayManager().getAreaManager();
 
@@ -44,5 +44,5 @@ public abstract class MixinClientWorld {
             if (areaManager.getCurrentArea() != null && areaManager.getCurrentArea().isOverrideTime())
                 cir.setReturnValue(areaManager.getCurrentArea().getTime());
         }
-    }
+    }*/
 }

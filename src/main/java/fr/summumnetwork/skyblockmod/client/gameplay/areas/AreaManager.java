@@ -7,8 +7,8 @@ import fr.summumnetwork.skyblockmod.client.gameplay.GameplayManager;
 import fr.summumnetwork.skyblockmod.client.ui.gui.containers.AreaAvailableGui;
 import fr.summumnetwork.skyblockmod.client.ui.gui.containers.AreaEditGui;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
-import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
-import fr.summumnetwork.skyblockmod.core.network.impl.client.CAreaUpdatePlayPacket;
+import fr.summumnetwork.skyblockmod.common.network.data.AreaPacketData;
+import fr.summumnetwork.skyblockmod.common.network.impl.client.CAreaUpdatePlayPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.text.StringTextComponent;
 
@@ -35,16 +35,16 @@ public class AreaManager {
     }
 
     public void init() {
-        SkyblockMod.LOGGER.info("[AreaManager] Initializing AreaManager !");
+        SkyblockMod.getInstance().getLogger().info("[AreaManager] Initializing AreaManager !");
     }
 
     public void registerArea(Area area) {
         if (!isAreaRegistered(area.getId())) {
-            SkyblockMod.LOGGER.info("[AreaManager] REGISTERING NEW AREA " + new Gson().toJson(area));
+            SkyblockMod.getInstance().getLogger().info("[AreaManager] REGISTERING NEW AREA " + new Gson().toJson(area));
             this.areas.add(area);
             return;
         }
-        SkyblockMod.LOGGER.info("[AreaManager] UPDATING AREA " + new Gson().toJson(area));
+        SkyblockMod.getInstance().getLogger().info("[AreaManager] UPDATING AREA " + new Gson().toJson(area));
         this.updateArea(area);
     }
 
@@ -54,29 +54,29 @@ public class AreaManager {
     }
 
     public void deleteArea(Area area) {
-        SkyblockMod.LOGGER.info("[AreaManager] DELETING AREA " + new Gson().toJson(area));
+        SkyblockMod.getInstance().getLogger().info("[AreaManager] DELETING AREA " + new Gson().toJson(area));
         this.areas.stream().filter(area1 -> Objects.equals(area1.getId(), area.getId())).findFirst().ifPresent(this.areas::remove);
     }
 
     public void showAvailableMenu() {
-        this.gameplayManager.getMinecraft().displayGuiScreen(new AreaAvailableGui(this));
+        this.gameplayManager.getMinecraft().setScreen(new AreaAvailableGui(this));
     }
 
     public void showEditMenu(Area area) {
-        this.gameplayManager.getMinecraft().displayGuiScreen(new AreaEditGui(this, area));
+        this.gameplayManager.getMinecraft().setScreen(new AreaEditGui(this, area));
     }
 
     public void applyEditedAreaChanges() {
         new CAreaUpdatePlayPacket(this.editingArea).sendToServer();
         this.editingArea = null;
 
-        SkyblockMod.getClientManager().getGameplayManager().getMinecraft().displayGuiScreen(null);
+        Minecraft.getInstance().setScreen(null);
     }
 
     public void enterArea(Area area) {
         this.setCurrentArea(area);
 
-        Minecraft.getInstance().ingameGUI.getChatGUI().func_238495_b_(new StringTextComponent("[ClientMessage] You entered area " + area.getName()));
+        Minecraft.getInstance().gui.getChat().addMessage(new StringTextComponent("[ClientMessage] You entered area " + area.getName()));
     }
 
     public void onLoggedOut() {

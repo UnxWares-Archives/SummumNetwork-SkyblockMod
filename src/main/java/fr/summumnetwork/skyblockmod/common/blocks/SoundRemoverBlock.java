@@ -22,7 +22,7 @@ import java.util.Objects;
 public class SoundRemoverBlock extends Block {
 
     public SoundRemoverBlock() {
-        super(Properties.create(Material.WOOD).hardnessAndResistance(2.0F, 2.0F));
+        super(Properties.of(Material.WOOD).strength(2.0F, 2.0F));
     }
 
     @Override
@@ -43,10 +43,10 @@ public class SoundRemoverBlock extends Block {
     }
 
     @Override
-    public ActionResultType onBlockActivated(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockRayTraceResult p_225533_6_) {
+    public ActionResultType use(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockRayTraceResult p_225533_6_) {
 
-        if ((world.getTileEntity(pos) instanceof SoundRemoverTile)) {
-            SoundRemoverTile tile = (SoundRemoverTile) world.getTileEntity(pos);
+        if ((world.getBlockEntity(pos) instanceof SoundRemoverTile)) {
+            SoundRemoverTile tile = (SoundRemoverTile) world.getBlockEntity(pos);
 
             Objects.requireNonNull(tile).openSoundRemover(tile,player,world);
 

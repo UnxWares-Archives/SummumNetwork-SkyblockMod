@@ -1,7 +1,7 @@
 package fr.summumnetwork.skyblockmod.server.listeners.events;
 
 import com.google.common.collect.Maps;
-import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.SkyblockConstants;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.math.vector.Vector3d;
 import net.minecraftforge.api.distmarker.Dist;
@@ -13,7 +13,7 @@ import net.minecraftforge.fml.common.Mod;
 
 import java.util.Map;
 
-@Mod.EventBusSubscriber(modid = SkyblockMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.DEDICATED_SERVER)
+@Mod.EventBusSubscriber(modid = SkyblockConstants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.DEDICATED_SERVER)
 public class PlayerMoveEvent extends Event {
     private static final Map<ServerPlayerEntity, Vector3d> playerPositionList = Maps.newHashMap();
     private final ServerPlayerEntity player;
@@ -31,11 +31,11 @@ public class PlayerMoveEvent extends Event {
         if (event.phase == TickEvent.Phase.START) return;
         ServerPlayerEntity player = (ServerPlayerEntity) event.player;
         if (!playerPositionList.containsKey(player)){
-            playerPositionList.put(player, player.getPositionVec());
+            playerPositionList.put(player, player.position());
             return;
         }
-        if (playerPositionList.get(player) != player.getPositionVec()) {
-            playerPositionList.replace(player, player.getPositionVec());
+        if (playerPositionList.get(player) != player.position()) {
+            playerPositionList.replace(player, player.position());
             MinecraftForge.EVENT_BUS.post(new PlayerMoveEvent(player));
         } else {
             MinecraftForge.EVENT_BUS.post(new PlayerStayEvent(player));

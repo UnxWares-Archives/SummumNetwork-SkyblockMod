@@ -2,19 +2,19 @@ package fr.summumnetwork.skyblockmod.server.gameplay.areas;
 
 import com.google.common.collect.Maps;
 import com.google.gson.Gson;
+import fr.summumnetwork.basemod.api.manager.ServerManager;
+import fr.summumnetwork.basemod.common.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.skyblockmod.common.network.data.AreaPacketData;
+import fr.summumnetwork.skyblockmod.common.network.impl.server.SAreaDeletePlayPacket;
+import fr.summumnetwork.skyblockmod.common.network.impl.server.SAreaEnteringPlayPacket;
+import fr.summumnetwork.skyblockmod.common.network.impl.server.SAreaRegisterPlayPacket;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
 import fr.summumnetwork.skyblockmod.common.objects.areas.AreaFlag;
 import fr.summumnetwork.skyblockmod.core.enums.WeatherType;
-import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
-import fr.summumnetwork.skyblockmod.core.network.impl.server.SAreaDeletePlayPacket;
-import fr.summumnetwork.skyblockmod.core.network.impl.server.SAreaEnteringPlayPacket;
-import fr.summumnetwork.skyblockmod.core.network.impl.server.SAreaRegisterPlayPacket;
-import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
-import fr.summumnetwork.skyblockmod.server.utils.ServerUtils;
+import fr.summumnetwork.skyblockmod.server.ServerProxy;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.Util;
 import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.util.text.TranslationTextComponent;
 
@@ -30,52 +30,50 @@ import java.util.stream.Collectors;
 
 public class AreaManager {
 
-    private final GameplayManager gameplayManager;
     private final AreaRepository repository;
     private final Map<ServerPlayerEntity, Area> currentPlayerArea;
 
-    public AreaManager(GameplayManager gameplayManager) {
-        this.gameplayManager = gameplayManager;
-        this.repository = new AreaRepository(gameplayManager);
+    public AreaManager() {
+        this.repository = new AreaRepository();
         this.currentPlayerArea = Maps.newConcurrentMap();
     }
 
     public void init() {
-        SkyblockMod.LOGGER.info("[AreaManager] Initializing AreaManager !");
+        SkyblockMod.getInstance().getLogger().info("[AreaManager] Initializing AreaManager !");
 
-        this.gameplayManager.getServerSyncManager().addRepository(this.repository);
+        ServerManager.getServerSyncManager().addRepository(this.repository);
     }
 
     public void registerArea(ServerPlayerEntity player, Area area) {
         System.out.println("Checking area with id: " + area.getId());
         if (this.repository.getAreas().stream().noneMatch(a -> Objects.equals(a.getId(), area.getId()))) {
-            SkyblockMod.LOGGER.info("[AreaManager] REGISTERING NEW AREA " + new Gson().toJson(area));
+            SkyblockMod.getInstance().getLogger().info("[AreaManager] REGISTERING NEW AREA " + new Gson().toJson(area));
             final CompletableFuture<Area> createdAreaFuture = this.repository.create(area);
 
             createdAreaFuture.thenAccept(createdArea -> {
-                SkyblockMod.LOGGER.info("[AreaManager] Successfully created area with id " + createdArea.getId());
-                player.sendMessage(new TranslationTextComponent("commands.area.created.success"), Util.DUMMY_UUID);
+                SkyblockMod.getInstance().getLogger().info("[AreaManager] Successfully created area with id " + createdArea.getId());
+                PlayerUtils.sendChatMessage(player, new TranslationTextComponent("command.skyblockmod.area.created.success"));
 
                 new SAreaRegisterPlayPacket(new AreaPacketData(createdArea)).sendToAllClients();
             }).exceptionally(exception -> {
-                SkyblockMod.LOGGER.info("[AreaManager] Failed to create area " + area.getName());
-                player.sendMessage(new TranslationTextComponent("commands.area.created.failed"), Util.DUMMY_UUID);
+                SkyblockMod.getInstance().getLogger().info("[AreaManager] Failed to create area " + area.getName());
+                PlayerUtils.sendChatMessage(player, new TranslationTextComponent("command.skyblockmod.area.created.failed"));
 
                 return null;
             });
             return;
         }
-        SkyblockMod.LOGGER.info("[AreaManager] UPDATING AREA " + new Gson().toJson(area));
+        SkyblockMod.getInstance().getLogger().info("[AreaManager] UPDATING AREA " + new Gson().toJson(area));
         final CompletableFuture<Area> updatedAreaFuture = this.repository.update(area);
 
         updatedAreaFuture.thenAccept(updatedArea -> {
-            SkyblockMod.LOGGER.info("[AreaManager] Successfully updated area with id " + updatedArea.getId());
-            player.sendMessage(new TranslationTextComponent("commands.area.updated.success"), Util.DUMMY_UUID);
+            SkyblockMod.getInstance().getLogger().info("[AreaManager] Successfully updated area with id " + updatedArea.getId());
+            PlayerUtils.sendChatMessage(player, new TranslationTextComponent("command.skyblockmod.area.updated.success"));
 
             new SAreaRegisterPlayPacket(new AreaPacketData(updatedArea)).sendToAllClients();
         }).exceptionally(exception -> {
-            SkyblockMod.LOGGER.info("[AreaManager] Failed to update area " + area.getName());
-            player.sendMessage(new TranslationTextComponent("commands.area.updated.failed"), Util.DUMMY_UUID);
+            SkyblockMod.getInstance().getLogger().info("[AreaManager] Failed to update area " + area.getName());
+            PlayerUtils.sendChatMessage(player, new TranslationTextComponent("command.skyblockmod.area.updated.failed"));
 
             return null;
         });
@@ -94,8 +92,9 @@ public class AreaManager {
         final Optional<Area> optionalArea = this.repository.getAreaById(id);
 
         if (!optionalArea.isPresent()) {
-            SkyblockMod.LOGGER.warn("[AreaManager] Failed to delete area id " + id);
-            player.sendMessage(new TranslationTextComponent("commands.area.deleted.failed"), Util.DUMMY_UUID);
+            SkyblockMod.getInstance().getLogger().warn("[AreaManager] Failed to delete area id " + id);
+            PlayerUtils.sendChatMessage(player, new TranslationTextComponent("command.skyblockmod.area.deleted.failed"));
+
             return;
         }
 
@@ -103,20 +102,20 @@ public class AreaManager {
         final CompletableFuture<Area> deletedAreaFuture = this.repository.delete(area);
 
         deletedAreaFuture.thenAccept(deletedArea -> {
-            SkyblockMod.LOGGER.info("[AreaManager] Successfully deleted area with id " + deletedArea.getId());
-            player.sendMessage(new TranslationTextComponent("commands.area.deleted.success"), Util.DUMMY_UUID);
+            SkyblockMod.getInstance().getLogger().info("[AreaManager] Successfully deleted area with id " + deletedArea.getId());
+            PlayerUtils.sendChatMessage(player, new TranslationTextComponent("command.skyblockmod.area.deleted.success"));
 
             new SAreaDeletePlayPacket(new AreaPacketData(deletedArea)).sendToAllClients();
         }).exceptionally(exception -> {
-            SkyblockMod.LOGGER.info("[AreaManager] Failed to delete area with id " + id);
-            player.sendMessage(new TranslationTextComponent("commands.area.deleted.failed"), Util.DUMMY_UUID);
+            SkyblockMod.getInstance().getLogger().info("[AreaManager] Failed to delete area with id " + id);
+            PlayerUtils.sendChatMessage(player, new TranslationTextComponent("command.skyblockmod.area.deleted.failed"));
 
             return null;
         });
     }
 
     public void checkPlayerArea(ServerPlayerEntity player) {
-        final Optional<Area> optionalArea = this.getAreaInRange(player.getPositionVec(), player.getServerWorld().getDimensionKey().getLocation());
+        final Optional<Area> optionalArea = this.getAreaInRange(player.position(), player.getLevel().dimension().location());
         final Area area = optionalArea.orElseGet(() -> this.getDefaultArea().orElse(null));
 
         if (this.currentPlayerArea.get(player) == null) {
@@ -132,7 +131,6 @@ public class AreaManager {
         if (this.currentPlayerArea.get(player) != null) this.currentPlayerArea.replace(player, area);
         else this.currentPlayerArea.put(player, area);
 
-        Objects.requireNonNull(player).sendStatusMessage(new TranslationTextComponent("area.skyblockmod.entering", area.getName()), true);
         new SAreaEnteringPlayPacket(new AreaPacketData(area)).sendToClient(player);
     }
 
@@ -147,7 +145,7 @@ public class AreaManager {
         Gson gson = new Gson();
 
         for (Area area : this.repository.getAreas()) {
-            SkyblockMod.LOGGER.info(gson.toJson(area));
+            SkyblockMod.getInstance().getLogger().info(gson.toJson(area));
         }
     }
 
@@ -155,8 +153,8 @@ public class AreaManager {
         Optional<Area> optionalArea = this.repository.getAreaById(id);
 
         if (!optionalArea.isPresent()) {
-            SkyblockMod.LOGGER.warn("[AreaManager] Failed to debug flag area id " + id);
-            player.sendMessage(new TranslationTextComponent("commands.area.migrateflags.failed"), Util.DUMMY_UUID);
+            SkyblockMod.getInstance().getLogger().warn("[AreaManager] Failed to debug flag area id " + id);
+            PlayerUtils.sendChatMessage(player, new TranslationTextComponent("command.skyblockmod.area.migrateflags.failed"));
 
             return;
         }
@@ -166,8 +164,8 @@ public class AreaManager {
         area.setFlags(Arrays.stream(AreaFlag.values()).collect(Collectors.toMap(flag -> flag, flag -> false)));
         new SAreaRegisterPlayPacket(new AreaPacketData(area)).sendToAllClients();
 
-        SkyblockMod.LOGGER.info("[AreaManager] Successfully migrated flag area with id " + id);
-        player.sendMessage(new TranslationTextComponent("commands.area.migrateflags.success"), Util.DUMMY_UUID);
+        SkyblockMod.getInstance().getLogger().info("[AreaManager] Successfully migrated flag area with id " + id);
+        PlayerUtils.sendChatMessage(player, new TranslationTextComponent("command.skyblockmod.area.migrateflags.success"));
     }
 
     public Optional<Area> getDefaultArea() {
@@ -177,18 +175,18 @@ public class AreaManager {
         final Area defaultArea = new Area("Default Area", 100, true,
                 6000L, false, WeatherType.CLEAR, false,
                 Arrays.stream(AreaFlag.values()).collect(Collectors.toMap(flag -> flag, flag -> false)),
-                ServerUtils.getOverworld().getDimensionKey().getLocation(),
+                ServerProxy.getServer().overworld().dimension().location(),
                 new Vector3d(0, 0, 0), new Vector3d(0, 0, 0));
 
         try {
             Area createdDefaultArea = this.repository.create(defaultArea).join();
 
-            SkyblockMod.LOGGER.info("[AreaManager] Successfully created area default area with id " + createdDefaultArea.getId());
+            SkyblockMod.getInstance().getLogger().info("[AreaManager] Successfully created area default area with id " + createdDefaultArea.getId());
             new SAreaRegisterPlayPacket(new AreaPacketData(createdDefaultArea)).sendToAllClients();
 
             return Optional.of(createdDefaultArea);
         } catch (Exception exception) {
-            SkyblockMod.LOGGER.warn("[AreaManager] Failed to create area default area !");
+            SkyblockMod.getInstance().getLogger().warn("[AreaManager] Failed to create area default area !");
             return Optional.empty();
         }
     }

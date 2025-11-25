@@ -1,31 +1,15 @@
-package fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.edit;/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
+package fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.edit;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
-import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
-import fr.summumnetwork.skyblockmod.client.ui.UINode;
-import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.flex.HorizontalFlexComponent;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextInputComponent;
-import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
-import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
+import fr.summumnetwork.basemod.client.ui.UIComponent;
+import fr.summumnetwork.basemod.client.ui.UINode;
+import fr.summumnetwork.basemod.client.ui.UITexture;
+import fr.summumnetwork.basemod.client.ui.gui.components.flex.HorizontalFlexComponent;
+import fr.summumnetwork.basemod.client.ui.gui.components.misc.TextInputComponent;
+import fr.summumnetwork.basemod.client.ui.utils.UIUtils;
+import fr.summumnetwork.basemod.common.utils.ColorUtils;
+import fr.summumnetwork.skyblockmod.common.network.data.AreaPacketData;
 import net.minecraft.util.math.vector.Vector3d;
-
-/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
-
-/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -55,34 +39,34 @@ public class AreaEditPositionsComponent extends UIComponent {
 
         /* A Position Component */
         final TextInputComponent aPosXInput =
-                new TextInputComponent(aPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getaPosition().getX()), 13);
+                new TextInputComponent(aPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getaPosition().x()), 13);
         aPosXInput.setDefaultValue("0");
-        aPosXInput.addTextChangeListener((text) -> this.data.setaPosition(new Vector3d(Double.parseDouble(text), this.data.getaPosition().getY(), this.data.getaPosition().getZ())));
+        aPosXInput.addTextChangeListener((text) -> this.data.setaPosition(new Vector3d(Double.parseDouble(text), this.data.getaPosition().y(), this.data.getaPosition().z())));
         final TextInputComponent aPosYInput =
-                new TextInputComponent(aPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getaPosition().getY()), 13);
+                new TextInputComponent(aPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getaPosition().y()), 13);
         aPosYInput.setDefaultValue("0");
-        aPosYInput.addTextChangeListener((text) -> this.data.setaPosition(new Vector3d(this.data.getaPosition().getX(), Double.parseDouble(text), this.data.getaPosition().getZ())));
+        aPosYInput.addTextChangeListener((text) -> this.data.setaPosition(new Vector3d(this.data.getaPosition().x(), Double.parseDouble(text), this.data.getaPosition().z())));
         final TextInputComponent aPosZInput =
-                new TextInputComponent(aPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getaPosition().getZ()), 13);
+                new TextInputComponent(aPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getaPosition().z()), 13);
         aPosZInput.setDefaultValue("0");
-        aPosZInput.addTextChangeListener((text) -> this.data.setaPosition(new Vector3d(this.data.getaPosition().getX(), this.data.getaPosition().getY(), Double.parseDouble(text))));
+        aPosZInput.addTextChangeListener((text) -> this.data.setaPosition(new Vector3d(this.data.getaPosition().x(), this.data.getaPosition().y(), Double.parseDouble(text))));
 
         aPositionFlex.addChildren(aPosXInput, aPosYInput, aPosZInput);
         aPositionFlex.setSpaceBetween(5f);
 
         /* B Position Component */
         final TextInputComponent bPosXInput =
-                new TextInputComponent(bPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getbPosition().getX()), 13);
+                new TextInputComponent(bPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getbPosition().x()), 13);
         bPosXInput.setDefaultValue("0");
-        bPosXInput.addTextChangeListener((text) -> this.data.setbPosition(new Vector3d(Double.parseDouble(text), this.data.getbPosition().getY(), this.data.getbPosition().getZ())));
+        bPosXInput.addTextChangeListener((text) -> this.data.setbPosition(new Vector3d(Double.parseDouble(text), this.data.getbPosition().y(), this.data.getbPosition().z())));
         final TextInputComponent bPosYInput =
-                new TextInputComponent(bPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getbPosition().getY()), 13);
+                new TextInputComponent(bPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getbPosition().y()), 13);
         bPosYInput.setDefaultValue("0");
-        bPosYInput.addTextChangeListener((text) -> this.data.setbPosition(new Vector3d(this.data.getbPosition().getX(), Double.parseDouble(text), this.data.getbPosition().getZ())));
+        bPosYInput.addTextChangeListener((text) -> this.data.setbPosition(new Vector3d(this.data.getbPosition().x(), Double.parseDouble(text), this.data.getbPosition().z())));
         final TextInputComponent bPosZInput =
-                new TextInputComponent(bPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getbPosition().getZ()), 13);
+                new TextInputComponent(bPositionFlex, 0, 0, 5, 9, 0.05f, ColorUtils.WHITE.getColor(), String.valueOf(this.data.getbPosition().z()), 13);
         bPosZInput.setDefaultValue("0");
-        bPosZInput.addTextChangeListener((text) -> this.data.setbPosition(new Vector3d(this.data.getbPosition().getX(), this.data.getbPosition().getY(), Double.parseDouble(text))));
+        bPosZInput.addTextChangeListener((text) -> this.data.setbPosition(new Vector3d(this.data.getbPosition().x(), this.data.getbPosition().y(), Double.parseDouble(text))));
 
         bPositionFlex.addChildren(bPosXInput, bPosYInput, bPosZInput);
         bPositionFlex.setSpaceBetween(5f);

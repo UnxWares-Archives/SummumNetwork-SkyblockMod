@@ -1,19 +1,21 @@
-package fr.summumnetwork.skyblockmod.client.ui.gui.containers;/*
+package fr.summumnetwork.skyblockmod.client.ui.gui.containers;
+
+/*
  * (c) SummumNetwork 2022-2023.
  *
  * SummumNetwork All right Reserved
  */
 
 import com.mojang.blaze3d.matrix.MatrixStack;
-import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.basemod.client.ui.UIContainer;
+import fr.summumnetwork.basemod.client.ui.UITexture;
+import fr.summumnetwork.basemod.client.ui.gui.components.misc.TexturedComponent;
+import fr.summumnetwork.basemod.client.ui.utils.UIUtils;
+import fr.summumnetwork.skyblockmod.SkyblockConstants;
 import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
-import fr.summumnetwork.skyblockmod.client.ui.UIContainer;
-import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.edit.flag.AreaEditFlagsStatusComponent;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.HorizontalPageSelectorComponent;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedComponent;
-import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
+import fr.summumnetwork.skyblockmod.common.network.data.AreaPacketData;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.TranslationTextComponent;
 
@@ -34,8 +36,8 @@ public class AreaEditFlagGui extends UIContainer {
         super(new TranslationTextComponent("gui.skyblockmod.area.modify.flag"),
                 1521,
                 796);
-        this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/containers/areas/edit.png"), 1521, 796);
-        this.componentsTexture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/areas/edit.png"), 1043, 591);
+        this.texture = new UITexture(new ResourceLocation(SkyblockConstants.MOD_ID, "textures/gui/containers/areas/edit.png"), 1521, 796);
+        this.componentsTexture = new UITexture(new ResourceLocation(SkyblockConstants.MOD_ID, "textures/gui/components/areas/edit.png"), 1043, 591);
         this.areaManager = areaManager;
         this.data = data;
         this.pageSize = 12;
@@ -51,7 +53,7 @@ public class AreaEditFlagGui extends UIContainer {
         this.pageSelectorComponent.setTotalPages((int) Math.ceil((double) this.data.getFlags().size() / this.pageSize));
 
         cancelButton.addMouseClickListeners((mouseX, mouseY, id) -> {
-            this.closeScreen();
+            this.onClose();
             this.areaManager.setEditingArea(null);
             this.areaManager.showAvailableMenu();
         });

@@ -1,28 +1,14 @@
-package fr.summumnetwork.skyblockmod.client.render;/*
+package fr.summumnetwork.skyblockmod.client.render;
+
+/*
  * (c) SummumNetwork 2022-2023.
  *
  * SummumNetwork All right Reserved
  */
 
-import com.mojang.blaze3d.matrix.MatrixStack;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.IVertexBuilder;
-import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
-import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
-import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.IRenderTypeBuffer;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.WorldRenderer;
-import net.minecraft.util.math.vector.Vector3d;
-import net.minecraftforge.client.event.RenderWorldLastEvent;
-
-import java.awt.*;
-
 public class AreaHighlightRenderer {
 
-    public static void onWorldRender(RenderWorldLastEvent e) {
+    /*public static void onWorldRender(RenderWorldLastEvent e) {
         AreaManager areaManager = SkyblockMod.getClientManager().getGameplayManager().getAreaManager();
         if (areaManager == null || areaManager.getAreas().isEmpty()) return;
 
@@ -47,17 +33,17 @@ public class AreaHighlightRenderer {
 
         areaManager.getAreas().stream().filter(Area::isHighlighted).forEach(area -> {
             Vector3d min = new Vector3d(
-                    Math.min(area.getaPosition().getX(), area.getbPosition().getX()),
-                    Math.min(area.getaPosition().getY(), area.getbPosition().getY()),
-                    Math.min(area.getaPosition().getZ(), area.getbPosition().getZ()));
+                    Math.min(area.getaPosition().x(), area.getbPosition().x()),
+                    Math.min(area.getaPosition().y(), area.getbPosition().y()),
+                    Math.min(area.getaPosition().z(), area.getbPosition().z()));
             Vector3d max = new Vector3d(
-                    Math.max(area.getaPosition().getX(), area.getbPosition().getX()),
-                    Math.max(area.getaPosition().getY(), area.getbPosition().getY()),
-                    Math.max(area.getaPosition().getZ(), area.getbPosition().getZ()));
-            WorldRenderer.drawBoundingBox(matrixStack, builder, min.getX(), min.getY(), min.getZ(), max.getX(), max.getY(), max.getZ(), r, g, b,1f);
+                    Math.max(area.getaPosition().x(), area.getbPosition().x()),
+                    Math.max(area.getaPosition().y(), area.getbPosition().y()),
+                    Math.max(area.getaPosition().z(), area.getbPosition().z()));
+            WorldRenderer.drawBoundingBox(matrixStack, builder, min.x(), min.y(), min.z(), max.x(), max.y(), max.z(), r, g, b,1f);
         });
 
         matrixStack.pop();
         buffer.finish(RenderType.getLines());
-    }
+    }*/
 }

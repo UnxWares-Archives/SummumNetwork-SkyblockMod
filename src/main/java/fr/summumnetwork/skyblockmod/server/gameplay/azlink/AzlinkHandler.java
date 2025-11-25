@@ -1,7 +1,7 @@
 package fr.summumnetwork.skyblockmod.server.gameplay.azlink;
 
-import fr.summumnetwork.skyblockmod.core.utils.HashUtils;
-import fr.summumnetwork.skyblockmod.server.http.ServerHttpHandler;
+import fr.summumnetwork.basemod.common.utils.HashUtils;
+import fr.summumnetwork.basemod.server.utils.http.ServerHttpHandler;
 import io.netty.channel.ChannelHandler;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.handler.codec.http.FullHttpRequest;

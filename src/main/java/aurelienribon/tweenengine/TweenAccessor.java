@@ -21,11 +21,11 @@ package aurelienribon.tweenengine;
  *
  *     public int getValues(Particle target, int tweenType, float[] returnValues) {
  *         switch (tweenType) {
- *             case X: returnValues[0] = target.getX(); return 1;
- *             case Y: returnValues[0] = target.getY(); return 1;
+ *             case X: returnValues[0] = target.x(); return 1;
+ *             case Y: returnValues[0] = target.y(); return 1;
  *             case XY:
- *                 returnValues[0] = target.getX();
- *                 returnValues[1] = target.getY();
+ *                 returnValues[0] = target.x();
+ *                 returnValues[1] = target.y();
  *                 return 2;
  *             default: assert false; return 0;
  *         }

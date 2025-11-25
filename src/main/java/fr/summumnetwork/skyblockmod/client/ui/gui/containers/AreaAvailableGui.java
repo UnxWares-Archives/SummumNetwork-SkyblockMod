@@ -1,17 +1,12 @@
 package fr.summumnetwork.skyblockmod.client.ui.gui.containers;
 
-/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
-
 import com.mojang.blaze3d.matrix.MatrixStack;
+import fr.summumnetwork.basemod.Constants;
+import fr.summumnetwork.basemod.client.ui.UIContainer;
+import fr.summumnetwork.basemod.client.ui.UITexture;
+import fr.summumnetwork.basemod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
-import fr.summumnetwork.skyblockmod.client.ui.UIContainer;
-import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.AreaElementComponent;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.HorizontalPageSelectorComponent;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
@@ -22,12 +17,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
-
-/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -49,7 +38,7 @@ public class AreaAvailableGui extends UIContainer {
         super(new TranslationTextComponent("gui.skyblockmod.area.available"),
                 1521,
                 796);
-        this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/containers/areas/available.png"), 1521, 796);
+        this.texture = new UITexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/containers/areas/available.png"), 1521, 796);
         this.areaManager = areaManager;
         this.pageSize = 5;
     }
@@ -58,7 +47,7 @@ public class AreaAvailableGui extends UIContainer {
     protected void initContainer() {
         this.areas = this.areaManager.getAreas().stream().sorted(Comparator.comparing(Area::getName))
                 .filter(area -> area.getDimension().equals(
-                        Objects.requireNonNull(this.areaManager.getGameplayManager().getMinecraft().player).world.getDimensionKey().getLocation()) ||
+                        Objects.requireNonNull(this.areaManager.getGameplayManager().getMinecraft().player).level.dimension().location()) ||
                         area.isDefault()).collect(Collectors.toList());
 
         this.pageSelectorComponent = new HorizontalPageSelectorComponent(this.getNode(), 0, -20);

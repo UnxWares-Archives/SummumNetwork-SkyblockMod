@@ -1,28 +1,19 @@
-package fr.summumnetwork.skyblockmod.client.ui.gui.containers;/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
+package fr.summumnetwork.skyblockmod.client.ui.gui.containers;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
+import fr.summumnetwork.basemod.Constants;
+import fr.summumnetwork.basemod.client.ui.UIContainer;
+import fr.summumnetwork.basemod.client.ui.UITexture;
+import fr.summumnetwork.basemod.client.ui.gui.components.misc.TexturedComponent;
+import fr.summumnetwork.basemod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
-import fr.summumnetwork.skyblockmod.client.ui.UIContainer;
-import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.AreaDeleteComponent;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.areas.edit.*;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedComponent;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
-import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
+import fr.summumnetwork.skyblockmod.common.network.data.AreaPacketData;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.TranslationTextComponent;
-
-/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -41,8 +32,8 @@ public class AreaEditGui extends UIContainer {
         super(new TranslationTextComponent("gui.skyblockmod.area.modify"),
                 1521,
                 796);
-        this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/containers/areas/edit.png"), 1521, 796);
-        this.componentsTexture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/areas/edit.png"), 1043, 591);
+        this.texture = new UITexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/containers/areas/edit.png"), 1521, 796);
+        this.componentsTexture = new UITexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/components/areas/edit.png"), 1043, 591);
         this.areaManager = areaManager;
         this.area = area;
     }
@@ -68,7 +59,7 @@ public class AreaEditGui extends UIContainer {
                 new AreaDeleteComponent(this.getNode(), -horizontalPadding, -verticalPadding, this.componentsTexture, this.areaManager, this.area).endX().endY());
 
         cancelButton.addMouseClickListeners((mouseX, mouseY, id) -> {
-            this.closeScreen();
+            this.onClose();
             this.areaManager.setEditingArea(null);
             this.areaManager.showAvailableMenu();
         });

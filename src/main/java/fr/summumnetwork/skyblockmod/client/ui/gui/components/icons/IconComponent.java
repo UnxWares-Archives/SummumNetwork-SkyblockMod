@@ -1,28 +1,15 @@
 package fr.summumnetwork.skyblockmod.client.ui.gui.components.icons;
-
-/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
-
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.systems.RenderSystem;
-import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
-import fr.summumnetwork.skyblockmod.client.ui.UINode;
-import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
-import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
+import fr.summumnetwork.basemod.client.ui.UIComponent;
+import fr.summumnetwork.basemod.client.ui.UINode;
+import fr.summumnetwork.basemod.client.ui.UITexture;
+import fr.summumnetwork.basemod.client.ui.utils.UIUtils;
+import fr.summumnetwork.basemod.common.utils.ColorUtils;
+import fr.summumnetwork.skyblockmod.SkyblockConstants;
 import net.minecraft.util.ResourceLocation;
 
 import java.awt.*;
-
-/*
- * (c) SummumNetwork 2022-2023.
- *
- * SummumNetwork All right Reserved
- */
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -39,7 +26,7 @@ public class IconComponent extends UIComponent {
 
     public IconComponent(UINode parentNode, double x, double y, double width, double height, Icons icon) {
         super(parentNode, x, y, width, height);
-        this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/icons/icons_atlas.png"), 256, 128);
+        this.texture = new UITexture(new ResourceLocation(SkyblockConstants.MOD_ID, "textures/gui/components/icons/icons_atlas.png"), 256, 128);
         this.icon = icon;
         this.color = ColorUtils.WHITE.getColor();
     }

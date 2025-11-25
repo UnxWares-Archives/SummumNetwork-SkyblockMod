@@ -1,27 +1,27 @@
 package fr.summumnetwork.skyblockmod.client.ui.gui.containers;
 
-import aurelienribon.tweenengine.Tween;
 import com.mojang.blaze3d.matrix.MatrixStack;
+import fr.summumnetwork.basemod.client.ui.UIContainer;
+import fr.summumnetwork.basemod.client.ui.UITexture;
+import fr.summumnetwork.basemod.client.ui.animation.UIAnimationType;
+import fr.summumnetwork.basemod.client.ui.animation.UIAnimator;
+import fr.summumnetwork.basemod.client.ui.animation.tweenengine.Tween;
+import fr.summumnetwork.basemod.client.ui.gui.components.misc.TextComponent;
+import fr.summumnetwork.basemod.client.ui.gui.components.misc.TexturedComponent;
+import fr.summumnetwork.basemod.client.ui.utils.UIUtils;
+import fr.summumnetwork.basemod.client.utils.DesktopUtils;
+import fr.summumnetwork.basemod.common.utils.ColorUtils;
+import fr.summumnetwork.skyblockmod.SkyblockConstants;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.client.ui.UIContainer;
-import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.animation.UIAnimationType;
-import fr.summumnetwork.skyblockmod.client.ui.animation.UIAnimator;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextComponent;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedComponent;
+import fr.summumnetwork.skyblockmod.client.ClientProxy;
+import fr.summumnetwork.skyblockmod.client.ui.AtlasTextures;
 import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TooltipComponent;
-import fr.summumnetwork.skyblockmod.client.ui.utils.AtlasTextures;
-import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
-import fr.summumnetwork.skyblockmod.client.utils.DesktopUtils;
-import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.OptionsScreen;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.ServerListScreen;
-import net.minecraft.client.gui.screen.WorldSelectionScreen;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.Util;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.StringTextComponent;
@@ -29,7 +29,7 @@ import net.minecraft.util.text.TranslationTextComponent;
 
 public class CustomMainMenuGui extends UIContainer {
 
-    private static final UITexture BACKGROUND = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/background/main_menu.png"), 1920, 1080);
+    private static final UITexture BACKGROUND = new UITexture(new ResourceLocation(SkyblockConstants.MOD_ID, "textures/gui/background/main_menu.png"), 1920, 1080);
 
     private final UIAnimator animator;
 
@@ -48,7 +48,7 @@ public class CustomMainMenuGui extends UIContainer {
         final Minecraft mc = Minecraft.getInstance();
 
         final TexturedComponent icon = new TexturedComponent(this.getNode(), 0, -350, 280, 280,
-                new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "icon.png"), 1000, 1000));
+                new UITexture(new ResourceLocation(SkyblockConstants.MOD_ID, "icon.png"), 1000, 1000));
         final TooltipComponent iconTooltip = new TooltipComponent(this.getNode(), 0.038f, new ITextComponent[]{
                 //TODO SERVER PING AND MOTD
                 new TranslationTextComponent("gui.skyblockmod.main_menu.tooltip.status", "§l165/450"),
@@ -61,11 +61,11 @@ public class CustomMainMenuGui extends UIContainer {
         final TexturedComponent joinButton = new TexturedComponent(this.getNode(), 0, -200, 519, 124, AtlasTextures.BUTTONS, 2, 2, 519, 124);
         joinButton.addMouseClickListeners((mouseX, mouseY, id) -> {
             final ServerData serverData = new ServerData("SummumNetwork", "", false);
-            if (Screen.hasShiftDown() && SkyblockMod.DEBUG_MODE) mc.displayGuiScreen(new ServerListScreen(this, (b) -> {
-                if (b) SkyblockMod.getClientManager().getGameplayManager().joinServer(serverData);
-                else mc.displayGuiScreen(this);
+            if (Screen.hasShiftDown() && SkyblockMod.DEBUG) mc.setScreen(new ServerListScreen(this, (b) -> {
+                if (b) ClientProxy.getInstance().joinServer(serverData);
+                else mc.setScreen(this);
             }, serverData));
-            else SkyblockMod.getClientManager().getGameplayManager().joinServer();
+            else ClientProxy.getInstance().joinServer();
         });
 
         final TexturedComponent webButton = new TexturedComponent(this.getNode(), 0, -82, 94, 94, AtlasTextures.BUTTONS, 715, 32, 94, 94);
@@ -77,12 +77,12 @@ public class CustomMainMenuGui extends UIContainer {
 
         final TexturedComponent settingsButton = new TexturedComponent(this.getNode(), 212.5, -82, 94, 94, AtlasTextures.BUTTONS, 619, 32, 94, 94);
         settingsButton.addMouseClickListeners((mouseX, mouseY, id) -> {
-            mc.displayGuiScreen(new OptionsScreen(this, mc.gameSettings));
+            mc.setScreen(new OptionsScreen(this, mc.options));
         });
 
         this.closeButton = new TexturedComponent(this.getNode(), -22, 15, 58, 59, AtlasTextures.BUTTONS, 811, 67, 58, 59);
         this.closeButton.addMouseClickListeners((mouseX, mouseY, id) -> {
-            mc.shutdown();
+            mc.stop();
         });
         this.closeButton.setCustomAlpha(0f);
 

@@ -6,8 +6,8 @@ package fr.summumnetwork.skyblockmod.server.gameplay.islands;
  * SummumNetwork All right Reserved
  */
 
+import fr.summumnetwork.basemod.server.sync.server.IRepository;
 import fr.summumnetwork.skyblockmod.server.objects.islands.Island;
-import fr.summumnetwork.skyblockmod.server.utils.IRepository;
 
 import java.util.concurrent.CompletableFuture;
 

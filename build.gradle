@@ -3,96 +3,76 @@ import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 buildscript {
     repositories {
         maven { url = 'https://maven.minecraftforge.net' }
-        maven { url = 'https://maven.parchmentmc.org' }
-        maven { url = 'https://repo.spongepowered.org/maven' }
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
         mavenCentral()
     }
     dependencies {
         classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
-        classpath 'org.parchmentmc:librarian:1.+'
-        classpath 'org.spongepowered:mixingradle:0.7.+'
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
     }
 }
 
 plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '5.1.+'
     id 'com.github.johnrengelman.shadow' version '7.1.2'
 }
 
-apply plugin: 'net.minecraftforge.gradle'
-apply plugin: 'org.parchmentmc.librarian.forgegradle'
-apply plugin: 'idea'
-apply plugin: 'maven-publish'
 apply plugin: 'org.spongepowered.mixin'
 
-version = '0.1.0'
-group = 'fr.summumnetwork.skyblockmod'
-archivesBaseName = 'skyblockmod'
+group = mod_group_id
+version = mod_version
+
+base {
+    archivesName = mod_id
+}
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(8)
 
 println('Java: ' + System.getProperty('java.version') + ' JVM: ' + System.getProperty('java.vm.version') + '(' + System.getProperty('java.vendor') + ') Arch: ' + System.getProperty('os.arch'))
 
 mixin {
-    add sourceSets.main, 'mixins.skyblockmod.refmap.json'
-    config 'mixins.skyblockmod.json'
+    add sourceSets.main, "${mod_id}.refmap.json"
+
+    config "${mod_id}.mixins.json"
 
     debug.verbose = true
     debug.export = true
 }
 
 minecraft {
-    mappings channel: 'snapshot', version: '20210309-1.16.5'
+    mappings channel: mapping_channel, version: mapping_version
 
     accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
 
     runs {
-        client {
-            workingDirectory project.file('run/client')
+        configureEach {
+            workingDirectory project.file('run')
 
             property 'forge.logging.markers', 'REGISTRIES'
 
             property 'forge.logging.console.level', 'debug'
 
-            property 'fml.earlyprogresswindow', 'false'
-
-            arg '-mixin.config=mixins.skyblockmod.json'
-            arg '--username=SummumDev' + Random.newInstance().nextInt(999)
-
             mods {
-                skyblockmod {
+                "${mod_id}" {
                     source sourceSets.main
                 }
             }
+        }
+
+        client {
+            workingDirectory project.file('run/client')
+            arg '--username=SummumDev' + Random.newInstance().nextInt(999)
         }
 
         server {
+            args '--nogui'
             workingDirectory project.file('run/server')
-
-            property 'forge.logging.markers', 'REGISTRIES'
-
-            property 'forge.logging.console.level', 'debug'
-
-            mods {
-                skyblockmod {
-                    source sourceSets.main
-                }
-            }
         }
 
         data {
-            workingDirectory project.file('run')
-            property 'forge.logging.markers', 'REGISTRIES'
-
-            property 'forge.logging.console.level', 'debug'
-
-            // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
-            args '--mod', 'skyblockmod', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
-
-            mods {
-                skyblockmod {
-                    source sourceSets.main
-                }
-            }
+            args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
         }
     }
 }
@@ -112,35 +92,55 @@ repositories {
     maven {
         url  "https://jitpack.io/"
     }
+    maven {
+        name = 'GeckoLib'
+        url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content {
+            includeGroupByRegex("software\\.bernie.*")
+            includeGroup("com.eliotlash.mclib")
+        }
+    }
+    flatDir {
+        dirs 'libs'
+    }
 }
 
 dependencies {
-    minecraft 'net.minecraftforge:forge:1.16.5-36.2.20'
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     implementation 'org.jetbrains:annotations:23.0.0'
 
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
-
-    clientShade 'com.github.MinnDevelopment:java-discord-rpc:v2.0.2'
-    clientShade 'javazoom:jlayer:1.0.1'
-    clientShade 'uk.co.caprica:vlcj:4.7.3'
-    shade 'org.json:json:20220320'
+    implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.16.5:3.0.106')
+    implementation fg.deobf('fr.summumnetwork:basemod:1.0-SNAPSHOT')
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
+            forge_version: forge_version, forge_version_range: forge_version_range,
+            loader_version_range: loader_version_range,
+            mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
+            mod_authors: mod_authors, mod_description: mod_description,
+    ]
+
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
+    }}
+
 jar {
     manifest {
         attributes([
-                "Specification-Title"        : "skyblockmod",
-                "Specification-Vendor"       : "skyblockmodsnc",
-                "Specification-Version"      : "1", // We are version 1 of ourselves
-                "Implementation-Title"       : project.name,
-                "Implementation-Version"     : "${version}",
-                "Implementation-Vendor"      : "skyblockmodsnc",
-                "Implementation-Timestamp"   : new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
-                'TweakClass'                 : 'org.spongepowered.asm.launch.MixinTweaker',
-                'MixinConfigs'               : 'skyblockmod.mixin.json',
-                'FMLCorePluginContainsFMLMod': 'true',
+                "Specification-Title": mod_id,
+                "Specification-Vendor": mod_authors,
+                "Specification-Version": "1",
+                "Implementation-Title": project.name,
+                "Implementation-Version": project.jar.archiveVersion,
+                "Implementation-Vendor": mod_authors,
+                "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
         ])
     }
 }
@@ -174,18 +174,6 @@ reobf {
 
 jar.finalizedBy('reobfJar')
 
-publishing {
-    publications {
-        mavenJava(MavenPublication) {
-            artifact jar
-        }
-    }
-    repositories {
-        maven {
-            url "file:///${project.projectDir}/mcmodsrepo"
-        }
-    }
-}
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }

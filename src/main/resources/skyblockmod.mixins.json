@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "package": "fr.summumnetwork.skyblockmod.mixins",
+  "minVersion": "JAVA_8",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "SkyblockMod.refmap.json",
+  "client": [
+    "client.MixinClientWorld",
+    "client.MixinConnectingScreen",
+    "client.MixinDownloadTerrainScreen",
+    "client.MixinEarlyLoaderGUI",
+    "client.MixinMainMenuScreen",
+    "client.MixinMainWindow",
+    "client.MixinResourceLoadProgressGui",
+    "client.MixinSoundHandlerAccessor"
+  ],
+  "server": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

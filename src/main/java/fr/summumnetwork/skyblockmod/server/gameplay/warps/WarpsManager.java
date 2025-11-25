@@ -1,8 +1,8 @@
 package fr.summumnetwork.skyblockmod.server.gameplay.warps;
 
+import fr.summumnetwork.basemod.api.manager.ServerManager;
+import fr.summumnetwork.basemod.common.utils.PlayerUtils;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.core.utils.PlayerUtils;
-import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 import fr.summumnetwork.skyblockmod.server.objects.Warp;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.math.BlockPos;
@@ -15,25 +15,23 @@ import java.util.concurrent.CompletableFuture;
 
 public class WarpsManager {
 
-    private final GameplayManager gameplayManager;
     private final WarpsRepository repository;
 
-    public WarpsManager(GameplayManager gameplayManager) {
-        this.gameplayManager = gameplayManager;
-        this.repository = new WarpsRepository(gameplayManager);
+    public WarpsManager() {
+        this.repository = new WarpsRepository();
     }
 
     public void init(){
-        SkyblockMod.LOGGER.info("[WarpsManager] Initializing WarpsManager !");
+        SkyblockMod.getInstance().getLogger().info("[WarpsManager] Initializing WarpsManager !");
 
-        this.gameplayManager.getServerSyncManager().addRepository(this.repository);
+        ServerManager.getServerSyncManager().addRepository(this.repository);
     }
 
     public void setWarp(ServerPlayerEntity player, Warp warp){
         if (this.repository.getWarps().stream().anyMatch(a -> Objects.equals(a.getName(), warp.getName()))){
             final Optional<Warp> optionalWarp = this.repository.getWarpByName(warp.getName());
             if  (!optionalWarp.isPresent()) {
-                PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.warp.updated.failed"));
+                PlayerUtils.sendChatMessage(player, new TranslationTextComponent("commands.warp.updated.failed"));
                 return;
             }
             final Warp localWarp = optionalWarp.get();
@@ -41,18 +39,18 @@ public class WarpsManager {
             final CompletableFuture<Warp> updatedWarpFuture = this.repository.update(warp);
 
             updatedWarpFuture.thenAccept(updatedWarp -> {
-                PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.warp.updated.success"));
+                PlayerUtils.sendChatMessage(player, new TranslationTextComponent("commands.warp.updated.success"));
             }).exceptionally(exception -> {
-                PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.warp.updated.failed"));
+                PlayerUtils.sendChatMessage(player, new TranslationTextComponent("commands.warp.updated.failed"));
                 return null;
             });
             return;
         }
         final CompletableFuture<Warp> createdWarpFuture = this.repository.create(warp);
         createdWarpFuture.thenAccept(updatedWarp -> {
-            PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.warp.created.success"));
+            PlayerUtils.sendChatMessage(player, new TranslationTextComponent("commands.warp.created.success"));
         }).exceptionally(exception -> {
-            PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.warp.created.failed"));
+            PlayerUtils.sendChatMessage(player, new TranslationTextComponent("commands.warp.created.failed"));
             return null;
         });
     }
@@ -61,43 +59,43 @@ public class WarpsManager {
         if (this.repository.getWarps().stream().anyMatch(a -> Objects.equals(a.getName(), name))){
             final Optional<Warp> optionalWarp = this.repository.getWarpByName(name);
             if  (!optionalWarp.isPresent()) {
-                PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.warp.exist.failed"));
+                PlayerUtils.sendChatMessage(player, new TranslationTextComponent("commands.warp.exist.failed"));
                 return;
             }
             final Warp localWarp = optionalWarp.get();
 
-            if (!player.getServerWorld().getDimensionKey().getLocation().equals(localWarp.getDimension())) {
-                final Optional<ServerWorld> serverWorld = gameplayManager.getDimensionManager().getWorldByResourceLocation(localWarp.getDimension());
+            if (!player.getLevel().dimension().location().equals(localWarp.getDimension())) {
+                final Optional<ServerWorld> serverWorld = ServerManager.getDimensionManager().getWorldByResourceLocation(localWarp.getDimension());
                 if (!serverWorld.isPresent()) return;
-                gameplayManager.getDimensionManager().changeDimension(player, serverWorld.get());
+                ServerManager.getDimensionManager().changeDimension(player, serverWorld.get());
             }
 
             PlayerUtils.teleportTo(player, new BlockPos(localWarp.getPosition().x, localWarp.getPosition().y, localWarp.getPosition().z), localWarp.getRotation());
 
-            PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.warp.teleport.success"));
+            PlayerUtils.sendChatMessage(player, new TranslationTextComponent("commands.warp.teleport.success"));
 
             return;
         }
-        PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.warp.teleport.failed"));
+        PlayerUtils.sendChatMessage(player, new TranslationTextComponent("commands.warp.teleport.failed"));
     }
 
     public void delWarp(ServerPlayerEntity player, String name){
         if (this.repository.getWarps().stream().anyMatch(a -> Objects.equals(a.getName(), name))){
             final Optional<Warp> optionalWarp = this.repository.getWarpByName(name);
             if  (!optionalWarp.isPresent()) {
-                PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.warp.deleted.failed"));
+                PlayerUtils.sendChatMessage(player, new TranslationTextComponent("commands.warp.deleted.failed"));
                 return;
             }
             final Warp localWarp = optionalWarp.get();
             final CompletableFuture<Warp> deletedWarpFuture = this.repository.delete(localWarp);
             deletedWarpFuture.thenAccept(deletedWarp -> {
-                PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.warp.deleted.success"));
+                PlayerUtils.sendChatMessage(player, new TranslationTextComponent("commands.warp.deleted.success"));
             }).exceptionally(exception -> {
-                PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.warp.deleted.failed"));
+                PlayerUtils.sendChatMessage(player, new TranslationTextComponent("commands.warp.deleted.failed"));
                 return null;
             });
             return;
         }
-        PlayerUtils.showInformationInChat(player, new TranslationTextComponent("commands.warp.exist.failed"));
+        PlayerUtils.sendChatMessage(player, new TranslationTextComponent("commands.warp.exist.failed"));
     }
 }

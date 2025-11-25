@@ -25,7 +25,7 @@ public abstract class MixinMainMenuScreen extends Screen {
 
     @Inject(at = @At(value = "TAIL"), method = "init", cancellable = true)
     public void init(CallbackInfo ci) {
-        Minecraft.getInstance().displayGuiScreen(new CustomMainMenuGui());
+        Minecraft.getInstance().setScreen(new CustomMainMenuGui());
 
         ci.cancel();
     }

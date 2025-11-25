@@ -8,15 +8,17 @@ package fr.summumnetwork.skyblockmod.client.ui.gui.components.misc;
 
 import com.google.common.collect.Lists;
 import com.mojang.blaze3d.matrix.MatrixStack;
-import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
-import fr.summumnetwork.skyblockmod.client.ui.UINode;
-import fr.summumnetwork.skyblockmod.client.ui.utils.AtlasTextures;
-import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
-import fr.summumnetwork.skyblockmod.client.ui.font.FontRenderer;
+import fr.summumnetwork.basemod.client.ui.UIComponent;
+import fr.summumnetwork.basemod.client.ui.UINode;
+import fr.summumnetwork.basemod.client.ui.font.FontRenderer;
+import fr.summumnetwork.basemod.client.ui.utils.UIUtils;
+import fr.summumnetwork.skyblockmod.client.ui.AtlasTextures;
 import net.minecraft.util.text.ITextComponent;
 
 import java.awt.*;
 import java.util.List;
+
+import static fr.summumnetwork.basemod.client.ClientProxy.fontManager;
 
 public class TooltipComponent extends UIComponent {
 

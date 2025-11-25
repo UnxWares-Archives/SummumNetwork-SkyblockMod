@@ -1,20 +1,18 @@
 package fr.summumnetwork.skyblockmod.client.ui.gui.containers;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
-import fr.summumnetwork.skyblockmod.SkyblockMod;
+import fr.summumnetwork.basemod.Constants;
+import fr.summumnetwork.basemod.client.ui.UIContainer;
+import fr.summumnetwork.basemod.client.ui.UITexture;
+import fr.summumnetwork.basemod.client.ui.gui.components.misc.TextComponent;
+import fr.summumnetwork.basemod.client.ui.gui.components.misc.TexturedComponent;
+import fr.summumnetwork.basemod.client.ui.utils.UIUtils;
+import fr.summumnetwork.basemod.common.utils.ColorUtils;
 import fr.summumnetwork.skyblockmod.client.gameplay.blocks.sound_remover.SoundRemoverManager;
-import fr.summumnetwork.skyblockmod.client.ui.UIContainer;
-import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TextComponent;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedComponent;
-import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.core.enums.SoundRemoverType;
-import fr.summumnetwork.skyblockmod.core.utils.ColorUtils;
 
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.TranslationTextComponent;
-
-import java.util.List;
 
 public class SoundRemoverGui extends UIContainer {
 
@@ -28,9 +26,9 @@ public class SoundRemoverGui extends UIContainer {
         super(new TranslationTextComponent("gui.skyblockmod.soundremover.main"),
                 1528,
                 803);
-        this.texture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/containers/sound_remover/main.png"), 1514, 789);
-        this.exitTexture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/icons/close_button.png"), 58, 59);
-        this.tierTexture = new UITexture(new ResourceLocation(SkyblockMod.MOD_ID, "textures/gui/components/sound_remover/sound_remover_components.png"), 1024, 256);
+        this.texture = new UITexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/containers/sound_remover/main.png"), 1514, 789);
+        this.exitTexture = new UITexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/components/icons/close_button.png"), 58, 59);
+        this.tierTexture = new UITexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/components/sound_remover/sound_remover_components.png"), 1024, 256);
         this.soundRemoverType = soundRemoverType;
         this.soundRemoverManager = soundRemoverManager;
     }
@@ -46,7 +44,7 @@ public class SoundRemoverGui extends UIContainer {
 
 
         exitButton.addMouseClickListeners((mouseX, mouseY, id) -> {
-            this.closeScreen();
+            this.onClose();
         });
 
         tierBackground.addChildren(tierText.centerX().centerY());

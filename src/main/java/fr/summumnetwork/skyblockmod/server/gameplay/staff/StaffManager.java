@@ -1,7 +1,7 @@
 package fr.summumnetwork.skyblockmod.server.gameplay.staff;
 
 import com.google.common.collect.Lists;
-import fr.summumnetwork.skyblockmod.server.ServerManager;
+import fr.summumnetwork.skyblockmod.server.ServerProxy;
 import fr.summumnetwork.skyblockmod.server.listeners.handlers.MessagesEventHandler;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.network.play.server.SPlayerListItemPacket;
@@ -19,7 +19,7 @@ public class StaffManager {
             staffModeEnablePlayers.remove(player);
             sendPacketsWhenVanish(player, Action.REMOVE_PLAYER);
             player.setInvisible(false);
-            player.setGameType(GameType.SURVIVAL);
+            player.setGameMode(GameType.SURVIVAL);
             sendPacketsVanish(player, Action.ADD_PLAYER);
             MessagesEventHandler.handlePlayerConnection(player);
             return;
@@ -27,7 +27,7 @@ public class StaffManager {
         sendPacketsWhenVanish(player, Action.ADD_PLAYER);
         staffModeEnablePlayers.add(player);
         player.setInvisible(true);
-        player.setGameType(GameType.SPECTATOR);
+        player.setGameMode(GameType.SPECTATOR);
         sendPacketsVanish(player, Action.REMOVE_PLAYER);
         MessagesEventHandler.handlePlayerDisconnection(player);
     }
@@ -37,13 +37,13 @@ public class StaffManager {
     }
 
     public void sendPacketsVanish(ServerPlayerEntity player, Action action) {
-        List<ServerPlayerEntity> list = ServerManager.getServer().getPlayerList().getPlayers();
+        List<ServerPlayerEntity> list = ServerProxy.getServer().getPlayerList().getPlayers();
 
         player.refreshTabListName();
 
         for (ServerPlayerEntity players : list) {
             if (!players.equals(player) && !staffModeEnablePlayers.contains(players)) {
-                players.connection.sendPacket(new SPlayerListItemPacket(action, player));
+                players.connection.send(new SPlayerListItemPacket(action, player));
             }
         }
     }
@@ -52,21 +52,21 @@ public class StaffManager {
         player.refreshTabListName();
 
         for (ServerPlayerEntity players : staffModeEnablePlayers){
-            player.connection.sendPacket(new SPlayerListItemPacket(Action.REMOVE_PLAYER, players));
+            player.connection.send(new SPlayerListItemPacket(Action.REMOVE_PLAYER, players));
         }
     }
 
     public void removeAtDisconnection(ServerPlayerEntity player){
         staffModeEnablePlayers.remove(player);
         player.setInvisible(false);
-        player.setGameType(GameType.SURVIVAL);
+        player.setGameMode(GameType.SURVIVAL);
     }
 
     public void sendPacketsWhenVanish(ServerPlayerEntity player, Action action){
         player.refreshTabListName();
 
         for (ServerPlayerEntity players : staffModeEnablePlayers){
-            player.connection.sendPacket(new SPlayerListItemPacket(action, players));
+            player.connection.send(new SPlayerListItemPacket(action, players));
         }
     }
 }

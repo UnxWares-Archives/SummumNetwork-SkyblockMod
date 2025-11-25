@@ -5,6 +5,6 @@ import fr.summumnetwork.skyblockmod.SkyblockMod;
 public class ClearlagManager {
 
     public void init(){
-        SkyblockMod.LOGGER.info("INIT");
+        SkyblockMod.getInstance().getLogger().info("INIT");
     }
 }

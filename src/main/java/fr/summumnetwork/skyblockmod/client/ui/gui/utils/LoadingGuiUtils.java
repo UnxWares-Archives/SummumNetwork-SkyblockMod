@@ -1,11 +1,11 @@
 package fr.summumnetwork.skyblockmod.client.ui.gui.utils;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
-import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
-import fr.summumnetwork.skyblockmod.client.ui.font.FontManager;
-import fr.summumnetwork.skyblockmod.client.ui.font.FontRenderer;
+import fr.summumnetwork.basemod.client.ClientProxy;
+import fr.summumnetwork.basemod.client.ui.UITexture;
+import fr.summumnetwork.basemod.client.ui.font.FontManager;
+import fr.summumnetwork.basemod.client.ui.font.FontRenderer;
+import fr.summumnetwork.basemod.client.ui.utils.UIUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.text.ITextComponent;
 
@@ -13,12 +13,12 @@ import java.awt.*;
 
 public class LoadingGuiUtils {
 
-    private static final FontManager FONT = SkyblockMod.getClientManager().getFontManager();
+    private static final FontManager FONT = ClientProxy.fontManager;
 
     public static void renderLoadingGui(MatrixStack matrixStack, UITexture background, ITextComponent text) {
         final Minecraft mc = Minecraft.getInstance();
-        final int scaledWidth = mc.getMainWindow().getScaledWidth();
-        final int scaledHeight = mc.getMainWindow().getScaledHeight();
+        final int scaledWidth = mc.getWindow().getGuiScaledWidth();
+        final int scaledHeight = mc.getWindow().getGuiScaledHeight();
         final int bandHeight = scaledHeight / 5;
 
         UIUtils.renderTexturedRect(background, 0, 0, scaledWidth, scaledHeight);

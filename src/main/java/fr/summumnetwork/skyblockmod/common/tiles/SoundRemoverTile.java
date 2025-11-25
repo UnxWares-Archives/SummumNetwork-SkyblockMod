@@ -1,10 +1,10 @@
 package fr.summumnetwork.skyblockmod.common.tiles;
 
 import fr.summumnetwork.skyblockmod.common.items.SoundRemoverUpgradeItem;
+import fr.summumnetwork.skyblockmod.common.network.data.SoundRemoverMainPacketData;
+import fr.summumnetwork.skyblockmod.common.network.impl.server.SSoundRemoverMainPlayPacket;
 import fr.summumnetwork.skyblockmod.core.enums.SoundRemoverType;
-import fr.summumnetwork.skyblockmod.core.network.data.SoundRemoverMainPacketData;
-import fr.summumnetwork.skyblockmod.core.network.impl.server.SSoundRemoverMainPlayPacket;
-import fr.summumnetwork.skyblockmod.core.registries.TileEntitiesRegistry;
+import fr.summumnetwork.skyblockmod.common.registries.TileEntitiesRegistry;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
@@ -24,8 +24,8 @@ public class SoundRemoverTile extends TileEntity {
     }
 
     @Override
-    public void read(BlockState state, CompoundNBT nbt) {
-        super.read(state, nbt);
+    public void load(BlockState state, CompoundNBT nbt) {
+        super.load(state, nbt);
 
         for (SoundRemoverType type : SoundRemoverType.values()) {
 
@@ -36,8 +36,8 @@ public class SoundRemoverTile extends TileEntity {
 
     @NotNull
     @Override
-    public CompoundNBT write(CompoundNBT nbt) {
-        super.write(nbt);
+    public CompoundNBT save(CompoundNBT nbt) {
+        super.save(nbt);
 
         nbt.putInt("soundRemoverType", soundRemoverType.getId());
 
@@ -49,21 +49,21 @@ public class SoundRemoverTile extends TileEntity {
     }
 
     public void openSoundRemover(SoundRemoverTile tile, PlayerEntity player, World world) {
-        if (world.isRemote) return;
-        if (player.getHeldItem(Hand.MAIN_HAND).getItem() instanceof SoundRemoverUpgradeItem && !this.getSoundRemoverType().equals(SoundRemoverType.TIER4)){
+        if (world.isClientSide()) return;
+        if (player.getItemInHand(Hand.MAIN_HAND).getItem() instanceof SoundRemoverUpgradeItem && !this.getSoundRemoverType().equals(SoundRemoverType.TIER4)){
             switch (this.getSoundRemoverType()) {
                 case TIER4:
                     break;
                 case TIER1:
-                    player.inventory.decrStackSize(player.inventory.currentItem, 1);
+                    player.inventory.removeItem(player.inventory.selected, 1);
                     this.setSoundRemoverTier(SoundRemoverType.TIER2);
                     break;
                 case TIER2:
-                    player.inventory.decrStackSize(player.inventory.currentItem, 1);
+                    player.inventory.removeItem(player.inventory.selected, 1);
                     this.setSoundRemoverTier(SoundRemoverType.TIER3);
                     break;
                 case TIER3:
-                    player.inventory.decrStackSize(player.inventory.currentItem, 1);
+                    player.inventory.removeItem(player.inventory.selected, 1);
                     this.setSoundRemoverTier(SoundRemoverType.TIER4);
                     break;
             }

@@ -5,16 +5,17 @@ package fr.summumnetwork.skyblockmod.client.ui.gui.components.areas;/*
  */
 
 import com.mojang.blaze3d.matrix.MatrixStack;
+import fr.summumnetwork.basemod.client.ui.UIComponent;
+import fr.summumnetwork.basemod.client.ui.UINode;
+import fr.summumnetwork.basemod.client.ui.UITexture;
+import fr.summumnetwork.basemod.client.ui.gui.components.misc.TexturedComponent;
+import fr.summumnetwork.basemod.client.ui.utils.UIUtils;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
 import fr.summumnetwork.skyblockmod.client.gameplay.areas.AreaManager;
-import fr.summumnetwork.skyblockmod.client.ui.UIComponent;
-import fr.summumnetwork.skyblockmod.client.ui.UINode;
-import fr.summumnetwork.skyblockmod.client.ui.UITexture;
-import fr.summumnetwork.skyblockmod.client.ui.utils.UIUtils;
-import fr.summumnetwork.skyblockmod.client.ui.gui.components.misc.TexturedComponent;
 import fr.summumnetwork.skyblockmod.common.objects.areas.Area;
-import fr.summumnetwork.skyblockmod.core.network.data.AreaPacketData;
-import fr.summumnetwork.skyblockmod.core.network.impl.client.CAreaDeletePlayPacket;
+import fr.summumnetwork.skyblockmod.common.network.data.AreaPacketData;
+import fr.summumnetwork.skyblockmod.common.network.impl.client.CAreaDeletePlayPacket;
+import net.minecraft.client.Minecraft;
 
 /*
  * (c) SummumNetwork 2022-2023.
@@ -47,7 +48,7 @@ public class AreaDeleteComponent extends UIComponent {
             if (area.isDefault()) return;
 
             new CAreaDeletePlayPacket(new AreaPacketData(area)).sendToServer();
-            SkyblockMod.getClientManager().getGameplayManager().getMinecraft().displayGuiScreen(null);
+            Minecraft.getInstance().setScreen(null);
         });
 
         this.addChildren(deleteButton.centerX().centerY());

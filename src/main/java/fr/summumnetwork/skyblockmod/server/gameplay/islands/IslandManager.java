@@ -6,24 +6,22 @@ package fr.summumnetwork.skyblockmod.server.gameplay.islands;
  * SummumNetwork All right Reserved
  */
 
+import fr.summumnetwork.basemod.api.manager.ServerManager;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.server.gameplay.GameplayManager;
 
 public class IslandManager {
 
-    private final GameplayManager gameplayManager;
     private final IslandRepository repository;
     private final IslandGridManager islandGridManager;
 
-    public IslandManager(GameplayManager gameplayManager) {
-        this.gameplayManager = gameplayManager;
+    public IslandManager() {
         this.repository = new IslandRepository();
         this.islandGridManager = new IslandGridManager();
     }
 
     public void init() {
-        SkyblockMod.LOGGER.info("[IslandManager] Initializing IslandManager !");
+        SkyblockMod.getInstance().getLogger().info("[IslandManager] Initializing IslandManager !");
 
-        this.gameplayManager.getServerSyncManager().addRepository(this.repository);
+        ServerManager.getServerSyncManager().addRepository(this.repository);
     }
 }

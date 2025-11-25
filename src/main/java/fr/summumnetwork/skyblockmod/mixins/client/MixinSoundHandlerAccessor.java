@@ -2,7 +2,7 @@ package fr.summumnetwork.skyblockmod.mixins.client;
 
 import com.google.common.collect.Maps;
 import fr.summumnetwork.skyblockmod.SkyblockMod;
-import fr.summumnetwork.skyblockmod.client.gameplay.GameplayManager;
+import fr.summumnetwork.skyblockmod.client.ClientProxy;
 import net.minecraft.client.audio.*;
 import net.minecraft.resources.IResourceManager;
 import net.minecraft.util.ResourceLocation;
@@ -18,28 +18,28 @@ public class MixinSoundHandlerAccessor {
 
     @Final
     @Shadow
-    private final Map<ResourceLocation, SoundEventAccessor> soundRegistry = Maps.newHashMap();
+    private final Map<ResourceLocation, SoundEventAccessor> registry = Maps.newHashMap();
 
     /**
      * @author Warmadon
      * @reason Get All Sound
      */
     @Overwrite
-    private void registerSoundEvent(ResourceLocation p_217944_1_, SoundList p_217944_2_, IResourceManager p_217944_3_) {
-        SoundEventAccessor soundeventaccessor = soundRegistry.get(p_217944_1_);
+    private void handleRegistration(ResourceLocation p_217944_1_, SoundList p_217944_2_, IResourceManager p_217944_3_) {
+        SoundEventAccessor soundeventaccessor = registry.get(p_217944_1_);
         boolean flag = soundeventaccessor == null;
-        if (flag || p_217944_2_.canReplaceExisting()) {
+        if (flag || p_217944_2_.isReplace()) {
             if (!flag) {
-                SkyblockMod.LOGGER.debug("Replaced sound event location {}", p_217944_1_);
+                SkyblockMod.getInstance().getLogger().debug("Replaced sound event location {}", p_217944_1_);
             }
 
             soundeventaccessor = new SoundEventAccessor(p_217944_1_, p_217944_2_.getSubtitle());
-            this.soundRegistry.put(p_217944_1_, soundeventaccessor);
+            this.registry.put(p_217944_1_, soundeventaccessor);
         }
 
         for (final Sound sound : p_217944_2_.getSounds()) {
-            SkyblockMod.getClientManager().getGameplayManager().sounds.add(sound);
-            final ResourceLocation resourcelocation = sound.getSoundLocation();
+            ClientProxy.getInstance().sounds.add(sound);
+            final ResourceLocation resourcelocation = sound.getLocation();
             ISoundEventAccessor<Sound> isoundeventaccessor;
             switch (sound.getType()) {
                 case FILE:
@@ -52,24 +52,24 @@ public class MixinSoundHandlerAccessor {
                 case SOUND_EVENT:
                     isoundeventaccessor = new ISoundEventAccessor<Sound>() {
                         public int getWeight() {
-                            SoundEventAccessor soundeventaccessor1 = soundRegistry.get(resourcelocation);
+                            SoundEventAccessor soundeventaccessor1 = registry.get(resourcelocation);
                             return soundeventaccessor1 == null ? 0 : soundeventaccessor1.getWeight();
                         }
 
-                        public Sound cloneEntry() {
-                            SoundEventAccessor soundeventaccessor1 = soundRegistry.get(resourcelocation);
+                        public Sound getSound() {
+                            SoundEventAccessor soundeventaccessor1 = registry.get(resourcelocation);
                             if (soundeventaccessor1 == null) {
-                                return SoundHandler.MISSING_SOUND;
+                                return SoundHandler.EMPTY_SOUND;
                             } else {
-                                Sound sound1 = soundeventaccessor1.cloneEntry();
-                                return new Sound(sound1.getSoundLocation().toString(), sound1.getVolume() * sound.getVolume(), sound1.getPitch() * sound.getPitch(), sound.getWeight(), Sound.Type.FILE, sound1.isStreaming() || sound.isStreaming(), sound1.shouldPreload(), sound1.getAttenuationDistance());
+                                Sound sound1 = soundeventaccessor1.getSound();
+                                return new Sound(sound1.getLocation().toString(), sound1.getVolume() * sound.getVolume(), sound1.getPitch() * sound.getPitch(), sound.getWeight(), Sound.Type.FILE, sound1.shouldStream() || sound.shouldStream(), sound1.shouldPreload(), sound1.getAttenuationDistance());
                             }
                         }
 
-                        public void enqueuePreload(SoundEngine p_217867_1_) {
-                            SoundEventAccessor soundeventaccessor1 = soundRegistry.get(resourcelocation);
+                        public void preloadIfRequired(SoundEngine p_217867_1_) {
+                            SoundEventAccessor soundeventaccessor1 = registry.get(resourcelocation);
                             if (soundeventaccessor1 != null) {
-                                soundeventaccessor1.enqueuePreload(p_217867_1_);
+                                soundeventaccessor1.preloadIfRequired(p_217867_1_);
                             }
                         }
                     };
@@ -85,9 +85,9 @@ public class MixinSoundHandlerAccessor {
     }
 
     private static boolean validateSoundResource(Sound p_215292_0_, ResourceLocation p_215292_1_, IResourceManager p_215292_2_) {
-        ResourceLocation resourcelocation = p_215292_0_.getSoundAsOggLocation();
+        ResourceLocation resourcelocation = p_215292_0_.getPath();
         if (!p_215292_2_.hasResource(resourcelocation)) {
-            SkyblockMod.LOGGER.warn("File {} does not exist, cannot add it to event {}", resourcelocation, p_215292_1_);
+            SkyblockMod.getInstance().getLogger().warn("File {} does not exist, cannot add it to event {}", resourcelocation, p_215292_1_);
             return false;
         } else {
             return true;
